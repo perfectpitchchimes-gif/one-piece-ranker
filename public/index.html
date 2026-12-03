@@ -7305,21 +7305,22 @@ function App() {
     setMode('rank');
   };
 
-  // Queue for rank mode
+  // Queue for rank mode (always uses full active roster & saga/status filters; never trapped by legacy voyages)
   const queue = useMemo(() => {
-    if(voyage) return voyageCandidates(voyage,assignments,skipped);
     let q = ACTIVE_CHARACTERS.slice();
     if (filterSaga !== 'All') q = q.filter(c => c.saga === filterSaga);
     if (hideRanked) q = q.filter(c => !assignments[c.id]);
     if (hideSkipped) q = q.filter(c => !skipped.has(c.id));
     return q;
-  }, [filterSaga, hideRanked, hideSkipped, assignments, skipped, voyage]);
+  }, [filterSaga, hideRanked, hideSkipped, assignments, skipped]);
   const currentChar = useMemo(() => {
-    if (queue.length === 0 || voyage && (voyage.status!=='active' || voyage.decisions.length>=voyage.goal)) return null;
-    if(voyage) return queue.find(c=>c.id===voyage.currentId)||queue[0];
+    if (queue.length === 0) return null;
     const idx = clampQueueIndex(currentIdx, queue.length);
     return queue[idx];
-  }, [queue, currentIdx, voyage]);
+  }, [queue, currentIdx]);
+  useEffect(() => {
+    if (loaded && voyage) setVoyage(null);
+  }, [loaded, voyage]);
   useEffect(() => {
     setCurrentIdx(i => clampQueueIndex(i, queue.length));
   }, [queue.length]);
@@ -7336,7 +7337,7 @@ function App() {
   const resumeVoyage=()=>{if(!voyage||voyageLive.current!==voyage||!consumeJudgeToken())return;const next={...voyage,status:'active'};voyageLive.current=next;setVoyage(next);};
   const openCaptainLog=()=>{setLogInitialScope(voyage?.scope||filterSaga);setLogKeepsakeOpen(!!voyageComplete);setMode('results');};
   useEffect(()=>{if(mode==='rank'&&voyage&&(voyageComplete||voyage.status==='paused'))voyageRestHeading.current?.focus();},[mode,voyageComplete,voyage?.status]);
-  const acceptJudgment=()=>{if(!consumeJudgeToken())return false;if(!voyage)return voyageLive.current===null;if(voyageLive.current!==voyage||voyage.status!=='active'||!currentChar||voyageComplete)return false;const key=voyage.decisions.length+':'+currentChar.id;if(consumedJudgments.current.has(key))return false;consumedJudgments.current.add(key);voyageLive.current=null;return true;};
+  const acceptJudgment=()=>{return consumeJudgeToken();};
   const totalRanked = Object.keys(assignments).length;
   useEffect(()=>{
     // Wait for the saved assignments before checking a direct Report link.
