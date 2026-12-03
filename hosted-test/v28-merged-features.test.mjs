@@ -847,6 +847,25 @@ test('Illustrated Oda UI icons exist on disk and audited character summaries mat
   assert.match(byId.get(1142), /Blackbeard Pirates/i);
   assert.match(byId.get(1162), /Punk Hazard/i);
   assert.match(byId.get(1183), /Caesar Clown/i);
+  // Full 1,318-character audit regression guards
+  assert.match(byId.get(850), /Corrida Colosseum/i);
+  assert.doesNotMatch(byId.get(850), /Nox Pirates|mink/i);
+  assert.match(byId.get(698), /Baldimore/i);
+  assert.doesNotMatch(byId.get(698), /Franky Family|Galley-La/i);
+  assert.match(byId.get(845), /surgeon|Haki/i);
+  assert.match(byId.get(1170), /Ohara|Kalifa/i);
+  assert.doesNotMatch(byId.get(1170), /Mother Carmel/i);
+  assert.match(byId.get(524), /Kibi/i);
+  assert.doesNotMatch(byId.get(524), /Hakumai/i);
+  assert.match(byId.get(747), /\bher\b|\bshe\b/i);
+  assert.match(byId.get(1025), /\bher\b/i);
+  assert.doesNotMatch(byId.get(479), /pending clarification/i);
+  assert.match(byId.get(318), /Vice Admiral Borsalino/i);
+  assert.match(byId.get(821), /bison/i);
+  assert.match(byId.get(1166), /Ikaros Much/i);
+  assert.doesNotMatch(byId.get(1166), /New Fish-Man Pirates/i);
+  const eggheadSrc = await readFile(resolve(PUBLIC, 'assets/egghead-expansion.js'), 'utf8');
+  assert.match(eggheadSrc, /\["Ushiano","Revolutionary Army","Mink"/);
 });
 
 test('GrandLineSecrets tracks Pandaman, Agenda Piece, Sanji sketch, birthdays, and secret crew flair safely', async () => {

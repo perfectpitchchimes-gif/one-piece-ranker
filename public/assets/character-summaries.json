@@ -229,7 +229,7 @@
     {
       "id": 27,
       "name": "Kuro / Klahadore",
-      "description": "Captain of the Black Cat Pirates who worked as Kaya’s butler under the name Klahadore. He planned to kill her and obtain her fortune.",
+      "description": "Former captain of the Black Cat Pirates who faked his death and worked as Kaya’s butler under the name Klahadore. He plotted to kill her and claim her fortune.",
       "sources": [
         "https://onepiece.fandom.com/wiki/Kuro"
       ]
@@ -1575,7 +1575,7 @@
     {
       "id": 192,
       "name": "Zambai",
-      "description": "Franky’s lieutenant in the Franky Family. After Franky left Water 7, he became a shipwright at the Galley-La Company.",
+      "description": "Franky’s lieutenant in the Franky Family who helped lead the raid on Enies Lobby. After Franky left Water 7, he joined Galley-La Company as leader of Zambai’s Company Union.",
       "sources": [
         "https://onepiece.fandom.com/wiki/Zambai"
       ]
@@ -2184,7 +2184,7 @@
     {
       "id": 259,
       "name": "Gloriosa / Elder Nyon",
-      "description": "A former empress of Amazon Lily, commonly called Elder Nyon. She advises Boa Hancock and helped Luffy understand Hancock’s illness.",
+      "description": "A former empress of Amazon Lily, commonly called Elder Nyon. She advises Boa Hancock, diagnosed Hancock’s Love Sickness, and informed Luffy of Ace’s impending execution.",
       "sources": [
         "https://one-piece.com/character/Gloriosa_GrandmaNyon/index.html"
       ],
@@ -2612,17 +2612,17 @@
     {
       "id": 311,
       "name": "Mihar",
-      "description": "A member of the Spade Pirates, introduced in One Piece novel A. He later joined the Whitebeard Pirates with Ace’s crew."
+      "description": "A former member of Ace’s Spade Pirates shown in the Whitebeard flashback and later named in One Piece novel A. He joined the Whitebeard Pirates alongside Ace’s crew."
     },
     {
       "id": 312,
       "name": "Skull",
-      "description": "A member of the Spade Pirates, introduced in One Piece novel A. He collects pirate-related information and memorabilia."
+      "description": "A former member of Ace’s Spade Pirates shown in the Whitebeard flashback and later named in One Piece novel A. He collects pirate-related information and memorabilia."
     },
     {
       "id": 313,
       "name": "Kotatsu",
-      "description": "A lynx who became a member of the Spade Pirates, introduced in One Piece novel A. He later accompanied the crew into the Whitebeard Pirates."
+      "description": "A lynx in Ace’s Spade Pirates shown in the Whitebeard flashback and later named in One Piece novel A. He accompanied the crew into the Whitebeard Pirates."
     },
     {
       "id": 314,
@@ -2647,7 +2647,7 @@
     {
       "id": 318,
       "name": "Strawberry",
-      "description": "A Marine vice admiral who participated in the Buster Call at Enies Lobby. He previously served under Rear Admiral Kizaru during the pursuit of Fisher Tiger."
+      "description": "A Marine vice admiral who helped direct the Buster Call at Enies Lobby. Earlier in his career, as a rear admiral, he served under Vice Admiral Borsalino (Kizaru) during the pursuit of Fisher Tiger."
     },
     {
       "id": 319,
@@ -3474,7 +3474,7 @@
     {
       "id": 479,
       "name": "Monjii",
-      "description": "A monkey mink associated with the Mokomo Dukedom. Further biographical details are left out pending clarification."
+      "description": "An elderly monkey mink resident of the Mokomo Dukedom on Zou."
     },
     {
       "id": 480,
@@ -3549,7 +3549,7 @@
     {
       "id": 494,
       "name": "Mikio Itoo",
-      "description": "A background joke character whose name appears on a wanted poster. The name refers to one of Eiichiro Oda’s former assistants."
+      "description": "A background joke character whose name appears on a wanted poster and labels. The caricature is based on manga artist Mikio Ito, who worked alongside Eiichiro Oda as a fellow assistant under Nobuhiro Watsuki."
     },
     {
       "id": 495,
@@ -3699,7 +3699,7 @@
     {
       "id": 524,
       "name": "Fugetsu Omusubi",
-      "description": "A former daimyo of Hakumai. He was imprisoned with Yamato and other daimyo after opposing Kaidou."
+      "description": "A former daimyo of Kibi in Wano. He was imprisoned alongside Yamato and other daimyo after opposing Kaido."
     },
     {
       "id": 525,
@@ -3799,7 +3799,7 @@
     {
       "id": 544,
       "name": "Charlotte Pudding",
-      "description": "Big Mom’s daughter and a member of the Three-Eye Tribe. Her Devil Fruit allows her to manipulate memories, and she was engaged to Sanji."
+      "description": "Big Mom’s daughter and a human–Three-Eye Tribe hybrid. Her Devil Fruit allows her to manipulate memories, and she was engaged to Sanji."
     },
     {
       "id": 545,
@@ -3912,22 +3912,22 @@
     {
       "id": 566,
       "name": "Arthur",
-      "description": "A member of the Whitebeard Pirates who appears during the Marineford conflict."
+      "description": "A New World pirate captain allied with Whitebeard. He participated in the Summit War of Marineford."
     },
     {
       "id": 567,
       "name": "Islewan",
-      "description": "A member of the Whitebeard Pirates who appears during the Marineford conflict."
+      "description": "A New World pirate captain allied with Whitebeard who formerly sailed on his crew. He participated in the Summit War of Marineford."
     },
     {
       "id": 568,
       "name": "Agsilly",
-      "description": "A member of the Whitebeard Pirates who appears during the Marineford conflict."
+      "description": "A New World pirate captain allied with Whitebeard. He participated in the Summit War of Marineford."
     },
     {
       "id": 569,
       "name": "Amadob",
-      "description": "A member of the Whitebeard Pirates who appears during the Marineford conflict."
+      "description": "A New World pirate captain allied with Whitebeard. He participated in the Summit War of Marineford."
     },
     {
       "id": 570,
@@ -3937,12 +3937,12 @@
     {
       "id": 571,
       "name": "Vitan",
-      "description": "A member of the Whitebeard Pirates who appears during the Marineford conflict."
+      "description": "A New World pirate captain allied with Whitebeard. He participated in the Summit War of Marineford."
     },
     {
       "id": 572,
       "name": "Wallem",
-      "description": "A member of the Whitebeard Pirates who appears during the Marineford conflict."
+      "description": "A New World pirate captain allied with Whitebeard. He participated in the Summit War of Marineford."
     },
     {
       "id": 573,
@@ -4037,7 +4037,7 @@
     {
       "id": 591,
       "name": "Brocca",
-      "description": "A New World pirate captain allied with Whitebeard. He participates in the battle at Marineford."
+      "description": "A New World pirate captain allied with Whitebeard. She participated in the Summit War of Marineford."
     },
     {
       "id": 592,
@@ -4326,7 +4326,7 @@
     {
       "id": 648,
       "name": "Charlotte Anglais",
-      "description": "A son of Big Mom and an officer of the Big Mom Pirates."
+      "description": "A young son of Big Mom and a member of the Big Mom Pirates."
     },
     {
       "id": 649,
@@ -4441,7 +4441,7 @@
     {
       "id": 671,
       "name": "Edward Weevil",
-      "description": "A former Warlord who claims to be Whitebeard’s son. He travels with his mother, Miss Buckin, and attacks former members of Whitebeard’s crew."
+      "description": "A former Warlord who claims to be Whitebeard’s son. Traveling with his mother, Miss Buckin, he hunted down and defeated sixteen pirate captains formerly allied with Whitebeard."
     },
     {
       "id": 672,
@@ -4501,7 +4501,7 @@
     {
       "id": 683,
       "name": "Moda",
-      "description": "A milkmaid who lives in the Lulusia Kingdom. She helped Ace during his search for Blackbeard and later encountered the Revolutionary Army."
+      "description": "A milkmaid from the Lulusia Kingdom who helped Ace during his search for Blackbeard. She later fought off Peachbeard with Belo Betty’s boost and escaped with the Revolutionary Army before Lulusia’s destruction."
     },
     {
       "id": 684,
@@ -4516,12 +4516,12 @@
     {
       "id": 686,
       "name": "Mr. Mellow",
-      "description": "A Baroque Works Millions agent involved in the organization’s operations in Alabasta."
+      "description": "A Baroque Works Billions agent involved in eliminating the captured Frontier Agent Mr. 11 in Alabasta."
     },
     {
       "id": 687,
       "name": "Mr. Love",
-      "description": "A Baroque Works Millions agent involved in the organization’s operations in Alabasta."
+      "description": "A Baroque Works Billions agent who infiltrated Alabasta’s rebel army in disguise before being cut down by Tashigi."
     },
     {
       "id": 688,
@@ -4531,7 +4531,7 @@
     {
       "id": 689,
       "name": "Mr. Shimizu",
-      "description": "A Baroque Works Millions agent involved in the organization’s operations in Alabasta."
+      "description": "A Baroque Works Millions agent and bounty hunter stationed at Whisky Peak."
     },
     {
       "id": 690,
@@ -4551,7 +4551,7 @@
     {
       "id": 693,
       "name": "Makko",
-      "description": "A Marine ensign serving in Hina’s forces. He commanded a ship pursuing the Straw Hats as they departed Alabasta.",
+      "description": "A Marine ensign serving in Hina’s unit. He took part in the naval pursuit of the Straw Hat Pirates as they departed Alabasta.",
       "sources": [
         "https://onepiece.fandom.com/wiki/Makko"
       ],
@@ -4560,12 +4560,12 @@
     {
       "id": 694,
       "name": "Shine",
-      "description": "A Marine officer serving under Captain Hina. He accompanied Hina, Fullbody, and Jango to Marineford ahead of Ace’s execution."
+      "description": "A Marine chief petty officer serving under Hina. He accompanied Hina, Fullbody, and Jango to Marineford ahead of Ace’s execution."
     },
     {
       "id": 695,
       "name": "Mashikaku",
-      "description": "A Marine officer who serves under Smoker and Tashigi. He accompanied Tashigi in Alabasta.",
+      "description": "A Marine chief petty officer stationed under Smoker and Tashigi in Loguetown who also accompanied Tashigi in Alabasta.",
       "sources": [
         "https://onepiece.fandom.com/wiki/Mashikaku"
       ]
@@ -4586,7 +4586,7 @@
     {
       "id": 698,
       "name": "Gorilla",
-      "description": "A Marine captain involved in the pursuit of the escaped Franky Family and Galley-La workers."
+      "description": "A Marine captain dispatched to Karakuri Island to investigate the “Nightmare of Baldimore” explosion caused by Franky at Vegapunk’s former laboratory."
     },
     {
       "id": 699,
@@ -4713,12 +4713,12 @@
     {
       "id": 722,
       "name": "Michael",
-      "description": "A boy from Water 7 and Hoichael’s friend. The two encountered Zoro in the city."
+      "description": "A schoolboy from Water 7’s back alleys and Hoichael’s classmate who admires Franky."
     },
     {
       "id": 723,
       "name": "Hoichael",
-      "description": "A boy from Water 7 and Michael’s friend. The two encountered Zoro in the city."
+      "description": "A schoolboy from Water 7’s back alleys and Michael’s classmate who admires Franky."
     },
     {
       "id": 724,
@@ -4858,7 +4858,7 @@
     {
       "id": 747,
       "name": "Cho",
-      "description": "A yakuza boss from Wano who was imprisoned at Udon. He joined the rebellion against Kaido and Orochi."
+      "description": "The former yakuza boss of Wano’s Ringo region who was imprisoned at Udon. After her release, she joined the rebellion against Kaido and Orochi."
     },
     {
       "id": 748,
@@ -4908,7 +4908,7 @@
     {
       "id": 757,
       "name": "Mounblutain",
-      "description": "A member of the Fake Straw Hat Crew who impersonated Usopp."
+      "description": "A member of the Fake Straw Hat Crew who impersonated Sogeking."
     },
     {
       "id": 758,
@@ -4933,12 +4933,12 @@
     {
       "id": 762,
       "name": "Ankoro",
-      "description": "An enormous anglerfish living in the deep sea. It accompanies the giant Wadatsumi and the Flying Pirates."
+      "description": "An enormous deep-sea anglerfish serving Vander Decken IX and the Flying Pirates alongside Wadatsumi."
     },
     {
       "id": 763,
       "name": "Jalmack",
-      "description": "A World Noble who visited the Goa Kingdom. He ordered Sabo’s small boat fired upon."
+      "description": "A World Noble who visited the Goa Kingdom. He personally fired a bazooka at young Sabo’s small boat when it crossed his ship’s path."
     },
     {
       "id": 764,
@@ -4973,7 +4973,7 @@
     {
       "id": 770,
       "name": "Chuji",
-      "description": "A mouse cared for by the courtesan Some in Wano. Sanji protected Some and the mouse during the raid on Onigashima."
+      "description": "A pet mouse cared for by the geisha Some in Wano. Sanji rescued Chuji and protected Some during the raid on Onigashima."
     },
     {
       "id": 771,
@@ -5023,7 +5023,7 @@
     {
       "id": 780,
       "name": "Some",
-      "description": "A courtesan working on Onigashima who cares for a mouse named Chuji. Queen attacked her during his fight with Sanji."
+      "description": "A geisha working in Onigashima’s Pleasure Hall who cares for a pet mouse named Chuji. Queen attacked her while invisible during his fight with Sanji."
     },
     {
       "id": 781,
@@ -5140,7 +5140,7 @@
     {
       "id": 801,
       "name": "Momoo",
-      "description": "A sea cow used by the Arlong Pirates to pull their ship. He later appeared with the Caribou Pirates."
+      "description": "A giant sea cow kept as a combat beast by the Arlong Pirates in East Blue. He was later captured and briefly harnessed by the Caribou Pirates to pull their ship underwater."
     },
     {
       "id": 802,
@@ -5209,7 +5209,7 @@
     {
       "id": 812,
       "name": "Samurai Batts",
-      "description": "A vacationer carrying a surfboard on Kyuka Island during the Alabasta-era cover story."
+      "description": "A vacationer seen carrying a surfboard on Kyuka Island during the Little Garden arc and later in Miss Goldenweek’s cover story."
     },
     {
       "id": 813,
@@ -5239,22 +5239,22 @@
     {
       "id": 818,
       "name": "George Mach",
-      "description": "A member of the Foxy Pirates who participated in the Davy Back Fight."
+      "description": "A member of the Foxy Pirates who fought Mountain Ricky in a warm-up bout before Luffy and Foxy’s Combat round of the Davy Back Fight."
     },
     {
       "id": 819,
       "name": "Mountain Ricky",
-      "description": "A member of the Foxy Pirates who participated in the Davy Back Fight."
+      "description": "A member of the Foxy Pirates who fought George Mach in a warm-up bout before Luffy and Foxy’s Combat round of the Davy Back Fight."
     },
     {
       "id": 820,
       "name": "Goro",
-      "description": "Toto’s younger brother and a resident of Alabasta. He helped Gedatsu develop a hot-spring resort."
+      "description": "Toto’s younger brother and a resident of Ukkari Hot-Spring Island. He worked with Gedatsu to develop and manage a hot-spring resort."
     },
     {
       "id": 821,
       "name": "Motobaro",
-      "description": "A bull belonging to Duval. He pulled the Flying Fish Riders’ vehicle."
+      "description": "A giant bison serving as Duval’s personal pet and mount in the Flying Fish Riders. Luffy subdued him on Sabaody Archipelago without a physical blow."
     },
     {
       "id": 822,
@@ -5377,12 +5377,12 @@
     {
       "id": 844,
       "name": "Candre",
-      "description": "A Marine rear admiral who participated in the Marineford War."
+      "description": "A Marine officer who participated in the Summit War of Marineford and the twin brother of Whitebeard-allied pirate Andre."
     },
     {
       "id": 845,
       "name": "Fishbonen",
-      "description": "A Marine assigned to Marine headquarters. He reported information about the Straw Hats after the war."
+      "description": "A Marine naval surgeon at Marineford who treated Koby after the Summit War and explained his awakening to Observation Haki."
     },
     {
       "id": 846,
@@ -5407,7 +5407,7 @@
     {
       "id": 850,
       "name": "Agyo",
-      "description": "A lion mink and former member of the Nox Pirates, the crew led by Pedro."
+      "description": "A fighting lion entered as a gladiator in Block D of Dressrosa’s Corrida Colosseum, where Orlumbus defeated him."
     },
     {
       "id": 851,
@@ -6272,7 +6272,7 @@
     {
       "id": 995,
       "name": "Mukkashimi Tower",
-      "description": "A longtime spectator at the Corrida Colosseum in Dressrosa. He remembers the fighting styles of Kyros and Ricky from earlier matches.",
+      "description": "A longtime spectator at the Corrida Colosseum in Dressrosa. Watching Ricky fight, he recalls having seen that shieldless fighting style in an earlier match.",
       "sources": [
         "https://onepiece.fandom.com/wiki/Mukkashimi_Tower"
       ],
@@ -6478,7 +6478,7 @@
     {
       "id": 1025,
       "name": "Tenjo-Sagari",
-      "description": "A member of the Beasts Pirates whose SMILE transformation gives him a snake-like body."
+      "description": "A Beasts Pirates Gifter serving under Black Maria whose white-snake SMILE gives her a snake-like body."
     },
     {
       "id": 1026,
@@ -6540,7 +6540,7 @@
     {
       "id": 1035,
       "name": "Herb",
-      "description": "Kalgara’s wife and Mousse’s mother, who lived in Shandora four centuries before the main story.",
+      "description": "Kalgara’s wife and Mousse’s mother. She lived in the Shandia village on Jaya four centuries before the main story.",
       "sources": [
         "https://onepiece.fandom.com/wiki/Herb"
       ]
@@ -6665,7 +6665,7 @@
     {
       "id": 1051,
       "name": "Chao",
-      "description": "A member of the Tontatta tribe who belongs to its flying squad."
+      "description": "A Tontatta dwarf freed from forced labor in Dressrosa’s SMILE Factory who later joined the Tontatta Pirates."
     },
     {
       "id": 1052,
@@ -7064,7 +7064,7 @@
     {
       "id": 1108,
       "name": "Takao",
-      "description": "A courtesan in Wano’s Flower Capital who worked alongside Komurasaki."
+      "description": "A young kamuro in Wano’s Flower Capital who attends to the oiran Komurasaki alongside Toko."
     },
     {
       "id": 1109,
@@ -7539,7 +7539,7 @@
     {
       "id": 1166,
       "name": "Daidalos",
-      "description": "A giant squid associated with the New Fish-Man Pirates."
+      "description": "A deceased giant squid who was Ikaros Much’s childhood friend. According to Ikaros, he dried out and died after approaching the sun."
     },
     {
       "id": 1167,
@@ -7563,7 +7563,7 @@
     {
       "id": 1170,
       "name": "Laskey",
-      "description": "A CP9 agent involved in the World Government’s dealings with Mother Carmel."
+      "description": "A former CP9 agent who accompanied Spandine on the Ohara mission. He is Kalifa’s father."
     },
     {
       "id": 1171,
@@ -7997,7 +7997,7 @@
     {
       "id": 1229,
       "name": "Louis Arnot",
-      "description": "An explorer whose writings describe Little Garden. His physical appearance has not been revealed by chapter 1057."
+      "description": "An explorer credited with the Little Garden account in Brag Men who gave the island its name. He is mentioned only in passing and has not appeared in person."
     },
     {
       "id": 1230,
@@ -8082,7 +8082,7 @@
     {
       "id": 1246,
       "name": "Jew Wall",
-      "description": "A name credited on a voyage-log quotation. The existing roster’s identification of this entry as a person remains provisional."
+      "description": "A name credited on a voyage-log passage describing Mock Town on Jaya."
     },
     {
       "id": 1247,
