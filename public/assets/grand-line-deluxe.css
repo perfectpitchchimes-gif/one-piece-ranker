@@ -2497,6 +2497,132 @@ html[data-theme="egghead"] .gl-note-count-pill .is-con { color: #ff8585; }
   .gl-sea-meters { grid-template-columns: 1fr; }
 }
 
+/* ==========================================================================
+   14. GEMINI QUOTA BAR & AUTOMATIC COMMUNITY SYNC CONTROLS
+   ========================================================================== */
+.gl-quota-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.gl-quota-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: var(--gl-stamp, 'Special Elite', monospace);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  background: rgba(23, 56, 71, 0.11);
+  border: 1px solid var(--gl-rule, rgba(139, 101, 44, 0.35));
+  color: var(--gl-ink, #23190f);
+}
+
+.gl-quota-pill.is-capped {
+  background: rgba(164, 42, 34, 0.14);
+  border-color: rgba(164, 42, 34, 0.5);
+  color: #8f1d17;
+  font-weight: 700;
+}
+
+html[data-journal-theme="dark"] .gl-quota-pill,
+html[data-journal-theme="egghead"] .gl-quota-pill {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f2e8d2;
+}
+
+html[data-journal-theme="dark"] .gl-quota-pill.is-capped,
+html[data-journal-theme="egghead"] .gl-quota-pill.is-capped {
+  background: rgba(220, 72, 62, 0.22);
+  border-color: rgba(242, 118, 108, 0.55);
+  color: #ffb8b2;
+}
+
+.gl-autosync-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.gl-autosync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--gl-rule, rgba(139, 101, 44, 0.35));
+  background: rgba(31, 110, 62, 0.12);
+  color: #185e32;
+}
+
+.gl-autosync-badge.is-syncing {
+  background: rgba(186, 128, 22, 0.14);
+  color: #87550a;
+}
+
+.gl-autosync-badge.is-paused,
+.gl-autosync-badge.is-offline {
+  background: rgba(110, 100, 90, 0.14);
+  color: inherit;
+  opacity: 0.85;
+}
+
+.gl-autosync-badge.is-error {
+  background: rgba(164, 42, 34, 0.14);
+  color: #8f1d17;
+}
+
+html[data-journal-theme="dark"] .gl-autosync-badge,
+html[data-journal-theme="egghead"] .gl-autosync-badge {
+  background: rgba(66, 196, 118, 0.16);
+  color: #93f0b6;
+}
+
+html[data-journal-theme="dark"] .gl-autosync-badge.is-syncing,
+html[data-journal-theme="egghead"] .gl-autosync-badge.is-syncing {
+  background: rgba(242, 194, 82, 0.18);
+  color: #ffde8a;
+}
+
+.gl-autosync-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  user-select: none;
+}
+
+.gl-autosync-tools-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--gl-rule, rgba(139, 101, 44, 0.3));
+  background: rgba(186, 146, 74, 0.08);
+  margin-bottom: 6px;
+}
+
+.gl-autosync-tools-box input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--gl-rule, rgba(139, 101, 44, 0.4));
+  background: var(--gl-folio-hi, #fffaf0);
+  color: var(--gl-ink, #23190f);
+  font-size: 13px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -216,6 +216,26 @@ async function readJsonBody(req, maxBytes) {
   }
 }
 
+const HOUR_MS = 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function envPositiveInt(name, fallback) {
+  const raw = process.env[name];
+  if (raw === undefined || raw === '') return fallback;
+  const n = Number(raw);
+  return Number.isInteger(n) && n > 0 ? n : fallback;
+}
+
+function formatRetryWait(sec) {
+  const s = Math.max(1, Math.ceil(Number(sec) || 1));
+  if (s < 60) return `${s}s`;
+  const mins = Math.ceil(s / 60);
+  if (mins < 60) return `${mins} min`;
+  const hrs = Math.floor(mins / 60);
+  const remMins = mins % 60;
+  return remMins > 0 ? `${hrs}h ${remMins}m` : `${hrs}h`;
+}
+
 export function createPortableHandler({
   publicRoot,
   catalog = null,
@@ -223,10 +243,19 @@ export function createPortableHandler({
   gemini = null,
   community = null,
   rateLimiter = null,
+  geminiLimits = null,
   host = '127.0.0.1',
   port = 4173,
   allowPublicHost = false
 }) {
+  const limits = {
+    battleHourly: geminiLimits?.battleHourly ?? envPositiveInt('GEMINI_BATTLE_HOURLY_LIMIT', 6),
+    battleDaily: geminiLimits?.battleDaily ?? envPositiveInt('GEMINI_BATTLE_DAILY_LIMIT', 15),
+    panelHourly: geminiLimits?.panelHourly ?? envPositiveInt('GEMINI_PANEL_HOURLY_LIMIT', 3),
+    panelDaily: geminiLimits?.panelDaily ?? envPositiveInt('GEMINI_PANEL_DAILY_LIMIT', 8),
+    globalBattleDaily: geminiLimits?.globalBattleDaily ?? envPositiveInt('GEMINI_GLOBAL_DAILY_BATTLE_LIMIT', 100),
+    globalPanelDaily: geminiLimits?.globalPanelDaily ?? envPositiveInt('GEMINI_GLOBAL_DAILY_PANEL_LIMIT', 40)
+  };
   const localAddress = `http://${host}:${port}`;
   const isAllowedHost = raw => {
     if (!raw) return false;
@@ -246,9 +275,59 @@ export function createPortableHandler({
   };
 
   const getClientIp = req => {
+    const realIp = req.headers['x-real-ip'];
+    if (typeof realIp === 'string' && realIp.trim()) return realIp.trim();
     const fwd = req.headers['x-forwarded-for'];
     if (typeof fwd === 'string' && fwd.trim()) return fwd.split(',')[0].trim();
     return req.socket?.remoteAddress || 'local';
+  };
+
+  const battleRulesForIp = ip => [
+    { bucket: 'gemini-battle-hr', key: ip, limit: limits.battleHourly, windowMs: HOUR_MS, scope: 'hourly' },
+    { bucket: 'gemini-battle-day', key: ip, limit: limits.battleDaily, windowMs: DAY_MS, scope: 'daily' },
+    { bucket: 'gemini-battle-global-day', key: 'all', limit: limits.globalBattleDaily, windowMs: DAY_MS, scope: 'global' }
+  ];
+
+  const panelRulesForIp = ip => [
+    { bucket: 'gemini-panel-hr', key: ip, limit: limits.panelHourly, windowMs: HOUR_MS, scope: 'hourly' },
+    { bucket: 'gemini-panel-day', key: ip, limit: limits.panelDaily, windowMs: DAY_MS, scope: 'daily' },
+    { bucket: 'gemini-panel-global-day', key: 'all', limit: limits.globalPanelDaily, windowMs: DAY_MS, scope: 'global' }
+  ];
+
+  const buildQuotaSummary = ip => {
+    if (!rateLimiter || typeof rateLimiter.peek !== 'function') return null;
+    const summarize = rules => {
+      const [hr, day, glob] = rules.map(r => rateLimiter.peek(r.bucket, r.key, r));
+      const remaining = Math.min(hr.remaining, day.remaining, glob.remaining);
+      const retryAfterSec = !hr.allowed ? hr.retryAfterSec : !day.allowed ? day.retryAfterSec : !glob.allowed ? glob.retryAfterSec : 0;
+      const blockedScope = !hr.allowed ? 'hourly' : !day.allowed ? 'daily' : !glob.allowed ? 'global' : null;
+      return {
+        remaining,
+        hourlyRemaining: hr.remaining,
+        hourlyLimit: hr.limit,
+        dailyRemaining: day.remaining,
+        dailyLimit: day.limit,
+        globalDailyRemaining: glob.remaining,
+        globalDailyLimit: glob.limit,
+        retryAfterSec,
+        blockedScope
+      };
+    };
+    return {
+      battle: summarize(battleRulesForIp(ip)),
+      panel: summarize(panelRulesForIp(ip))
+    };
+  };
+
+  const formatQuotaError = (kindLabel, failed) => {
+    const wait = formatRetryWait(failed.retryAfterSec);
+    if (failed.scope === 'global') {
+      return `The server's shared daily ${kindLabel} cap (${failed.limit}/day) has been reached. Try again in ${wait}.`;
+    }
+    if (failed.scope === 'daily') {
+      return `You reached the daily ${kindLabel} limit (${failed.limit}/24h). Try again in ${wait}.`;
+    }
+    return `You reached the hourly ${kindLabel} limit (${failed.limit}/hr). Try again in ${wait}.`;
   };
 
   const sendJson = (res, status, body, extraHeaders = {}) => {
@@ -327,12 +406,14 @@ export function createPortableHandler({
 
       // ---- NEW: Gemini Battle Arena routes ----
       if (path === '/api/gemini-battle/status' && req.method === 'GET') {
+        const ip = getClientIp(req);
         return sendJson(res, 200, {
           enabled: Boolean(gemini),
           provider: gemini ? 'gemini' : null,
           textModel: gemini?.textModel || null,
           imageModel: gemini?.imageModel || null,
-          panelSupported: Boolean(gemini)
+          panelSupported: Boolean(gemini),
+          quota: gemini ? buildQuotaSummary(ip) : null
         });
       }
 
@@ -342,14 +423,6 @@ export function createPortableHandler({
         }
         if (!gemini) {
           return sendError(res, 503, 'GEMINI_UNCONFIGURED', 'Set GEMINI_API_KEY in .env.local (or host env vars) to enable Gemini Battle Arena.');
-        }
-        if (rateLimiter) {
-          const lim = rateLimiter.check('gemini-battle', getClientIp(req), { limit: 20, windowMs: 10 * 60 * 1000 });
-          if (!lim.allowed) {
-            return sendError(res, 429, 'RATE_LIMITED', `Too many battle requests. Try again in ${lim.retryAfterSec}s.`, {
-              'Retry-After': String(lim.retryAfterSec)
-            });
-          }
         }
         try {
           const body = await readJsonBody(req, 1024);
@@ -362,6 +435,26 @@ export function createPortableHandler({
           const rightFighter = fighterLookup.getFighterProfile(rightId);
           if (!leftFighter || !rightFighter) {
             return sendError(res, 400, 'INVALID_MATCH', 'Unknown character ID.');
+          }
+          const ip = getClientIp(req);
+          if (rateLimiter) {
+            const check = typeof rateLimiter.checkAll === 'function'
+              ? rateLimiter.checkAll(battleRulesForIp(ip))
+              : { allowed: true };
+            if (!check.allowed) {
+              return sendJson(
+                res,
+                429,
+                {
+                  code: 'RATE_LIMITED',
+                  error: formatQuotaError('battle narration', check.failed),
+                  accepted: false,
+                  retryAfterSec: check.failed.retryAfterSec,
+                  quota: buildQuotaSummary(ip)
+                },
+                { 'Retry-After': String(check.failed.retryAfterSec) }
+              );
+            }
           }
           const evidence = fighterLookup.curatedEvidence.filter(
             e => Array.isArray(e.ids) && e.ids.includes(leftId) && e.ids.includes(rightId)
@@ -400,7 +493,7 @@ export function createPortableHandler({
               // Archive persistence is non-fatal
             }
           }
-          return sendJson(res, 200, { ...analysis, battleId });
+          return sendJson(res, 200, { ...analysis, battleId, quota: buildQuotaSummary(ip) });
         } catch (err) {
           const status = err instanceof GeminiBattleError ? err.status : err?.status || 500;
           const code = err instanceof GeminiBattleError ? err.code : err?.code || 'INTERNAL_ERROR';
@@ -416,14 +509,6 @@ export function createPortableHandler({
         if (!gemini) {
           return sendError(res, 503, 'GEMINI_UNCONFIGURED', 'Set GEMINI_API_KEY in .env.local (or host env vars) to enable Battle Panel generation.');
         }
-        if (rateLimiter) {
-          const lim = rateLimiter.check('gemini-panel', getClientIp(req), { limit: 10, windowMs: 10 * 60 * 1000 });
-          if (!lim.allowed) {
-            return sendError(res, 429, 'RATE_LIMITED', `Too many panel requests. Try again in ${lim.retryAfterSec}s.`, {
-              'Retry-After': String(lim.retryAfterSec)
-            });
-          }
-        }
         try {
           const body = await readJsonBody(req, 4096);
           const leftId = body?.left;
@@ -435,6 +520,26 @@ export function createPortableHandler({
           const rightFighter = fighterLookup.getFighterProfile(rightId);
           if (!leftFighter || !rightFighter) {
             return sendError(res, 400, 'INVALID_MATCH', 'Unknown character ID.');
+          }
+          const ip = getClientIp(req);
+          if (rateLimiter) {
+            const check = typeof rateLimiter.checkAll === 'function'
+              ? rateLimiter.checkAll(panelRulesForIp(ip))
+              : { allowed: true };
+            if (!check.allowed) {
+              return sendJson(
+                res,
+                429,
+                {
+                  code: 'RATE_LIMITED',
+                  error: formatQuotaError('manga panel', check.failed),
+                  accepted: false,
+                  retryAfterSec: check.failed.retryAfterSec,
+                  quota: buildQuotaSummary(ip)
+                },
+                { 'Retry-After': String(check.failed.retryAfterSec) }
+              );
+            }
           }
           const ac = new AbortController();
           res.on('close', () => { if (!res.writableEnded) ac.abort(); });
@@ -453,7 +558,7 @@ export function createPortableHandler({
               // Non-fatal
             }
           }
-          return sendJson(res, 200, panel);
+          return sendJson(res, 200, { ...panel, quota: buildQuotaSummary(ip) });
         } catch (err) {
           const status = err instanceof GeminiBattleError ? err.status : err?.status || 500;
           const code = err instanceof GeminiBattleError ? err.code : err?.code || 'INTERNAL_ERROR';
@@ -509,9 +614,9 @@ export function createPortableHandler({
         }
         if (!community) return sendError(res, 503, 'COMMUNITY_DISABLED', 'Community leaderboard is disabled.');
         if (rateLimiter) {
-          const lim = rateLimiter.check('community', getClientIp(req), { limit: 25, windowMs: 10 * 60 * 1000 });
+          const lim = rateLimiter.check('community', getClientIp(req), { limit: 60, windowMs: 10 * 60 * 1000 });
           if (!lim.allowed) {
-            return sendError(res, 429, 'RATE_LIMITED', `Too many community submissions. Try again in ${lim.retryAfterSec}s.`, {
+            return sendError(res, 429, 'RATE_LIMITED', `Too many community syncs. Try again in ${formatRetryWait(lim.retryAfterSec)}.`, {
               'Retry-After': String(lim.retryAfterSec)
             });
           }

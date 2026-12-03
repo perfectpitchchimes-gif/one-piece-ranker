@@ -218,3 +218,186 @@ test('v28 portable server integrates Gemini Battle Arena, Community SQLite Leade
     community.close();
   }
 });
+
+test('Gemini Battle Arena enforces per-IP hourly/daily caps and global breaker without burning quota on 400s', async () => {
+  const mockClient = {
+    interactions: {
+      async create(params) {
+        if (params.response_format?.type === 'image') {
+          return { output_image: { data: Buffer.from('FAKEPNG').toString('base64'), mime_type: 'image/png' } };
+        }
+        return {
+          output_text: JSON.stringify({
+            verdict: 'left',
+            confidence: 'high',
+            headline: 'Gear 5 Meets Three-Sword Haki',
+            summary: 'Luffy overwhelms Zoro in a close Conqueror Haki showdown.',
+            playByPlay: [
+              'Zoro opens with an Ashura-infused slash across the battlefield.',
+              'Luffy rebounds the shockwave in Gear 5 with elastic momentum.',
+              'Bajrang-class Conqueror Haki closes out the clash.'
+            ],
+            reasoning: ['Gear 5 grants superior durability and versatility through Ch. 1125.'],
+            uncertainty: ['Fresh neutral-ground conditions could keep the exchange closer.'],
+            scenePrompt: 'Gear 5 Luffy colliding with King of Hell Zoro amid golden and green haki lightning.'
+          })
+        };
+      }
+    }
+  };
+  const validCharacterIds = new Set([0, 9]);
+  const fighterLookup = {
+    validCharacterIds,
+    curatedEvidence: [],
+    getFighterProfile: id => (id === 0 ? { id: 0, name: 'Luffy' } : id === 9 ? { id: 9, name: 'Zoro' } : null)
+  };
+  const gemini = createGeminiBattleEngine({ client: mockClient });
+  const rateLimiter = createRateLimiter();
+  const handler = createPortableHandler({
+    publicRoot: PUBLIC,
+    fighterLookup,
+    gemini,
+    rateLimiter,
+    geminiLimits: { battleHourly: 2, battleDaily: 5, panelHourly: 1, panelDaily: 3, globalBattleDaily: 3, globalPanelDaily: 5 },
+    allowPublicHost: true
+  });
+  const srv = http.createServer(handler);
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const { port } = srv.address();
+  const base = `http://127.0.0.1:${port}`;
+  try {
+    // Initial status exposes quota
+    const st0 = await (await fetch(`${base}/api/gemini-battle/status`, { headers: { 'X-Forwarded-For': '198.51.100.10' } })).json();
+    assert.equal(st0.quota.battle.hourlyRemaining, 2);
+    assert.equal(st0.quota.panel.hourlyRemaining, 1);
+
+    // Invalid 400 body must NOT burn quota
+    const bad = await fetch(`${base}/api/gemini-battle/analyze`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json', 'X-Forwarded-For': '198.51.100.10' },
+      body: JSON.stringify({ left: 0, right: 0 })
+    });
+    assert.equal(bad.status, 400);
+    const stAfterBad = await (await fetch(`${base}/api/gemini-battle/status`, { headers: { 'X-Forwarded-For': '198.51.100.10' } })).json();
+    assert.equal(stAfterBad.quota.battle.hourlyRemaining, 2);
+
+    // User A: 2 battles succeed, 3rd hits hourly cap
+    for (let i = 0; i < 2; i++) {
+      const r = await fetch(`${base}/api/gemini-battle/analyze`, {
+        method: 'POST',
+        headers: { Origin: base, 'Content-Type': 'application/json', 'X-Forwarded-For': '198.51.100.10' },
+        body: JSON.stringify({ left: 0, right: 9 })
+      });
+      assert.equal(r.status, 200);
+      const b = await r.json();
+      assert.equal(b.quota.battle.hourlyRemaining, 1 - i);
+    }
+    const r3 = await fetch(`${base}/api/gemini-battle/analyze`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json', 'X-Forwarded-For': '198.51.100.10' },
+      body: JSON.stringify({ left: 0, right: 9 })
+    });
+    assert.equal(r3.status, 429);
+    const b3 = await r3.json();
+    assert.equal(b3.code, 'RATE_LIMITED');
+    assert.equal(b3.quota.battle.remaining, 0);
+    assert.match(b3.error, /hourly/i);
+
+    // User B (different IP) gets 1 battle, then hits the global daily breaker (3 total)
+    const rb1 = await fetch(`${base}/api/gemini-battle/analyze`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json', 'X-Forwarded-For': '203.0.113.20' },
+      body: JSON.stringify({ left: 0, right: 9 })
+    });
+    assert.equal(rb1.status, 200);
+    const rb2 = await fetch(`${base}/api/gemini-battle/analyze`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json', 'X-Forwarded-For': '203.0.113.20' },
+      body: JSON.stringify({ left: 0, right: 9 })
+    });
+    assert.equal(rb2.status, 429);
+    const bb2 = await rb2.json();
+    assert.match(bb2.error, /shared daily/i);
+
+    // Panel cap: 1 succeeds, 2nd returns 429
+    const p1 = await fetch(`${base}/api/gemini-battle/panel`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json', 'X-Forwarded-For': '198.51.100.10' },
+      body: JSON.stringify({ left: 0, right: 9 })
+    });
+    assert.equal(p1.status, 200);
+    const p2 = await fetch(`${base}/api/gemini-battle/panel`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json', 'X-Forwarded-For': '198.51.100.10' },
+      body: JSON.stringify({ left: 0, right: 9 })
+    });
+    assert.equal(p2.status, 429);
+  } finally {
+    srv.close();
+  }
+});
+
+test('CommunityRanker.autoSync debounces updates, persists editToken, skips duplicates, and pauses on delete', async () => {
+  const store = new Map();
+  const requests = [];
+  const ctx = vm.createContext({
+    location: { protocol: 'https:' },
+    localStorage: {
+      getItem: k => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+      removeItem: k => store.delete(k)
+    },
+    fetch: async (url, opts) => {
+      const body = opts?.body ? JSON.parse(opts.body) : {};
+      requests.push({ url, method: opts?.method || 'GET', body });
+      if (url === '/api/community/submit') {
+        return {
+          ok: true,
+          status: 200,
+          headers: { get: () => null },
+          json: async () => ({
+            ok: true,
+            updated: Boolean(body.editToken),
+            editToken: body.editToken || 'a'.repeat(64),
+            displayName: body.displayName,
+            characterCount: Object.keys(body.assignments || {}).length,
+            arcCount: Object.keys(body.arcAssignments || {}).length
+          })
+        };
+      }
+      if (url === '/api/community/submission') {
+        return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ ok: true }) };
+      }
+      throw new Error('Unexpected fetch ' + url);
+    },
+    setTimeout,
+    clearTimeout
+  });
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/community-ranker.js'), 'utf8'), ctx);
+
+  const autoSync = ctx.CommunityRanker.autoSync;
+  assert.equal(autoSync.getState().autoEnabled, true);
+
+  // Rapid schedule calls debounce into a single submit
+  autoSync.schedule({ assignments: { 0: 'S' }, tierOrders: { S: [0] }, arcAssignments: {}, arcTierOrders: {} }, 40);
+  autoSync.schedule({ assignments: { 0: 'S', 9: 'A' }, tierOrders: { S: [0], A: [9] }, arcAssignments: {}, arcTierOrders: {} }, 40);
+  await new Promise(r => setTimeout(r, 120));
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].url, '/api/community/submit');
+  assert.equal(Object.keys(requests[0].body.assignments).length, 2);
+  assert.equal(autoSync.getState().phase, 'synced');
+  assert.equal(autoSync.getState().editToken, 'a'.repeat(64));
+
+  // Unchanged snapshot does not re-POST
+  autoSync.schedule({ assignments: { 0: 'S', 9: 'A' }, tierOrders: { S: [0], A: [9] }, arcAssignments: {}, arcTierOrders: {} }, 30);
+  await new Promise(r => setTimeout(r, 80));
+  assert.equal(requests.length, 1);
+
+  // Removing submission deletes and pauses auto-sync
+  const removed = await autoSync.removeSubmission();
+  assert.equal(removed.ok, true);
+  assert.equal(autoSync.getState().autoEnabled, false);
+  assert.equal(autoSync.getState().editToken, '');
+});

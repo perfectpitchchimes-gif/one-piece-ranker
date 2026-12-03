@@ -25,12 +25,23 @@
   ];
   const MODE_LABEL = Object.fromEntries(MODES.map(([k, v]) => [k, v.replace(/^Mode:\s*/, '')]));
 
+  function formatWait(sec) {
+    const s = Math.max(1, Math.ceil(Number(sec) || 1));
+    if (s < 60) return `${s}s`;
+    const mins = Math.ceil(s / 60);
+    if (mins < 60) return `${mins}m`;
+    const hrs = Math.floor(mins / 60);
+    const rem = mins % 60;
+    return rem > 0 ? `${hrs}h ${rem}m` : `${hrs}h`;
+  }
+
   function GeminiBattlePanel({ left, right, charactersById, PortraitComponent, onSelectMatchup }) {
     const React = global.React;
     const e = React.createElement;
     const { useState, useEffect, useRef, useCallback } = React;
 
     const [status, setStatus] = useState(null);
+    const [quota, setQuota] = useState(null);
     const [busy, setBusy] = useState(false);
     const [analysis, setAnalysis] = useState(null);
     const [revealedBeats, setRevealedBeats] = useState(0);
@@ -78,8 +89,11 @@
             return;
           }
           const res = await fetch('/api/gemini-battle/status', { credentials: 'same-origin', cache: 'no-store' });
-          if (alive && res.ok) setStatus(await res.json());
-          else if (alive) setStatus({ enabled: false });
+          if (alive && res.ok) {
+            const d = await res.json();
+            setStatus(d);
+            if (d?.quota) setQuota(d.quota);
+          } else if (alive) setStatus({ enabled: false });
         } catch {
           if (alive) setStatus({ enabled: false });
         }
@@ -141,6 +155,7 @@
         });
         const body = await res.json();
         if (reqRef.current !== ac) return;
+        if (body?.quota) setQuota(body.quota);
         if (!res.ok) {
           setError(body.error || 'Gemini battle narration failed.');
           return;
@@ -181,6 +196,7 @@
         });
         const body = await res.json();
         if (panelReqRef.current !== ac) return;
+        if (body?.quota) setQuota(body.quota);
         if (!res.ok) {
           setPanelError(body.error || 'Battle panel generation failed.');
           return;
@@ -269,13 +285,27 @@
         )
       ),
 
+      enabled && quota && e('div', { className: 'gl-quota-bar', role: 'status', 'aria-live': 'polite' },
+        e('span', { className: 'gl-quota-pill' + (quota.battle?.remaining === 0 ? ' is-capped' : '') },
+          quota.battle?.remaining === 0
+            ? `⚔ Battles capped · resets in ${formatWait(quota.battle.retryAfterSec)}`
+            : `⚔ Battles left: ${quota.battle.hourlyRemaining}/${quota.battle.hourlyLimit} hr · ${quota.battle.dailyRemaining}/${quota.battle.dailyLimit} day`
+        ),
+        e('span', { className: 'gl-quota-pill' + (quota.panel?.remaining === 0 ? ' is-capped' : '') },
+          quota.panel?.remaining === 0
+            ? `🎨 Panels capped · resets in ${formatWait(quota.panel.retryAfterSec)}`
+            : `🎨 Panels left: ${quota.panel.hourlyRemaining}/${quota.panel.hourlyLimit} hr · ${quota.panel.dailyRemaining}/${quota.panel.dailyLimit} day`
+        )
+      ),
+
       e('div', { className: 'opx-gemini-actions' },
         e('button', {
           type: 'button',
           className: 'opx-comm-btn',
-          disabled: !enabled || busy || left === right,
+          disabled: !enabled || busy || left === right || quota?.battle?.remaining === 0,
+          title: quota?.battle?.remaining === 0 ? `Hourly/daily battle cap reached. Resets in ${formatWait(quota.battle.retryAfterSec)}.` : undefined,
           onClick: runNarration
-        }, busy ? 'Narrating clash…' : '⚔ Narrate & Decide Fight (Gemini)'),
+        }, busy ? 'Narrating clash…' : quota?.battle?.remaining === 0 ? `⚔ Battle cap · ${formatWait(quota.battle.retryAfterSec)}` : '⚔ Narrate & Decide Fight (Gemini)'),
         busy && e('button', {
           type: 'button',
           className: 'opx-comm-btn is-danger',
@@ -284,9 +314,10 @@
         e('button', {
           type: 'button',
           className: 'opx-comm-btn',
-          disabled: !enabled || panelBusy || left === right,
+          disabled: !enabled || panelBusy || left === right || quota?.panel?.remaining === 0,
+          title: quota?.panel?.remaining === 0 ? `Hourly/daily panel cap reached. Resets in ${formatWait(quota.panel.retryAfterSec)}.` : undefined,
           onClick: runPanel
-        }, panelBusy ? 'Drawing manga spread…' : '🎨 Generate 16:9 Battle Panel'),
+        }, panelBusy ? 'Drawing manga spread…' : quota?.panel?.remaining === 0 ? `🎨 Panel cap · ${formatWait(quota.panel.retryAfterSec)}` : '🎨 Generate 16:9 Battle Panel'),
         panelBusy && e('button', {
           type: 'button',
           className: 'opx-comm-btn is-danger',

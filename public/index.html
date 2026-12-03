@@ -6868,6 +6868,7 @@ function App() {
   const [assignments, setAssignments] = useState({});
   const [arcAssignments, setArcAssignments] = useState({});
   const [arcTierOrders, setArcTierOrders] = useState({});
+  const [communitySync, setCommunitySync] = useState(() => (typeof window !== 'undefined' && window.CommunityRanker?.autoSync?.getState?.()) || { phase: 'idle', autoEnabled: true });
   const [ledgerSnapshots, setLedgerSnapshots] = useState([]);
   const [characterNotes, setCharacterNotes] = useState({});
   const [decisionLog,setDecisionLog]=useState([]);
@@ -7097,6 +7098,15 @@ function App() {
       setSaveStatus('Save failed. Changes are only in memory. Keep this page open and export JSON now. '+(error.message||'Browser storage may be full or unavailable.'));
     });
   }, [assignments, ledgerSnapshots, skipped, favorites, tierOrders, tierEvidence, currentIdx, unlockedAchievements, sessionStats, compareState, quickRank, crossTier, duelPaused, loaded, saveBlocked, retrySave, filterSaga, hideRanked, hideSkipped, voyage, revisitedIds, characterNotes, decisionLog, trophyPins, arcAssignments, arcTierOrders]);
+  useEffect(() => {
+    return typeof window !== 'undefined' && window.CommunityRanker?.autoSync?.subscribe?.(next => setCommunitySync({ ...next }));
+  }, []);
+  useEffect(() => {
+    if (!loaded || saveBlocked) return;
+    if (typeof window !== 'undefined' && window.CommunityRanker?.autoSync?.schedule) {
+      window.CommunityRanker.autoSync.schedule({ assignments, tierOrders, arcAssignments, arcTierOrders });
+    }
+  }, [assignments, tierOrders, arcAssignments, arcTierOrders, loaded, saveBlocked]);
   const exportBackup = () => {
     try {
       const data = validateSave(currentSave());
@@ -8041,8 +8051,9 @@ function App() {
       window.JournalAppearance&&React.createElement(window.JournalAppearance.Picker),
       React.createElement('button',{className:'journal-sound',type:'button','aria-pressed':soundEnabled,'aria-label':soundEnabled?'Sound on. Mute effects':'Sound off. Enable effects',title:'Optional effects · remembered in this browser',onClick:toggleSound},React.createElement(JournalIcon,{name:soundEnabled?'Volume2':'VolumeX',size:15}),React.createElement('span',null,soundEnabled?'Sound on':'Sound off'))),
     React.createElement('details',{className:'journal-tools'},
-      React.createElement('summary',null,React.createElement(JournalIcon,{name:saveError?'CircleHelp':'CircleCheck',size:15}),saveError?'Save issue':syncState.phase==='conflict'?'Review saves':syncState.phase==='synced'?'Backed up':saveStatus==='Saving…'?'Saving…':'Saved locally',React.createElement(JournalIcon,{name:'ChevronDown',size:13})),
+      React.createElement('summary',null,React.createElement(JournalIcon,{name:saveError?'CircleHelp':'CircleCheck',size:15}),saveError?'Save issue':syncState.phase==='conflict'?'Review saves':syncState.phase==='synced'?'Backed up':communitySync.phase==='syncing'?'Syncing…':communitySync.phase==='synced'?'Community synced':saveStatus==='Saving…'?'Saving…':'Saved locally',React.createElement(JournalIcon,{name:'ChevronDown',size:13})),
       React.createElement('section',{className:'journal-tools-panel','aria-label':'Save and backup'},
+        typeof window!=='undefined'&&window.CommunityRanker?.TopBarSyncBox&&React.createElement(window.CommunityRanker.TopBarSyncBox,{assignments,tierOrders,arcAssignments,arcTierOrders}),
         React.createElement('div',{className:'journal-save-status',role:'status'},saveStatus),
         React.createElement('div',{className:'journal-save-status',role:'status'},syncState.message),
         React.createElement('button',{type:'button',disabled:['checking','syncing'].includes(syncState.phase),onClick:()=>privateSync.current?.check()},'Check private backup'),

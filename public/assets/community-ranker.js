@@ -6,6 +6,304 @@
   const ORDERED_TIERS = ['S', 'A', 'B', 'C', 'D', 'F'];
   const TOKEN_KEY = 'op-community-edit-token-v1';
   const NAME_KEY = 'op-community-display-name-v1';
+  const AUTO_KEY = 'op-community-autosync-v1';
+  const HANDLE_KEY = 'op-community-default-handle-v1';
+  const LAST_SIG_KEY = 'op-community-last-sig-v1';
+
+  function safeGet(key, fallback = '') {
+    try { return global.localStorage?.getItem(key) ?? fallback; } catch { return fallback; }
+  }
+  function safeSet(key, val) {
+    try { global.localStorage?.setItem(key, val); } catch {}
+  }
+  function safeRemove(key) {
+    try { global.localStorage?.removeItem(key); } catch {}
+  }
+
+  function getOrCreateDefaultHandle() {
+    let existing = safeGet(HANDLE_KEY, '').trim();
+    if (existing) return existing;
+    const num = Math.floor(1000 + Math.random() * 9000);
+    existing = `Pirate #${num}`;
+    safeSet(HANDLE_KEY, existing);
+    return existing;
+  }
+
+  function buildPayloadSignature(displayName, snap) {
+    const a = snap?.assignments || {};
+    const aa = snap?.arcAssignments || {};
+    const to = snap?.tierOrders || {};
+    const ato = snap?.arcTierOrders || {};
+    const sortedObj = obj => Object.keys(obj).sort().map(k => `${k}:${obj[k]}`).join(',');
+    const sortedOrders = obj => ORDERED_TIERS.map(t => `${t}=[${Array.isArray(obj[t]) ? obj[t].join(',') : ''}]`).join(';');
+    return `${displayName}|c:${sortedObj(a)}|co:${sortedOrders(to)}|a:${sortedObj(aa)}|ao:${sortedOrders(ato)}`;
+  }
+
+  function createAutoSyncManager() {
+    const listeners = new Set();
+    let timer = null;
+    let inFlight = false;
+    let rerunNeeded = false;
+    let latestSnap = null;
+    let backoffUntil = 0;
+
+    let state = {
+      autoEnabled: safeGet(AUTO_KEY, '1') !== '0',
+      displayName: safeGet(NAME_KEY, ''),
+      editToken: safeGet(TOKEN_KEY, ''),
+      lastSyncedSig: safeGet(LAST_SIG_KEY, ''),
+      phase: 'idle', // idle | pending | syncing | synced | paused | offline | error
+      message: '',
+      lastSyncedAt: 0,
+      characterCount: 0,
+      arcCount: 0
+    };
+
+    const emit = patch => {
+      state = { ...state, ...patch };
+      listeners.forEach(fn => {
+        try { fn(state); } catch {}
+      });
+    };
+
+    const resolvedName = () => state.displayName.trim() || getOrCreateDefaultHandle();
+
+    const hasVotes = snap => {
+      if (!snap) return false;
+      const cCount = Object.keys(snap.assignments || {}).filter(k => TIER_SCORE[snap.assignments[k]]).length;
+      const aCount = Object.keys(snap.arcAssignments || {}).filter(k => TIER_SCORE[snap.arcAssignments[k]]).length;
+      return (cCount + aCount) > 0;
+    };
+
+    async function doSync({ manual = false, keepalive = false } = {}) {
+      if (global.location?.protocol === 'file:') {
+        emit({ phase: 'offline', message: 'Local file mode — Community sync unavailable.' });
+        return { ok: false };
+      }
+      const snap = latestSnap;
+      if (!snap || !hasVotes(snap)) {
+        emit({
+          phase: state.autoEnabled ? 'idle' : 'paused',
+          message: state.autoEnabled
+            ? 'Rank any character or arc to auto-sync to Community.'
+            : 'Auto-sync paused.'
+        });
+        return { ok: false };
+      }
+      const nameToSend = resolvedName();
+      const sig = buildPayloadSignature(nameToSend, snap);
+      if (!manual && state.editToken && sig === state.lastSyncedSig) {
+        emit({
+          phase: 'synced',
+          message: `Synced as "${nameToSend}" (${Object.keys(snap.assignments || {}).length} chars · ${Object.keys(snap.arcAssignments || {}).length} arcs)`
+        });
+        return { ok: true, skipped: true };
+      }
+      if (inFlight && !keepalive) {
+        rerunNeeded = true;
+        return { ok: false, queued: true };
+      }
+      if (!manual && Date.now() < backoffUntil) {
+        const waitMs = Math.max(1000, backoffUntil - Date.now());
+        clearTimeout(timer);
+        timer = setTimeout(() => { timer = null; doSync({ manual: false }); }, waitMs);
+        return { ok: false, backedOff: true };
+      }
+
+      if (!keepalive) {
+        inFlight = true;
+        rerunNeeded = false;
+        emit({ phase: 'syncing', message: 'Syncing to Community…' });
+      }
+      try {
+        const payload = {
+          displayName: nameToSend,
+          editToken: state.editToken || undefined,
+          assignments: snap.assignments || {},
+          tierOrders: snap.tierOrders || {},
+          arcAssignments: snap.arcAssignments || {},
+          arcTierOrders: snap.arcTierOrders || {}
+        };
+        const res = await fetch('/api/community/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          keepalive,
+          body: JSON.stringify(payload)
+        });
+        if (keepalive) return { ok: res.ok };
+        const body = await res.json();
+        if (!res.ok) {
+          if (res.status === 429) {
+            const retrySec = Number(res.headers.get('Retry-After')) || 30;
+            backoffUntil = Date.now() + retrySec * 1000;
+          }
+          throw new Error(body.error || 'Could not sync to Community.');
+        }
+        const nextToken = body.editToken || state.editToken;
+        if (nextToken) safeSet(TOKEN_KEY, nextToken);
+        safeSet(LAST_SIG_KEY, sig);
+        emit({
+          editToken: nextToken,
+          lastSyncedSig: sig,
+          phase: 'synced',
+          lastSyncedAt: Date.now(),
+          characterCount: body.characterCount ?? Object.keys(snap.assignments || {}).length,
+          arcCount: body.arcCount ?? Object.keys(snap.arcAssignments || {}).length,
+          message: body.updated
+            ? `Auto-synced as "${body.displayName}" (${body.characterCount} chars · ${body.arcCount} arcs)`
+            : `Synced as "${body.displayName}" (${body.characterCount} chars · ${body.arcCount} arcs)`
+        });
+        if (manual) global.GrandLineUI?.audio?.playDenDenMushi?.();
+        return { ok: true, body };
+      } catch (err) {
+        if (!keepalive) {
+          emit({
+            phase: 'error',
+            message: `Community sync paused: ${err.message || 'server unreachable'}`
+          });
+        }
+        return { ok: false, error: err };
+      } finally {
+        if (!keepalive) {
+          inFlight = false;
+          if (rerunNeeded && state.autoEnabled) {
+            rerunNeeded = false;
+            schedule(latestSnap, 1500);
+          }
+        }
+      }
+    }
+
+    function schedule(snap, delayMs = 2500) {
+      if (snap) latestSnap = snap;
+      if (global.location?.protocol === 'file:') {
+        emit({ phase: 'offline', message: 'Local file mode — Community sync unavailable.' });
+        return;
+      }
+      if (!state.autoEnabled) {
+        clearTimeout(timer);
+        timer = null;
+        emit({ phase: 'paused', message: 'Auto-sync paused — local browser save still active.' });
+        return;
+      }
+      if (!latestSnap || !hasVotes(latestSnap)) {
+        clearTimeout(timer);
+        timer = null;
+        emit({ phase: 'idle', message: 'Rank any character or arc to auto-sync to Community.' });
+        return;
+      }
+      const sig = buildPayloadSignature(resolvedName(), latestSnap);
+      if (state.editToken && sig === state.lastSyncedSig) {
+        if (state.phase !== 'synced') {
+          emit({
+            phase: 'synced',
+            message: `Synced as "${resolvedName()}" (${Object.keys(latestSnap.assignments || {}).length} chars · ${Object.keys(latestSnap.arcAssignments || {}).length} arcs)`
+          });
+        }
+        return;
+      }
+      clearTimeout(timer);
+      emit({ phase: 'pending', message: 'Auto-sync queued…' });
+      timer = setTimeout(() => {
+        timer = null;
+        doSync({ manual: false });
+      }, delayMs);
+    }
+
+    function setDisplayName(name) {
+      const clean = String(name || '').slice(0, 32);
+      safeSet(NAME_KEY, clean);
+      emit({ displayName: clean });
+      if (state.autoEnabled && latestSnap && hasVotes(latestSnap)) {
+        schedule(latestSnap, 900);
+      }
+    }
+
+    function setAutoEnabled(enabled) {
+      const next = Boolean(enabled);
+      safeSet(AUTO_KEY, next ? '1' : '0');
+      clearTimeout(timer);
+      timer = null;
+      emit({
+        autoEnabled: next,
+        phase: next ? (hasVotes(latestSnap) ? 'pending' : 'idle') : 'paused',
+        message: next ? 'Auto-sync enabled.' : 'Auto-sync paused — local browser save still active.'
+      });
+      if (next && latestSnap && hasVotes(latestSnap)) {
+        schedule(latestSnap, 400);
+      }
+    }
+
+    async function removeSubmission() {
+      if (!state.editToken) return { ok: false };
+      clearTimeout(timer);
+      timer = null;
+      emit({ phase: 'syncing', message: 'Removing your submission…' });
+      try {
+        const res = await fetch('/api/community/submission', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ editToken: state.editToken })
+        });
+        const body = await res.json();
+        if (!res.ok) throw new Error(body.error || 'Could not remove submission.');
+        safeRemove(TOKEN_KEY);
+        safeRemove(LAST_SIG_KEY);
+        safeSet(AUTO_KEY, '0');
+        emit({
+          editToken: '',
+          lastSyncedSig: '',
+          autoEnabled: false,
+          phase: 'paused',
+          lastSyncedAt: Date.now(),
+          message: 'Removed from Community (auto-sync paused).'
+        });
+        return { ok: true };
+      } catch (err) {
+        emit({ phase: 'error', message: `Remove failed: ${err.message}` });
+        return { ok: false, error: err };
+      }
+    }
+
+    function flushIfPending() {
+      if (!state.autoEnabled || !timer || !latestSnap || !hasVotes(latestSnap)) return;
+      clearTimeout(timer);
+      timer = null;
+      doSync({ manual: false, keepalive: true });
+    }
+
+    if (typeof global.addEventListener === 'function') {
+      global.addEventListener('pagehide', flushIfPending);
+      if (typeof global.document?.addEventListener === 'function') {
+        global.document.addEventListener('visibilitychange', () => {
+          if (global.document.visibilityState === 'hidden') flushIfPending();
+        });
+      }
+    }
+
+    return {
+      getState: () => state,
+      getResolvedName: resolvedName,
+      subscribe(fn) {
+        listeners.add(fn);
+        return () => listeners.delete(fn);
+      },
+      schedule,
+      syncNow: snap => {
+        if (snap) latestSnap = snap;
+        clearTimeout(timer);
+        timer = null;
+        return doSync({ manual: true });
+      },
+      setDisplayName,
+      setAutoEnabled,
+      removeSubmission
+    };
+  }
+
+  const autoSync = createAutoSyncManager();
 
   function CommunityView({
     assignments,
@@ -32,14 +330,15 @@
     const [rivalData, setRivalData] = useState(null);
     const [rivalError, setRivalError] = useState('');
 
-    const [displayName, setDisplayName] = useState(() => {
-      try { return localStorage.getItem(NAME_KEY) || ''; } catch { return ''; }
-    });
-    const [editToken, setEditToken] = useState(() => {
-      try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
-    });
+    const [syncInfo, setSyncInfo] = useState(() => autoSync.getState());
     const [submitBusy, setSubmitBusy] = useState(false);
-    const [submitStatus, setSubmitStatus] = useState('');
+
+    useEffect(() => autoSync.subscribe(next => setSyncInfo({ ...next })), []);
+
+    const displayName = syncInfo.displayName;
+    const editToken = syncInfo.editToken;
+    const autoEnabled = syncInfo.autoEnabled;
+    const submitStatus = syncInfo.message;
 
     const [query, setQuery] = useState('');
     const [sagaFilter, setSagaFilter] = useState('All');
@@ -64,44 +363,15 @@
       }
     }, []);
 
-    useEffect(() => { fetchSummary(); }, [fetchSummary]);
+    useEffect(() => { fetchSummary(); }, [fetchSummary, syncInfo.lastSyncedAt]);
 
     const handlePublish = async ev => {
       ev.preventDefault();
       if (submitBusy || (myCharCount === 0 && myArcCount === 0)) return;
       setSubmitBusy(true);
-      setSubmitStatus('');
       try {
-        const cleanName = displayName.trim();
-        try { localStorage.setItem(NAME_KEY, cleanName); } catch {}
-        const res = await fetch('/api/community/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'same-origin',
-          body: JSON.stringify({
-            displayName: cleanName || 'Anonymous Pirate',
-            editToken: editToken || undefined,
-            assignments,
-            tierOrders,
-            arcAssignments,
-            arcTierOrders
-          })
-        });
-        const body = await res.json();
-        if (!res.ok) throw new Error(body.error || 'Could not publish ranking.');
-        if (body.editToken) {
-          setEditToken(body.editToken);
-          try { localStorage.setItem(TOKEN_KEY, body.editToken); } catch {}
-        }
-        setSubmitStatus(
-          body.updated
-            ? `Updated your submission (${body.characterCount} chars, ${body.arcCount} arcs)!`
-            : `Published as "${body.displayName}" (${body.characterCount} chars, ${body.arcCount} arcs)!`
-        );
-        global.GrandLineUI?.audio?.playDenDenMushi?.();
-        await fetchSummary();
-      } catch (err) {
-        setSubmitStatus(`Publish failed: ${err.message}`);
+        const out = await autoSync.syncNow({ assignments, tierOrders, arcAssignments, arcTierOrders });
+        if (out?.ok) await fetchSummary();
       } finally {
         setSubmitBusy(false);
       }
@@ -109,24 +379,11 @@
 
     const handleDelete = async () => {
       if (!editToken || submitBusy) return;
-      if (!window.confirm('Remove your ranking from the community aggregate?')) return;
+      if (!window.confirm('Remove your ranking from the community aggregate? Auto-sync will pause until you turn it back on.')) return;
       setSubmitBusy(true);
-      setSubmitStatus('');
       try {
-        const res = await fetch('/api/community/submission', {
-          method: 'DELETE',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'same-origin',
-          body: JSON.stringify({ editToken })
-        });
-        const body = await res.json();
-        if (!res.ok) throw new Error(body.error || 'Could not remove submission.');
-        setEditToken('');
-        try { localStorage.removeItem(TOKEN_KEY); } catch {}
-        setSubmitStatus('Your submission was removed.');
-        await fetchSummary();
-      } catch (err) {
-        setSubmitStatus(`Remove failed: ${err.message}`);
+        const out = await autoSync.removeSubmission();
+        if (out?.ok) await fetchSummary();
       } finally {
         setSubmitBusy(false);
       }
@@ -345,8 +602,8 @@
       e('div', { className: 'opx-card opx-wej-dispatch' },
         e('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 } },
           e('div', null,
-            e('h3', { className: 'opx-dispatch-title' }, 'Dispatch Your Logbook to Morgans'),
-            e('p', { style: { margin: 0, fontSize: 14 } }, 'Publish your Character & Story Arc rankings to combine everyone\'s lists into one shared consensus leaderboard.')
+            e('h3', { className: 'opx-dispatch-title' }, 'Live Logbook Auto-Sync to Morgans'),
+            e('p', { style: { margin: 0, fontSize: 14 } }, 'Your Character & Story Arc rankings automatically sync to the crew leaderboard as you rank. Set your pirate name below so friends recognize you!')
           ),
           global.GrandLineUI?.CaptainsCardButton && characters && e(global.GrandLineUI.CaptainsCardButton, {
             characters,
@@ -362,28 +619,46 @@
           e('input', {
             type: 'text',
             maxLength: 32,
-            placeholder: 'Your pirate / display name',
+            placeholder: `Pirate name (currently ${autoSync.getResolvedName()})`,
             'aria-label': 'Display name',
             value: displayName,
-            onChange: ev => setDisplayName(ev.target.value)
+            onChange: ev => autoSync.setDisplayName(ev.target.value)
           }),
           e('button', {
             type: 'submit',
             className: 'opx-comm-btn',
-            disabled: submitBusy || (myCharCount === 0 && myArcCount === 0)
-          }, submitBusy
-            ? 'Saving…'
-            : editToken
-              ? `Update Mine (${myCharCount} chars · ${myArcCount} arcs)`
-              : `Publish Ranking (${myCharCount} chars · ${myArcCount} arcs)`),
+            disabled: submitBusy || syncInfo.phase === 'syncing' || (myCharCount === 0 && myArcCount === 0)
+          }, submitBusy || syncInfo.phase === 'syncing'
+            ? 'Syncing…'
+            : `Sync Now (${myCharCount} chars · ${myArcCount} arcs)`),
           editToken && e('button', {
             type: 'button',
             className: 'opx-comm-btn is-danger',
-            disabled: submitBusy,
+            disabled: submitBusy || syncInfo.phase === 'syncing',
             onClick: handleDelete
           }, 'Remove Mine')
         ),
-        submitStatus && e('p', { role: 'status', style: { margin: '10px 0 0', fontWeight: 600, fontSize: 13 } }, submitStatus)
+        e('div', { className: 'gl-autosync-row' },
+          e('label', { className: 'gl-autosync-toggle' },
+            e('input', {
+              type: 'checkbox',
+              checked: autoEnabled,
+              onChange: ev => autoSync.setAutoEnabled(ev.target.checked)
+            }),
+            e('span', null, 'Auto-sync rankings to Community')
+          ),
+          e('span', {
+            className: 'gl-autosync-badge ' + (
+              syncInfo.phase === 'syncing' || syncInfo.phase === 'pending' ? 'is-syncing'
+                : syncInfo.phase === 'paused' ? 'is-paused'
+                  : syncInfo.phase === 'offline' ? 'is-offline'
+                    : syncInfo.phase === 'error' ? 'is-error'
+                      : ''
+            ),
+            role: 'status',
+            'aria-live': 'polite'
+          }, submitStatus || (autoEnabled ? 'Auto-sync ON' : 'Auto-sync paused'))
+        )
       ),
 
       data && e('div', { className: 'opx-stats' },
@@ -637,5 +912,41 @@
     );
   }
 
-  global.CommunityRanker = Object.freeze({ View: CommunityView });
+  function TopBarSyncBox({ assignments, tierOrders, arcAssignments, arcTierOrders }) {
+    const React = global.React;
+    const e = React.createElement;
+    const { useState, useEffect } = React;
+    const [syncInfo, setSyncInfo] = useState(() => autoSync.getState());
+    useEffect(() => autoSync.subscribe(next => setSyncInfo({ ...next })), []);
+
+    return e('div', { className: 'gl-autosync-tools-box' },
+      e('strong', { style: { fontSize: 12, letterSpacing: '0.04em', textTransform: 'uppercase' } }, 'Community Auto-Sync'),
+      e('input', {
+        type: 'text',
+        maxLength: 32,
+        placeholder: `Pirate name (${autoSync.getResolvedName()})`,
+        'aria-label': 'Community pirate name',
+        value: syncInfo.displayName,
+        onChange: ev => autoSync.setDisplayName(ev.target.value)
+      }),
+      e('label', { className: 'gl-autosync-toggle', style: { fontSize: 12.5 } },
+        e('input', {
+          type: 'checkbox',
+          checked: syncInfo.autoEnabled,
+          onChange: ev => autoSync.setAutoEnabled(ev.target.checked)
+        }),
+        e('span', null, 'Auto-sync my ranks to Community')
+      ),
+      e('div', { style: { fontSize: 11.5, opacity: 0.85 }, role: 'status' },
+        syncInfo.message || (syncInfo.autoEnabled ? 'Auto-sync ON' : 'Auto-sync paused')
+      ),
+      e('button', {
+        type: 'button',
+        disabled: syncInfo.phase === 'syncing' || (Object.keys(assignments || {}).length === 0 && Object.keys(arcAssignments || {}).length === 0),
+        onClick: () => autoSync.syncNow({ assignments, tierOrders, arcAssignments, arcTierOrders })
+      }, syncInfo.phase === 'syncing' ? 'Syncing to Community…' : 'Sync to Community now')
+    );
+  }
+
+  global.CommunityRanker = Object.freeze({ View: CommunityView, TopBarSyncBox, autoSync });
 })(typeof window !== 'undefined' ? window : globalThis);
