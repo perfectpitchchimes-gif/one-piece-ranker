@@ -5,6 +5,7 @@
   const TIER_SCORE = { S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 };
   const ORDERED_TIERS = ['S', 'A', 'B', 'C', 'D', 'F'];
   const TOKEN_KEY = 'op-community-edit-token-v1';
+  const PASSCODE_KEY = 'op-community-passcode-v1';
   const NAME_KEY = 'op-community-display-name-v1';
   const AUTO_KEY = 'op-community-autosync-v1';
   const HANDLE_KEY = 'op-community-default-handle-v1';
@@ -47,11 +48,13 @@
     let rerunNeeded = false;
     let latestSnap = null;
     let backoffUntil = 0;
+    let restoreHandler = null;
 
     let state = {
       autoEnabled: safeGet(AUTO_KEY, '1') !== '0',
       displayName: safeGet(NAME_KEY, ''),
       editToken: safeGet(TOKEN_KEY, ''),
+      passcode: safeGet(PASSCODE_KEY, ''),
       lastSyncedSig: safeGet(LAST_SIG_KEY, ''),
       phase: 'idle', // idle | pending | syncing | synced | paused | offline | error
       message: '',
@@ -93,7 +96,7 @@
       }
       const nameToSend = resolvedName();
       const sig = buildPayloadSignature(nameToSend, snap);
-      if (!manual && state.editToken && sig === state.lastSyncedSig) {
+      if (!manual && (state.editToken || state.passcode) && sig === state.lastSyncedSig) {
         emit({
           phase: 'synced',
           message: `Synced as "${nameToSend}" (${Object.keys(snap.assignments || {}).length} chars · ${Object.keys(snap.arcAssignments || {}).length} arcs)`
@@ -120,6 +123,7 @@
         const payload = {
           displayName: nameToSend,
           editToken: state.editToken || undefined,
+          passcode: state.passcode || undefined,
           assignments: snap.assignments || {},
           tierOrders: snap.tierOrders || {},
           arcAssignments: snap.arcAssignments || {},
@@ -142,10 +146,13 @@
           throw new Error(body.error || 'Could not sync to Community.');
         }
         const nextToken = body.editToken || state.editToken;
+        const nextPasscode = body.passcode || state.passcode;
         if (nextToken) safeSet(TOKEN_KEY, nextToken);
+        if (nextPasscode) safeSet(PASSCODE_KEY, nextPasscode);
         safeSet(LAST_SIG_KEY, sig);
         emit({
           editToken: nextToken,
+          passcode: nextPasscode,
           lastSyncedSig: sig,
           phase: 'synced',
           lastSyncedAt: Date.now(),
@@ -195,7 +202,7 @@
         return;
       }
       const sig = buildPayloadSignature(resolvedName(), latestSnap);
-      if (state.editToken && sig === state.lastSyncedSig) {
+      if ((state.editToken || state.passcode) && sig === state.lastSyncedSig) {
         if (state.phase !== 'synced') {
           emit({
             phase: 'synced',
@@ -257,7 +264,7 @@
     }
 
     async function removeSubmission() {
-      if (!state.editToken) return { ok: false };
+      if (!state.editToken && !state.passcode) return { ok: false };
       clearTimeout(timer);
       timer = null;
       emit({ phase: 'syncing', message: 'Removing your submission…' });
@@ -266,15 +273,20 @@
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'same-origin',
-          body: JSON.stringify({ editToken: state.editToken })
+          body: JSON.stringify({
+            editToken: state.editToken || undefined,
+            passcode: state.passcode || undefined
+          })
         });
         const body = await res.json();
         if (!res.ok) throw new Error(body.error || 'Could not remove submission.');
         safeRemove(TOKEN_KEY);
+        safeRemove(PASSCODE_KEY);
         safeRemove(LAST_SIG_KEY);
         safeSet(AUTO_KEY, '0');
         emit({
           editToken: '',
+          passcode: '',
           lastSyncedSig: '',
           autoEnabled: false,
           phase: 'paused',
@@ -286,6 +298,77 @@
         emit({ phase: 'error', message: `Remove failed: ${err.message}` });
         return { ok: false, error: err };
       }
+    }
+
+    async function restoreWithPasscode(rawCode) {
+      if (global.location?.protocol === 'file:') {
+        return { ok: false, error: 'Crew Passcode restore requires the online server.' };
+      }
+      const trimmed = String(rawCode || '').trim();
+      if (!trimmed) return { ok: false, error: 'Enter your Crew Passcode (OP-XXXX-XXXX-XXXX-XXXX).' };
+      clearTimeout(timer);
+      timer = null;
+      emit({ phase: 'syncing', message: 'Restoring logbook from Crew Passcode…' });
+      try {
+        const res = await fetch('/api/community/restore', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ passcode: trimmed })
+        });
+        const body = await res.json();
+        if (!res.ok) {
+          const msg = body.error || 'Could not restore logbook.';
+          emit({ phase: 'error', message: msg });
+          return { ok: false, error: msg };
+        }
+        const restoredSnap = {
+          assignments: body.assignments || {},
+          tierOrders: body.tierOrders || {},
+          arcAssignments: body.arcAssignments || {},
+          arcTierOrders: body.arcTierOrders || {}
+        };
+        const cleanName = String(body.displayName || '').trim().slice(0, 32);
+        const sig = buildPayloadSignature(cleanName || getOrCreateDefaultHandle(), restoredSnap);
+        if (body.passcode) safeSet(PASSCODE_KEY, body.passcode);
+        if (body.editToken) safeSet(TOKEN_KEY, body.editToken);
+        else safeRemove(TOKEN_KEY);
+        if (cleanName) safeSet(NAME_KEY, cleanName);
+        safeSet(WELCOME_KEY, '1');
+        safeSet(AUTO_KEY, '1');
+        safeSet(LAST_SIG_KEY, sig);
+        latestSnap = restoredSnap;
+        if (typeof restoreHandler === 'function') {
+          restoreHandler({
+            ...restoredSnap,
+            displayName: cleanName || body.displayName,
+            characterCount: body.characterCount,
+            arcCount: body.arcCount
+          });
+        }
+        emit({
+          displayName: cleanName,
+          editToken: body.editToken || '',
+          passcode: body.passcode || trimmed.toUpperCase(),
+          lastSyncedSig: sig,
+          autoEnabled: true,
+          phase: 'synced',
+          lastSyncedAt: Date.now(),
+          characterCount: body.characterCount || Object.keys(restoredSnap.assignments).length,
+          arcCount: body.arcCount || Object.keys(restoredSnap.arcAssignments).length,
+          message: `Restored "${body.displayName}" (${body.characterCount} chars · ${body.arcCount} arcs)!`
+        });
+        global.GrandLineUI?.audio?.playDenDenMushi?.();
+        return { ok: true, data: body };
+      } catch (err) {
+        const msg = err.message || 'Could not reach server to restore passcode.';
+        emit({ phase: 'error', message: msg });
+        return { ok: false, error: msg };
+      }
+    }
+
+    function setRestoreHandler(fn) {
+      restoreHandler = typeof fn === 'function' ? fn : null;
     }
 
     function flushIfPending() {
@@ -321,6 +404,8 @@
       setDisplayName,
       setAutoEnabled,
       removeSubmission,
+      restoreWithPasscode,
+      setRestoreHandler,
       needsWelcome,
       dismissWelcome
     };
@@ -401,7 +486,7 @@
     };
 
     const handleDelete = async () => {
-      if (!editToken || submitBusy) return;
+      if ((!editToken && !syncInfo.passcode) || submitBusy) return;
       if (!window.confirm('Remove your ranking from the community aggregate? Auto-sync will pause until you turn it back on.')) return;
       setSubmitBusy(true);
       try {
@@ -654,7 +739,7 @@
           }, submitBusy || syncInfo.phase === 'syncing'
             ? 'Syncing…'
             : `Sync Now (${myCharCount} chars · ${myArcCount} arcs)`),
-          editToken && e('button', {
+          (editToken || syncInfo.passcode) && e('button', {
             type: 'button',
             className: 'opx-comm-btn is-danger',
             disabled: submitBusy || syncInfo.phase === 'syncing',
@@ -681,7 +766,8 @@
             role: 'status',
             'aria-live': 'polite'
           }, submitStatus || (autoEnabled ? 'Auto-sync ON' : 'Auto-sync paused'))
-        )
+        ),
+        e(PasscodePanel, { syncInfo, compact: false })
       ),
 
       data && e('div', { className: 'opx-stats' },
@@ -935,6 +1021,69 @@
     );
   }
 
+  function PasscodePanel({ syncInfo, compact = false }) {
+    const React = global.React;
+    const e = React.createElement;
+    const { useState } = React;
+    const [copied, setCopied] = useState(false);
+    const [codeInput, setCodeInput] = useState('');
+    const [busy, setBusy] = useState(false);
+    const [feedback, setFeedback] = useState('');
+
+    const handleCopy = async () => {
+      if (!syncInfo.passcode) return;
+      try {
+        await global.navigator?.clipboard?.writeText(syncInfo.passcode);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      } catch {
+        setFeedback('Copy manually: ' + syncInfo.passcode);
+      }
+    };
+
+    const handleRestore = async ev => {
+      ev.preventDefault();
+      if (busy || !codeInput.trim()) return;
+      setBusy(true);
+      setFeedback('');
+      const res = await autoSync.restoreWithPasscode(codeInput.trim());
+      setBusy(false);
+      if (res.ok) {
+        setCodeInput('');
+        setFeedback(`Restored ${res.data.displayName} (${res.data.characterCount} chars · ${res.data.arcCount} arcs)!`);
+      } else {
+        setFeedback(res.error || 'Could not restore passcode.');
+      }
+    };
+
+    return e('div', { className: 'gl-passcode-box' + (compact ? ' is-compact' : '') },
+      syncInfo.passcode
+        ? e('div', { className: 'gl-passcode-row' },
+            e('div', { className: 'gl-passcode-meta' },
+              e('span', { className: 'gl-passcode-label' }, 'Reset-Proof Crew Passcode'),
+              e('code', { className: 'gl-passcode-code' }, syncInfo.passcode)
+            ),
+            e('button', { type: 'button', className: 'gl-passcode-copy', onClick: handleCopy }, copied ? 'Copied ✓' : 'Copy Code')
+          )
+        : e('div', { className: 'gl-passcode-hint' }, 'Rank 1 character or arc to generate your reset-proof Crew Passcode for phone ↔ desktop sync.'),
+      e('details', { className: 'gl-passcode-restore' },
+        e('summary', null, 'Restore / continue from another device'),
+        e('form', { className: 'gl-passcode-form', onSubmit: handleRestore },
+          e('input', {
+            type: 'text',
+            maxLength: 68,
+            placeholder: 'OP-XXXX-XXXX-XXXX-XXXX',
+            'aria-label': 'Enter Crew Passcode',
+            value: codeInput,
+            onChange: ev => setCodeInput(ev.target.value)
+          }),
+          e('button', { type: 'submit', disabled: busy || !codeInput.trim() }, busy ? 'Restoring…' : 'Restore')
+        ),
+        feedback && e('div', { className: 'gl-passcode-feedback', role: 'status' }, feedback)
+      )
+    );
+  }
+
   function TopBarSyncBox({ assignments, tierOrders, arcAssignments, arcTierOrders }) {
     const React = global.React;
     const e = React.createElement;
@@ -967,7 +1116,8 @@
         type: 'button',
         disabled: syncInfo.phase === 'syncing' || (Object.keys(assignments || {}).length === 0 && Object.keys(arcAssignments || {}).length === 0),
         onClick: () => autoSync.syncNow({ assignments, tierOrders, arcAssignments, arcTierOrders })
-      }, syncInfo.phase === 'syncing' ? 'Syncing to Community…' : 'Sync to Community now')
+      }, syncInfo.phase === 'syncing' ? 'Syncing to Community…' : 'Sync to Community now'),
+      e(PasscodePanel, { syncInfo, compact: true })
     );
   }
 
@@ -977,6 +1127,10 @@
     const { useState, useEffect, useRef } = React;
     const [open, setOpen] = useState(() => autoSync.needsWelcome());
     const [name, setName] = useState('');
+    const [showRestore, setShowRestore] = useState(false);
+    const [passcodeInput, setPasscodeInput] = useState('');
+    const [restoreBusy, setRestoreBusy] = useState(false);
+    const [restoreError, setRestoreError] = useState('');
     const inputRef = useRef(null);
 
     useEffect(() => {
@@ -1005,6 +1159,20 @@
       setOpen(false);
     };
 
+    const handleRestoreSubmit = async ev => {
+      ev.preventDefault();
+      if (restoreBusy || !passcodeInput.trim()) return;
+      setRestoreBusy(true);
+      setRestoreError('');
+      const res = await autoSync.restoreWithPasscode(passcodeInput.trim());
+      setRestoreBusy(false);
+      if (res.ok) {
+        setOpen(false);
+      } else {
+        setRestoreError(res.error || 'Could not find a crew logbook with that passcode.');
+      }
+    };
+
     const handleSkip = () => {
       autoSync.dismissWelcome('');
       setOpen(false);
@@ -1016,32 +1184,54 @@
       'aria-modal': 'true',
       'aria-labelledby': 'gl-welcome-title'
     },
-      e('form', { className: 'gl-welcome-card', onSubmit: handleSubmit },
+      e('div', { className: 'gl-welcome-card' },
         e('div', { className: 'gl-welcome-crest', 'aria-hidden': true },
           e('img', { src: 'assets/brand/straw-hat-trophy.webp', alt: '', width: 58, height: 58 })
         ),
         e('div', { className: 'gl-welcome-kicker' }, 'GRAND LINE LOGBOOK · CH. 1–1125'),
-        e('h2', { id: 'gl-welcome-title', className: 'gl-welcome-title' }, 'Welcome Aboard, Captain!'),
-        e('p', { className: 'gl-welcome-copy' }, 'Sign your pirate name so friends can recognize your rankings on the shared Community leaderboard and compare crews head-to-head.'),
-        e('label', { className: 'gl-welcome-label', htmlFor: 'gl-welcome-name-input' }, 'Your Pirate Name'),
-        e('input', {
-          id: 'gl-welcome-name-input',
-          ref: inputRef,
-          type: 'text',
-          maxLength: 32,
-          autoComplete: 'nickname',
-          placeholder: 'e.g. Captain Alex, ZoroStan, KingOfPirates…',
-          value: name,
-          onChange: ev => setName(ev.target.value)
-        }),
-        e('p', { className: 'gl-welcome-note' }, 'Your character & arc rankings save in this browser and auto-sync to the crew leaderboard. You can rename or pause auto-sync anytime.'),
-        e('div', { className: 'gl-welcome-actions' },
-          e('button', { type: 'submit', className: 'gl-welcome-primary' }, name.trim() ? `Set Sail as ${name.trim()}` : 'Set Sail'),
-          e('button', { type: 'button', className: 'gl-welcome-skip', onClick: handleSkip }, 'Skip for now')
-        )
+        e('h2', { id: 'gl-welcome-title', className: 'gl-welcome-title' }, showRestore ? 'Restore Your Logbook' : 'Welcome Aboard, Captain!'),
+        !showRestore
+          ? e('form', { onSubmit: handleSubmit },
+              e('p', { className: 'gl-welcome-copy' }, 'Sign your pirate name so friends can recognize your rankings on the shared Community leaderboard and compare crews head-to-head.'),
+              e('label', { className: 'gl-welcome-label', htmlFor: 'gl-welcome-name-input' }, 'Your Pirate Name'),
+              e('input', {
+                id: 'gl-welcome-name-input',
+                ref: inputRef,
+                type: 'text',
+                maxLength: 32,
+                autoComplete: 'nickname',
+                placeholder: 'e.g. Captain Alex, ZoroStan, KingOfPirates…',
+                value: name,
+                onChange: ev => setName(ev.target.value)
+              }),
+              e('p', { className: 'gl-welcome-note' }, 'Your character & arc rankings save in this browser, auto-sync to Community, and generate a reset-proof Crew Passcode so you can continue on any device.'),
+              e('div', { className: 'gl-welcome-actions' },
+                e('button', { type: 'submit', className: 'gl-welcome-primary' }, name.trim() ? `Set Sail as ${name.trim()}` : 'Set Sail'),
+                e('button', { type: 'button', className: 'gl-welcome-skip', onClick: () => { setShowRestore(true); setRestoreError(''); } }, 'Returning from another device? Enter Crew Passcode'),
+                e('button', { type: 'button', className: 'gl-welcome-skip', onClick: handleSkip }, 'Skip for now')
+              )
+            )
+          : e('form', { onSubmit: handleRestoreSubmit },
+              e('p', { className: 'gl-welcome-copy' }, 'Paste your Crew Passcode from another device (or before a browser reset) to pull down all your character & arc rankings and stay synced.'),
+              e('label', { className: 'gl-welcome-label', htmlFor: 'gl-welcome-code-input' }, 'Crew Passcode'),
+              e('input', {
+                id: 'gl-welcome-code-input',
+                type: 'text',
+                maxLength: 68,
+                autoFocus: true,
+                placeholder: 'OP-XXXX-XXXX-XXXX-XXXX',
+                value: passcodeInput,
+                onChange: ev => setPasscodeInput(ev.target.value)
+              }),
+              restoreError && e('div', { className: 'opx-error', role: 'alert', style: { marginBottom: 12, textAlign: 'left' } }, restoreError),
+              e('div', { className: 'gl-welcome-actions' },
+                e('button', { type: 'submit', className: 'gl-welcome-primary', disabled: restoreBusy || !passcodeInput.trim() }, restoreBusy ? 'Restoring Logbook…' : 'Restore My Rankings'),
+                e('button', { type: 'button', className: 'gl-welcome-skip', onClick: () => { setShowRestore(false); setRestoreError(''); } }, '← Back to New Captain')
+              )
+            )
       )
     );
   }
 
-  global.CommunityRanker = Object.freeze({ View: CommunityView, TopBarSyncBox, WelcomeModal, autoSync });
+  global.CommunityRanker = Object.freeze({ View: CommunityView, TopBarSyncBox, WelcomeModal, PasscodePanel, autoSync });
 })(typeof window !== 'undefined' ? window : globalThis);

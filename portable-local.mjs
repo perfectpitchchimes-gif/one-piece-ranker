@@ -633,6 +633,30 @@ export function createPortableHandler({
         }
       }
 
+      if (path === '/api/community/restore' && req.method === 'POST') {
+        if (!isOriginAllowed(req, reqHost)) {
+          return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
+        }
+        if (!community) return sendError(res, 503, 'COMMUNITY_DISABLED', 'Community leaderboard is disabled.');
+        if (rateLimiter) {
+          const lim = rateLimiter.check('community-restore', getClientIp(req), { limit: 15, windowMs: 10 * 60 * 1000 });
+          if (!lim.allowed) {
+            return sendError(res, 429, 'RATE_LIMITED', `Too many restore attempts. Try again in ${formatRetryWait(lim.retryAfterSec)}.`, {
+              'Retry-After': String(lim.retryAfterSec)
+            });
+          }
+        }
+        try {
+          const body = await readJsonBody(req, 1024);
+          return sendJson(res, 200, community.restoreByPasscode(body?.passcode));
+        } catch (err) {
+          const status = err instanceof CommunityError ? err.status : err?.status || 500;
+          const code = err instanceof CommunityError ? err.code : err?.code || 'INTERNAL_ERROR';
+          const msg = err instanceof CommunityError || err?.status ? err.message : 'Could not restore crew logbook.';
+          return sendError(res, status, code, msg);
+        }
+      }
+
       if (path === '/api/community/submission' && req.method === 'DELETE') {
         if (!isOriginAllowed(req, reqHost)) {
           return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
@@ -640,7 +664,7 @@ export function createPortableHandler({
         if (!community) return sendError(res, 503, 'COMMUNITY_DISABLED', 'Community leaderboard is disabled.');
         try {
           const body = await readJsonBody(req, 1024);
-          return sendJson(res, 200, community.deleteSubmission(body?.editToken));
+          return sendJson(res, 200, community.deleteSubmission(body?.editToken, body?.passcode));
         } catch (err) {
           const status = err instanceof CommunityError ? err.status : err?.status || 500;
           const code = err instanceof CommunityError ? err.code : err?.code || 'INTERNAL_ERROR';

@@ -7110,7 +7110,27 @@ function App() {
     });
   }, [assignments, ledgerSnapshots, skipped, favorites, tierOrders, tierEvidence, currentIdx, unlockedAchievements, sessionStats, compareState, quickRank, crossTier, duelPaused, loaded, saveBlocked, retrySave, filterSaga, hideRanked, hideSkipped, voyage, revisitedIds, characterNotes, decisionLog, trophyPins, arcAssignments, arcTierOrders]);
   useEffect(() => {
-    return typeof window !== 'undefined' && window.CommunityRanker?.autoSync?.subscribe?.(next => setCommunitySync({ ...next }));
+    const sync = typeof window !== 'undefined' && window.CommunityRanker?.autoSync;
+    if (!sync) return;
+    sync.setRestoreHandler?.(restored => {
+      const nextAssignments = restored.assignments || {};
+      const nextTierOrders = restored.tierOrders || {};
+      const nextArcAssignments = restored.arcAssignments || {};
+      const nextArcTierOrders = restored.arcTierOrders || {};
+      lastRecordedBounty.current = calculateBounty(nextAssignments).total;
+      liveJudgeToken.current = null;
+      setHistory([]);
+      setAssignments(nextAssignments);
+      setTierOrders(nextTierOrders);
+      setArcAssignments(nextArcAssignments);
+      setArcTierOrders(nextArcTierOrders);
+      setBackupNotice(`Restored "${restored.displayName || 'Captain'}" (${restored.characterCount ?? Object.keys(nextAssignments).length} chars · ${restored.arcCount ?? Object.keys(nextArcAssignments).length} arcs) from Crew Passcode.`);
+    });
+    const unsub = sync.subscribe?.(next => setCommunitySync({ ...next }));
+    return () => {
+      sync.setRestoreHandler?.(null);
+      unsub?.();
+    };
   }, []);
   useEffect(() => {
     if (!loaded || saveBlocked) return;

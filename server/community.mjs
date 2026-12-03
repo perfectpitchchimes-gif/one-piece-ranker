@@ -15,8 +15,51 @@ export function scoreToTier(score) {
   return 'F';
 }
 
+const PASSCODE_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+
 function hashToken(token) {
   return createHash('sha256').update(token).digest('hex');
+}
+
+function generatePasscode() {
+  const bytes = randomBytes(16);
+  let raw = '';
+  for (let i = 0; i < 16; i++) {
+    raw += PASSCODE_ALPHABET[bytes[i] % PASSCODE_ALPHABET.length];
+  }
+  return `OP-${raw.slice(0, 4)}-${raw.slice(4, 8)}-${raw.slice(8, 12)}-${raw.slice(12, 16)}`;
+}
+
+export function normalizePasscode(raw) {
+  if (typeof raw !== 'string') return null;
+  const stripped = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const body = stripped.startsWith('OP') && stripped.length === 18 ? stripped.slice(2) : stripped;
+  if (body.length !== 16) return null;
+  for (const ch of body) {
+    if (!PASSCODE_ALPHABET.includes(ch)) return null;
+  }
+  return `OP-${body.slice(0, 4)}-${body.slice(4, 8)}-${body.slice(8, 12)}-${body.slice(12, 16)}`;
+}
+
+function buildOrderedMap(rows, idKey) {
+  const buckets = { S: [], A: [], B: [], C: [], D: [], F: [] };
+  for (const row of rows) {
+    if (!buckets[row.tier]) continue;
+    buckets[row.tier].push(row);
+  }
+  const orders = {};
+  for (const tier of Object.keys(buckets)) {
+    const list = buckets[tier];
+    if (!list.length) continue;
+    list.sort((a, b) => {
+      const ar = a.rank_in_tier == null ? Number.MAX_SAFE_INTEGER : a.rank_in_tier;
+      const br = b.rank_in_tier == null ? Number.MAX_SAFE_INTEGER : b.rank_in_tier;
+      if (ar !== br) return ar - br;
+      return String(a[idKey]).localeCompare(String(b[idKey]));
+    });
+    orders[tier] = list.map(r => r[idKey]);
+  }
+  return orders;
 }
 
 function sanitizeDisplayName(raw) {
@@ -43,6 +86,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     CREATE TABLE IF NOT EXISTS submissions (
       id TEXT PRIMARY KEY,
       edit_token_hash TEXT UNIQUE NOT NULL,
+      passcode_hash TEXT UNIQUE,
       display_name TEXT NOT NULL,
       character_count INTEGER NOT NULL DEFAULT 0,
       arc_count INTEGER NOT NULL DEFAULT 0,
@@ -97,6 +141,13 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     CREATE INDEX IF NOT EXISTS idx_battle_archive_created ON battle_archive(created_at DESC);
   `);
 
+  // Safe migration for existing SQLite databases created before Crew Passcodes
+  const subCols = db.prepare('PRAGMA table_info(submissions)').all();
+  if (!subCols.some(c => c.name === 'passcode_hash')) {
+    db.exec('ALTER TABLE submissions ADD COLUMN passcode_hash TEXT');
+  }
+  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_submissions_passcode_hash ON submissions(passcode_hash) WHERE passcode_hash IS NOT NULL');
+
   function validatePayload(input) {
     if (!input || typeof input !== 'object' || Array.isArray(input)) {
       throw new CommunityError('INVALID_PAYLOAD', 'Submission must be a JSON object.');
@@ -105,6 +156,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     const editToken = typeof input.editToken === 'string' && /^[a-f0-9]{64}$/.test(input.editToken)
       ? input.editToken
       : null;
+    const passcode = normalizePasscode(input.passcode);
 
     const charRows = [];
     if (input.assignments !== undefined) {
@@ -150,23 +202,37 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       throw new CommunityError('EMPTY_SUBMISSION', 'Rank at least one character or story arc before publishing.');
     }
 
-    return { displayName, editToken, charRows, arcRows };
+    return { displayName, editToken, passcode, charRows, arcRows };
   }
 
   function submitRanking(input) {
-    const { displayName, editToken, charRows, arcRows } = validatePayload(input);
+    const { displayName, editToken, passcode, charRows, arcRows } = validatePayload(input);
     const now = new Date().toISOString();
 
     let submissionId = null;
     let finalToken = editToken;
+    let finalPasscode = passcode;
+    let existingHasPasscode = false;
     let updated = false;
 
     if (editToken) {
       const existing = db
-        .prepare('SELECT id FROM submissions WHERE edit_token_hash = ?')
+        .prepare('SELECT id, passcode_hash FROM submissions WHERE edit_token_hash = ?')
         .get(hashToken(editToken));
       if (existing) {
         submissionId = existing.id;
+        existingHasPasscode = Boolean(existing.passcode_hash);
+        updated = true;
+      }
+    }
+
+    if (!submissionId && passcode) {
+      const existing = db
+        .prepare('SELECT id, passcode_hash FROM submissions WHERE passcode_hash = ?')
+        .get(hashToken(passcode));
+      if (existing) {
+        submissionId = existing.id;
+        existingHasPasscode = true;
         updated = true;
       }
     }
@@ -174,21 +240,31 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     if (!submissionId) {
       submissionId = randomUUID();
       finalToken = randomBytes(32).toString('hex');
+      finalPasscode = generatePasscode();
+    } else if (!existingHasPasscode) {
+      finalPasscode = generatePasscode();
     }
 
-    const tokenHash = hashToken(finalToken);
+    const tokenHash = finalToken ? hashToken(finalToken) : null;
+    const passcodeHash = finalPasscode ? hashToken(finalPasscode) : null;
     db.exec('BEGIN IMMEDIATE');
     try {
       if (updated) {
-        db.prepare(
-          'UPDATE submissions SET display_name = ?, character_count = ?, arc_count = ?, updated_at = ? WHERE id = ?'
-        ).run(displayName, charRows.length, arcRows.length, now, submissionId);
+        if (!existingHasPasscode && passcodeHash) {
+          db.prepare(
+            'UPDATE submissions SET display_name = ?, character_count = ?, arc_count = ?, passcode_hash = ?, updated_at = ? WHERE id = ?'
+          ).run(displayName, charRows.length, arcRows.length, passcodeHash, now, submissionId);
+        } else {
+          db.prepare(
+            'UPDATE submissions SET display_name = ?, character_count = ?, arc_count = ?, updated_at = ? WHERE id = ?'
+          ).run(displayName, charRows.length, arcRows.length, now, submissionId);
+        }
         db.prepare('DELETE FROM character_votes WHERE submission_id = ?').run(submissionId);
         db.prepare('DELETE FROM arc_votes WHERE submission_id = ?').run(submissionId);
       } else {
         db.prepare(
-          'INSERT INTO submissions (id, edit_token_hash, display_name, character_count, arc_count, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
-        ).run(submissionId, tokenHash, displayName, charRows.length, arcRows.length, now, now);
+          'INSERT INTO submissions (id, edit_token_hash, passcode_hash, display_name, character_count, arc_count, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+        ).run(submissionId, tokenHash, passcodeHash, displayName, charRows.length, arcRows.length, now, now);
       }
 
       const insChar = db.prepare(
@@ -209,7 +285,8 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
 
     return {
       submissionId,
-      editToken: finalToken,
+      editToken: finalToken || undefined,
+      passcode: finalPasscode || undefined,
       displayName,
       characterCount: charRows.length,
       arcCount: arcRows.length,
@@ -218,11 +295,61 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     };
   }
 
-  function deleteSubmission(editToken) {
-    if (typeof editToken !== 'string' || !/^[a-f0-9]{64}$/.test(editToken)) {
-      throw new CommunityError('INVALID_TOKEN', 'A valid submission token is required.', 400);
+  function restoreByPasscode(rawCode) {
+    const passcode = normalizePasscode(rawCode);
+    const legacyHex = !passcode && typeof rawCode === 'string' && /^[a-f0-9]{64}$/.test(rawCode.trim())
+      ? rawCode.trim()
+      : null;
+    if (!passcode && !legacyHex) {
+      throw new CommunityError('INVALID_PASSCODE', 'Enter a valid Crew Passcode (format: OP-XXXX-XXXX-XXXX-XXXX).', 400);
     }
-    const res = db.prepare('DELETE FROM submissions WHERE edit_token_hash = ?').run(hashToken(editToken));
+    const row = passcode
+      ? db.prepare('SELECT id, display_name, character_count, arc_count, passcode_hash, updated_at FROM submissions WHERE passcode_hash = ?').get(hashToken(passcode))
+      : db.prepare('SELECT id, display_name, character_count, arc_count, passcode_hash, updated_at FROM submissions WHERE edit_token_hash = ?').get(hashToken(legacyHex));
+    if (!row) {
+      throw new CommunityError('NOT_FOUND', 'No saved crew logbook matched that passcode. Double-check the characters and try again.', 404);
+    }
+    let finalPasscode = passcode;
+    if (!finalPasscode && !row.passcode_hash) {
+      finalPasscode = generatePasscode();
+      db.prepare('UPDATE submissions SET passcode_hash = ? WHERE id = ?').run(hashToken(finalPasscode), row.id);
+    }
+    const charVotes = db
+      .prepare('SELECT character_id, tier, rank_in_tier FROM character_votes WHERE submission_id = ?')
+      .all(row.id);
+    const arcVotes = db
+      .prepare('SELECT arc_id, tier, rank_in_tier FROM arc_votes WHERE submission_id = ?')
+      .all(row.id);
+
+    const assignments = {};
+    for (const v of charVotes) assignments[v.character_id] = v.tier;
+    const arcAssignments = {};
+    for (const v of arcVotes) arcAssignments[v.arc_id] = v.tier;
+
+    return {
+      submissionId: row.id,
+      displayName: row.display_name,
+      passcode: finalPasscode || undefined,
+      editToken: legacyHex || undefined,
+      characterCount: row.character_count,
+      arcCount: row.arc_count,
+      updatedAt: row.updated_at,
+      assignments,
+      tierOrders: buildOrderedMap(charVotes, 'character_id'),
+      arcAssignments,
+      arcTierOrders: buildOrderedMap(arcVotes, 'arc_id')
+    };
+  }
+
+  function deleteSubmission(editToken, rawPasscode) {
+    const validHex = typeof editToken === 'string' && /^[a-f0-9]{64}$/.test(editToken) ? editToken : null;
+    const validPass = normalizePasscode(rawPasscode);
+    if (!validHex && !validPass) {
+      throw new CommunityError('INVALID_TOKEN', 'A valid submission token or Crew Passcode is required.', 400);
+    }
+    const res = validHex
+      ? db.prepare('DELETE FROM submissions WHERE edit_token_hash = ?').run(hashToken(validHex))
+      : db.prepare('DELETE FROM submissions WHERE passcode_hash = ?').run(hashToken(validPass));
     return { deleted: res.changes > 0 };
   }
 
@@ -459,6 +586,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
 
   return {
     submitRanking,
+    restoreByPasscode,
     deleteSubmission,
     getAggregate,
     getSubmission,

@@ -405,3 +405,88 @@ test('CommunityRanker.autoSync debounces updates, persists editToken, skips dupl
   assert.equal(autoSync.getState().autoEnabled, false);
   assert.equal(autoSync.getState().editToken, '');
 });
+
+test('Reset-proof Crew Passcode restores rankings across devices and keeps updating the same submission', async () => {
+  const validCharacterIds = new Set([0, 9, 25]);
+  const fighterLookup = {
+    validCharacterIds,
+    curatedEvidence: [],
+    getFighterProfile: id => ({ id, name: 'Char ' + id })
+  };
+  const community = createCommunityStore({ dbPath: ':memory:', validCharacterIds, validArcIds: ARC_IDS });
+  const rateLimiter = createRateLimiter();
+  const handler = createPortableHandler({
+    publicRoot: PUBLIC,
+    fighterLookup,
+    community,
+    rateLimiter,
+    allowPublicHost: true
+  });
+  const srv = http.createServer(handler);
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const { port } = srv.address();
+  const base = `http://127.0.0.1:${port}`;
+  try {
+    // Device A submits and gets a reset-proof OP-XXXX-XXXX-XXXX-XXXX Crew Passcode
+    const devA = await (await fetch(`${base}/api/community/submit`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        displayName: 'Captain Law',
+        assignments: { 0: 'S', 9: 'S', 25: 'A' },
+        tierOrders: { S: [9, 0], A: [25] },
+        arcAssignments: { 'enies-lobby': 'S', 'egghead-island': 'S' },
+        arcTierOrders: { S: ['egghead-island', 'enies-lobby'] }
+      })
+    })).json();
+    assert.match(devA.passcode, /^OP-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4}(?:-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4}){3}$/);
+
+    // Invalid format returns 400; unknown valid format returns 404
+    const badFmt = await fetch(`${base}/api/community/restore`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ passcode: 'not-a-code' })
+    });
+    assert.equal(badFmt.status, 400);
+    const missing = await fetch(`${base}/api/community/restore`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ passcode: 'OP-2222-3333-4444-5555' })
+    });
+    assert.equal(missing.status, 404);
+
+    // Device B restores with lowercase/dashless passcode and receives full rankings + tier orders
+    const restoredRes = await fetch(`${base}/api/community/restore`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ passcode: devA.passcode.toLowerCase().replace(/-/g, '') })
+    });
+    assert.equal(restoredRes.status, 200);
+    const restored = await restoredRes.json();
+    assert.equal(restored.displayName, 'Captain Law');
+    assert.equal(restored.passcode, devA.passcode);
+    assert.deepEqual(restored.assignments, { 0: 'S', 9: 'S', 25: 'A' });
+    assert.deepEqual(restored.tierOrders.S, [9, 0]);
+    assert.deepEqual(restored.arcTierOrders.S, ['egghead-island', 'enies-lobby']);
+
+    // Device B updates using ONLY passcode (no editToken) — updates in place without duplicating!
+    const devBUpdate = await (await fetch(`${base}/api/community/submit`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        displayName: 'Trafalgar Law',
+        passcode: restored.passcode,
+        assignments: { 0: 'S', 9: 'S', 25: 'S' },
+        arcAssignments: { 'enies-lobby': 'S', 'egghead-island': 'S' }
+      })
+    })).json();
+    assert.equal(devBUpdate.updated, true);
+    assert.equal(devBUpdate.submissionId, devA.submissionId);
+    const agg = await (await fetch(`${base}/api/community/summary`)).json();
+    assert.equal(agg.stats.totalSubmissions, 1);
+    assert.equal(agg.contributors[0].displayName, 'Trafalgar Law');
+  } finally {
+    srv.close();
+    community.close();
+  }
+});

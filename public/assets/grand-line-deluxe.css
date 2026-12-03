@@ -2854,6 +2854,137 @@ html[data-journal-theme="egghead"] .gl-preset-chip {
   color: #f4ebd8;
 }
 
+/* ==========================================================================
+   16. RESET-PROOF CREW PASSCODE PANEL
+   ========================================================================== */
+.gl-passcode-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px dashed var(--gl-brass, #b58d47);
+  background: rgba(181, 141, 71, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gl-passcode-box.is-compact {
+  margin-top: 4px;
+  padding: 8px;
+}
+
+.gl-passcode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gl-passcode-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gl-passcode-label {
+  font-family: var(--gl-engraved, 'Cinzel', serif);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.gl-passcode-code {
+  font-family: var(--gl-stamp, 'Special Elite', ui-monospace, monospace);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  user-select: all;
+  color: var(--gl-crimson, #9b2620);
+}
+
+html[data-journal-theme="dark"] .gl-passcode-code,
+html[data-journal-theme="egghead"] .gl-passcode-code {
+  color: #f3ce7a;
+}
+
+.gl-passcode-copy {
+  padding: 5px 10px !important;
+  min-height: 30px !important;
+  border-radius: 5px;
+  border: 1px solid var(--gl-brass, #b58d47);
+  background: var(--gl-folio-hi, #fffaf0);
+  color: var(--gl-ink, #1c1610);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html[data-journal-theme="dark"] .gl-passcode-copy,
+html[data-journal-theme="egghead"] .gl-passcode-copy {
+  background: #1a2d3a;
+  color: #f5ebd4;
+}
+
+.gl-passcode-hint {
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+
+.gl-passcode-restore summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.88;
+}
+
+.gl-passcode-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.gl-passcode-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--gl-rule, rgba(139, 101, 44, 0.4));
+  background: var(--gl-folio-hi, #fffaf0);
+  color: var(--gl-ink, #23190f);
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+html[data-journal-theme="dark"] .gl-passcode-form input,
+html[data-journal-theme="egghead"] .gl-passcode-form input {
+  background: #0d1820;
+  color: #fff5e0;
+}
+
+.gl-passcode-form button {
+  padding: 6px 10px !important;
+  min-height: 32px !important;
+  border-radius: 4px;
+  border: 1px solid #751813;
+  background: #9b2620;
+  color: #fff8ea;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gl-passcode-feedback {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
