@@ -1,6 +1,6 @@
 services:
   one-piece-ranker:
-    build: https://github.com/perfectpitchchimes-gif/one-piece-ranker.git#main
+    image: ghcr.io/perfectpitchchimes-gif/one-piece-ranker:latest
     container_name: one-piece-ranker
     restart: unless-stopped
     environment:
@@ -17,6 +17,7 @@ services:
       - n8n_default
     labels:
       - traefik.enable=true
+      - traefik.docker.network=n8n_default
       - traefik.http.routers.onepiece.rule=Host(`onepiece.srv1317283.hstgr.cloud`)
       - traefik.http.routers.onepiece.tls=true
       - traefik.http.routers.onepiece.entrypoints=web,websecure
