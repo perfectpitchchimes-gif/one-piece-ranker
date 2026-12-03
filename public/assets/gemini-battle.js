@@ -256,17 +256,19 @@
             label: 'Share Matchup',
             ariaLabel: `Copy shareable link for ${leftChar?.name || 'Fighter 1'} vs ${rightChar?.name || 'Fighter 2'}`
           }),
-          e('span', { className: 'opx-gemini-badge ' + (enabled ? 'is-live' : 'is-off') },
-            enabled
-              ? `LIVE · ${status.textModel} + ${status.imageModel}`
-              : 'Setup needed · Set GEMINI_API_KEY in .env.local'
+          e('span', {
+            className: 'opx-gemini-badge ' + (enabled ? 'is-live' : 'is-off'),
+            title: enabled ? `Live narration & spread engine (${status.textModel} · ${status.imageModel})` : 'Server API key not configured'
+          },
+            e('span', { className: 'gl-live-dot', 'aria-hidden': true }),
+            e('span', null, enabled ? 'Arena Ready' : 'Arena Offline')
           )
         )
       ),
       e('p', { className: 'opx-gemini-lead' },
         enabled
-          ? `Pick an iconic Grand Line battlefield & ruleset for ${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}, narrate the clash spoiler-safe through Ep. 1138 (Ch. 1104), and generate a 16:9 manga spread.`
-          : 'Add GEMINI_API_KEY=... to .env.local (or your cloud host environment variables) and restart the server to unlock live Gemini fight narration, stage-aware manga panels, and the shared Hall of Clashes.'
+          ? `Choose a Grand Line battlefield & ruleset for ${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}, narrate the clash spoiler-safe through Ep. 1138 (Ch. 1104), and illustrate a 16:9 manga spread.`
+          : 'Configure a server API key to unlock live battle narration, illustrated 16:9 manga clash spreads, and the shared Hall of Clashes.'
       ),
 
       onSelectMatchup && e('div', { className: 'gl-battle-presets', role: 'group', 'aria-label': 'Iconic matchup presets' },
@@ -310,25 +312,30 @@
 
       enabled && quota && e('div', { className: 'gl-quota-bar', role: 'status', 'aria-live': 'polite' },
         e('span', { className: 'gl-quota-pill' + (quota.battle?.remaining === 0 ? ' is-capped' : '') },
-          quota.battle?.remaining === 0
-            ? `⚔ Battles capped · resets in ${formatWait(quota.battle.retryAfterSec)}`
-            : `⚔ Battles left: ${quota.battle.hourlyRemaining}/${quota.battle.hourlyLimit} hr · ${quota.battle.dailyRemaining}/${quota.battle.dailyLimit} day`
+          e('img', { src: 'assets/ui-icons/crossed-swords.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 15, height: 15 } }),
+          e('span', null, quota.battle?.remaining === 0
+            ? `Battles capped · resets in ${formatWait(quota.battle.retryAfterSec)}`
+            : `Battles left: ${quota.battle.hourlyRemaining}/${quota.battle.hourlyLimit} hr · ${quota.battle.dailyRemaining}/${quota.battle.dailyLimit} day`)
         ),
         e('span', { className: 'gl-quota-pill' + (quota.panel?.remaining === 0 ? ' is-capped' : '') },
-          quota.panel?.remaining === 0
-            ? `🎨 Panels capped · resets in ${formatWait(quota.panel.retryAfterSec)}`
-            : `🎨 Panels left: ${quota.panel.hourlyRemaining}/${quota.panel.hourlyLimit} hr · ${quota.panel.dailyRemaining}/${quota.panel.dailyLimit} day`
+          e('img', { src: 'assets/ui-icons/wanted-scroll.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 15, height: 15 } }),
+          e('span', null, quota.panel?.remaining === 0
+            ? `Panels capped · resets in ${formatWait(quota.panel.retryAfterSec)}`
+            : `Panels left: ${quota.panel.hourlyRemaining}/${quota.panel.hourlyLimit} hr · ${quota.panel.dailyRemaining}/${quota.panel.dailyLimit} day`)
         )
       ),
 
       e('div', { className: 'opx-gemini-actions' },
         e('button', {
           type: 'button',
-          className: 'opx-comm-btn',
+          className: 'opx-comm-btn gl-btn-with-icon',
           disabled: !enabled || busy || left === right || quota?.battle?.remaining === 0,
           title: quota?.battle?.remaining === 0 ? `Hourly/daily battle cap reached. Resets in ${formatWait(quota.battle.retryAfterSec)}.` : undefined,
           onClick: runNarration
-        }, busy ? 'Narrating clash…' : quota?.battle?.remaining === 0 ? `⚔ Battle cap · ${formatWait(quota.battle.retryAfterSec)}` : '⚔ Narrate & Decide Fight (Gemini)'),
+        },
+          e('img', { src: 'assets/ui-icons/crossed-swords.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 18, height: 18 } }),
+          e('span', null, busy ? 'Narrating clash…' : quota?.battle?.remaining === 0 ? `Battle cap · ${formatWait(quota.battle.retryAfterSec)}` : 'Narrate & Decide Clash')
+        ),
         busy && e('button', {
           type: 'button',
           className: 'opx-comm-btn is-danger',
@@ -336,11 +343,14 @@
         }, 'Cancel'),
         e('button', {
           type: 'button',
-          className: 'opx-comm-btn',
+          className: 'opx-comm-btn gl-btn-with-icon',
           disabled: !enabled || panelBusy || left === right || quota?.panel?.remaining === 0,
           title: quota?.panel?.remaining === 0 ? `Hourly/daily panel cap reached. Resets in ${formatWait(quota.panel.retryAfterSec)}.` : undefined,
           onClick: runPanel
-        }, panelBusy ? 'Drawing manga spread…' : quota?.panel?.remaining === 0 ? `🎨 Panel cap · ${formatWait(quota.panel.retryAfterSec)}` : '🎨 Generate 16:9 Battle Panel'),
+        },
+          e('img', { src: 'assets/ui-icons/wanted-scroll.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 18, height: 18 } }),
+          e('span', null, panelBusy ? 'Drawing manga spread…' : quota?.panel?.remaining === 0 ? `Panel cap · ${formatWait(quota.panel.retryAfterSec)}` : 'Illustrate 16:9 Battle Spread')
+        ),
         panelBusy && e('button', {
           type: 'button',
           className: 'opx-comm-btn is-danger',
@@ -397,7 +407,7 @@
           }
         }),
         e('figcaption', null,
-          e('span', null, `${panel.styleLabel} · Gemini Nano Banana 2.1${panel.usedReferences?.left || panel.usedReferences?.right ? ' (reference portraits used)' : ''}`),
+          e('span', null, `${panel.styleLabel}${panel.usedReferences?.left || panel.usedReferences?.right ? ' · Official Portrait Reference' : ''}`),
           e('span', { style: { display: 'inline-flex', gap: 12, alignItems: 'center' } },
             e('button', {
               type: 'button',
@@ -482,9 +492,12 @@
                     }, 'Rematch'),
                     e('button', {
                       type: 'button',
-                      className: 'gl-hall-cheer' + (cheeredIds.has(b.id) ? ' is-cheered' : ''),
+                      className: 'gl-hall-cheer gl-btn-with-icon' + (cheeredIds.has(b.id) ? ' is-cheered' : ''),
                       onClick: () => handleCheer(b.id)
-                    }, `🔥 ${b.cheers || 0}`)
+                    },
+                      e('img', { src: 'assets/ui-icons/hot-flame.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 15, height: 15 } }),
+                      e('span', null, String(b.cheers || 0))
+                    )
                   )
                 );
               })

@@ -820,3 +820,31 @@ test('Community Crew Flair, non-destructive SQLite migration, Pirate King Crowns
     rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('Illustrated Oda UI icons exist on disk and audited character summaries match canonical identities', async () => {
+  const iconNames = [
+    'jolly-roger', 'hot-flame', 'fast-bolt', 'crossed-swords',
+    'spyglass', 'wanted-scroll', 'dice', 'compass-rose',
+    'news-coo', 'wax-seal', 'berry-coin', 'anchor-link', 'pirate-crown'
+  ];
+  for (const name of iconNames) {
+    const info = await stat(resolve(PUBLIC, `assets/ui-icons/${name}.png`));
+    assert.ok(info.size > 5000, `UI icon asset missing or too small: ${name}.png`);
+  }
+
+  const summaries = JSON.parse(await readFile(resolve(PUBLIC, 'assets/character-summaries.json'), 'utf8'));
+  const byId = new Map(summaries.profiles.map(p => [p.id, p.description]));
+  assert.match(byId.get(813), /Rain Dinners/i);
+  assert.doesNotMatch(byId.get(813), /Foxy Pirates/i);
+  assert.match(byId.get(742), /Tsumegeri Guards/i);
+  assert.doesNotMatch(byId.get(742), /Bellamy Pirates/i);
+  assert.match(byId.get(812), /Kyuka Island/i);
+  assert.match(byId.get(675), /shoe-shiner/i);
+  assert.match(byId.get(738), /Baratie/i);
+  assert.match(byId.get(811), /giant bird/i);
+  assert.match(byId.get(935), /Roger Pirates/i);
+  assert.match(byId.get(1020), /gorilla/i);
+  assert.match(byId.get(1142), /Blackbeard Pirates/i);
+  assert.match(byId.get(1162), /Punk Hazard/i);
+  assert.match(byId.get(1183), /Caesar Clown/i);
+});

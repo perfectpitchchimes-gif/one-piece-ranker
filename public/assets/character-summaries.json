@@ -4067,12 +4067,12 @@
     {
       "id": 597,
       "name": "Kuni",
-      "description": "A child from Wano who attends school during Orochi’s rule."
+      "description": "A yakuza of the Kyoshiro Family in Wano’s Flower Capital. He confronted Sanji’s soba stall and was defeated by Sanji’s kick."
     },
     {
       "id": 598,
       "name": "Suke",
-      "description": "A child from Wano who attends school during Orochi’s rule."
+      "description": "A yakuza of the Kyoshiro Family in Wano’s Flower Capital. He confronted Sanji’s soba stall alongside Kuni and was suplexed by Franky."
     },
     {
       "id": 599,
@@ -4461,7 +4461,7 @@
     {
       "id": 675,
       "name": "Kappa",
-      "description": "A member of the Sand-Sand Clan, the childhood group led by Kohza in Alabasta."
+      "description": "A young shoe-shiner in Alabasta who asked to join Kohza’s rebellion and was refused. He witnessed Mr. 2 drop his disguise as King Cobra, exposing the impersonation."
     },
     {
       "id": 676,
@@ -4560,7 +4560,7 @@
     {
       "id": 694,
       "name": "Shine",
-      "description": "A Marine officer seen at Marine Headquarters."
+      "description": "A Marine officer serving under Captain Hina. He accompanied Hina, Fullbody, and Jango to Marineford ahead of Ace’s execution."
     },
     {
       "id": 695,
@@ -4573,7 +4573,7 @@
     {
       "id": 696,
       "name": "Lines",
-      "description": "A Marine officer serving at Marine Headquarters."
+      "description": "A Marine subordinate serving under Lieutenant Fullbody during the Baratie incident."
     },
     {
       "id": 697,
@@ -4591,17 +4591,17 @@
     {
       "id": 699,
       "name": "Stalker",
-      "description": "A Marine officer serving at Marine Headquarters."
+      "description": "A Marine lieutenant junior grade serving aboard Vice Admiral Momonga’s ship during Boa Hancock’s escort to Impel Down."
     },
     {
       "id": 700,
       "name": "Zotto",
-      "description": "A Marine officer serving at Marine Headquarters."
+      "description": "A Marine lieutenant serving aboard Vice Admiral Momonga’s ship. He reported the clash between Shanks and Kaido in the New World."
     },
     {
       "id": 701,
       "name": "Sicily",
-      "description": "A Marine officer serving at Marine Headquarters."
+      "description": "A Marine rear admiral stationed at Marine Headquarters. He reported Luffy’s attack on Saint Charlos at the Human Auctioning House to Sengoku."
     },
     {
       "id": 702,
@@ -4801,7 +4801,7 @@
     {
       "id": 738,
       "name": "Motzel",
-      "description": "A man from Drum Island who was involved in hunting reindeer. He encountered Chopper before Chopper joined the Straw Hats."
+      "description": "A wealthy gourmand dining at the Baratie restaurant in East Blue alongside his daughter."
     },
     {
       "id": 739,
@@ -4821,7 +4821,7 @@
     {
       "id": 742,
       "name": "Arrow",
-      "description": "A member of the Bellamy Pirates."
+      "description": "A member of Alabasta’s elite Tsumegeri Guards. He drank fatal Hero Water alongside his comrades in a desperate bid to defeat Crocodile."
     },
     {
       "id": 743,
@@ -5145,7 +5145,7 @@
     {
       "id": 802,
       "name": "Negikuma Maria",
-      "description": "A bartender from Drum Island."
+      "description": "A housewife from Bighorn on Drum Island encountered while shopping for onions. Luffy and Usopp initially mistook her for a Hiking Bear."
     },
     {
       "id": 803,
@@ -5204,17 +5204,17 @@
     {
       "id": 811,
       "name": "Pinky",
-      "description": "A large fish that appeared in Buggy’s cover story."
+      "description": "A giant bird in East Blue that grabbed Luffy in its beak and carried him toward Orange Town."
     },
     {
       "id": 812,
       "name": "Samurai Batts",
-      "description": "A member of the Foxy Pirates."
+      "description": "A vacationer carrying a surfboard on Kyuka Island during the Alabasta-era cover story."
     },
     {
       "id": 813,
       "name": "Ultraking",
-      "description": "A member of the Foxy Pirates."
+      "description": "The assistant manager of Crocodile’s Rain Dinners casino in Rainbase during the Alabasta incident."
     },
     {
       "id": 814,
@@ -5259,12 +5259,12 @@
     {
       "id": 822,
       "name": "Kairiken",
-      "description": "A member of the Flying Fish Riders."
+      "description": "An independent bounty hunter on Sabaody Archipelago partnered with Minoruba. He reported Camie to Peterman and was defeated while attacking the Straw Hat Pirates."
     },
     {
       "id": 823,
       "name": "Minoruba",
-      "description": "A member of the Flying Fish Riders."
+      "description": "An independent bounty hunter on Sabaody Archipelago partnered with Kairiken. He helped report Camie to Peterman before clashing with the Straw Hat Pirates."
     },
     {
       "id": 824,
@@ -5502,7 +5502,7 @@
     {
       "id": 869,
       "name": "Tsugaru Umi",
-      "description": "A sumo wrestler in Wano Country."
+      "description": "A geisha instructor in Wano’s Flower Capital who trained Nico Robin in traditional geisha arts."
     },
     {
       "id": 870,
@@ -5673,7 +5673,7 @@
     {
       "id": 892,
       "name": "Candy",
-      "description": "A resident of the Kamabakka Kingdom."
+      "description": "The captain of the Candy Pirates, who raided the town of St. Poplar during CP9’s cover story."
     },
     {
       "id": 893,
@@ -5705,7 +5705,7 @@
     {
       "id": 896,
       "name": "Francois",
-      "description": "A resident of the Kamabakka Kingdom."
+      "description": "A former resident of Impel Down’s hidden Level 5.5 (Newkama Land) who joined Ivankov’s prison breakout."
     },
     {
       "id": 897,
@@ -5797,7 +5797,7 @@
     {
       "id": 912,
       "name": "Nyasha (Catcar)",
-      "description": "A cat homie used as a vehicle in Totto Land."
+      "description": "A giant cat belonging to the Germa Kingdom that pulls the Vinsmoke family’s royal carriage."
     },
     {
       "id": 913,
@@ -5862,7 +5862,7 @@
     {
       "id": 921,
       "name": "Wellington",
-      "description": "A member of the Roger Pirates who sailed with Gol D. Roger."
+      "description": "A North Blue pirate defeated by Donquixote Pirates officers after confronting young Trafalgar Law and Baby 5."
     },
     {
       "id": 922,
@@ -5932,17 +5932,17 @@
     {
       "id": 935,
       "name": "Erio",
-      "description": "A member of the Kid Pirates, led by Eustass Kid."
+      "description": "A member of the Roger Pirates who sailed with Gol D. Roger during the crew’s final voyage."
     },
     {
       "id": 936,
       "name": "Jacksonbanner",
-      "description": "A member of the Kid Pirates, led by Eustass Kid."
+      "description": "A member of the Roger Pirates who sailed with Gol D. Roger during the crew’s final voyage."
     },
     {
       "id": 937,
       "name": "Rowing",
-      "description": "A member of the Kid Pirates, led by Eustass Kid."
+      "description": "A member of the Roger Pirates who sailed with Gol D. Roger during the crew’s final voyage."
     },
     {
       "id": 938,
@@ -6449,7 +6449,7 @@
     {
       "id": 1020,
       "name": "Uhho",
-      "description": "A member of the Tontatta tribe from Green Bit."
+      "description": "A large gorilla in Dressrosa restored from a toy when Sugar lost consciousness, cracking the colosseum seating under its weight."
     },
     {
       "id": 1021,
@@ -6730,7 +6730,7 @@
     {
       "id": 1060,
       "name": "Ibusu",
-      "description": "A giant associated with Elbaf who appears in Big Mom’s childhood flashback."
+      "description": "The captain of a Doerena Kingdom trading vessel operating along Donquixote Pirates trade routes."
     },
     {
       "id": 1061,
@@ -6763,7 +6763,7 @@
     {
       "id": 1065,
       "name": "Kisegawa",
-      "description": "A courtesan from Wano Country."
+      "description": "A resident of Wano’s Flower Capital whom Franky questioned while tracing the blueprints to Kaido’s mansion on Onigashima."
     },
     {
       "id": 1066,
@@ -6777,7 +6777,7 @@
     {
       "id": 1067,
       "name": "Rakuda",
-      "description": "A wealthy man from Wano Country who lost his money to Komurasaki."
+      "description": "A resident of Wano’s Flower Capital whom Franky questioned while tracing the blueprints to Kaido’s mansion on Onigashima."
     },
     {
       "id": 1068,
@@ -6805,12 +6805,12 @@
     {
       "id": 1072,
       "name": "Mizuira",
-      "description": "An archaeologist from Ohara who worked alongside Professor Clover."
+      "description": "Nico Robin’s cousin on Ohara and the daughter of Oran and Roji."
     },
     {
       "id": 1073,
       "name": "Oran",
-      "description": "An archaeologist from Ohara who worked alongside Professor Clover."
+      "description": "Nico Olvia’s brother, Nico Robin’s uncle, and Roji’s husband on Ohara."
     },
     {
       "id": 1074,
@@ -7124,7 +7124,7 @@
     {
       "id": 1115,
       "name": "Tsurue Monnosuke",
-      "description": "An artist in Wano’s Flower Capital who drew wanted portraits."
+      "description": "A magistrate of Wano’s Flower Capital who led samurai into Orochi’s banquet hall and was struck by Nami’s lightning."
     },
     {
       "id": 1116,
@@ -7252,7 +7252,7 @@
     {
       "id": 1130,
       "name": "Inoichibannosuke",
-      "description": "A sumo wrestler in Wano who competed in Bakura Town."
+      "description": "A firefighter of Wano’s Igumi fire department known for performing acrobatic ladder stunts at Bakura Town fires."
     },
     {
       "id": 1131,
@@ -7355,7 +7355,7 @@
     {
       "id": 1142,
       "name": "Kikipatsu",
-      "description": "A member of the Beasts Pirates."
+      "description": "A member of the Blackbeard Pirates seen drinking alongside Marshall D. Teach on Hachinosu during Gecko Moria’s raid."
     },
     {
       "id": 1143,
@@ -7511,7 +7511,7 @@
     {
       "id": 1162,
       "name": "Chappe",
-      "description": "A member of the Tontatta tribe."
+      "description": "A former prisoner surgically modified into a bull-centaur who served in Caesar’s Centaur Patrol Unit under Brownbeard on Punk Hazard."
     },
     {
       "id": 1163,
@@ -7654,7 +7654,7 @@
     {
       "id": 1183,
       "name": "Run",
-      "description": "A member of the Tontatta tribe."
+      "description": "Known as Machete Run, one of Caesar Clown’s multi-armed guards stationed at the passage to Building B on Punk Hazard, where Luffy defeated him."
     },
     {
       "id": 1184,

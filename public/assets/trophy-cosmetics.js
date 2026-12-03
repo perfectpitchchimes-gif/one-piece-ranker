@@ -928,8 +928,10 @@
       }
     };
 
-    const unlockedCursors = CURSORS.filter(c => isItemUnlocked(c, trophyCount, hasSPlus)).length;
-    const unlockedTrails = TRAILS.filter(t => isItemUnlocked(t, trophyCount, hasSPlus)).length;
+    const illustratedCursors = CURSORS.filter(c => c.id !== 'default');
+    const activeTrails = TRAILS.filter(t => t.id !== 'none');
+    const unlockedCursors = illustratedCursors.filter(c => isItemUnlocked(c, trophyCount, hasSPlus)).length;
+    const unlockedTrails = activeTrails.filter(t => isItemUnlocked(t, trophyCount, hasSPlus)).length;
 
     return e('section', { className: 'gl-locker', 'aria-labelledby': 'gl-locker-title' },
       e('header', { className: 'gl-locker-head' },
@@ -937,13 +939,21 @@
           e('div', { className: 'opx-folio-kicker' }, 'TROPHY REWARDS · COLLECTOR’S FLAIR'),
           e('h3', { id: 'gl-locker-title' }, 'Captain’s Locker — Illustrated Cursors & Effects')
         ),
-        e('span', { className: 'gl-locker-count' }, `${unlockedCursors}/${CURSORS.length} Cursors · ${unlockedTrails}/${TRAILS.length} Trails`)
+        e('span', { className: 'gl-locker-count' }, `${unlockedCursors}/${illustratedCursors.length} Cursors · ${unlockedTrails}/${activeTrails.length} Trails`)
       ),
       e('p', { className: 'gl-locker-sub' }, 'Discover trophies as you rank characters to unlock bespoke One Piece illustrated cursors, animated pointer trails, and matching click bursts. Saved in this browser.'),
       e('div', { className: 'gl-locker-group' },
-        e('h4', null, 'Illustrated Cursors'),
+        e('div', { className: 'gl-locker-group-head' },
+          e('h4', null, 'Illustrated Cursors'),
+          e('button', {
+            type: 'button',
+            className: 'gl-locker-reset-pill' + (prefs.cursor === 'default' ? ' is-active' : ''),
+            'aria-pressed': prefs.cursor === 'default',
+            onClick: () => equipCursor('default')
+          }, prefs.cursor === 'default' ? 'Standard Pointer Active' : 'Use Standard Pointer')
+        ),
         e('div', { className: 'gl-locker-grid' },
-          CURSORS.map(item => {
+          illustratedCursors.map(item => {
             const unlocked = isItemUnlocked(item, trophyCount, hasSPlus);
             const active = prefs.cursor === item.id;
             return e('button', {
@@ -969,9 +979,17 @@
         )
       ),
       e('div', { className: 'gl-locker-group' },
-        e('h4', null, 'Pointer Trails & Click Bursts'),
+        e('div', { className: 'gl-locker-group-head' },
+          e('h4', null, 'Pointer Trails & Click Bursts'),
+          e('button', {
+            type: 'button',
+            className: 'gl-locker-reset-pill' + (prefs.trail === 'none' ? ' is-active' : ''),
+            'aria-pressed': prefs.trail === 'none',
+            onClick: ev => equipTrail('none', ev)
+          }, prefs.trail === 'none' ? 'Trails Disabled' : 'Disable Pointer Trail')
+        ),
         e('div', { className: 'gl-locker-grid' },
-          TRAILS.map(item => {
+          activeTrails.map(item => {
             const unlocked = isItemUnlocked(item, trophyCount, hasSPlus);
             const active = prefs.trail === item.id;
             return e('button', {

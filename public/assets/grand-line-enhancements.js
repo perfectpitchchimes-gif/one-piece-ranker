@@ -42,6 +42,19 @@
     }
   });
 
+  /* ---------- Illustrated Oda UI Icon Component ---------- */
+  function UiIcon({ name, size = 18, className = '' }) {
+    const React = global.React;
+    return React.createElement('img', {
+      src: `assets/ui-icons/${name}.png`,
+      alt: '',
+      'aria-hidden': true,
+      decoding: 'async',
+      className: 'gl-ui-icon' + (className ? ' ' + className : ''),
+      style: { width: size, height: size }
+    });
+  }
+
   /* ---------- Header Utility Pills ---------- */
   function QuickJumpButton({ onOpen }) {
     const React = global.React;
@@ -52,7 +65,7 @@
       'aria-label': 'Quick jump to any character, arc, or tab (Ctrl+K)',
       title: 'Quick jump to any character, arc, or tab (Ctrl+K)',
       onClick: onOpen
-    }, e('span', { 'aria-hidden': true }, '⌕'), e('span', null, 'Quick Jump'), e('span', { className: 'gl-kbd', 'aria-hidden': true }, 'Ctrl K'));
+    }, e(UiIcon, { name: 'spyglass', size: 17 }), e('span', null, 'Quick Jump'), e('span', { className: 'gl-kbd', 'aria-hidden': true }, 'Ctrl K'));
   }
 
   function PosterFramesButton() {
@@ -69,7 +82,7 @@
       'aria-label': on ? 'Disable Wanted Poster frames' : 'Enable Wanted Poster frames',
       title: 'Toggle classic Wanted Poster frames across portraits',
       onClick: () => { wp.set(!on); NauticalAudio.playPageFlip(); }
-    }, e('span', { 'aria-hidden': true }, '✦'), e('span', null, on ? 'Posters On' : 'Poster Frames'));
+    }, e(UiIcon, { name: 'wanted-scroll', size: 17 }), e('span', null, on ? 'Posters On' : 'Poster Frames'));
   }
 
   function CopyLinkButton({ hashPath, label = 'Copy Link', ariaLabel }) {
@@ -103,10 +116,17 @@
       className: 'gl-copy-link-btn',
       'aria-label': ariaLabel || label,
       onClick: handleCopy
-    }, copied ? '✓ Link Copied!' : `🔗 ${label}`);
+    },
+      !copied && e(UiIcon, { name: 'anchor-link', size: 15 }),
+      e('span', null, copied ? '✓ Link Copied!' : label)
+    );
   }
 
   /* ---------- Judge Canon Fact Badges ---------- */
+  function cleanFactText(str) {
+    return String(str || '').replace(/[\s.]+$/g, '').trim();
+  }
+
   function JudgeFactBadges({ char, displayFields, currentTier, sagaColors, tierInfo }) {
     const React = global.React;
     const e = React.createElement;
@@ -114,7 +134,8 @@
     const fields = displayFields || char;
     const pair = sagaColors && sagaColors[char.saga];
     const dotBg = Array.isArray(pair) ? pair[0] : '#c89d4c';
-    const race = fields.race && fields.race !== 'Unknown' && !/^not verified$/i.test(fields.race) ? fields.race : null;
+    const rawRace = cleanFactText(fields.race);
+    const race = rawRace && rawRace !== 'Unknown' && !/^not verified$/i.test(rawRace) ? rawRace : null;
     const isEggheadNew = Number(char.id) >= 1258;
     const tInfo = currentTier && tierInfo && tierInfo[currentTier];
 
@@ -624,7 +645,10 @@
       'aria-label': 'Download shareable Captain’s Card PNG collage',
       title: 'Export a Discord-ready 1280×860 Pirate King & Top Crew Wanted Poster PNG',
       onClick: handleExport
-    }, busy ? 'Rendering Card…' : done ? '✓ Captain’s Card Saved!' : '🏴‍☠️ Captain’s Card PNG');
+    },
+      !busy && !done && e(UiIcon, { name: 'jolly-roger', size: 19 }),
+      e('span', null, busy ? 'Rendering Card…' : done ? '✓ Captain’s Card Saved!' : 'Captain’s Card PNG')
+    );
   }
 
   /* ---------- Roster Saga Strip ---------- */
@@ -702,16 +726,7 @@
               onClick: () => setDensity(k)
             }, lbl)
           )
-        ),
-        characters && e(CaptainsCardButton, {
-          characters,
-          assignments,
-          tierOrders,
-          arcAssignments,
-          arcTierOrders,
-          bountyLabel,
-          tierInfo
-        })
+        )
       )
     );
   }
@@ -867,6 +882,7 @@
   }
 
   global.GrandLineUI = Object.freeze({
+    UiIcon,
     QuickJumpButton,
     PosterFramesButton,
     CopyLinkButton,

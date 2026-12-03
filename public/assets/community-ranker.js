@@ -768,16 +768,9 @@
           e('span', null, 'EP. 1138 / CH. 1104 EDITION')
         ),
         e('div', { className: 'opx-wej-crest' },
-          e('svg', { viewBox: '0 0 36 36', fill: 'none', 'aria-hidden': true },
-            e('circle', { cx: 18, cy: 18, r: 15, stroke: 'currentColor', strokeWidth: 1.8 }),
-            e('path', { d: 'M8 20c4-6 9-8 10-8s6 2 10 8c-3-1-6-1-10 1-4-2-7-2-10-1z', fill: 'currentColor', opacity: 0.85 }),
-            e('circle', { cx: 18, cy: 13, r: 2.3, fill: 'currentColor' })
-          ),
+          e('img', { src: 'assets/ui-icons/news-coo.png', alt: '', 'aria-hidden': true, className: 'gl-wej-emblem is-newscoo' }),
           e('h2', { className: 'opx-wej-title' }, 'Grand Line Consensus'),
-          e('svg', { viewBox: '0 0 36 36', fill: 'none', 'aria-hidden': true },
-            e('circle', { cx: 18, cy: 18, r: 15, stroke: 'currentColor', strokeWidth: 1.8 }),
-            e('path', { d: 'M18 6l2.8 9.2L30 18l-9.2 2.8L18 30l-2.8-9.2L6 18l9.2-2.8z', fill: 'currentColor', opacity: 0.85 })
-          )
+          e('img', { src: 'assets/ui-icons/compass-rose.png', alt: '', 'aria-hidden': true, className: 'gl-wej-emblem is-compass' })
         ),
         e('p', { className: 'opx-wej-deck' }, 'Live crew-wide character & story arc standings, Bayesian-weighted rankings, and your sharpest hot takes against the fleet.')
       ),
@@ -906,7 +899,10 @@
           ['characters', `Characters (${data?.characters?.length || 0})`],
           ['arcs', `Story Arcs (${data?.arcs?.length || 0})`],
           ['controversial', `Controversial (${controversial.length})`],
-          ['hottakes', `🔥 Hot Takes (${(data?.crewHotTakes?.length || 0) + hotTakes.length})`],
+          ['hottakes', e('span', { className: 'gl-inline-icon-label' },
+            e('img', { src: 'assets/ui-icons/hot-flame.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 15, height: 15 } }),
+            e('span', null, `Hot Takes (${(data?.crewHotTakes?.length || 0) + hotTakes.length})`)
+          )],
           ['contributors', `Rankers & Compare (${data?.contributors?.length || 0})`]
         ].map(([k, lbl]) => e('button', {
           key: k,
@@ -977,7 +973,10 @@
                     e('div', { className: 'opx-row-main' },
                       e('div', { style: { display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' } },
                         e('span', { className: 'opx-row-name' }, c.name),
-                        row.sPlusCount > 0 && e('span', { className: 'gl-splus-crown-pill', title: `Crowned exclusive S+ #1 Favorite by ${row.sPlusCount} ${row.sPlusCount === 1 ? 'captain' : 'captains'}` }, `👑 ×${row.sPlusCount} #1`)
+                        row.sPlusCount > 0 && e('span', { className: 'gl-splus-crown-pill', title: `Crowned exclusive S+ #1 Favorite by ${row.sPlusCount} ${row.sPlusCount === 1 ? 'captain' : 'captains'}` },
+                          e('img', { src: 'assets/ui-icons/pirate-crown.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 14, height: 14 } }),
+                          e('span', null, `×${row.sPlusCount} #1`)
+                        )
                       ),
                       e('div', { className: 'opx-row-sub' }, `${c.aff || ''} · ${c.saga}`),
                       renderBar(row)
@@ -1028,7 +1027,10 @@
 
       !loading && data && subTab === 'hottakes' && e('div', { className: 'gl-hottakes-stack' },
         (data.sPlusCrowns || []).length > 0 && e('section', { className: 'gl-crew-crowns-box' },
-          e('h4', { className: 'gl-section-subhead' }, '👑 Crew Pirate King Crowns (Single #1 Favorites)'),
+          e('h4', { className: 'gl-section-subhead gl-inline-icon-label' },
+            e('img', { src: 'assets/ui-icons/pirate-crown.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 18, height: 18 } }),
+            e('span', null, 'Crew Pirate King Crowns (Single #1 Favorites)')
+          ),
           e('div', { className: 'gl-crew-crowns-grid' },
             data.sPlusCrowns.map(cr => {
               const ch = charactersById[cr.characterId];
@@ -1049,7 +1051,10 @@
           )
         ),
         e('section', { className: 'gl-crew-takes-box' },
-          e('h4', { className: 'gl-section-subhead' }, '🔥 Wildest Crew Hot Takes'),
+          e('h4', { className: 'gl-section-subhead gl-inline-icon-label' },
+            e('img', { src: 'assets/ui-icons/hot-flame.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 17, height: 17 } }),
+            e('span', null, 'Wildest Crew Hot Takes')
+          ),
           (data.crewHotTakes || []).length === 0
             ? e('div', { className: 'opx-empty' }, 'Needs at least 2 crew members ranking the same characters to call out spicy group-chat disagreements!')
             : e('div', { className: 'opx-list' },

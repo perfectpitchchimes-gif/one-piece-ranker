@@ -4212,3 +4212,578 @@ body {
     padding: 6px 4px !important;
   }
 }
+
+/* ==========================================================================
+   18. STUDIO ART & MASTER FOLIO CRAFT PASS
+       - Oda Hand-Illustrated UI Icons (zero broken emojis / flat SVGs)
+       - Archival Paper Grain & Inner-Folio Depth
+       - Unified Warm-Parchment Form Controls & Custom Brass Chevrons
+       - Sleeker Top Utility Bar, Sticky Board Tier Labels & Drop-Zone Shrine
+       - Symmetrical 4x3 Captain's Locker (zero orphan cards)
+       - Complete Three-Theme Art Direction (Light / Midnight Dark / Egghead)
+   ========================================================================== */
+
+/* 18A. Illustrated UI Icons & Inline Alignment */
+.gl-ui-icon {
+  display: inline-block;
+  flex: none;
+  object-fit: contain;
+  vertical-align: middle;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1.5px rgba(20, 12, 4, 0.3));
+}
+
+.gl-inline-icon-label,
+.gl-btn-with-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.gl-captains-card-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gl-wej-emblem {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(24, 15, 6, 0.24));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.opx-wej-masthead:hover .gl-wej-emblem.is-compass {
+  transform: rotate(24deg);
+}
+
+.opx-wej-masthead:hover .gl-wej-emblem.is-newscoo {
+  transform: translateY(-2px) rotate(-4deg);
+}
+
+/* 18B. Calmer, Higher-Craft Top Utility Strip */
+.gl-utility-pill {
+  background: rgba(255, 245, 218, 0.08) !important;
+  border: 1px solid rgba(235, 203, 130, 0.32) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 245, 218, 0.08) !important;
+  color: var(--gl-header-ink) !important;
+  min-height: 32px !important;
+  padding: 4px 11px !important;
+  gap: 7px !important;
+  font-size: 11px !important;
+  letter-spacing: 0.05em !important;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease !important;
+}
+
+.gl-utility-pill:hover {
+  background: rgba(235, 203, 130, 0.17) !important;
+  border-color: rgba(235, 203, 130, 0.65) !important;
+  transform: translateY(-1px);
+}
+
+.gl-utility-pill[aria-pressed="true"] {
+  background: rgba(235, 203, 130, 0.24) !important;
+  border-color: var(--gl-brass-hi) !important;
+  color: #fff8e2 !important;
+}
+
+.gl-kbd {
+  background: rgba(8, 22, 32, 0.45) !important;
+  border: 1px solid rgba(235, 203, 130, 0.32) !important;
+  color: var(--gl-brass-hi) !important;
+  font-size: 9.5px !important;
+  padding: 1px 5px !important;
+}
+
+/* 18C. Feather-Light Archival Paper Grain on Main Folios */
+.judging-workspace,
+.board-workspace,
+.roster-workspace,
+.duel-workspace,
+.battle-page,
+.trophies-workspace,
+.opx-workspace {
+  position: relative;
+}
+
+html[data-theme="light"] .judging-workspace::after,
+html[data-theme="light"] .board-workspace::after,
+html[data-theme="light"] .roster-workspace::after,
+html[data-theme="light"] .duel-workspace::after,
+html[data-theme="light"] .battle-page::after,
+html[data-theme="light"] .trophies-workspace::after,
+html[data-theme="light"] .opx-workspace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.judging-workspace > *,
+.board-workspace > *,
+.roster-workspace > *,
+.duel-workspace > *,
+.battle-page > *,
+.trophies-workspace > *,
+.opx-workspace > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 18D. Unified Master Folio Selects, Inputs & Judge Editorial Fact Chips */
+.judge-toolbar-actions select,
+.roster-controls select,
+.gl-board-filter-group select,
+.battle-fighter-picker select,
+.battle-page select,
+.gl-battle-staging select,
+.opx-filters select,
+.gl-flair-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--gl-folio-hi) !important;
+  color: var(--gl-ink) !important;
+  border: 1.5px solid var(--gl-rule) !important;
+  border-radius: 6px !important;
+  padding: 0 32px 0 11px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' stroke='%238c672c' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px center !important;
+  background-size: 11px 7px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 240, 0.55), 0 1px 3px rgba(24, 15, 6, 0.08);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.judge-toolbar-actions select:hover,
+.roster-controls select:hover,
+.gl-board-filter-group select:hover,
+.battle-page select:hover,
+.opx-filters select:hover,
+.gl-flair-field select:hover {
+  border-color: var(--gl-brass) !important;
+}
+
+.judge-toolbar-actions select:focus-visible,
+.roster-controls select:focus-visible,
+.gl-board-filter-group select:focus-visible,
+.battle-page select:focus-visible,
+.opx-filters select:focus-visible,
+.gl-flair-field select:focus-visible {
+  border-color: var(--gl-brass) !important;
+  box-shadow: 0 0 0 3px rgba(177, 137, 68, 0.22);
+}
+
+html[data-theme="dark"] .judge-toolbar-actions select,
+html[data-theme="dark"] .roster-controls select,
+html[data-theme="dark"] .gl-board-filter-group select,
+html[data-theme="dark"] .battle-page select,
+html[data-theme="dark"] .opx-filters select,
+html[data-theme="dark"] .gl-flair-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' stroke='%23e8c678' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+html[data-theme="egghead"] .judge-toolbar-actions select,
+html[data-theme="egghead"] .roster-controls select,
+html[data-theme="egghead"] .gl-board-filter-group select,
+html[data-theme="egghead"] .battle-page select,
+html[data-theme="egghead"] .opx-filters select,
+html[data-theme="egghead"] .gl-flair-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' stroke='%235ce1f2' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+/* Refined Judge Fact Chips (title-case editorial pills instead of raw ALL-CAPS) */
+.gl-fact-chip {
+  font-family: var(--gl-serif) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  padding: 2px 10px !important;
+  border-radius: 999px !important;
+  background: var(--gl-folio-inset) !important;
+  border: 1px solid var(--gl-rule) !important;
+  color: var(--gl-ink-soft) !important;
+}
+
+/* Soften Battle Arena heavy pure-black frame into unified Master Folio border */
+.opx-gemini-arena {
+  border: 1.5px solid var(--gl-brass) !important;
+  border-radius: 8px !important;
+  background: linear-gradient(180deg, var(--gl-folio-hi) 0%, var(--gl-folio-inset) 100%) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 224, 0.35), var(--gl-card-shadow) !important;
+}
+
+.opx-gemini-badge {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  font-family: var(--gl-engraved) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase;
+}
+
+.opx-gemini-badge.is-live {
+  background: linear-gradient(180deg, #174939 0%, #0f3328 100%) !important;
+  color: #dffcf0 !important;
+  border: 1px solid rgba(108, 232, 178, 0.48) !important;
+}
+
+.gl-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4df0a0;
+  box-shadow: 0 0 8px rgba(77, 240, 160, 0.85);
+}
+
+.opx-gemini-badge.is-off .gl-live-dot {
+  background: #c89d4c;
+  box-shadow: none;
+}
+
+.gl-quota-pill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Judge Bottom Anchor Polish (Recent Decisions & Keyboard Shortcuts) */
+.judge-recent,
+.recent-decisions {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--gl-rule);
+  background: rgba(255, 250, 236, 0.46);
+}
+
+html[data-theme="dark"] .judge-recent,
+html[data-theme="dark"] .recent-decisions,
+html[data-theme="egghead"] .judge-recent,
+html[data-theme="egghead"] .recent-decisions {
+  background: rgba(8, 20, 30, 0.42);
+}
+
+.keyboard-help summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--gl-ink-muted);
+  cursor: pointer;
+}
+
+/* 18E. Board Header Actions, Drop-Zone Shrine, Sticky Tier Labels & Card Hover Depth */
+.board-heading-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.board-export {
+  min-height: 38px !important;
+  padding: 6px 14px !important;
+  border-radius: 6px !important;
+  border: 1.5px solid var(--gl-brass) !important;
+  background: var(--gl-folio-hi) !important;
+  color: var(--gl-ink) !important;
+  font-family: var(--gl-engraved) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.board-export:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--gl-folio-inset) !important;
+}
+
+.gl-shrine-btn.is-secondary {
+  background: rgba(255, 248, 226, 0.12) !important;
+  color: #fff6dc !important;
+  border-color: rgba(242, 200, 91, 0.58) !important;
+  box-shadow: none;
+}
+
+.gl-shrine-btn.is-secondary:hover {
+  background: rgba(242, 200, 91, 0.22) !important;
+  border-color: #f7d36c !important;
+}
+
+.gl-splus-shrine.is-drop-target {
+  outline: 3px dashed #ffe078;
+  outline-offset: -4px;
+  box-shadow:
+    0 14px 34px rgba(212, 155, 32, 0.45),
+    0 0 0 4px rgba(255, 224, 120, 0.32),
+    inset 0 0 28px rgba(255, 224, 120, 0.2);
+}
+
+.gl-shrine-drop-hint {
+  font-family: var(--gl-engraved);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffe382;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 227, 130, 0.7);
+  background: rgba(255, 227, 130, 0.12);
+}
+
+/* Sticky Tier Labels on Board so S/A/B/C stay visible while scrolling tall tiers! */
+.board-tier {
+  overflow: visible !important;
+}
+
+.board-tier-label {
+  align-items: flex-start !important;
+  justify-content: center !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
+.board-tier-sticky {
+  position: sticky;
+  top: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.board-splus-mark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1;
+}
+
+/* Cleaner Board Card Hover Depth & Subtle Menu Reveal */
+.board-character {
+  border-radius: 6px;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, opacity 0.14s ease;
+}
+
+.board-character:hover {
+  transform: translateY(-2px);
+  z-index: 3;
+}
+
+.board-character .board-portrait {
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.board-character:hover .board-portrait {
+  box-shadow: 0 6px 14px rgba(20, 14, 6, 0.24), 0 0 0 1.5px var(--gl-brass);
+}
+
+.board-character .board-card-menu {
+  opacity: 0.25;
+  transition: opacity 0.15s ease;
+}
+
+.board-character:hover .board-card-menu,
+.board-character:focus-within .board-card-menu,
+.board-character .board-card-menu[open] {
+  opacity: 1;
+}
+
+/* 18F. Symmetrical 4x3 Captain's Locker Group Header */
+.gl-locker-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.gl-locker-group-head h4 {
+  margin: 0 !important;
+}
+
+.gl-locker-reset-pill {
+  min-height: 30px !important;
+  padding: 3px 11px !important;
+  border-radius: 999px;
+  border: 1px solid var(--gl-rule) !important;
+  background: var(--gl-folio-hi) !important;
+  color: var(--gl-ink-soft) !important;
+  font-family: var(--gl-engraved);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.gl-locker-reset-pill:hover {
+  border-color: var(--gl-brass) !important;
+  color: var(--gl-ink) !important;
+}
+
+.gl-locker-reset-pill.is-active {
+  background: var(--gl-header-bot) !important;
+  color: var(--gl-brass-hi) !important;
+  border-color: var(--gl-brass) !important;
+}
+
+/* 18G. Full Three-Theme Art Direction Pass (Midnight Dark & Egghead Sci-Fi) */
+html[data-theme="dark"] .character-dossier,
+html[data-theme="egghead"] .character-dossier {
+  background: var(--gl-folio-bg) !important;
+  color: var(--gl-ink) !important;
+  border-color: var(--gl-brass) !important;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(235, 203, 130, 0.25) !important;
+}
+
+html[data-theme="dark"] .dossier-bar,
+html[data-theme="egghead"] .dossier-bar {
+  background: var(--gl-header-bot) !important;
+  border-bottom-color: var(--gl-rule) !important;
+}
+
+html[data-theme="dark"] .dossier-bar > span,
+html[data-theme="egghead"] .dossier-bar > span,
+html[data-theme="dark"] .dossier-close,
+html[data-theme="egghead"] .dossier-close {
+  color: var(--gl-header-ink) !important;
+}
+
+html[data-theme="dark"] .dossier-body,
+html[data-theme="egghead"] .dossier-body {
+  background: var(--gl-folio-bg) !important;
+  color: var(--gl-ink) !important;
+}
+
+html[data-theme="dark"] .dossier-eyebrow,
+html[data-theme="egghead"] .dossier-eyebrow,
+html[data-theme="dark"] .dossier-affiliation,
+html[data-theme="egghead"] .dossier-affiliation,
+html[data-theme="dark"] .dossier-ranking small,
+html[data-theme="egghead"] .dossier-ranking small,
+html[data-theme="dark"] .dossier-profile-grid dt,
+html[data-theme="egghead"] .dossier-profile-grid dt {
+  color: var(--gl-ink-muted) !important;
+}
+
+html[data-theme="dark"] .dossier-summary,
+html[data-theme="egghead"] .dossier-summary,
+html[data-theme="dark"] .judge-description,
+html[data-theme="egghead"] .judge-description {
+  color: var(--gl-ink-soft) !important;
+}
+
+html[data-theme="dark"] .dossier-tier,
+html[data-theme="egghead"] .dossier-tier {
+  background: var(--gl-folio-inset) !important;
+  color: var(--gl-brass-hi) !important;
+  border-color: var(--gl-brass) !important;
+}
+
+html[data-theme="dark"] .dossier-actions button,
+html[data-theme="dark"] .dossier-actions a,
+html[data-theme="egghead"] .dossier-actions button,
+html[data-theme="egghead"] .dossier-actions a {
+  background: var(--gl-folio-hi) !important;
+  color: var(--gl-ink) !important;
+  border-color: var(--gl-rule) !important;
+}
+
+html[data-theme="dark"] .dossier-actions button[aria-pressed="true"],
+html[data-theme="egghead"] .dossier-actions button[aria-pressed="true"] {
+  background: rgba(235, 203, 130, 0.2) !important;
+  color: var(--gl-brass-hi) !important;
+  border-color: var(--gl-brass) !important;
+}
+
+html[data-theme="dark"] .character-dossier textarea,
+html[data-theme="dark"] .character-dossier input,
+html[data-theme="egghead"] .character-dossier textarea,
+html[data-theme="egghead"] .character-dossier input {
+  background: var(--gl-folio-inset) !important;
+  color: var(--gl-ink) !important;
+  border-color: var(--gl-rule) !important;
+}
+
+html[data-theme="dark"] .judge-stage,
+html[data-theme="egghead"] .judge-stage {
+  border-color: var(--gl-rule) !important;
+}
+
+html[data-theme="dark"] .battle-page,
+html[data-theme="egghead"] .battle-page {
+  color: var(--gl-ink) !important;
+}
+
+html[data-theme="dark"] .battle-fighter-card,
+html[data-theme="dark"] .battle-matchup-box,
+html[data-theme="egghead"] .battle-fighter-card,
+html[data-theme="egghead"] .battle-matchup-box {
+  background: var(--gl-folio-inset) !important;
+  border-color: var(--gl-rule) !important;
+}
+
+html[data-theme="egghead"] .gl-splus-shrine {
+  border-color: var(--gl-brass) !important;
+  background:
+    radial-gradient(circle at 14% 50%, rgba(58, 212, 230, 0.24), transparent 55%),
+    linear-gradient(135deg, #0b2238 0%, #071525 62%, #0f2942 100%) !important;
+  box-shadow:
+    0 12px 28px rgba(0, 8, 20, 0.55),
+    0 0 0 2px rgba(58, 212, 230, 0.25),
+    inset 0 1px 0 rgba(128, 240, 255, 0.28) !important;
+}
+
+html[data-theme="egghead"] .gl-shrine-kicker {
+  color: #79f2ff !important;
+}
+
+html[data-theme="egghead"] .gl-shrine-frame {
+  border-color: #4be2f5 !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 22px rgba(58, 212, 230, 0.34) !important;
+}
+
+html[data-theme="dark"] .gl-crew-crowns-box,
+html[data-theme="egghead"] .gl-crew-crowns-box {
+  background: linear-gradient(180deg, rgba(212, 174, 98, 0.14), rgba(16, 30, 42, 0.55)) !important;
+  border-color: var(--gl-brass) !important;
+}
+
+html[data-theme="dark"] .gl-copy-link-btn,
+html[data-theme="egghead"] .gl-copy-link-btn {
+  background: var(--gl-folio-hi) !important;
+  color: var(--gl-ink) !important;
+  border-color: var(--gl-brass) !important;
+}
+
+@media (max-width: 680px) {
+  .board-heading-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .gl-wej-emblem {
+    width: 34px;
+    height: 34px;
+  }
+}

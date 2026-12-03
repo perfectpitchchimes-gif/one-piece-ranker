@@ -825,8 +825,12 @@
                     }, 'Haven’t read / Don’t care (?)'),
                     judgeQueue.length > 1 && e('button', {
                       type: 'button',
+                      className: 'gl-btn-with-icon',
                       onClick: () => setJudgeCursor(Math.floor(Math.random() * judgeQueue.length))
-                    }, '🎲 Random Unranked Arc')
+                    },
+                      e('img', { src: 'assets/ui-icons/dice.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 17, height: 17 } }),
+                      e('span', null, 'Random Unranked Arc')
+                    )
                   )
                 ),
 
