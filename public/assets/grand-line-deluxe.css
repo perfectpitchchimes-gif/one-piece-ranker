@@ -4347,14 +4347,14 @@ html[data-theme="light"] .opx-workspace::after {
 .gl-battle-staging select,
 .opx-filters select,
 .gl-flair-field select {
-  appearance: none;
-  -webkit-appearance: none;
+  appearance: none !important;
+  -webkit-appearance: none !important;
   background-color: var(--gl-folio-hi) !important;
   color: var(--gl-ink) !important;
   border: 1.5px solid var(--gl-rule) !important;
   border-radius: 6px !important;
   padding: 0 32px 0 11px !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' stroke='%238c672c' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-image: url("ui-icons/chevron-brass.svg") !important;
   background-repeat: no-repeat !important;
   background-position: right 10px center !important;
   background-size: 11px 7px !important;
@@ -4387,7 +4387,7 @@ html[data-theme="dark"] .gl-board-filter-group select,
 html[data-theme="dark"] .battle-page select,
 html[data-theme="dark"] .opx-filters select,
 html[data-theme="dark"] .gl-flair-field select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' stroke='%23e8c678' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-image: url("ui-icons/chevron-gold.svg") !important;
 }
 
 html[data-theme="egghead"] .judge-toolbar-actions select,
@@ -4396,7 +4396,7 @@ html[data-theme="egghead"] .gl-board-filter-group select,
 html[data-theme="egghead"] .battle-page select,
 html[data-theme="egghead"] .opx-filters select,
 html[data-theme="egghead"] .gl-flair-field select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' stroke='%235ce1f2' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-image: url("ui-icons/chevron-cyan.svg") !important;
 }
 
 /* Refined Judge Fact Chips (title-case editorial pills instead of raw ALL-CAPS) */
@@ -4547,21 +4547,26 @@ html[data-theme="egghead"] .recent-decisions {
   background: rgba(255, 227, 130, 0.12);
 }
 
+.gl-shrine-kicker.gl-inline-icon-label {
+  justify-content: flex-start !important;
+  align-self: flex-start;
+}
+
 /* Sticky Tier Labels on Board so S/A/B/C stay visible while scrolling tall tiers! */
 .board-tier {
   overflow: visible !important;
 }
 
 .board-tier-label {
-  align-items: flex-start !important;
-  justify-content: center !important;
-  padding-top: 12px !important;
-  padding-bottom: 12px !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
 }
 
 .board-tier-sticky {
   position: sticky;
-  top: 86px;
+  top: 96px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4780,6 +4785,11 @@ html[data-theme="egghead"] .gl-copy-link-btn {
   .board-heading-actions {
     width: 100%;
     justify-content: flex-start;
+  }
+
+  .gl-shrine-kicker.gl-inline-icon-label {
+    justify-content: center !important;
+    align-self: center;
   }
 
   .gl-wej-emblem {
