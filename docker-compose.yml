@@ -1,6 +1,6 @@
 services:
   one-piece-ranker:
-    build: .
+    build: https://github.com/perfectpitchchimes-gif/one-piece-ranker.git#main
     container_name: one-piece-ranker
     restart: unless-stopped
     environment:
