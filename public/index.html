@@ -914,30 +914,30 @@ html,body{margin:0;min-width:320px;background:var(--journal-ink);color:var(--jou
 .duel-feedback{padding:12px 16px;border-left:3px solid #a4773d;background:#f1e6cf;color:#25454a;font-family:Georgia,serif;line-height:1.45;margin:0 0 16px}
 .duel-guidance{color:#395b5d;padding:4px 0 16px;font-family:Georgia,serif;line-height:1.45}.duel-guidance strong{font-size:17px}.duel-guidance p{margin:4px 0}.duel-guidance span{font-size:13px;color:#5d6861}.duel-tie-row{gap:12px;flex-wrap:wrap}.duel-toolbar-actions{flex-wrap:wrap}
 .roster-databook{margin:14px 0;border-top:1px solid #c5bba9;padding-top:12px}.roster-databook summary{cursor:pointer;font-weight:600}.roster-databook-sources{font-size:12px;margin-top:10px}.roster-databook-sources p{margin:7px 0}.roster-databook a{color:inherit;text-decoration:underline}
-/* Natural flowing Judge card — no trapped inner scrollbar. */
+/* Locked Judge verdict position: profile scrolls cleanly when long, buttons never jump. */
 .judge-stage{align-items:start;overflow-anchor:none}
 .judge-portrait-col{display:flex;flex-direction:column;gap:10px;align-self:start;min-width:0}
 .judge-portrait{align-self:stretch}
 .judge-decision{justify-content:flex-start;min-height:0;padding-top:0}
-.judge-character{height:auto;flex:none;overflow:visible;padding:4px 4px 8px 0;overflow-wrap:anywhere}
+.judge-character{height:17.5rem;flex:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;padding:4px 8px 8px 0;overflow-wrap:anywhere}
 .judge-description{font-size:15px;line-height:1.55;margin:0 0 12px;color:#495758;max-width:52ch}
 .judge-character .judge-affiliation{margin-bottom:12px}
-.judge-verdict{margin-top:18px;flex:none}
+.judge-verdict{margin-top:16px;flex:none}
 .judge-stage .verdict-stamp:is(:hover,:active,.tier-pressed){transform:none}
 .judge-current-tier{min-height:1.5em;line-height:1.5}
 .judge-session-tools{min-height:48px;margin-top:18px}
 .judge-session-tools .journal-skip-status{margin:12px 0 0}
 .judge-session-tools .voyage-log-link{margin:0}
-@media(max-width:850px) and (min-width:651px){.judge-character h3{font-size:40px}}
+@media(max-width:850px) and (min-width:651px){.judge-character{height:19rem}.judge-character h3{font-size:40px}}
 @media(min-width:651px) and (max-width:740px){.judge-stage .verdict-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){
  .judge-stage{gap:20px}
  .judge-portrait-col{width:100%;max-width:320px;margin:0 auto}
  .judge-portrait{max-width:320px}
  .judge-decision{display:flex;padding:0;width:100%;min-width:0}
- .judge-character{height:auto;padding:4px 0 8px}
+ .judge-character{height:15.5rem;padding:4px 6px 8px 0}
  .judge-description{font-size:15px;line-height:1.5}
- .judge-verdict{margin-top:16px}
+ .judge-verdict{margin-top:14px}
 }
 
 </style>

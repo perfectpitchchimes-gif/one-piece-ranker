@@ -3286,11 +3286,30 @@ html[data-journal-theme="egghead"] .gl-cosmetic-card {
        & CELEBRATORY TROPHY UNLOCK BANNERS
    ========================================================================== */
 
-/* Un-trap Judge character profile (no inner scrollbar) */
+/* Fixed-height Judge profile so tier buttons never jump; sleek thin scrollbar only appears on overflow */
 .judge-character {
-  height: auto !important;
-  max-height: none !important;
-  overflow: visible !important;
+  height: 17.5rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 101, 44, 0.38) transparent;
+}
+
+.judge-character::-webkit-scrollbar {
+  width: 6px;
+}
+
+.judge-character::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.judge-character::-webkit-scrollbar-thumb {
+  background: rgba(139, 101, 44, 0.32);
+  border-radius: 999px;
+}
+
+.judge-character::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 101, 44, 0.58);
 }
 
 /* Rolling Bounty Ticker + Floating +฿ Delta */
