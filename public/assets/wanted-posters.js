@@ -23,14 +23,14 @@
     const clean=String(raw||'').split(' / ')[0].trim();
     return clean.replace(/\s+/g,' · ');
   }
-  function Chrome({name=''}){
+  function Chrome({name='',onlyAlive=false}){
     const e=root.React.createElement;
     const displayName=formatPosterName(name);
     return e('span',{className:'wanted-poster-chrome','aria-hidden':true},
       e('span',{className:'wanted-poster-rule'},null),
       e('span',{className:'wanted-poster-title'},'WANTED'),
       e('span',{className:'wanted-poster-footer'},
-        e('span',{className:'wanted-poster-subtitle'},'DEAD OR ALIVE'),
+        e('span',{className:'wanted-poster-subtitle'+(onlyAlive?' is-only-alive':'')},onlyAlive?'ONLY ALIVE':'DEAD OR ALIVE'),
         e('span',{className:'wanted-poster-name'+(displayName.length>18?' is-long':'')},displayName),
         e('span',{className:'wanted-poster-bottom'},
           e('span',{className:'wanted-poster-fine'},'KONO SAKUHIN HA FICTION · GRAND LINE LEDGER'),

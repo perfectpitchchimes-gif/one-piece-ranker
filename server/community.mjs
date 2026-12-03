@@ -71,7 +71,7 @@ function sanitizeDisplayName(raw) {
 }
 
 const VALID_FLAIR_BADGES = new Set([
-  '', 'straw-hat', 'heart', 'red-hair', 'whitebeard', 'marine', 'revolutionary', 'cross-guild', 'nika', 'wano', 'pirate-king'
+  '', 'straw-hat', 'heart', 'red-hair', 'whitebeard', 'marine', 'revolutionary', 'cross-guild', 'nika', 'wano', 'pirate-king', 'pandaman'
 ]);
 
 function sanitizeFlairBadge(raw) {

@@ -1346,6 +1346,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <script src="assets/judge-journal.js"></script>
 <link rel="stylesheet" href="assets/arc-ranker.css">
 <link rel="stylesheet" href="assets/grand-line-deluxe.css">
+<script src="assets/grand-line-secrets.js"></script>
 <script src="assets/arc-ranker.js"></script>
 <script src="assets/community-ranker.js"></script>
 <script src="assets/gemini-battle.js"></script>
@@ -5254,6 +5255,25 @@ function Avatar({
 
 // ============= CHARACTER PORTRAIT (real image w/ avatar fallback) =============
 function CharacterPortrait(props) {
+  const isSanji = props.char.id === 36;
+  const [sanjiSketch, setSanjiSketch] = useState(() => isSanji && Boolean(typeof window !== 'undefined' && window.GrandLineSecrets?.getState?.().sanjiSketch));
+  useEffect(() => {
+    if (!isSanji || typeof window === 'undefined' || !window.GrandLineSecrets?.subscribe) return;
+    return window.GrandLineSecrets.subscribe(s => setSanjiSketch(Boolean(s.sanjiSketch)));
+  }, [isSanji]);
+  if (isSanji && sanjiSketch) {
+    const size = props.size || 96;
+    const rounded = props.rounded ?? 6;
+    return React.createElement('div', {
+      role: 'img',
+      'aria-label': 'Sanji wanted poster sketch',
+      style: { width: size, height: size, borderRadius: rounded, overflow: 'hidden', background: '#f3e2ba', flexShrink: 0 }
+    }, React.createElement('img', {
+      src: 'assets/ui-icons/sanji-sketch.webp',
+      alt: '',
+      style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' }
+    }));
+  }
   const portrait = getEmbeddedPortrait(props.char.id);
   return /*#__PURE__*/React.createElement(PortraitImage, _extends({
     key: `${props.char.id}:${portrait?.asset || 'placeholder'}`
@@ -6769,6 +6789,7 @@ function TrophiesScreen({unlockedAchievements,trophyPins=[],setTrophyPins,hasSPl
     e('header',{className:'trophies-heading'},e('h2',{id:'trophies-title'},'Trophies'),e('div',{className:'trophies-total'},e('span',null,e('strong',null,earned.length),' discovered'))),
     e('p',{className:'trophies-intro'},'Rank characters, settle duels, and clear sagas to earn trophies and unlock illustrated cursors & pointer trails below.'),
     typeof window!=='undefined'&&window.TrophyCosmetics&&e(window.TrophyCosmetics.LockerPanel,{trophyCount:earned.length,hasSPlus}),
+    typeof window!=='undefined'&&window.GrandLineSecrets?.SecretsLedgerPanel&&e(window.GrandLineSecrets.SecretsLedgerPanel,null),
     pinned.length>0&&e('section',{className:'trophies-group trophies-pinned','aria-labelledby':'trophies-pinned-title'},e('header',{className:'trophies-group-heading'},e('h3',{id:'trophies-pinned-title'},'Pinned Trophies'),e('span',null,'Up to 3 pinned')),e('ul',{className:'trophies-grid'},pinned.map(entry))),
     earned.length===0?e('div',{className:'trophies-empty'},e(JournalIcon,{name:'Sparkles',size:25}),e('p',null,'No trophies unlocked yet.'),e('p',null,'Start judging characters to unlock your first trophy and custom cursor.')):
     e(React.Fragment,null,e('div',{className:'trophies-filters'},e('label',{className:'trophies-category'},e('span',null,'Your collection'),e('select',{value:active,onChange:event=>setCategory(event.target.value),'aria-label':'Trophy category'},e('option',{value:'all'},'All discoveries'),groups.map(g=>e('option',{key:g.id,value:g.id},`${g.label} (${g.items.length})`))))),e('div',{className:'trophies-collection is-earned-overview'},visible.map(g=>e('section',{className:'trophies-group',key:g.id,'aria-labelledby':`trophies-category-${g.id}`},e('header',{className:'trophies-group-heading'},e('h3',{id:`trophies-category-${g.id}`},g.label),e('span',null,g.items.length,' discovered')),e('ul',{className:'trophies-grid'},g.items.map(entry)))))),
@@ -6893,7 +6914,18 @@ function characterDossierRanking(char,assignments,tierOrders,tierEvidence) {
   return {tier,title:entry?.tierRank?`${entry.tied?'Shared ':''}#${entry.tierRank} in tier ${tier}`:`Tier ${tier}`,detail:entry?rankEvidenceLabel(entry):'Unordered within tier'};
 }
 function CharacterDossier({char,assignments,tierOrders,tierEvidence,favorites,skipped,onFavorite,onSetTier,onClose,onJudge,opener,origin,characterNotes={},setCharacterNotes,ledgerSnapshots=[],decisionLog=[],saveBlocked=false,saveError=false}) {
-  const e=React.createElement,dialog=useRef(null);
+  const e=React.createElement,dialog=useRef(null),sanjiTaps=useRef({n:0,at:0});
+  const [sanjiSketch,setSanjiSketch]=useState(()=>char.id===36&&Boolean(typeof window!=='undefined'&&window.GrandLineSecrets?.getState?.().sanjiSketch));
+  useEffect(()=>{
+    if(char.id!==36||typeof window==='undefined'||!window.GrandLineSecrets?.subscribe)return;
+    return window.GrandLineSecrets.subscribe(s=>setSanjiSketch(Boolean(s.sanjiSketch)));
+  },[char.id]);
+  const handlePortraitTap=()=>{
+    if(char.id!==36)return;
+    const now=Date.now();
+    sanjiTaps.current={n:(now-sanjiTaps.current.at<1200?sanjiTaps.current.n+1:1),at:now};
+    if(sanjiTaps.current.n>=3){sanjiTaps.current.n=0;window.GrandLineSecrets?.toggleSanjiSketch?.();}
+  };
   useEffect(()=>{
     const node=dialog.current,previousOverflow=document.body.style.overflow;
     const returnTo=opener.current||document.activeElement;
@@ -6904,11 +6936,12 @@ function CharacterDossier({char,assignments,tierOrders,tierEvidence,favorites,sk
   const ranking=characterDossierRanking(char,assignments,tierOrders,tierEvidence);
   const description=characterSummaryText(char);
   const originLabel={roster:'Roster',board:'Board',compare:'Duel',rank:'Judge'}[origin]||'journal';
+  const showBartoSeal=char.id===420&&assignments[0]==='S+';
   return e('dialog',{ref:dialog,className:'character-dossier','aria-labelledby':'dossier-title',onCancel:event=>{event.preventDefault();onClose();},onKeyDown:event=>event.stopPropagation()},
     e('header',{className:'dossier-bar'},e('span',null,'Character dossier'),e('div',{style:{display:'flex',alignItems:'center',gap:8}},typeof window!=='undefined'&&window.GrandLineUI?.CopyLinkButton&&e(window.GrandLineUI.CopyLinkButton,{hashPath:'roster?char='+char.id,label:'Share Dossier',ariaLabel:`Copy shareable link for ${char.name}`}),e('button',{type:'button',className:'dossier-close',onClick:onClose,'aria-label':'Close dossier and return to '+originLabel,autoFocus:true},'Back to '+originLabel,e(JournalIcon,{name:'X',size:17})))),
     e('article',{className:'dossier-body'},e('div',{className:'dossier-hero'},
-      e('div',{className:'dossier-portrait','data-poster-frame':true,'data-tier':ranking.tier||undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:char.name}),e(CharacterPortrait,{char,size:320,rounded:0})),
-      e('div',{className:'dossier-hero-copy'},e('div',{className:'dossier-identity'},e('p',{className:'dossier-eyebrow'},char.saga),e('h2',{id:'dossier-title'},displayCharacterName(char)),rosterAffiliation(char)&&e('p',{className:'dossier-affiliation'},rosterAffiliation(char),rosterFieldReviewState(char,'affiliation')==='not_verified'&&e('small',{className:'dossier-review-state'},'Unverified')),
+      e('div',{className:'dossier-portrait','data-poster-frame':true,'data-tier':ranking.tier||undefined,onClick:handlePortraitTap,style:char.id===36?{cursor:'pointer'}:undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:char.name,onlyAlive:char.id===36&&sanjiSketch}),e(CharacterPortrait,{char,size:320,rounded:0})),
+      e('div',{className:'dossier-hero-copy'},e('div',{className:'dossier-identity'},e('div',{style:{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}},e('p',{className:'dossier-eyebrow',style:{margin:0}},char.saga),typeof window!=='undefined'&&window.GrandLineSecrets?.BirthdayPill&&e(window.GrandLineSecrets.BirthdayPill,{charId:char.id}),showBartoSeal&&e('span',{className:'gl-barto-seal'},'Barto Club · #1 Approved')),e('h2',{id:'dossier-title'},displayCharacterName(char)),rosterAffiliation(char)&&e('p',{className:'dossier-affiliation'},rosterAffiliation(char),rosterFieldReviewState(char,'affiliation')==='not_verified'&&e('small',{className:'dossier-review-state'},'Unverified')),
         e('div',{className:'dossier-ranking','aria-label':'Your ranking'},e('span',{className:'dossier-tier','aria-hidden':true},ranking.tier||'—'),e('div',null,e('strong',null,ranking.title),ranking.detail&&e('small',null,ranking.detail),skipped.has(char.id)&&e('small',null,'Skipped')))),
         e('p',{className:'dossier-summary'},description||rosterIdentityNotice(char)||'No reviewed profile is available for this entry.'),
         onSetTier&&isRankableCharacter(char)&&e('div',{className:'dossier-quick-tier',role:'group','aria-label':`Quick assign tier for ${char.name}`},
@@ -7410,8 +7443,21 @@ function App() {
   const bountyTitle = useMemo(() => getBountyTitle(bounty.total), [bounty.total]);
   const [displayBounty, setDisplayBounty] = useState(0);
   const [bountyDelta, setBountyDelta] = useState(null);
+  const [buggyNotice, setBuggyNotice] = useState(false);
+  const [sanjiSketch, setSanjiSketch] = useState(() => Boolean(typeof window !== 'undefined' && window.GrandLineSecrets?.getState?.().sanjiSketch));
   const bountyAnimFrom = useRef(null);
   const bountyDeltaTimer = useRef(null);
+  const buggyNoticeTimer = useRef(null);
+  const chopperFakeoutRef = useRef(false);
+  const judgeSanjiTaps = useRef({ n: 0, at: 0 });
+  const shrineCrownTaps = useRef({ n: 0, at: 0 });
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.GrandLineSecrets?.subscribe) return;
+    return window.GrandLineSecrets.subscribe(s => setSanjiSketch(Boolean(s.sanjiSketch)));
+  }, []);
+  useEffect(() => {
+    if (loaded) window.GrandLineSecrets?.checkAgendaPiece?.(assignments);
+  }, [assignments, loaded]);
   useEffect(() => {
     if (!loaded) return;
     if (bountyAnimFrom.current === null) {
@@ -7426,8 +7472,17 @@ function App() {
     bountyAnimFrom.current = to;
     if (diff !== 0) {
       clearTimeout(bountyDeltaTimer.current);
-      setBountyDelta({ diff, ts: Date.now() });
-      bountyDeltaTimer.current = setTimeout(() => setBountyDelta(null), 1350);
+      if (chopperFakeoutRef.current && diff > 0) {
+        chopperFakeoutRef.current = false;
+        setBountyDelta({ diff: 100, label: '+฿100', ts: Date.now() });
+        bountyDeltaTimer.current = setTimeout(() => {
+          setBountyDelta({ diff, ts: Date.now() + 1 });
+          bountyDeltaTimer.current = setTimeout(() => setBountyDelta(null), 1250);
+        }, 900);
+      } else {
+        setBountyDelta({ diff, ts: Date.now() });
+        bountyDeltaTimer.current = setTimeout(() => setBountyDelta(null), 1350);
+      }
     }
     if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') {
       setDisplayBounty(to);
@@ -7709,6 +7764,12 @@ function App() {
     if(voyage){const decisions=[...voyage.decisions,{id:charId,tier}];setVoyage({...voyage,decisions,status:decisions.length>=voyage.goal?'complete':'active',currentId:null});}
 
     // Feedback is immediate and never delays the next decision.
+    if (charId === 87 && (tier === 'S' || tier === 'S+')) chopperFakeoutRef.current = true;
+    if (charId === 15 && (tier === 'D' || tier === 'F')) {
+      clearTimeout(buggyNoticeTimer.current);
+      setBuggyNotice(true);
+      buggyNoticeTimer.current = setTimeout(() => setBuggyNotice(false), 2800);
+    }
     showJudgment(charId,tier);
     setDecisionLog(log=>window.JudgeJournal.record(log,charId,tier,assignments[charId]));
     setPressedTier(tier);
@@ -8418,7 +8479,7 @@ function App() {
   React.createElement('div',{className:'journal-utility'},
     React.createElement('div',{className:'gl-bounty-wrap'},
       React.createElement('button',{className:'journal-bounty'+(bountyDelta?' is-bounty-pop':''),type:'button','aria-expanded':showBountyDetail,'aria-label':'Show bounty breakdown',onClick:()=>setShowBountyDetail(v=>!v)},formatBounty(displayBounty),React.createElement(JournalIcon,{name:'ChevronDown',size:13})),
-      bountyDelta&&React.createElement('span',{key:bountyDelta.ts,className:'gl-bounty-delta'+(bountyDelta.diff<0?' is-neg':''),'aria-live':'polite'},(bountyDelta.diff>0?'+':'')+formatBounty(Math.abs(bountyDelta.diff)).replace('฿',bountyDelta.diff>0?'฿':'-฿'))),
+      bountyDelta&&React.createElement('span',{key:bountyDelta.ts,className:'gl-bounty-delta'+(bountyDelta.diff<0?' is-neg':''),'aria-live':'polite'},bountyDelta.label||((bountyDelta.diff>0?'+':'')+formatBounty(Math.abs(bountyDelta.diff)).replace('฿',bountyDelta.diff>0?'฿':'-฿')))),
     React.createElement('div',{className:'journal-progress'},
       React.createElement('span',null,totalActiveRanked.toLocaleString(),' / ',totalChars.toLocaleString(),' active judged'),
       React.createElement('div',{className:'journal-progress-track',role:'progressbar','aria-label':'Characters judged','aria-valuenow':totalActiveRanked,'aria-valuemin':0,'aria-valuemax':totalChars},React.createElement('div',{style:{width:`${totalActiveRanked/totalChars*100}%`}}))),
@@ -8505,6 +8566,12 @@ function App() {
         className:'judge-portrait',
         'data-poster-frame':true,
         'data-tier':assignments[currentChar.id]||undefined,
+        onClick:()=>{
+          if(currentChar.id!==36)return;
+          const now=Date.now();
+          judgeSanjiTaps.current={n:(now-judgeSanjiTaps.current.at<1200?judgeSanjiTaps.current.n+1:1),at:now};
+          if(judgeSanjiTaps.current.n>=3){judgeSanjiTaps.current.n=0;window.GrandLineSecrets?.toggleSanjiSketch?.();}
+        },
         onTouchStart:ev=>{const t=ev.changedTouches?.[0];if(t)swipeTouchRef.current={x:t.clientX,y:t.clientY};},
         onTouchEnd:ev=>{
           const start=swipeTouchRef.current;swipeTouchRef.current=null;
@@ -8513,7 +8580,7 @@ function App() {
           const dx=t.clientX-start.x,dy=Math.abs(t.clientY-start.y);
           if(Math.abs(dx)>72&&dy<52){if(dx<0)skipChar();else if(history.length>0)undo();}
         }
-      },typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:currentChar.name}),
+      },typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:currentChar.name,onlyAlive:currentChar.id===36&&sanjiSketch}),
         React.createElement(CharacterPortrait,{char:currentChar,size:320,rounded:0}),
         judgmentFeedback&&React.createElement('div',{key:judgmentFeedback.at,className:'judge-feedback'+(judgmentFeedback.choice==='S+'?' is-splus-burst':judgmentFeedback.choice==='S'?' is-emperor-burst':''),'aria-hidden':true,'data-poster-frame':true,'data-tier':judgmentFeedback.choice||undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:CHARACTER_BY_ID[judgmentFeedback.id].name}),React.createElement(CharacterPortrait,{char:CHARACTER_BY_ID[judgmentFeedback.id],size:320,rounded:0}),React.createElement('span',{className:'judge-feedback-stamp'+(judgmentFeedback.choice==='S+'?' is-splus-slam':judgmentFeedback.choice==='S'?' is-emperor-slam':' is-standard-slam')},window.JudgeJournal.choiceLabel(judgmentFeedback.choice))),
         React.createElement('button',{className:'journal-favorite',type:'button','aria-label':`${favorites.has(currentChar.id)?'Remove':'Add'} ${currentChar.name} ${favorites.has(currentChar.id)?'from':'to'} favorites`,'aria-pressed':favorites.has(currentChar.id),onClick:()=>toggleFavorite(currentChar.id)},React.createElement(JournalIcon,{name:'Star',size:21}))),
@@ -8555,7 +8622,13 @@ function App() {
           React.createElement('button',{type:'button',className:'verdict-undo-btn'+(history.length>0?' is-ready':''),onClick:undo,disabled:history.length===0,title:'Undo last decision (Ctrl/⌘Z)'},React.createElement(JournalIcon,{name:'Undo2',size:16}),'Undo'),
           React.createElement('button',{onClick:skipChar,title:'Set aside and return to this character later'},'Skip',React.createElement(JournalIcon,{name:'ArrowRight',size:17})),
           React.createElement('button',{onClick:()=>assign('?'),title:"Assign to Don't Care; excluded from numbered ranking"},'Don’t care')),
-        React.createElement('div',{className:'judge-current-tier','aria-hidden':assignments[currentChar.id]?undefined:true},assignments[currentChar.id]?(assignments[currentChar.id]==='S+'?'Current tier: 👑 S+ (Pirate King #1)':'Current tier: '+assignments[currentChar.id]):'\u00a0'),
+        React.createElement('div',{className:'judge-current-tier','aria-hidden':assignments[currentChar.id]||buggyNotice||(currentChar.id===420&&assignments[0]==='S+')?undefined:true},
+          buggyNotice
+            ? React.createElement('span',{className:'gl-buggy-notice'},'Marine Notice · Bounty increased anyway.')
+            : (currentChar.id===420&&assignments[0]==='S+'
+                ? React.createElement('span',{className:'gl-barto-seal'},'Barto Club · #1 Approved')
+                : (assignments[currentChar.id]?(assignments[currentChar.id]==='S+'?'Current tier: S+ (Pirate King #1)':'Current tier: '+assignments[currentChar.id]):'\u00a0'))
+        ),
         React.createElement('details',{className:'keyboard-help'},React.createElement('summary',null,'Keyboard shortcuts'),React.createElement('div',null,'1 / + = S+ (#1 Crown) · S A B C D F · ? = Don’t care · K = Skip · Space / → = Pass · Ctrl/⌘Z = Undo · Tab = Navigate')))))
   :React.createElement('div',{className:'judge-empty'},React.createElement('h3',null,'All Characters Judged!'),React.createElement('p',null,'No characters remain in this filtered queue.'),totalSkipped>0&&React.createElement('button',{onClick:restoreSkipped},'Restore ',totalSkipped,' skipped')),
   window.JudgeJournal&&React.createElement(window.JudgeJournal.Recent,{decisions:decisionLog,characters:CHARACTER_BY_ID,Portrait:CharacterPortrait,onRevisit:openDossier,onUndo:undo,canUndo:history.length>0}),
@@ -8594,7 +8667,15 @@ function App() {
       )
     ),
     React.createElement('div',{className:'gl-shrine-copy'},
-      React.createElement('span',{className:'gl-shrine-kicker gl-inline-icon-label'},
+      React.createElement('span',{
+        className:'gl-shrine-kicker gl-inline-icon-label',
+        style:{cursor:'pointer'},
+        onClick:()=>{
+          const now=Date.now();
+          shrineCrownTaps.current={n:(now-shrineCrownTaps.current.at<1400?shrineCrownTaps.current.n+1:1),at:now};
+          if(shrineCrownTaps.current.n>=3){shrineCrownTaps.current.n=0;window.GrandLineSecrets?.triggerHakiWave?.();}
+        }
+      },
         React.createElement('img',{src:'assets/ui-icons/pirate-crown.png',alt:'','aria-hidden':true,className:'gl-ui-icon',style:{width:18,height:18}}),
         React.createElement('span',null,'EXCLUSIVE S+ · PIRATE KING SHRINE')
       ),
@@ -8763,7 +8844,7 @@ function App() {
       'aria-label': 'Dismiss trophy notification',
       onClick: () => setAchievementToasts(prev => prev.slice(1))
     }, '×')
-  )))), /*#__PURE__*/React.createElement("footer", {
+  ))), typeof window!=='undefined'&&window.GrandLineSecrets?.SecretsHost&&React.createElement(window.GrandLineSecrets.SecretsHost,{mode,onOpenDossier:openDossier})), /*#__PURE__*/React.createElement("footer", {
     className: "voyage-notes"
   }, /*#__PURE__*/React.createElement("aside", {
     "aria-label": "Roster coverage notice",

@@ -146,6 +146,7 @@
       ),
       race && e('span', { className: 'gl-fact-chip' }, race),
       isEggheadNew && e('span', { className: 'gl-fact-chip is-egghead' }, 'Egghead · Ep. 1138'),
+      global.GrandLineSecrets?.BirthdayPill && e(global.GrandLineSecrets.BirthdayPill, { charId: char.id }),
       currentTier && tInfo && e('span', {
         className: 'gl-fact-chip is-tier',
         style: { background: tInfo.bg, color: tInfo.text, borderColor: 'rgba(20,14,8,0.45)' }
@@ -784,6 +785,60 @@
           }
         }
         return out;
+      }
+
+      // Secret Quick Jump canon triggers (deadpan, zero spoiler)
+      if (q === 'the one piece is real' || q === 'one piece is real') {
+        out.push({
+          key: 'secret-op-real',
+          kind: 'Signal',
+          title: 'THE ONE PIECE IS REAL.',
+          sub: 'Edward Newgate · Marineford',
+          action: () => global.GrandLineSecrets?.triggerSignal?.('one-piece-real')
+        });
+      } else if (q === 'buster call') {
+        out.push({
+          key: 'secret-buster',
+          kind: 'Signal',
+          title: 'Golden Den Den Mushi',
+          sub: 'Buster Call Signal',
+          action: () => global.GrandLineSecrets?.triggerSignal?.('buster-call')
+        });
+      } else if (q === 'drums' || q === 'drums of liberation' || q === 'nika' || q === 'gear 5') {
+        out.push({
+          key: 'secret-drums',
+          kind: 'Signal',
+          title: 'Drums of Liberation',
+          sub: 'DOOM · DUT · DA · DA',
+          action: () => global.GrandLineSecrets?.triggerSignal?.('drums')
+        });
+      } else if (q === 'lost' || q === 'where is zoro') {
+        const zoro = characters.find(x => x.id === 9);
+        if (zoro) {
+          out.push({
+            key: 'secret-zoro',
+            kind: assignments[zoro.id] ? `Tier ${assignments[zoro.id]}` : 'Dossier',
+            title: zoro.name,
+            sub: 'Straw Hat Pirates · Wrong tab?',
+            char: zoro,
+            action: () => onOpenDossier(zoro.id)
+          });
+        }
+      } else if (q === 'sogeking' || q === 'sniper island') {
+        const usopp = characters.find(x => x.id === 25);
+        if (usopp) {
+          out.push({
+            key: 'secret-sogeking',
+            kind: assignments[usopp.id] ? `Tier ${assignments[usopp.id]}` : 'Dossier',
+            title: 'Sogeking',
+            sub: 'Origin: Sniper Island (Location: Your Heart)',
+            char: usopp,
+            action: () => {
+              global.GrandLineSecrets?.unlockSecret?.('sniper-island', { silent: true });
+              onOpenDossier(usopp.id);
+            }
+          });
+        }
       }
 
       for (const sec of SECTIONS) {

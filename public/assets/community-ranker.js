@@ -25,7 +25,8 @@
     { id: 'cross-guild', label: 'Cross Guild', icon: '🃏', reqTrophies: 15 },
     { id: 'wano', label: 'Wano Samurai', icon: '🗡', img: 'assets/cursors/enma-preview.png', reqTrophies: 18 },
     { id: 'nika', label: 'Sun God Nika', icon: '☀', img: 'assets/cursors/nika-swirl-preview.png', reqTrophies: 22 },
-    { id: 'pirate-king', label: 'Pirate King', icon: '👑', img: 'assets/cursors/pirate-king-preview.png', reqTrophies: 25, allowSPlusUnlock: true }
+    { id: 'pirate-king', label: 'Pirate King', icon: '👑', img: 'assets/cursors/pirate-king-preview.png', reqTrophies: 25, allowSPlusUnlock: true },
+    { id: 'pandaman', label: 'Pandaman', icon: '🐼', img: 'assets/ui-icons/pandaman-badge.png', reqTrophies: 0, reqSecret: 'pandaman' }
   ]);
 
   const CREW_TITLES = Object.freeze([
@@ -39,13 +40,18 @@
     { title: "World's Greatest Critic", reqTrophies: 20 },
     { title: 'Dark King', reqTrophies: 25 },
     { title: 'Emperor of the Sea', reqTrophies: 32 },
-    { title: 'Pirate King', reqTrophies: 45, allowSPlusUnlock: true }
+    { title: 'Pirate King', reqTrophies: 45, allowSPlusUnlock: true },
+    { title: 'Agenda Captain', reqTrophies: 0, reqSecret: 'agenda-piece' },
+    { title: 'Lost Swordsman', reqTrophies: 0, reqSecret: 'lost-swordsman' },
+    { title: 'King of Snipers', reqTrophies: 0, reqSecret: 'sniper-island' }
   ]);
 
   const BADGE_BY_ID = Object.fromEntries(CREW_BADGES.map(b => [b.id, b]));
 
   function isFlairUnlocked(item, trophyCount, hasSPlus) {
-    if (!item || item.reqTrophies <= 0) return true;
+    if (!item) return true;
+    if (item.reqSecret) return Boolean(global.GrandLineSecrets?.hasSecret?.(item.reqSecret));
+    if (item.reqTrophies <= 0) return true;
     if (item.allowSPlusUnlock && hasSPlus) return true;
     return trophyCount >= item.reqTrophies;
   }
@@ -770,7 +776,27 @@
         e('div', { className: 'opx-wej-crest' },
           e('img', { src: 'assets/ui-icons/news-coo.png', alt: '', 'aria-hidden': true, className: 'gl-wej-emblem is-newscoo' }),
           e('h2', { className: 'opx-wej-title' }, 'Grand Line Consensus'),
-          e('img', { src: 'assets/ui-icons/compass-rose.png', alt: '', 'aria-hidden': true, className: 'gl-wej-emblem is-compass' })
+          e('img', {
+            src: 'assets/ui-icons/compass-rose.png',
+            alt: '',
+            'aria-hidden': true,
+            className: 'gl-wej-emblem is-compass',
+            style: { cursor: 'pointer' },
+            onClick: ev => {
+              const el = ev.currentTarget;
+              const now = Date.now();
+              const prev = Number(el.dataset.lastTap || 0);
+              const n = (now - prev < 1200) ? (Number(el.dataset.taps || 0) + 1) : 1;
+              el.dataset.lastTap = String(now);
+              el.dataset.taps = String(n);
+              if (n >= 3) {
+                el.dataset.taps = '0';
+                global.GrandLineSecrets?.togglePoneglyph?.();
+              } else if (global.GrandLineSecrets?.getState?.().poneglyphMode) {
+                global.GrandLineSecrets.togglePoneglyph(true);
+              }
+            }
+          })
         ),
         e('p', { className: 'opx-wej-deck' }, 'Live crew-wide character & story arc standings, Bayesian-weighted rankings, and your sharpest hot takes against the fleet.')
       ),
@@ -823,11 +849,11 @@
                 autoSync.setFlair(ev.target.value, undefined);
                 if (global.GrandLineSFX) global.GrandLineSFX.play('equip-cosmetic');
               }
-            }, CREW_BADGES.map(b => {
+            }, CREW_BADGES.filter(b => !b.reqSecret || isFlairUnlocked(b, trophyCount, hasSPlus)).map(b => {
               const unlocked = isFlairUnlocked(b, trophyCount, hasSPlus);
               return e('option', { key: b.id || 'none', value: b.id, disabled: !unlocked },
                 unlocked
-                  ? `${b.id ? b.icon + ' ' : ''}${b.label}`
+                  ? `${b.id ? b.icon + ' ' : ''}${b.label}${b.reqSecret ? ' (Secret)' : ''}`
                   : `🔒 ${b.label} (${b.reqTrophies} trophies${b.allowSPlusUnlock ? ' or S+' : ''})`
               );
             }))
@@ -841,11 +867,11 @@
                 autoSync.setFlair(undefined, ev.target.value);
                 if (global.GrandLineSFX) global.GrandLineSFX.play('equip-cosmetic');
               }
-            }, CREW_TITLES.map(t => {
+            }, CREW_TITLES.filter(t => !t.reqSecret || isFlairUnlocked(t, trophyCount, hasSPlus)).map(t => {
               const unlocked = isFlairUnlocked(t, trophyCount, hasSPlus);
               return e('option', { key: t.title || 'none', value: t.title, disabled: !unlocked },
                 unlocked
-                  ? (t.title || 'No Title')
+                  ? (t.title ? `${t.title}${t.reqSecret ? ' (Secret)' : ''}` : 'No Title')
                   : `🔒 ${t.title} (${t.reqTrophies} trophies${t.allowSPlusUnlock ? ' or S+' : ''})`
               );
             }))

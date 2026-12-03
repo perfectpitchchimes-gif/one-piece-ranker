@@ -243,11 +243,19 @@
     const leftChar = charactersById[left];
     const rightChar = charactersById[right];
     const enabled = status?.enabled === true;
+    const isSniperMatch = left === 25 || right === 25 || left === 757 || right === 757;
+
+    useEffect(() => {
+      if (isSniperMatch) global.GrandLineSecrets?.unlockSecret?.('sniper-island', { silent: true });
+    }, [isSniperMatch]);
 
     return e('section', { className: 'opx-gemini-arena', 'aria-label': 'Gemini Live Battle Arena' },
       e('div', { className: 'opx-gemini-top' },
         e('div', null,
-          e('div', { className: 'opx-gemini-kicker' }, 'MANGA CLASH SPREAD · EGGHEAD (EP. 1138 / CH. 1104)'),
+          e('div', { className: 'opx-gemini-kicker' },
+            'MANGA CLASH SPREAD · EGGHEAD (EP. 1138 / CH. 1104)',
+            isSniperMatch && e('span', { className: 'gl-sniper-tag' }, ' · Sniper Island')
+          ),
           e('h3', null, 'Gemini Live Battle Arena')
         ),
         e('div', { style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },

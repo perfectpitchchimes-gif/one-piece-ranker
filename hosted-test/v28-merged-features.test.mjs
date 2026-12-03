@@ -848,3 +848,70 @@ test('Illustrated Oda UI icons exist on disk and audited character summaries mat
   assert.match(byId.get(1162), /Punk Hazard/i);
   assert.match(byId.get(1183), /Caesar Clown/i);
 });
+
+test('GrandLineSecrets tracks Pandaman, Agenda Piece, Sanji sketch, birthdays, and secret crew flair safely', async () => {
+  for (const rel of [
+    'assets/ui-icons/pandaman-peek.png',
+    'assets/ui-icons/pandaman-badge.png',
+    'assets/ui-icons/golden-denden-mushi.png',
+    'assets/ui-icons/birthday-cake.png',
+    'assets/ui-icons/sanji-sketch.webp'
+  ]) {
+    const info = await stat(resolve(PUBLIC, rel));
+    assert.ok(info.size > 3000, `Missing easter egg art asset: ${rel}`);
+  }
+
+  const storage = new Map();
+  const ctx = vm.createContext({
+    console,
+    Math,
+    Date,
+    Object,
+    Array,
+    Number,
+    String,
+    Boolean,
+    JSON,
+    Set,
+    setTimeout,
+    clearTimeout,
+    localStorage: {
+      getItem: k => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => storage.set(k, String(v)),
+      removeItem: k => storage.delete(k)
+    },
+    location: { protocol: 'https:' }
+  });
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/grand-line-secrets.js'), 'utf8'), ctx);
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/community-ranker.js'), 'utf8'), ctx);
+
+  const gls = ctx.GrandLineSecrets;
+  const cr = ctx.CommunityRanker;
+
+  // Verify 600+ official birthdays loaded & exact date matching works
+  assert.ok(Object.keys(gls.BIRTHDAYS).length >= 600);
+  const luffyBday = gls.getCharacterBirthday(0, new Date(2026, 4, 5)); // May 5
+  assert.equal(luffyBday.isToday, true);
+  assert.equal(luffyBday.label, 'May 5');
+  assert.equal(gls.getCharacterBirthday(0, new Date(2026, 4, 6)).isToday, false);
+
+  // Pandaman secret badge is locked until spotted
+  const pandamanBadge = cr.CREW_BADGES.find(b => b.id === 'pandaman');
+  assert.ok(pandamanBadge);
+  assert.equal(cr.isFlairUnlocked(pandamanBadge, 99, true), false);
+  assert.equal(gls.recordPandamanSighting(), 1);
+  assert.equal(cr.isFlairUnlocked(pandamanBadge, 0, false), true);
+
+  // Agenda Piece unlocks when Batchee (41) is placed in S or S+
+  const agendaTitle = cr.CREW_TITLES.find(t => t.title === 'Agenda Captain');
+  assert.equal(cr.isFlairUnlocked(agendaTitle, 99, true), false);
+  assert.equal(gls.checkAgendaPiece({ 41: 'S' }), true);
+  assert.equal(cr.isFlairUnlocked(agendaTitle, 0, false), true);
+
+  // Sanji sketch toggle persists cleanly without touching op-tier-v5
+  assert.equal(gls.toggleSanjiSketch(), true);
+  assert.equal(gls.hasSecret('sanji-sketch'), true);
+  assert.equal(storage.has('op-tier-v5'), false);
+});

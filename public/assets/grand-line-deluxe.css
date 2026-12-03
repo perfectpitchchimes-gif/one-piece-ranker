@@ -4797,3 +4797,505 @@ html[data-theme="egghead"] .gl-copy-link-btn {
     height: 34px;
   }
 }
+
+/* ==========================================================================
+   19. GRAND LINE SECRETS & EASTER EGGS
+   ========================================================================== */
+
+.gl-secret-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9990;
+}
+
+/* 19A. Peeking Pandaman Margin Cameo */
+@keyframes gl-pandaman-rise {
+  0% { transform: translateY(105%); opacity: 0; }
+  100% { transform: translateY(6px); opacity: 1; }
+}
+
+.gl-pandaman-peek {
+  position: fixed;
+  bottom: 0;
+  z-index: 92;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  cursor: pointer;
+  animation: gl-pandaman-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: transform 0.18s ease;
+}
+
+.gl-pandaman-peek.is-right { right: 26px; }
+.gl-pandaman-peek.is-left { left: 26px; }
+
+.gl-pandaman-peek img {
+  display: block;
+  width: 132px;
+  height: auto;
+  filter: drop-shadow(0 -3px 10px rgba(12, 18, 26, 0.38));
+}
+
+.gl-pandaman-peek:hover {
+  transform: translateY(-8px) scale(1.05);
+}
+
+/* 19B. Conqueror's Haki Knock-Out Wave on Board */
+@keyframes gl-haki-shrine-wave {
+  0% { box-shadow: 0 0 0 0 rgba(210, 22, 34, 0.9), 0 0 0 0 rgba(16, 4, 6, 0.85); }
+  55% { box-shadow: 0 0 0 36px rgba(210, 22, 34, 0.18), 0 0 0 64px rgba(16, 4, 6, 0.08); }
+  100% { box-shadow: 0 0 0 72px rgba(210, 22, 34, 0), 0 0 0 110px rgba(16, 4, 6, 0); }
+}
+
+@keyframes gl-haki-faint-left {
+  0% { transform: rotate(0deg) translateY(0); filter: none; }
+  18% { transform: rotate(-11deg) translateY(7px) scale(0.96); filter: saturate(0.45) contrast(1.1); }
+  78% { transform: rotate(-9deg) translateY(6px) scale(0.96); filter: saturate(0.5); }
+  100% { transform: rotate(0deg) translateY(0); filter: none; }
+}
+
+@keyframes gl-haki-faint-right {
+  0% { transform: rotate(0deg) translateY(0); filter: none; }
+  18% { transform: rotate(10deg) translateY(7px) scale(0.96); filter: saturate(0.45) contrast(1.1); }
+  78% { transform: rotate(8deg) translateY(6px) scale(0.96); filter: saturate(0.5); }
+  100% { transform: rotate(0deg) translateY(0); filter: none; }
+}
+
+.gl-splus-shrine.is-haki-pulse {
+  animation: gl-haki-shrine-wave 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.board-workspace.is-haki-knockout .board-tier-f .board-character:nth-child(odd) {
+  animation: gl-haki-faint-left 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.board-workspace.is-haki-knockout .board-tier-f .board-character:nth-child(even) {
+  animation: gl-haki-faint-right 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 19C. Poneglyph Cipher Mode */
+html.gl-poneglyph-mode .opx-wej-title::before {
+  content: "ᛟ  ᚹ  ᛈ  ᛞ  ᛟ  ᚾ  ᛖ  ᚷ  ᛚ  ᚤ  ᛈ  ᚺ";
+  display: block;
+  font-family: var(--gl-engraved);
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  color: #2f6c99;
+  margin-bottom: 4px;
+}
+
+html.gl-poneglyph-mode .opx-wej-title,
+html.gl-poneglyph-mode .board-title h2,
+html.gl-poneglyph-mode #judge-title,
+html.gl-poneglyph-mode #trophies-title {
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 12px rgba(48, 128, 188, 0.42);
+}
+
+.gl-poneglyph-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 96;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #0e1e2b;
+  color: #dceef9;
+  border: 1.5px solid #4ca6d8;
+  box-shadow: 0 10px 28px rgba(4, 12, 20, 0.55);
+  font-family: var(--gl-engraved);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.gl-poneglyph-bar button {
+  padding: 4px 10px !important;
+  min-height: 28px !important;
+  border-radius: 999px;
+  border: 1px solid #72c6f2 !important;
+  background: rgba(114, 198, 242, 0.16) !important;
+  color: #eef9ff !important;
+  font-family: var(--gl-engraved);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* 19D. Drums of Liberation Folio Bounce & Signal Overlays */
+@keyframes gl-drums-bounce {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.012, 0.988); }
+  28% { transform: scale(0.992, 1.01); }
+  45% { transform: scale(1.01, 0.99); }
+  62% { transform: scale(0.995, 1.006); }
+}
+
+html.gl-drums-active .judging-workspace,
+html.gl-drums-active .board-workspace,
+html.gl-drums-active .opx-workspace {
+  animation: gl-drums-bounce 0.85s ease-in-out 3;
+}
+
+.gl-signal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9992;
+  background: rgba(6, 14, 22, 0.68);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.gl-signal-card {
+  width: min(400px, 100%);
+  padding: 26px 24px 22px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #102434 0%, #0a1722 100%);
+  color: #f6ebd1;
+  border: 2px solid #e4ba52;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 4px rgba(228, 186, 82, 0.22);
+  text-align: center;
+}
+
+.gl-signal-art {
+  width: 126px;
+  height: 126px;
+  object-fit: contain;
+  margin: 0 auto 10px;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+.gl-signal-kicker {
+  font-family: var(--gl-engraved);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: #f2c85b;
+}
+
+.gl-signal-card h3 {
+  margin: 4px 0 8px;
+  font-family: var(--gl-display);
+  font-size: 32px;
+  font-weight: 400;
+  color: #fffdf5;
+}
+
+.gl-signal-card p {
+  margin: 0 0 18px;
+  font-family: var(--gl-serif);
+  font-size: 16px;
+  color: #cbdce6;
+}
+
+.gl-signal-btn {
+  min-height: 40px !important;
+  padding: 6px 18px !important;
+  border-radius: 6px;
+  border: 1.5px solid #f2c85b !important;
+  background: linear-gradient(180deg, #ffe285 0%, #d89b22 100%) !important;
+  color: #1c1002 !important;
+  font-family: var(--gl-engraved);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@keyframes gl-impact-in {
+  0% { opacity: 0; transform: translate(-50%, -44%) scale(0.92); }
+  16% { opacity: 1; transform: translate(-50%, -50%) scale(1.02); }
+  85% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -54%) scale(0.98); }
+}
+
+.gl-impact-banner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9994;
+  padding: 20px 36px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #162632 0%, #0c1720 100%);
+  color: #fff5d8;
+  border: 2.5px solid #ebbf54;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), 0 0 0 4px rgba(235, 191, 84, 0.25);
+  text-align: center;
+  cursor: pointer;
+  animation: gl-impact-in 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gl-impact-banner strong {
+  display: block;
+  font-family: var(--gl-display);
+  font-size: clamp(28px, 4.5vw, 46px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #ffe799;
+  line-height: 1.05;
+}
+
+.gl-impact-banner span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--gl-engraved);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d6e4ed;
+}
+
+.gl-impact-banner.is-drums {
+  background: linear-gradient(180deg, #fffcf2 0%, #f1e4c2 100%);
+  color: #1c150c;
+  border-color: #24180c;
+  animation-duration: 2.6s;
+}
+
+.gl-impact-banner.is-drums strong { color: #19120b; }
+.gl-impact-banner.is-drums span { color: #6c5530; }
+
+/* 19E. Character Micro-Gag Badges, Birthdays & Secret Toast */
+.gl-birthday-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid #d49b20;
+  background: linear-gradient(180deg, #fff5cf 0%, #f3d680 100%);
+  color: #2c1a04;
+  font-family: var(--gl-serif);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gl-barto-seal {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 4px;
+  border: 1.5px solid #2b7a4b;
+  background: rgba(43, 122, 75, 0.12);
+  color: #1d5d38;
+  font-family: var(--gl-engraved);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[data-theme="dark"] .gl-barto-seal,
+html[data-theme="egghead"] .gl-barto-seal {
+  color: #79e5a6;
+  border-color: rgba(121, 229, 166, 0.55);
+}
+
+.gl-buggy-notice {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(168, 46, 35, 0.55);
+  background: rgba(168, 46, 35, 0.1);
+  color: var(--gl-crimson);
+  font-family: var(--gl-engraved);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.gl-sniper-tag {
+  color: var(--gl-crimson);
+  font-weight: 900;
+}
+
+.wanted-poster-subtitle.is-only-alive {
+  color: #8f1d14 !important;
+  letter-spacing: 0.24em !important;
+}
+
+.gl-secret-toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 9991;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #102535 0%, #173549 100%);
+  color: #fff6de;
+  border: 1.5px solid #e4ba52;
+  box-shadow: 0 12px 30px rgba(4, 12, 20, 0.52);
+  animation: gl-trophy-pop-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gl-secret-toast-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex: none;
+}
+
+.gl-secret-toast-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gl-secret-toast-copy strong {
+  font-family: var(--gl-engraved);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffe285;
+}
+
+.gl-secret-toast-copy small {
+  font-family: var(--gl-serif);
+  font-size: 14px;
+  color: #d6e4ed;
+}
+
+/* 19F. Den Den Mushi Gentle Idle Snooze */
+@keyframes gl-zzz-float {
+  0% { opacity: 0; transform: translate(0, 4px) scale(0.8); }
+  35% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(12px, -22px) scale(1.15); }
+}
+
+.gl-denden-snooze {
+  position: fixed;
+  bottom: 18px;
+  left: 20px;
+  z-index: 88;
+  display: inline-flex;
+  align-items: flex-end;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.gl-denden-snooze img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.32));
+}
+
+.gl-zzz {
+  position: absolute;
+  left: 34px;
+  bottom: 30px;
+  font-family: var(--gl-display);
+  font-size: 15px;
+  color: var(--gl-brass-hi);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  animation: gl-zzz-float 2.6s ease-in-out infinite;
+}
+
+.gl-zzz-2 { animation-delay: 0.85s; font-size: 18px; left: 42px; }
+.gl-zzz-3 { animation-delay: 1.7s; font-size: 21px; left: 50px; }
+
+/* 19G. Hidden Logbook Discoveries Panel (inside Trophies) */
+.gl-secrets-ledger {
+  margin: 18px 0 24px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  border: 1.5px solid var(--gl-rule);
+  background: var(--gl-folio-inset);
+}
+
+.gl-secrets-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.gl-secrets-head h4 {
+  margin: 2px 0 0;
+  font-family: var(--gl-display);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--gl-ink);
+}
+
+.gl-secrets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.gl-secret-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--gl-rule);
+  background: var(--gl-folio-hi);
+}
+
+.gl-secret-row.is-hidden {
+  opacity: 0.62;
+  border-style: dashed;
+}
+
+.gl-secret-row strong {
+  font-family: var(--gl-engraved);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--gl-ink);
+}
+
+.gl-secret-row span {
+  font-family: var(--gl-serif);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--gl-ink-soft);
+}
+
+.gl-secret-row small {
+  margin-top: 2px;
+  font-family: var(--gl-engraved);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gl-brass-dark);
+}
+
+html[data-theme="dark"] .gl-secret-row small,
+html[data-theme="egghead"] .gl-secret-row small {
+  color: var(--gl-brass-hi);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-pandaman-peek,
+  .gl-splus-shrine.is-haki-pulse,
+  .board-workspace.is-haki-knockout .board-tier-f .board-character,
+  html.gl-drums-active .judging-workspace,
+  html.gl-drums-active .board-workspace,
+  html.gl-drums-active .opx-workspace,
+  .gl-zzz {
+    animation: none !important;
+  }
+}
