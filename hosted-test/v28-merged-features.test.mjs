@@ -379,6 +379,10 @@ test('CommunityRanker.autoSync debounces updates, persists editToken, skips dupl
 
   const autoSync = ctx.CommunityRanker.autoSync;
   assert.equal(autoSync.getState().autoEnabled, true);
+  assert.equal(autoSync.needsWelcome(), true);
+  autoSync.dismissWelcome('Captain Alex');
+  assert.equal(autoSync.needsWelcome(), false);
+  assert.equal(autoSync.getState().displayName, 'Captain Alex');
 
   // Rapid schedule calls debounce into a single submit
   autoSync.schedule({ assignments: { 0: 'S' }, tierOrders: { S: [0] }, arcAssignments: {}, arcTierOrders: {} }, 40);

@@ -2623,6 +2623,237 @@ html[data-journal-theme="egghead"] .gl-autosync-badge.is-syncing {
   font-size: 13px;
 }
 
+/* ==========================================================================
+   15. FIRST-VISIT PIRATE NAME WELCOME MODAL & BATTLE PRESET CHIPS
+   ========================================================================== */
+.gl-welcome-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 22, 31, 0.72);
+  backdrop-filter: blur(5px);
+  animation: gl-fade-in 0.2s ease-out;
+}
+
+@keyframes gl-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gl-welcome-card {
+  width: min(460px, 100%);
+  padding: 28px 26px 24px;
+  border-radius: 8px;
+  background: var(--gl-folio, #f9f2e1);
+  color: var(--gl-ink, #1c1610);
+  border: 2.5px solid var(--gl-brass, #b58d47);
+  box-shadow:
+    0 24px 70px rgba(4, 12, 18, 0.58),
+    inset 0 0 0 4px rgba(181, 141, 71, 0.16);
+  text-align: center;
+}
+
+.gl-welcome-crest {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #f5d88c 0%, #c89b42 100%);
+  border: 2px solid #8a6423;
+  box-shadow: 0 6px 18px rgba(32, 20, 6, 0.28);
+}
+
+.gl-welcome-crest img {
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.gl-welcome-kicker {
+  font-family: var(--gl-engraved, 'Cinzel', serif);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--gl-crimson, #9b2620);
+  margin-bottom: 4px;
+}
+
+.gl-welcome-title {
+  font-family: var(--gl-display, 'Pirata One', Georgia, serif);
+  font-size: 34px;
+  line-height: 1.08;
+  font-weight: 400;
+  margin: 0 0 10px;
+  color: var(--gl-ink, #1c1610);
+}
+
+.gl-welcome-copy {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  opacity: 0.88;
+}
+
+.gl-welcome-label {
+  display: block;
+  text-align: left;
+  font-family: var(--gl-engraved, 'Cinzel', serif);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.gl-welcome-card input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 2px solid var(--gl-brass, #b58d47);
+  background: var(--gl-folio-hi, #fffdf6);
+  color: var(--gl-ink, #1c1610);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.gl-welcome-card input[type="text"]:focus {
+  outline: none;
+  border-color: var(--gl-crimson, #9b2620);
+  box-shadow: 0 0 0 3px rgba(155, 38, 32, 0.2);
+}
+
+.gl-welcome-note {
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  opacity: 0.76;
+}
+
+.gl-welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gl-welcome-primary {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 6px;
+  border: 2px solid #751813;
+  background: linear-gradient(180deg, #b83329 0%, #8f1d17 100%);
+  color: #fff8ea;
+  font-family: var(--gl-engraved, 'Cinzel', serif);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(96, 18, 12, 0.32);
+  transition: transform 0.14s, filter 0.14s;
+}
+
+.gl-welcome-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.gl-welcome-skip {
+  background: none;
+  border: 0;
+  color: inherit;
+  opacity: 0.74;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 10px;
+}
+
+.gl-welcome-skip:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+html[data-journal-theme="dark"] .gl-welcome-card,
+html[data-journal-theme="egghead"] .gl-welcome-card {
+  background: #14222c;
+  color: #f3e9d3;
+  border-color: #d6b26a;
+}
+
+html[data-journal-theme="dark"] .gl-welcome-title,
+html[data-journal-theme="egghead"] .gl-welcome-title {
+  color: #fff4da;
+}
+
+html[data-journal-theme="dark"] .gl-welcome-kicker,
+html[data-journal-theme="egghead"] .gl-welcome-kicker {
+  color: #f0c975;
+}
+
+html[data-journal-theme="dark"] .gl-welcome-card input[type="text"],
+html[data-journal-theme="egghead"] .gl-welcome-card input[type="text"] {
+  background: #0d1820;
+  color: #fff7e6;
+  border-color: #8f7442;
+}
+
+.gl-battle-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 14px;
+}
+
+.gl-battle-presets-label {
+  font-family: var(--gl-engraved, 'Cinzel', serif);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-right: 4px;
+}
+
+.gl-preset-chip {
+  padding: 5px 11px;
+  min-height: 32px !important;
+  border-radius: 999px;
+  border: 1px solid var(--gl-rule, rgba(139, 101, 44, 0.38));
+  background: var(--gl-folio-hi, #fffaf0);
+  color: var(--gl-ink, #23190f);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s, background 0.12s;
+}
+
+.gl-preset-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--gl-crimson, #9b2620);
+}
+
+.gl-preset-chip.is-active {
+  background: #173847;
+  color: #fff7e2;
+  border-color: var(--gl-brass-hi, #ebcb82);
+}
+
+html[data-journal-theme="dark"] .gl-preset-chip,
+html[data-journal-theme="egghead"] .gl-preset-chip {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4ebd8;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -25,6 +25,15 @@
   ];
   const MODE_LABEL = Object.fromEntries(MODES.map(([k, v]) => [k, v.replace(/^Mode:\s*/, '')]));
 
+  const ICONIC_MATCHUPS = [
+    { label: 'Luffy vs. Kizaru', left: 0, right: 254, stage: 'egghead' },
+    { label: 'Zoro vs. S-Hawk', left: 9, right: 1258, stage: 'egghead' },
+    { label: 'Luffy vs. Saturn', left: 0, right: 1305, stage: 'egghead' },
+    { label: 'Shanks vs. Kid', left: 1, right: 245, stage: 'neutral' },
+    { label: 'Garp vs. Kuzan', left: 202, right: 122, stage: 'marineford' },
+    { label: 'Blackbeard vs. Law', left: 131, right: 244, stage: 'neutral' }
+  ];
+
   function formatWait(sec) {
     const s = Math.max(1, Math.ceil(Number(sec) || 1));
     if (s < 60) return `${s}s`;
@@ -258,6 +267,20 @@
         enabled
           ? `Pick an iconic Grand Line battlefield & ruleset for ${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}, narrate the clash through Ch. 1125, and generate a 16:9 manga spread.`
           : 'Add GEMINI_API_KEY=... to .env.local (or your cloud host environment variables) and restart the server to unlock live Gemini fight narration, stage-aware manga panels, and the shared Hall of Clashes.'
+      ),
+
+      onSelectMatchup && e('div', { className: 'gl-battle-presets', role: 'group', 'aria-label': 'Iconic matchup presets' },
+        e('span', { className: 'gl-battle-presets-label' }, 'Iconic Clashes:'),
+        ICONIC_MATCHUPS.filter(m => charactersById[m.left] && charactersById[m.right]).map(m => e('button', {
+          key: `${m.left}-${m.right}`,
+          type: 'button',
+          className: 'gl-preset-chip' + ((left === m.left && right === m.right) ? ' is-active' : ''),
+          disabled: busy || panelBusy,
+          onClick: () => {
+            setStage(m.stage);
+            onSelectMatchup(m.left, m.right);
+          }
+        }, m.label))
       ),
 
       e('div', { className: 'gl-battle-staging', role: 'group', 'aria-label': 'Battle stage and rules' },

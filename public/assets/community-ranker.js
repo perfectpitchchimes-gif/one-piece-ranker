@@ -9,6 +9,7 @@
   const AUTO_KEY = 'op-community-autosync-v1';
   const HANDLE_KEY = 'op-community-default-handle-v1';
   const LAST_SIG_KEY = 'op-community-last-sig-v1';
+  const WELCOME_KEY = 'op-community-welcome-seen-v1';
 
   function safeGet(key, fallback = '') {
     try { return global.localStorage?.getItem(key) ?? fallback; } catch { return fallback; }
@@ -214,9 +215,29 @@
     function setDisplayName(name) {
       const clean = String(name || '').slice(0, 32);
       safeSet(NAME_KEY, clean);
+      if (clean.trim()) safeSet(WELCOME_KEY, '1');
       emit({ displayName: clean });
       if (state.autoEnabled && latestSnap && hasVotes(latestSnap)) {
         schedule(latestSnap, 900);
+      }
+    }
+
+    function needsWelcome() {
+      if (safeGet(WELCOME_KEY, '') === '1') return false;
+      if (safeGet(NAME_KEY, '').trim()) {
+        safeSet(WELCOME_KEY, '1');
+        return false;
+      }
+      return true;
+    }
+
+    function dismissWelcome(chosenName) {
+      safeSet(WELCOME_KEY, '1');
+      if (typeof chosenName === 'string' && chosenName.trim()) {
+        setDisplayName(chosenName.trim());
+      } else {
+        getOrCreateDefaultHandle();
+        emit({});
       }
     }
 
@@ -299,7 +320,9 @@
       },
       setDisplayName,
       setAutoEnabled,
-      removeSubmission
+      removeSubmission,
+      needsWelcome,
+      dismissWelcome
     };
   }
 
@@ -948,5 +971,77 @@
     );
   }
 
-  global.CommunityRanker = Object.freeze({ View: CommunityView, TopBarSyncBox, autoSync });
+  function WelcomeModal() {
+    const React = global.React;
+    const e = React.createElement;
+    const { useState, useEffect, useRef } = React;
+    const [open, setOpen] = useState(() => autoSync.needsWelcome());
+    const [name, setName] = useState('');
+    const inputRef = useRef(null);
+
+    useEffect(() => {
+      if (!open) return;
+      const t = setTimeout(() => inputRef.current?.focus(), 60);
+      const onKey = ev => {
+        if (ev.key === 'Escape') {
+          ev.preventDefault();
+          autoSync.dismissWelcome('');
+          setOpen(false);
+        }
+      };
+      global.addEventListener?.('keydown', onKey);
+      return () => {
+        clearTimeout(t);
+        global.removeEventListener?.('keydown', onKey);
+      };
+    }, [open]);
+
+    if (!open) return null;
+
+    const handleSubmit = ev => {
+      ev.preventDefault();
+      autoSync.dismissWelcome(name.trim());
+      global.GrandLineUI?.audio?.playDenDenMushi?.();
+      setOpen(false);
+    };
+
+    const handleSkip = () => {
+      autoSync.dismissWelcome('');
+      setOpen(false);
+    };
+
+    return e('div', {
+      className: 'gl-welcome-backdrop',
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-labelledby': 'gl-welcome-title'
+    },
+      e('form', { className: 'gl-welcome-card', onSubmit: handleSubmit },
+        e('div', { className: 'gl-welcome-crest', 'aria-hidden': true },
+          e('img', { src: 'assets/brand/straw-hat-trophy.webp', alt: '', width: 58, height: 58 })
+        ),
+        e('div', { className: 'gl-welcome-kicker' }, 'GRAND LINE LOGBOOK · CH. 1–1125'),
+        e('h2', { id: 'gl-welcome-title', className: 'gl-welcome-title' }, 'Welcome Aboard, Captain!'),
+        e('p', { className: 'gl-welcome-copy' }, 'Sign your pirate name so friends can recognize your rankings on the shared Community leaderboard and compare crews head-to-head.'),
+        e('label', { className: 'gl-welcome-label', htmlFor: 'gl-welcome-name-input' }, 'Your Pirate Name'),
+        e('input', {
+          id: 'gl-welcome-name-input',
+          ref: inputRef,
+          type: 'text',
+          maxLength: 32,
+          autoComplete: 'nickname',
+          placeholder: 'e.g. Captain Alex, ZoroStan, KingOfPirates…',
+          value: name,
+          onChange: ev => setName(ev.target.value)
+        }),
+        e('p', { className: 'gl-welcome-note' }, 'Your character & arc rankings save in this browser and auto-sync to the crew leaderboard. You can rename or pause auto-sync anytime.'),
+        e('div', { className: 'gl-welcome-actions' },
+          e('button', { type: 'submit', className: 'gl-welcome-primary' }, name.trim() ? `Set Sail as ${name.trim()}` : 'Set Sail'),
+          e('button', { type: 'button', className: 'gl-welcome-skip', onClick: handleSkip }, 'Skip for now')
+        )
+      )
+    );
+  }
+
+  global.CommunityRanker = Object.freeze({ View: CommunityView, TopBarSyncBox, WelcomeModal, autoSync });
 })(typeof window !== 'undefined' ? window : globalThis);
