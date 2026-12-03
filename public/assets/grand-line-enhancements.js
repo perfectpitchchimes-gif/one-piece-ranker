@@ -216,7 +216,7 @@
     } catch {}
 
     const byId = new Map((characters || []).map(c => [c.id, c]));
-    const TIER_ORDER = ['S', 'A', 'B', 'C', 'D', 'F'];
+    const TIER_ORDER = ['S+', 'S', 'A', 'B', 'C', 'D', 'F'];
     const topChars = [];
     for (const t of TIER_ORDER) {
       const inTier = Object.entries(assignments || {})

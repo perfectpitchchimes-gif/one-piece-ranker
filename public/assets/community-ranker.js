@@ -2,8 +2,8 @@
 (function (global) {
   'use strict';
 
-  const TIER_SCORE = { S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 };
-  const ORDERED_TIERS = ['S', 'A', 'B', 'C', 'D', 'F'];
+  const TIER_SCORE = { 'S+': 7, S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 };
+  const ORDERED_TIERS = ['S+', 'S', 'A', 'B', 'C', 'D', 'F'];
   const TOKEN_KEY = 'op-community-edit-token-v1';
   const PASSCODE_KEY = 'op-community-passcode-v1';
   const NAME_KEY = 'op-community-display-name-v1';
@@ -645,7 +645,7 @@
         if (!c) continue;
         const delta = Math.abs(TIER_SCORE[myTier] - TIER_SCORE[theirTier]);
         shared.push({ key: 'c-' + rawId, name: c.name, sub: c.saga + ' Saga', char: c, myTier, theirTier, delta });
-        if (myTier === 'S' && theirTier === 'S') sharedS.push(c);
+        if ((myTier === 'S' || myTier === 'S+') && (theirTier === 'S' || theirTier === 'S+')) sharedS.push(c);
       }
       for (const [arcId, theirTier] of Object.entries(rivalData.arcAssignments || {})) {
         const myTier = arcAssignments[arcId];
@@ -859,7 +859,10 @@
                     e('div', { className: 'opx-rank' }, '#' + (idx + 1)),
                     e(PortraitComponent, { char: c, size: 46, rounded: 4 }),
                     e('div', { className: 'opx-row-main' },
-                      e('div', { className: 'opx-row-name' }, c.name),
+                      e('div', { style: { display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' } },
+                        e('span', { className: 'opx-row-name' }, c.name),
+                        row.sPlusCount > 0 && e('span', { className: 'gl-splus-crown-pill', title: `Crowned exclusive S+ #1 Favorite by ${row.sPlusCount} ${row.sPlusCount === 1 ? 'captain' : 'captains'}` }, `👑 ×${row.sPlusCount} #1`)
+                      ),
                       e('div', { className: 'opx-row-sub' }, `${c.aff || ''} · ${c.saga}`),
                       renderBar(row)
                     ),
@@ -1186,7 +1189,7 @@
     },
       e('div', { className: 'gl-welcome-card' },
         e('div', { className: 'gl-welcome-crest', 'aria-hidden': true },
-          e('img', { src: 'assets/brand/straw-hat-trophy.webp', alt: '', width: 58, height: 58 })
+          e('img', { src: 'assets/brand/straw-hat-medallion.webp', alt: '', width: 80, height: 80 })
         ),
         e('div', { className: 'gl-welcome-kicker' }, 'GRAND LINE LOGBOOK · CH. 1–1125'),
         e('h2', { id: 'gl-welcome-title', className: 'gl-welcome-title' }, showRestore ? 'Restore Your Logbook' : 'Welcome Aboard, Captain!'),

@@ -1,7 +1,7 @@
 /* Optional, local-only Ledger history. No network access or inferred ranks. */
 (function (root) {
   'use strict';
-  const TIERS = ['S', 'A', 'B', 'C', 'D', 'F'];
+  const TIERS = ['S+', 'S', 'A', 'B', 'C', 'D', 'F'];
   const MAX_SNAPSHOTS = 20;
   const MAX_LABEL = 60;
   const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);

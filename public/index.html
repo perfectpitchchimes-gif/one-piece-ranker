@@ -11,12 +11,18 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="One Piece Ranker — End of Egghead Edition (Ch. 1125)">
 <meta property="og:description" content="Judge 1,318+ characters & 32 story arcs, auto-sync to your crew's live consensus leaderboard, and generate 16:9 manga clash spreads in the Gemini Live Battle Arena.">
-<meta property="og:image" content="https://onepiece.srv1317283.hstgr.cloud/assets/journal/grand-line-chart-light.webp">
+<meta property="og:image" content="https://onepiece.srv1317283.hstgr.cloud/assets/journal/og-share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Monkey D. Luffy Wanted Poster pinned over the Grand Line nautical chart">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="One Piece Ranker — End of Egghead Edition (Ch. 1125)">
 <meta name="twitter:description" content="Rank 1,318+ One Piece characters & 32 arcs, compare crews live, and clash in the Gemini Battle Arena.">
-<meta name="twitter:image" content="https://onepiece.srv1317283.hstgr.cloud/assets/journal/grand-line-chart-light.webp">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d2533' stroke='%23ebcb82' stroke-width='2'/%3E%3Cellipse cx='16' cy='21' rx='12.5' ry='3' fill='%23f2c94c' stroke='%231b130d' stroke-width='1.1'/%3E%3Cpath d='M8.5 21L9 12.5Q9 7.5 16 7.5Q23 7.5 23 12.5L23.5 21Z' fill='%23f2c94c' stroke='%231b130d' stroke-width='1.1'/%3E%3Crect x='8.7' y='16.8' width='14.6' height='3' fill='%23c42b23'/%3E%3C/svg%3E">
+<meta name="twitter:image" content="https://onepiece.srv1317283.hstgr.cloud/assets/journal/og-share-card.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>body{background:#203d41!important}
@@ -1342,6 +1348,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <script src="assets/community-ranker.js"></script>
 <script src="assets/gemini-battle.js"></script>
 <script src="assets/grand-line-enhancements.js"></script>
+<script src="assets/trophy-cosmetics.js"></script>
 <script id="ranker-app">function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 //// === STORAGE SHIM (use localStorage in place of artifact's window.storage) ===
 window.storage = {
@@ -1523,9 +1530,16 @@ const C = {
   oceanDeep: '#0F3957',
   foam: 'rgba(255, 255, 255, 0.18)'
 };
-const TIERS = ['S', 'A', 'B', 'C', 'D', 'F', '?'];
+const TIERS = ['S+', 'S', 'A', 'B', 'C', 'D', 'F', '?'];
+const RANKED_TIERS = ['S+', 'S', 'A', 'B', 'C', 'D', 'F'];
 const COMPARE_TIERS = ['S', 'A', 'B', 'C', 'D', 'F'];
+const tierCssSlug = t => (t === '?' ? 'q' : t === 'S+' ? 'splus' : t);
 const TIER_INFO = {
+  'S+': {
+    bg: '#D4A017',
+    text: '#1B1103',
+    label: 'PIRATE KING (#1 FAVORITE)'
+  },
   S: {
     bg: '#B92128',
     text: '#F5E1A4',
@@ -2190,7 +2204,7 @@ function getCharacterFlags(char) {
   return new Set(GAMEPLAY_FLAGS_BY_ID[char.id]||[]);
 }
 function allGameplayIdsAtLeast(state,ids,tier) {
-  const accepted=['S','A','B','C','D','F'].slice(0,['S','A','B','C','D','F'].indexOf(tier)+1);
+  const accepted=['S+','S','A','B','C','D','F'].slice(0,['S+','S','A','B','C','D','F'].indexOf(tier)+1);
   return ids.length>0&&ids.every(id=>accepted.includes(state.assignments[id]));
 }
 function isFullyOrderedTier(state,tier,minimum=2) {
@@ -2201,6 +2215,8 @@ function isFullyOrderedTier(state,tier,minimum=2) {
 // ============= BOUNTY CALCULATION =============
 // Tier multipliers (in millions of berries) — boosted for impact
 const TIER_BOUNTY_MULT = {
+  'S+': 120,
+  // 120M Pirate King #1 favorite boost
   S: 80,
   // 80M base (was 50)
   A: 45,
@@ -2539,33 +2555,34 @@ function _hasTier(state, name, ...tiers) {
   const c = state.charsByName[name];
   if (!c) return false;
   const t = state.assignments[c.id];
+  if (t === 'S+' && tiers.includes('S')) return true;
   return tiers.includes(t);
 }
 function _aboveTier(state, name, lowestAcceptableTier) {
-  // 'B or above' means S, A, or B
-  const order = ['S', 'A', 'B', 'C', 'D', 'F'];
+  // 'B or above' means S+, S, A, or B
+  const order = ['S+', 'S', 'A', 'B', 'C', 'D', 'F'];
   const c = state.charsByName[name];
   if (!c) return false;
   const t = state.assignments[c.id];
-  if (!['S','A','B','C','D','F'].includes(t)) return false;
+  if (!order.includes(t)) return false;
   return order.indexOf(t) <= order.indexOf(lowestAcceptableTier);
 }
 function _belowOrAt(state, name, highestAcceptableTier) {
   // 'C or below' means C, D, F
-  const order = ['S', 'A', 'B', 'C', 'D', 'F'];
+  const order = ['S+', 'S', 'A', 'B', 'C', 'D', 'F'];
   const c = state.charsByName[name];
   if (!c) return false;
   const t = state.assignments[c.id];
-  if (!['S','A','B','C','D','F'].includes(t)) return false;
+  if (!order.includes(t)) return false;
   return order.indexOf(t) >= order.indexOf(highestAcceptableTier);
 }
 function _allWithFlag(state, flag, lowestAcceptableTier) {
-  const order = ['S', 'A', 'B', 'C', 'D', 'F'];
+  const order = ['S+', 'S', 'A', 'B', 'C', 'D', 'F'];
   const chars = (state.charsByFlag[flag] || []).filter(isRankableCharacter);
   if (chars.length === 0) return false;
   return chars.every(c => {
     const t = state.assignments[c.id];
-    if (!['S','A','B','C','D','F'].includes(t)) return false;
+    if (!order.includes(t)) return false;
     return order.indexOf(t) <= order.indexOf(lowestAcceptableTier);
   });
 }
@@ -4727,6 +4744,7 @@ function generateReport(state) {
   // Saga averages
   const sagas = ['East Blue', 'Alabasta', 'Sky Island', 'Water 7', 'Thriller Bark', 'Summit War', 'Fishman Island', 'Dressrosa', 'Four Emperors', 'Final Saga', 'Special Chapter 0'];
   const tierToValue = {
+    'S+': 6,
     S: 5,
     A: 4,
     B: 3,
@@ -4758,8 +4776,8 @@ function generateReport(state) {
   const isRanked = c => Object.prototype.hasOwnProperty.call(tierToValue, assignments[c.id]);
   const pirateChars = (charsByFlag.pirate || []).filter(isRanked);
   const marineChars = (charsByFlag.marine || []).filter(c => isRanked(c) && !getCharacterFlags(c).has('former_marine'));
-  const piratesAboveC = pirateChars.filter(c => ['S', 'A', 'B'].includes(assignments[c.id])).length;
-  const marinesAboveC = marineChars.filter(c => ['S', 'A', 'B'].includes(assignments[c.id])).length;
+  const piratesAboveC = pirateChars.filter(c => ['S+', 'S', 'A', 'B'].includes(assignments[c.id])).length;
+  const marinesAboveC = marineChars.filter(c => ['S+', 'S', 'A', 'B'].includes(assignments[c.id])).length;
   const pirateRatio = pirateChars.length > 0 ? piratesAboveC / pirateChars.length : null;
   const marineRatio = marineChars.length > 0 ? marinesAboveC / marineChars.length : null;
 
@@ -4783,6 +4801,7 @@ function generateReport(state) {
 
   // Tier distribution
   const tierCounts = {
+    'S+': 0,
     S: 0,
     A: 0,
     B: 0,
@@ -4794,8 +4813,8 @@ function generateReport(state) {
   for (const t of Object.values(assignments)) {
     if (t in tierCounts) tierCounts[t]++;
   }
-  const totalRanked = ['S', 'A', 'B', 'C', 'D', 'F'].reduce((sum, tier) => sum + tierCounts[tier], 0);
-  const tierDist = ['S', 'A', 'B', 'C', 'D', 'F'].map(t => ({
+  const totalRanked = ['S+', 'S', 'A', 'B', 'C', 'D', 'F'].reduce((sum, tier) => sum + tierCounts[tier], 0);
+  const tierDist = ['S+', 'S', 'A', 'B', 'C', 'D', 'F'].map(t => ({
     tier: t,
     count: tierCounts[t],
     pct: totalRanked > 0 ? tierCounts[t] / totalRanked * 100 : 0
@@ -5602,6 +5621,7 @@ async function exportBoardAsPNG(assignments, tierOrders, bountyText, titleText) 
   const PAGE_PAD = 32;
   const W = TIER_LABEL_W + COLS * (CHIP + CHIP_GAP) - CHIP_GAP + TIER_PAD * 2 + PAGE_PAD * 2;
   const tierColors = {
+    'S+': '#D4A017',
     S: '#B92128',
     A: '#D4651E',
     B: '#D4A82A',
@@ -5611,6 +5631,7 @@ async function exportBoardAsPNG(assignments, tierOrders, bountyText, titleText) 
     '?': '#8A8275'
   };
   const tierLabels = {
+    'S+': 'PIRATE KING',
     S: 'LEGENDARY',
     A: 'NOTORIOUS',
     B: 'SOLID',
@@ -5620,6 +5641,7 @@ async function exportBoardAsPNG(assignments, tierOrders, bountyText, titleText) 
     '?': "DON'T CARE"
   };
   const tierTextColors = {
+    'S+': '#1B1103',
     S: '#F5E1A4',
     A: '#F5E1A4',
     B: '#1B130D',
@@ -5630,7 +5652,7 @@ async function exportBoardAsPNG(assignments, tierOrders, bountyText, titleText) 
   };
 
   // Compute per-tier rows needed
-  const TIERS_LOCAL = ['S', 'A', 'B', 'C', 'D', 'F', '?'];
+  const TIERS_LOCAL = ['S+', 'S', 'A', 'B', 'C', 'D', 'F', '?'];
   const tierRows = {};
   let totalH = HEADER_H + FOOTER_H + PAGE_PAD * 2;
   for (const t of TIERS_LOCAL) {
@@ -5897,7 +5919,7 @@ function calculateProgress(characters, assignments, skipped, tierOrders, favorit
     untouched: 0,
     favorites: 0,
     refined: 0,
-    tiers: Object.fromEntries(['S', 'A', 'B', 'C', 'D', 'F'].map(t => [t, 0])),
+    tiers: Object.fromEntries(['S+', 'S', 'A', 'B', 'C', 'D', 'F'].map(t => [t, 0])),
     sagas: {}
   };
   const refinedIds = new Set();
@@ -5932,7 +5954,7 @@ function buildRankingSummary(stats, rankedList, charactersById, favorites, limit
   for (let i = 0; i < entries.length; i++) {
     const e = entries[i],
       c = charactersById[e.id];
-    if (c) { const offset=rankedList.filter(entry=>COMPARE_TIERS.indexOf(entry.tier)<COMPARE_TIERS.indexOf(e.tier)).length; const label=e.tierRank!=null?`${e.tied?'=':''}${offset+e.tierRank}`:'•'; lines.push(`${label}. ${c.name}${archivedLabel(c)} — ${e.tier} (${rankEvidenceLabel(e)})`); }
+    if (c) { const offset=rankedList.filter(entry=>RANKED_TIERS.indexOf(entry.tier)<RANKED_TIERS.indexOf(e.tier)).length; const label=e.tier==='S+'?'1':e.tierRank!=null?`${e.tied?'=':''}${offset+e.tierRank}`:'•'; lines.push(`${label}. ${c.name}${archivedLabel(c)} — ${e.tier} (${rankEvidenceLabel(e)})`); }
   }
   if (entries.length) lines.push('Only a fully compared tier has numbered ranks. Equal preferences share a rank; estimates and unfinished tiers remain provisional.');
   if (includeFavorites) {
@@ -6174,8 +6196,13 @@ function validateSave(input) {
     return [...value];
   };
   const assignments = {};
+  let sPlusCount = 0;
   for (const [id, tier] of Object.entries(data.assignments)) {
     if (!/^(0|[1-9]\d*)$/.test(id) || !validId(Number(id)) || !TIERS.includes(tier)) fail('An assignment contains an unknown character or tier.');
+    if (tier === 'S+') {
+      sPlusCount++;
+      if (sPlusCount > 1) fail('Only one character can hold the exclusive S+ tier.');
+    }
     assignments[id] = tier;
   }
   const skipped = ids(data.skipped === undefined ? [] : data.skipped, 'skipped');
@@ -6675,7 +6702,7 @@ function LedgerScreen({progress,rankedList,assignments,tierOrders,ledgerSnapshot
  const e=React.createElement;
  const [query,setQuery]=useState('');const [tier,setTier]=useState('all');
  const tokens=normalizeRosterSearch(query).split(/\s+/).filter(Boolean);
- const rows=rankedList.map((entry,index)=>({...entry,rank:index+1,displayRank:entry.tierRank!=null?(entry.tied?'=':'')+(rankedList.filter(e=>COMPARE_TIERS.indexOf(e.tier)<COMPARE_TIERS.indexOf(entry.tier)).length+entry.tierRank):'—'})).filter(entry=>(tier==='all'||entry.tier===tier)&&tokens.every(token=>rosterNameSearchText(CHARACTER_BY_ID[entry.id]).includes(token)));
+ const rows=rankedList.map((entry,index)=>({...entry,rank:index+1,displayRank:entry.tier==='S+'?'1':entry.tierRank!=null?(entry.tied?'=':'')+(rankedList.filter(e=>RANKED_TIERS.indexOf(e.tier)<RANKED_TIERS.indexOf(entry.tier)).length+entry.tierRank):'—'})).filter(entry=>(tier==='all'||entry.tier===tier)&&tokens.every(token=>rosterNameSearchText(CHARACTER_BY_ID[entry.id]).includes(token)));
  const button=(label,onClick,extra={})=>e('button',{type:'button',onClick,...extra},label);
  const tierMark=(value)=>e('span',{className:'ledger-tier',style:{background:TIER_INFO[value].bg,color:TIER_INFO[value].text},'aria-label':'Tier '+value},value);
  return e('section',{className:'ledger-page','aria-labelledby':'ledger-heading'},
@@ -6691,7 +6718,7 @@ function LedgerScreen({progress,rankedList,assignments,tierOrders,ledgerSnapshot
    e('textarea',{ref:sharePreview,'aria-label':'Ranking summary preview',readOnly:true,value:shareText,rows:9}),e('div',{className:'ledger-summary-actions'},button('Copy summary',copySummary),button('Download text',downloadSummary)),shareNotice&&e('p',{role:'status'},shareNotice)),
   e('div',{className:'ledger-body'},
    e('div',{className:'ledger-main'},
-    rankedList.length>0?e(React.Fragment,null,e('div',{className:'ledger-filter'},e('input',{type:'search',value:query,onChange:event=>setQuery(event.target.value),placeholder:'Find a ranked character','aria-label':'Search ledger'}),e('select',{value:tier,onChange:event=>setTier(event.target.value),'aria-label':'Filter ledger tier'},e('option',{value:'all'},'All tiers'),COMPARE_TIERS.map(t=>e('option',{key:t,value:t},'Tier '+t)))),
+    rankedList.length>0?e(React.Fragment,null,e('div',{className:'ledger-filter'},e('input',{type:'search',value:query,onChange:event=>setQuery(event.target.value),placeholder:'Find a ranked character','aria-label':'Search ledger'}),e('select',{value:tier,onChange:event=>setTier(event.target.value),'aria-label':'Filter ledger tier'},e('option',{value:'all'},'All tiers'),RANKED_TIERS.map(t=>e('option',{key:t,value:t},t==='S+'?'S+ (Pirate King)':'Tier '+t)))),
      e('ol',{className:'ledger-entries','aria-label':'Ranked characters'},rows.map(entry=>{const char=CHARACTER_BY_ID[entry.id];return e('li',{key:entry.id,value:entry.rank},e('span',{className:'ledger-rank','aria-label':entry.tierRank!=null?'Rank '+entry.displayRank:'Position not settled'},entry.displayRank),e('div',{className:'ledger-portrait'},e(CharacterPortrait,{char,size:46,rounded:0})),e('div',{className:'ledger-character'},e('strong',null,displayCharacterName(char)),e('span',{className:'ledger-character-meta'},[rosterAffiliation(char),char.saga].filter(Boolean).join(' · ')),e('span',{className:'ledger-unordered'},rankEvidenceLabel(entry))),tierMark(entry.tier),e('a',{href:getWikiUrl(char.name),target:'_blank',rel:'noopener noreferrer','aria-label':'Open '+char.name+' on One Piece Wiki',title:'One Piece Wiki'},e(JournalIcon,{name:'ExternalLink',size:14})));})),rows.length===0&&e('div',{className:'ledger-empty'},e('p',null,'No matching rankings.'),button('Clear filters',()=>{setQuery('');setTier('all');})))
     :e('div',{className:'ledger-empty'},e('h3',null,'No tier rankings yet'),button('Judge characters',()=>setMode('rank'))),
     progress.excluded>0&&e('details',{className:'ledger-set-aside'},e('summary',null,"Don't Care",e('span',null,progress.excluded),e(JournalIcon,{name:'ChevronDown',size:14})),e('p',null,CHARACTERS.filter(c=>assignments[c.id]==='?').map(c=>c.name).join(' · ')))),
@@ -6713,7 +6740,7 @@ function TrophySprite({id, earned}) {
   return React.createElement('img', {className: 'trophy-sprite' + (earned ? '' : ' is-silhouette'), src: `/assets/trophies/${id}.webp`, width: 80, height: 80, alt: '', loading: 'lazy', decoding: 'async', onError: () => setFailed(true)});
 }
 
-function TrophiesScreen({unlockedAchievements,trophyPins=[],setTrophyPins}) {
+function TrophiesScreen({unlockedAchievements,trophyPins=[],setTrophyPins,hasSPlus=false}) {
   const e=React.createElement,[category,setCategory]=useState('all');
   const labels={origin:'The Originals',crew:'Crew Loyalty',worst_gen:'Worst Generation',yonko:'Yonko & Warlords',villain:'Villain Love',marine:'Marine Alignment',underdog:'Underdogs & Weird Picks',sentiment:'Sentimentality',saga:'Saga Deep-Cuts',bounty:'Bounty Milestones',duel:'Duel Hall',meta:'Journal Milestones',creative:'Creative',character:'Character-Specific',pairing:'Pairings & Anti-Takes',report:'Captain’s Final Judgment',final:'Hall of Fame'};
   const earned=ACHIEVEMENTS.filter(a=>unlockedAchievements.has(a.id));
@@ -6725,7 +6752,8 @@ function TrophiesScreen({unlockedAchievements,trophyPins=[],setTrophyPins}) {
   const entry=a=>e('li',{className:'trophy-entry is-earned',key:a.id},e('span',{className:'trophy-mark','aria-hidden':true},e(TrophySprite,{id:a.id,earned:true})),e('div',{className:'trophy-copy'},e('h4',null,a.name),e('p',null,e('span',{className:'trophies-sr-only'},'Earned for: '),a.desc),setTrophyPins&&e('button',{type:'button',className:'trophy-pin','aria-pressed':trophyPins.includes(a.id),disabled:!trophyPins.includes(a.id)&&trophyPins.length>=3,onClick:()=>togglePin(a.id),'aria-label':`${trophyPins.includes(a.id)?'Unpin':'Pin'} ${a.name}`},trophyPins.includes(a.id)?'Pinned':'Pin')));
   return e('section',{className:'trophies-page','aria-labelledby':'trophies-title'},
     e('header',{className:'trophies-heading'},e('h2',{id:'trophies-title'},'Trophies'),e('div',{className:'trophies-total'},e('span',null,e('strong',null,earned.length),' discovered'))),
-    e('p',{className:'trophies-intro'},'A few souvenirs from your honest opinions. New trophies reveal themselves as you rank, compare and keep your journal.'),
+    e('p',{className:'trophies-intro'},'A few souvenirs from your honest opinions. New trophies reveal themselves as you rank, compare and keep your journal — and unlock custom cursors & pointer trails below!'),
+    typeof window!=='undefined'&&window.TrophyCosmetics&&e(window.TrophyCosmetics.LockerPanel,{trophyCount:earned.length,hasSPlus}),
     pinned.length>0&&e('section',{className:'trophies-group trophies-pinned','aria-labelledby':'trophies-pinned-title'},e('header',{className:'trophies-group-heading'},e('h3',{id:'trophies-pinned-title'},'Pinned keepsakes'),e('span',null,'Up to three favorites')),e('ul',{className:'trophies-grid'},pinned.map(entry))),
     earned.length===0?e('div',{className:'trophies-empty'},e(JournalIcon,{name:'Sparkles',size:25}),e('p',null,'Your discoveries will appear here.'),e('p',null,'Rank characters the way you really feel. There is nothing to chase.')):
     e(React.Fragment,null,e('div',{className:'trophies-filters'},e('label',{className:'trophies-category'},e('span',null,'Your collection'),e('select',{value:active,onChange:event=>setCategory(event.target.value),'aria-label':'Trophy category'},e('option',{value:'all'},'All discoveries'),groups.map(g=>e('option',{key:g.id,value:g.id},`${g.label} (${g.items.length})`))))),e('div',{className:'trophies-collection is-earned-overview'},visible.map(g=>e('section',{className:'trophies-group',key:g.id,'aria-labelledby':`trophies-category-${g.id}`},e('header',{className:'trophies-group-heading'},e('h3',{id:`trophies-category-${g.id}`},g.label),e('span',null,g.items.length,' discovered')),e('ul',{className:'trophies-grid'},g.items.map(entry)))))),
@@ -6743,13 +6771,13 @@ function ReportScreen({reportData,bounty,totalRanked,totalChars,unlockedAchievem
   catch{setReportExportNotice('PNG export failed. Try again, or export a JSON backup from Saved.');}
   finally{reportExportLock.current=false;setReportExportBusy(false);}
  };
- const e=React.createElement;const tiers=['F','D','C','B','A','S'];
+ const e=React.createElement;const tiers=['F','D','C','B','A','S','S+'];
  const percentage=value=>value===null?'—':Math.round(value*100)+'%';
- const average=stats=>stats.count>0&&Number.isFinite(stats.avg)?tiers[Math.round(stats.avg)]:'—';
+ const average=stats=>stats.count>0&&Number.isFinite(stats.avg)?tiers[Math.min(tiers.length-1,Math.max(0,Math.round(stats.avg)))]:'—';
  const title=(text)=>e('h3',null,text);
  const mark=t=>e('span',{className:'report-tier',style:{background:TIER_INFO[t].bg,color:TIER_INFO[t].text}},t);
- const ranking=(heading,entries,bottom=false)=>e('section',{className:'report-ranking'},title(heading),e('ol',null,entries.map((entry,i)=>{const char=CHARACTER_BY_ID[entry.id];return e('li',{key:entry.id},e('span',{className:'report-position'},bottom?reportData.totalRanked-i:i+1),e('div',{className:'report-portrait'},e(CharacterPortrait,{char,size:38,rounded:0})),e('div',{className:'report-rank-name'},e('strong',null,displayCharacterName(char).split(' / ')[0]),!(tierOrders[entry.tier]||[]).includes(entry.id)&&e('span',null,'Unordered within tier')),mark(entry.tier));})));
- const affinity=(heading,items,group=false)=>e('section',{className:'report-affinity'},title(heading),e('ul',null,items.map(item=>{const tier=tiers[Math.round(item.avg)];return e('li',{key:group?item.flag:item.saga},e('span',{className:'report-affinity-name'},group?item.label:item.saga),e('div',{className:'report-affinity-track','aria-hidden':true},e('span',{style:{width:`${item.avg/5*100}%`,background:TIER_INFO[tier].bg}})),e('span',{className:'report-affinity-average'},'avg ',mark(tier)),e('span',{className:'report-affinity-count'},item.count,group?'':' / '+item.total));})));
+ const ranking=(heading,entries,bottom=false)=>e('section',{className:'report-ranking'},title(heading),e('ol',null,entries.map((entry,i)=>{const char=CHARACTER_BY_ID[entry.id];return e('li',{key:entry.id},e('span',{className:'report-position'},bottom?reportData.totalRanked-i:i+1),e('div',{className:'report-portrait'},e(CharacterPortrait,{char,size:38,rounded:0})),e('div',{className:'report-rank-name'},e('strong',null,displayCharacterName(char).split(' / ')[0]),entry.tier!=='S+'&&!(tierOrders[entry.tier]||[]).includes(entry.id)&&e('span',null,'Unordered within tier')),mark(entry.tier));})));
+ const affinity=(heading,items,group=false)=>e('section',{className:'report-affinity'},title(heading),e('ul',null,items.map(item=>{const tier=tiers[Math.min(tiers.length-1,Math.max(0,Math.round(item.avg)))];return e('li',{key:group?item.flag:item.saga},e('span',{className:'report-affinity-name'},group?item.label:item.saga),e('div',{className:'report-affinity-track','aria-hidden':true},e('span',{style:{width:`${Math.min(100,item.avg/5*100)}%`,background:TIER_INFO[tier].bg}})),e('span',{className:'report-affinity-average'},'avg ',mark(tier)),e('span',{className:'report-affinity-count'},item.count,group?'':' / '+item.total));})));
  return e('section',{className:'report-page','aria-labelledby':'report-heading'},
   e('header',{className:'report-toolbar'},e('h2',{id:'report-heading'},'Report'),e('button',{type:'button',disabled:reportExportBusy,onClick:exportReportPNG},e(JournalIcon,{name:'Download',size:15}),reportExportBusy?'Generating…':'Tier list PNG')),
   reportExportNotice&&e('div',{className:'journal-notice',role:'status','aria-live':'polite'},reportExportNotice),
@@ -6845,6 +6873,7 @@ function characterDossierRanking(char,assignments,tierOrders,tierEvidence) {
   const tier=assignments[char.id];
   if(!tier)return {tier:null,title:'Unranked',detail:''};
   if(tier==='?')return {tier,title:'Don’t care',detail:'Outside the numbered ranking'};
+  if(tier==='S+')return {tier,title:'S+ · Pirate King (#1 Favorite)',detail:'Exclusive #1 favorite slot'};
   const entry=orderedTierEntries(assignments,tierOrders,tier,tierEvidence).find(entry=>entry.id===char.id);
   return {tier,title:entry?.tierRank?`${entry.tied?'Shared ':''}#${entry.tierRank} in tier ${tier}`:`Tier ${tier}`,detail:entry?rankEvidenceLabel(entry):'Unordered within tier'};
 }
@@ -7326,6 +7355,23 @@ function App() {
     }
   }, [achievementState, loaded, soundEnabled]);
 
+  const currentSPlusEntry = useMemo(() => {
+    const entry = Object.entries(assignments).find(([, t]) => t === 'S+');
+    if (!entry) return null;
+    const id = Number(entry[0]);
+    return CHARACTER_BY_ID[id] ? { id, char: CHARACTER_BY_ID[id] } : null;
+  }, [assignments]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    if (typeof window !== 'undefined' && window.TrophyCosmetics) {
+      window.TrophyCosmetics.applyPreferences(
+        window.TrophyCosmetics.loadPrefs(),
+        unlockedAchievements.size,
+        Boolean(currentSPlusEntry)
+      );
+    }
+  }, [loaded, unlockedAchievements.size, currentSPlusEntry]);
   // Auto-dismiss toasts after 5s
   useEffect(() => {
     if (achievementToasts.length === 0) return;
@@ -7377,8 +7423,22 @@ function App() {
     return generateReport(achievementState);
   }, [achievementState, totalRanked]);
   const assign = useCallback(tier => {
-    if (!currentChar || !acceptJudgment()) return;
+    if (!currentChar) return;
     const charId = currentChar.id;
+    let displacedKingId = null;
+    if (tier === 'S+') {
+      const existingEntry = Object.entries(assignments).find(([id, t]) => t === 'S+' && Number(id) !== charId);
+      if (existingEntry) {
+        const prevId = Number(existingEntry[0]);
+        const prevName = CHARACTER_BY_ID[prevId]?.name || 'your current #1';
+        if (typeof window !== 'undefined' && typeof window.confirm === 'function') {
+          const ok = window.confirm(`${prevName} currently holds your exclusive S+ (Pirate King) crown.\n\nCrown ${currentChar.name} as your #1 favorite instead? (${prevName} will move to the top of S tier.)`);
+          if (!ok) return;
+        }
+        displacedKingId = prevId;
+      }
+    }
+    if (!acceptJudgment()) return;
     if(skipped.has(charId))setRevisitedIds(ids=>ids.includes(charId)?ids:[...ids,charId]);
     if(voyage){const decisions=[...voyage.decisions,{id:charId,tier}];setVoyage({...voyage,decisions,status:decisions.length>=voyage.goal?'complete':'active',currentId:null});}
 
@@ -7401,16 +7461,27 @@ function App() {
       priorVoyage:voyage,
       id: charId,
       prevTier: assignments[charId] || null,
+      displacedKingId,
       wasSkipped: skipped.has(charId),
       queueIndex: currentIdx,
       priorOrders: Object.fromEntries(TIERS.map(t => [t, (tierOrders[t] || []).indexOf(charId)]))
     }]);
     // Only count this as a "new" rank for stats if char was previously unranked
     const wasUnranked = !assignments[charId];
-    setAssignments(a => ({
-      ...a,
-      [charId]: tier
-    }));
+    setAssignments(a => {
+      const next = { ...a, [charId]: tier };
+      if (displacedKingId !== null) next[displacedKingId] = 'S';
+      return next;
+    });
+    if (displacedKingId !== null) {
+      setTierOrders(prev => ({
+        ...prev,
+        'S+': [charId],
+        S: [displacedKingId, ...(prev.S || []).filter(id => id !== displacedKingId && id !== charId)]
+      }));
+    } else if (tier === 'S+') {
+      setTierOrders(prev => ({ ...prev, 'S+': [charId] }));
+    }
     setSkipped(prev => {
       if (!prev.has(charId)) return prev;
       const n = new Set(prev);
@@ -7492,11 +7563,15 @@ function App() {
     if (last.type === 'assign') {
       if(last.priorRevisitedIds)setRevisitedIds(last.priorRevisitedIds);
       if (last.prevTier === null) delete nextAssignments[last.id];else nextAssignments[last.id] = last.prevTier;
+      if (last.displacedKingId !== null && last.displacedKingId !== undefined) {
+        nextAssignments[last.displacedKingId] = 'S+';
+      }
       // Restore this character's refined position, not unrelated newer ordering.
       setTierOrders(prev => Object.fromEntries(TIERS.map(t => {
-        const order = (prev[t] || []).filter(id => id !== last.id);
+        const order = (prev[t] || []).filter(id => id !== last.id && id !== last.displacedKingId);
         const index = last.priorOrders?.[t] ?? -1;
         if (index >= 0 && nextAssignments[last.id] === t) order.splice(Math.min(index, order.length), 0, last.id);
+        if (t === 'S+' && last.displacedKingId !== null && last.displacedKingId !== undefined) return [t, [last.displacedKingId]];
         return [t, order];
       })));
     }
@@ -7939,7 +8014,10 @@ function App() {
       }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toUpperCase();
-      if (['S', 'A', 'B', 'C', 'D', 'F'].includes(k)) {
+      if (e.key === '+' || e.key === '=' || e.key === '1') {
+        e.preventDefault();
+        assign('S+');
+      } else if (['S', 'A', 'B', 'C', 'D', 'F'].includes(k)) {
         e.preventDefault();
         assign(k);
       } else if (e.key === '?' || e.key === '/') {
@@ -7998,7 +8076,7 @@ function App() {
   const sagas = ['All', ...Object.keys(SAGA_COLORS)];
 
   // Final ranked list
-  const rankedList = useMemo(() => ['S', 'A', 'B', 'C', 'D', 'F'].flatMap(tier => orderedTierEntries(assignments, tierOrders, tier, tierEvidence)), [assignments, tierOrders, tierEvidence]);
+  const rankedList = useMemo(() => ['S+', 'S', 'A', 'B', 'C', 'D', 'F'].flatMap(tier => orderedTierEntries(assignments, tierOrders, tier, tierEvidence)), [assignments, tierOrders, tierEvidence]);
   const progress = useMemo(() => calculateProgress(CHARACTERS, assignments, skipped, tierOrders, favorites, tierEvidence), [assignments, skipped, tierOrders, favorites, tierEvidence]);
   const shareText = useMemo(() => buildRankingSummary(progress, rankedList, CHARACTER_BY_ID, favorites, shareLimit, shareFavorites), [progress, rankedList, favorites, shareLimit, shareFavorites]);
   const copySummary = async () => {
@@ -8130,7 +8208,7 @@ function App() {
   React.createElement('ul',{className:'roster-grid'},rosterResults.slice(0,rosterLimit).map(c=>React.createElement('li',{key:c.id,className:'roster-card'},
     React.createElement('button',{type:'button',className:'roster-open','aria-label':`Open dossier for ${c.name}`,'aria-describedby':`roster-status-${c.id}`,onClick:event=>openDossier(c.id,event)},
       React.createElement('div',{className:'roster-portrait','data-poster-frame':true,'data-tier':assignments[c.id]||undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:c.name}),React.createElement(CharacterPortrait,{char:c,size:180,rounded:0}),
-        React.createElement('span',{className:`roster-rank rank-${assignments[c.id]==='?'?'q':assignments[c.id]||'none'}`,'aria-label':assignments[c.id]?assignments[c.id]==='?'?"Don't care":`Tier ${assignments[c.id]}`:'Unranked',title:assignments[c.id]?assignments[c.id]==='?'?"Don't care":`Tier ${assignments[c.id]}`:'Unranked'},assignments[c.id]||'—')),
+        React.createElement('span',{className:`roster-rank rank-${assignments[c.id]?tierCssSlug(assignments[c.id]):'none'}`,'aria-label':assignments[c.id]?assignments[c.id]==='?'?"Don't care":assignments[c.id]==='S+'?'S+ Pirate King (#1 Favorite)':`Tier ${assignments[c.id]}`:'Unranked',title:assignments[c.id]?assignments[c.id]==='?'?"Don't care":assignments[c.id]==='S+'?'S+ Pirate King (#1 Favorite)':`Tier ${assignments[c.id]}`:'Unranked'},assignments[c.id]||'—')),
       React.createElement('div',{className:'roster-card-copy'},React.createElement('h3',{title:c.name},c.name,archivedLabel(c)),React.createElement('span',{className:'roster-crew',title:rosterAffiliation(c)},rosterAffiliation(c)),skipped.has(c.id)&&React.createElement('span',{className:'roster-skipped'},'Skipped'))),
     React.createElement('span',{className:'sr-only',id:`roster-status-${c.id}`},rosterAffiliation(c),'. ',c.saga,'. ',assignments[c.id]?assignments[c.id]==='?'?"Don't care":`Tier ${assignments[c.id]}`:'Unranked',skipped.has(c.id)?'. Skipped':''),
     React.createElement('button',{type:'button',className:'roster-favorite','aria-label':`${favorites.has(c.id)?'Remove':'Add'} ${c.name} ${favorites.has(c.id)?'from':'to'} favorites`,'aria-pressed':favorites.has(c.id),onClick:()=>toggleFavorite(c.id)},React.createElement(JournalIcon,{name:'Star',size:16}))))),
@@ -8161,7 +8239,7 @@ function App() {
   :currentChar?React.createElement('article',{className:'judge-stage wanted-poster','aria-labelledby':'judge-character-name'},
     React.createElement('div',{className:'judge-portrait','data-poster-frame':true,'data-tier':assignments[currentChar.id]||undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:currentChar.name}),
       React.createElement(CharacterPortrait,{char:currentChar,size:320,rounded:0}),
-      judgmentFeedback&&React.createElement('div',{key:judgmentFeedback.at,className:'judge-feedback'+(judgmentFeedback.choice==='S'?' is-emperor-burst':''),'aria-hidden':true,'data-poster-frame':true,'data-tier':judgmentFeedback.choice||undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:CHARACTER_BY_ID[judgmentFeedback.id].name}),React.createElement(CharacterPortrait,{char:CHARACTER_BY_ID[judgmentFeedback.id],size:320,rounded:0}),React.createElement('span',{className:'judge-feedback-stamp'+(judgmentFeedback.choice==='S'?' is-emperor-slam':'')},window.JudgeJournal.choiceLabel(judgmentFeedback.choice))),
+      judgmentFeedback&&React.createElement('div',{key:judgmentFeedback.at,className:'judge-feedback'+((judgmentFeedback.choice==='S'||judgmentFeedback.choice==='S+')?' is-emperor-burst':''),'aria-hidden':true,'data-poster-frame':true,'data-tier':judgmentFeedback.choice||undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:CHARACTER_BY_ID[judgmentFeedback.id].name}),React.createElement(CharacterPortrait,{char:CHARACTER_BY_ID[judgmentFeedback.id],size:320,rounded:0}),React.createElement('span',{className:'judge-feedback-stamp'+((judgmentFeedback.choice==='S'||judgmentFeedback.choice==='S+')?' is-emperor-slam':'')},window.JudgeJournal.choiceLabel(judgmentFeedback.choice))),
       React.createElement('button',{className:'journal-favorite',type:'button','aria-label':`${favorites.has(currentChar.id)?'Remove':'Add'} ${currentChar.name} ${favorites.has(currentChar.id)?'from':'to'} favorites`,'aria-pressed':favorites.has(currentChar.id),onClick:()=>toggleFavorite(currentChar.id)},React.createElement(JournalIcon,{name:'Star',size:21}))),
     React.createElement('div',{className:'judge-decision'},
       React.createElement('div',{className:'judge-character',key:currentChar.id,role:'region',tabIndex:0,'aria-label':'Character profile','aria-describedby':'judge-profile-help'},
@@ -8174,12 +8252,24 @@ function App() {
           React.createElement('details',{className:'character-notes'},React.createElement('summary',null,'Details',React.createElement(JournalIcon,{name:'ChevronDown',size:13})),React.createElement(RosterCharacterDetails,{char:currentChar})),
           React.createElement('a',{href:getWikiUrl(currentChar.name),target:'_blank',rel:'noopener noreferrer'},'Wiki',React.createElement(JournalIcon,{name:'ExternalLink',size:13})))),
       React.createElement('div',{className:'judge-verdict'},
+        React.createElement('button',{
+          type:'button',
+          className:`verdict-splus-crown${pressedTier==='S+'?' tier-pressed':''}`,
+          title:TIER_INFO['S+'].label,
+          'aria-label':`Crown ${currentChar.name} as your exclusive S+ #1 favorite`,
+          'aria-pressed':assignments[currentChar.id]==='S+',
+          onClick:()=>assign('S+')
+        },
+          React.createElement('span',{'aria-hidden':true},'👑'),
+          React.createElement('span',null,assignments[currentChar.id]==='S+'?'S+ · Pirate King (Your #1 Favorite)':'Crown S+ · #1 Favorite'),
+          currentSPlusEntry&&currentSPlusEntry.id!==currentChar.id&&React.createElement('small',null,`(Current: ${currentSPlusEntry.char.name.split(' / ')[0]})`)
+        ),
         React.createElement('div',{className:'verdict-grid'},['S','A','B','C','D','F'].map(t=>React.createElement('button',{key:t,className:`verdict-stamp verdict-${t}${pressedTier===t?' tier-pressed':''}`,title:TIER_INFO[t].label,'aria-label':`Assign ${currentChar.name} to tier ${t}`,'aria-pressed':assignments[currentChar.id]===t,onClick:()=>assign(t)},t))),
         React.createElement('div',{className:'verdict-secondary'},
           React.createElement('button',{onClick:skipChar,title:'Set aside and return to this character later'},'Skip',React.createElement(JournalIcon,{name:'ArrowRight',size:17})),
           React.createElement('button',{onClick:()=>assign('?'),title:"Assign to Don't Care; excluded from numbered ranking"},'Don’t care')),
-        React.createElement('div',{className:'judge-current-tier','aria-hidden':assignments[currentChar.id]?undefined:true},assignments[currentChar.id]?'Current tier: '+assignments[currentChar.id]:'\u00a0'),
-        React.createElement('details',{className:'keyboard-help'},React.createElement('summary',null,'Keyboard shortcuts'),React.createElement('div',null,'S A B C D F · ? = Don’t care · K = Skip · Space / → = Pass · Ctrl/⌘Z = Undo · Tab = Navigate')))))
+        React.createElement('div',{className:'judge-current-tier','aria-hidden':assignments[currentChar.id]?undefined:true},assignments[currentChar.id]?(assignments[currentChar.id]==='S+'?'Current tier: 👑 S+ (Pirate King #1)':'Current tier: '+assignments[currentChar.id]):'\u00a0'),
+        React.createElement('details',{className:'keyboard-help'},React.createElement('summary',null,'Keyboard shortcuts'),React.createElement('div',null,'1 / + = S+ (#1 Crown) · S A B C D F · ? = Don’t care · K = Skip · Space / → = Pass · Ctrl/⌘Z = Undo · Tab = Navigate')))))
   :React.createElement('div',{className:'judge-empty'},React.createElement('h3',null,'The Roll is Complete'),React.createElement('p',null,'No characters remain in this filtered queue.'),totalSkipped>0&&React.createElement('button',{onClick:restoreSkipped},'Restore ',totalSkipped,' skipped')),
   window.JudgeJournal&&React.createElement(window.JudgeJournal.Recent,{decisions:decisionLog,characters:CHARACTER_BY_ID,Portrait:CharacterPortrait,onRevisit:openDossier,onUndo:undo,canUndo:history.length>0}),
   React.createElement('div',{className:'judge-session-tools'},
@@ -8203,11 +8293,13 @@ function App() {
   React.createElement('div',{className:'board-tiers'},TIERS.map(t=>{
     const charsInTier=orderedTierEntries(assignments,tierOrders,t).map(entry=>CHARACTER_BY_ID[entry.id]).filter(c=>boardSaga==='All'||c.saga===boardSaga);
     const isQ=t==='?';
-    return React.createElement('section',{key:t,className:`board-tier board-tier-${isQ?'q':t}${charsInTier.length?'':' is-empty'}`,'aria-labelledby':`board-tier-${isQ?'q':t}`},
-      React.createElement('h3',{id:`board-tier-${isQ?'q':t}`,className:'board-tier-label',title:isQ?'Don’t care':`Tier ${t}`,'aria-label':`${isQ?"Don't care":'Tier '+t}: ${charsInTier.length} ${charsInTier.length===1?'character':'characters'}`},
-        React.createElement('span',{className:'board-tier-letter','aria-hidden':true},t),React.createElement('span',{className:'board-tier-count','aria-hidden':true},charsInTier.length)),
+    const isSPlus=t==='S+';
+    const slug=tierCssSlug(t);
+    return React.createElement('section',{key:t,className:`board-tier board-tier-${slug}${charsInTier.length?'':' is-empty'}`,'aria-labelledby':`board-tier-${slug}`},
+      React.createElement('h3',{id:`board-tier-${slug}`,className:'board-tier-label',title:isQ?'Don’t care':isSPlus?'S+ · Exclusive Pirate King (#1 Favorite)':`Tier ${t}`,'aria-label':`${isQ?"Don't care":isSPlus?'S+ Pirate King':('Tier '+t)}: ${charsInTier.length} ${charsInTier.length===1?'character':'characters'}`},
+        React.createElement('span',{className:'board-tier-letter','aria-hidden':true},isSPlus?'👑 S+':t),React.createElement('span',{className:'board-tier-count','aria-hidden':true},isSPlus?`${charsInTier.length}/1`:charsInTier.length)),
       React.createElement('div',{className:'board-tier-content',role:'list'},
-        charsInTier.length===0&&React.createElement('span',{className:'board-empty','aria-hidden':true},'—'),
+        charsInTier.length===0&&React.createElement('span',{className:'board-empty','aria-hidden':true},isSPlus?'Crown your single #1 favorite character':'—'),
         charsInTier.map(c=>React.createElement('div',{key:c.id,className:'board-character',role:'listitem',title:[c.name,rosterAffiliation(c)].filter(Boolean).join(' · ')},
           React.createElement('button',{type:'button',className:'board-dossier-open','aria-label':`Open dossier for ${c.name}`,onClick:event=>openDossier(c.id,event)},React.createElement('div',{className:'board-portrait','data-poster-frame':true,'data-tier':t},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:c.name}),React.createElement(CharacterPortrait,{char:c,size:80,rounded:0})),
           React.createElement('div',{className:'board-character-name'},c.name,archivedLabel(c))),
@@ -8219,7 +8311,7 @@ function App() {
                 if(confirm(`Remove ${c.name} from tier ${t}?`)){setAssignments(a=>{const n={...a};delete n[c.id];return n;});}
               }},React.createElement(JournalIcon,{name:'X',size:14}),'Remove')))))));
   })),
-  React.createElement('div',{className:'board-status'},(totalChars-totalActiveRanked).toLocaleString(),' active unranked',totalSkipped>0?` · ${totalSkipped} skipped`:'')), mode === 'battle' && /*#__PURE__*/React.createElement(BattleMode, null), mode === 'arcs' && typeof window!=='undefined' && window.ArcRanker && React.createElement(window.ArcRanker.View,{arcAssignments,arcTierOrders,onChangeArcs:(nextA,nextO)=>{setArcAssignments(nextA);setArcTierOrders(nextO);},charactersById:CHARACTER_BY_ID,tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait}), mode === 'community' && typeof window!=='undefined' && window.CommunityRanker && React.createElement(window.CommunityRanker.View,{assignments,tierOrders,arcAssignments,arcTierOrders,characters:CHARACTERS,charactersById:CHARACTER_BY_ID,bountyLabel:formatBounty(bounty.total),tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait}), mode === 'compare' && React.createElement(DuelScreen,{assignments,tierOrders,compareState,quickRank,crossTier,duelPaused,duelNotice,tierEvidence,duelUndo,undoDuelChoice,deferPrecisePair,deferQuickPair,pauseDuel,resumeDuel,discardDuel,startCompare,startQuickRank,startCrossTier,stopCompare,stopQuickRank,stopCrossTier,pickCompareWinner,pickQuickRankWinner,pickCrossTierWinner,restartTierOrder,applyQuickRank,applyCrossTierMovements,setMode,onOpenDossier:openDossier}), mode === 'results' && React.createElement(LedgerScreen,{progress,rankedList,assignments,tierOrders,ledgerSnapshots,setLedgerSnapshots,saveBlocked,saveError,tierEvidence,skipped,logInitialScope,logKeepsakeOpen,sessionStats,shareLimit,setShareLimit,shareFavorites,setShareFavorites,sharePreview,shareText,copySummary,downloadSummary,shareNotice,setMode}), mode === 'trophies' && React.createElement(TrophiesScreen,{unlockedAchievements,trophyPins,setTrophyPins}), mode === 'report' && totalRanked >= 400 && reportData && React.createElement(ReportScreen,{reportData,bounty,totalRanked,totalChars,unlockedAchievements,sessionStats,assignments,tierOrders,bountyTitle}), sagaCelebrate && /*#__PURE__*/React.createElement("div", {
+  React.createElement('div',{className:'board-status'},(totalChars-totalActiveRanked).toLocaleString(),' active unranked',totalSkipped>0?` · ${totalSkipped} skipped`:'')), mode === 'battle' && /*#__PURE__*/React.createElement(BattleMode, null), mode === 'arcs' && typeof window!=='undefined' && window.ArcRanker && React.createElement(window.ArcRanker.View,{arcAssignments,arcTierOrders,onChangeArcs:(nextA,nextO)=>{setArcAssignments(nextA);setArcTierOrders(nextO);},charactersById:CHARACTER_BY_ID,tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait}), mode === 'community' && typeof window!=='undefined' && window.CommunityRanker && React.createElement(window.CommunityRanker.View,{assignments,tierOrders,arcAssignments,arcTierOrders,characters:CHARACTERS,charactersById:CHARACTER_BY_ID,bountyLabel:formatBounty(bounty.total),tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait}), mode === 'compare' && React.createElement(DuelScreen,{assignments,tierOrders,compareState,quickRank,crossTier,duelPaused,duelNotice,tierEvidence,duelUndo,undoDuelChoice,deferPrecisePair,deferQuickPair,pauseDuel,resumeDuel,discardDuel,startCompare,startQuickRank,startCrossTier,stopCompare,stopQuickRank,stopCrossTier,pickCompareWinner,pickQuickRankWinner,pickCrossTierWinner,restartTierOrder,applyQuickRank,applyCrossTierMovements,setMode,onOpenDossier:openDossier}), mode === 'results' && React.createElement(LedgerScreen,{progress,rankedList,assignments,tierOrders,ledgerSnapshots,setLedgerSnapshots,saveBlocked,saveError,tierEvidence,skipped,logInitialScope,logKeepsakeOpen,sessionStats,shareLimit,setShareLimit,shareFavorites,setShareFavorites,sharePreview,shareText,copySummary,downloadSummary,shareNotice,setMode}), mode === 'trophies' && React.createElement(TrophiesScreen,{unlockedAchievements,trophyPins,setTrophyPins,hasSPlus:Boolean(currentSPlusEntry)}), mode === 'report' && totalRanked >= 400 && reportData && React.createElement(ReportScreen,{reportData,bounty,totalRanked,totalChars,unlockedAchievements,sessionStats,assignments,tierOrders,bountyTitle}), sagaCelebrate && /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'fixed',
       inset: 0,
@@ -8334,8 +8426,8 @@ function App() {
       background: C.parchment,
       color: C.ink
     }
-  }, /*#__PURE__*/React.createElement("strong", null, "Provisional roster expansion: ", CHARACTERS.length, " immutable entries (", ACTIVE_CHARACTERS.length, " active), not a complete canon census."), /*#__PURE__*/React.createElement("details", null, /*#__PURE__*/React.createElement("summary", null, "What this roster includes"), /*#__PURE__*/React.createElement("p", null, "763 individually reviewed additions use names safe through manga chapter 1057. Additions use official identity references or reproduced author rosters with corroborated pre-cutoff inventories; reproduced source and panel mappings remain provisional. Thirty-three Roger and Kid crew additions are conditional: secondary-hosted SBS96/102 label reproductions plus manga inventories, not official-hosted identity profiles. Exact debut conventions remain unverified."), /*#__PURE__*/React.createElement("p", null, "Bagi (273), Solon (450) and Tank (451) are archived as unverified: excluded from new queues, with saved ranks and history retained. All original 495 stable IDs are retained, including legacy ambiguous/noncanon entries awaiting review. Four documented metadata corrections preserve their saved identities. This batch does not resolve the wider audit of aliases, late-revealed names or unreviewed minor characters."), /*#__PURE__*/React.createElement("p", null, "Dr. Vegapunk is included as the scientist named in chapter 433; his full appearance remains unrevealed through Wano. This profile uses a cutoff placeholder, without later biography or artwork."), /*#__PURE__*/React.createElement("p", null, "Historical mentions: Joy Boy, Ochoku and Silver Axe use only names and context available through Wano. Their appearances remain unknown at this cutoff; no later portraits, personal-name expansions or biography are included."), /*#__PURE__*/React.createElement("p", null, "Named-only additions: seven Baroque Works codenames are chart entries, and Roche Tomson is a prisoner-list name, without verified bodies. Gatherine is named in chapter 379 and depicted in SBS42, not a verified main-story physical appearance. No live-action faces or later biography are inferred."), /*#__PURE__*/React.createElement("p", null, "Limited depictions: Kurokoma is mentioned-only; Kumadori Yamanbako is SBS-named/depicted, not a verified main-story bodily appearance; Gaburu is represented on a flag; Katsuzo is depicted as cremated remains. Their entries do not invent living portraits or unsupported biography."), /*#__PURE__*/React.createElement("p", null, "Broad individual scope includes recognized descriptive-title individuals and named zombie bodies. Zombie shadow donors are not inferred or merged; Louis Arnot is mentioned-only through Wano, with appearance unknown."), /*#__PURE__*/React.createElement("p", null, "Mentioned-only scope: Kotetsu is a named historical swordsmith mentioned in chapter 912. No depicted appearance or portrait is asserted; no surname is inferred."), /*#__PURE__*/React.createElement("p", null, "Special manga scope: Shiki and Indigo are included from authored Chapter 0, labeled separately from the main-story saga groups. This does not canonize Strong World film events; original chapter pages were not directly inspected."), /*#__PURE__*/React.createElement("p", null, "New profile metadata is deliberately minimal: unknown races/affiliations are not guesses. Saga labels are broad chapter-range groups. Bounty, race, affiliation and personality analytics are provisional until these profiles are completed. 729 of the 763 added characters have reviewed cached portraits; the other 34 retain initials placeholders. Across the roster, 1221 portraits are cached and 37 entries use placeholders."))), /*#__PURE__*/React.createElement("details", {
-    "aria-label": "Portrait sources and limitations",
+  }, /*#__PURE__*/React.createElement("strong", null, "End of Egghead Edition (through Ch. 1125): ", ACTIVE_CHARACTERS.length, " active characters (", CHARACTERS.length, " immutable roster entries) & ", (window.OnePieceArcs && window.OnePieceArcs.ARCS ? window.OnePieceArcs.ARCS.length : 32), " story arcs."), /*#__PURE__*/React.createElement("details", null, /*#__PURE__*/React.createElement("summary", null, "What this roster includes"), /*#__PURE__*/React.createElement("p", null, "Covers canon One Piece characters and story arcs from Romance Dawn (Ch. 1) through the conclusion of the Egghead Island Arc (Ch. 1125), including Dr. Vegapunk and all six Satellites, the Seraphim, the Five Elders' awakened forms, Egghead Marines/SWORD, Cross Guild, and Elbaf-bound Giant Warrior Pirates. Events and reveals beyond Ch. 1125 (Elbaf Arc onward) are intentionally excluded."), /*#__PURE__*/React.createElement("p", null, "Three legacy unverified entries \u2014 Bagi (273), Solon (450), and Tank (451) \u2014 remain archived and excluded from active queues while preserving any historical saved ranks. Shiki and Indigo from authored Chapter 0 are included and labeled separately from main-story sagas."), /*#__PURE__*/React.createElement("p", null, "Mentioned-only or silhouette-only historical figures (such as Joy Boy, Kotetsu, Louis Arnot, Willie Gallon, and unnamed Baroque Works codenames) use clean initials placeholders rather than guessed or live-action substitute faces. Bounties reflect official manga reveals through Ch. 1125; unknown race/affiliation metadata is left blank rather than guessed."))), /*#__PURE__*/React.createElement("details", {
+    "aria-label": "Portrait sources and attribution notice",
     style: {
       maxWidth: 1168,
       margin: '12px auto',
@@ -8343,7 +8435,7 @@ function App() {
       color: C.ink,
       background: C.parchment
     }
-  }, /*#__PURE__*/React.createElement("summary", null, "Offline portraits and source notice"), /*#__PURE__*/React.createElement("p", null, "Metadata correction: ID106 retains its original Whirlwind assassin identity as Eric (Whirlwind), with its mismatched portrait quarantined and a separately reviewed historical assassin portrait installed. Existing ratings remain on ID106; the distinct Alabasta rebel has a new ID. Naguri is retained and labeled anime-original; Ronse and Lacroix are labeled Giant."), /*#__PURE__*/React.createElement("p", null, "492 original-character portraits are cached in this file. 3 original identity-review holds and 34 added-character holds use honest initials placeholders. Twenty reviewed crops use identical framing in the app and PNG export."), /*#__PURE__*/React.createElement("p", null, "Artwork remains copyrighted by its original rights holders, including Eiichiro Oda, Shueisha and Toei Animation. Sources include One Piece Wiki/Fandom, OPArchive and We Got This Covered. Provenance is retained in the accompanying manifest; this cache is not an open license or permission for public redistribution."), /*#__PURE__*/React.createElement("p", null, "Original portraits were thumbnail-screened, not comprehensively identity- or chronology-certified. No source filenames or later-story names are used as character labels."))), /*#__PURE__*/React.createElement("style", null, `
+  }, /*#__PURE__*/React.createElement("summary", null, "Offline portraits and source notice"), /*#__PURE__*/React.createElement("p", null, CHARACTERS.length - Object.keys(PORTRAIT_HOLDS).length, " character portraits (plus ", (window.OnePieceArcs && window.OnePieceArcs.ARCS ? window.OnePieceArcs.ARCS.length : 32), " story arc covers) are bundled locally for fast, reliable display and PNG board exports. The remaining ", Object.keys(PORTRAIT_HOLDS).length, " identity-hold or unrevealed-face entries intentionally display initials medallions instead of speculative art."), /*#__PURE__*/React.createElement("p", null, "Metadata integrity: ID106 retains its original Whirlwind assassin identity as Eric (Whirlwind) so legacy save files stay intact; the distinct Alabasta rebel carries a separate ID. Reviewed crops share consistent framing across the Judge card, Board tiles, Wanted Posters, and PNG exports."), /*#__PURE__*/React.createElement("p", null, "One Piece characters, story arcs, and official artwork remain the property of their original rights holders, including Eiichiro Oda, Shueisha, and Toei Animation. This is an unofficial fan-made ranking tool and is not affiliated with or endorsed by Shueisha or Toei Animation."))), /*#__PURE__*/React.createElement("style", null, `
         @keyframes fadeInOverlay {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -8377,6 +8469,7 @@ function App() {
           50% { box-shadow: 0 0 40px 8px rgba(255,215,0,0.6); }
           100% { box-shadow: 0 0 0 rgba(255,215,0,0); }
         }
+        .tier-pressed.tier-splus { animation: stampS 0.42s ease; }
         .tier-pressed.tier-S { animation: stampS 0.35s ease; }
         .tier-pressed.tier-A { animation: stampMid 0.3s ease; }
         .tier-pressed.tier-B { animation: stampMid 0.3s ease; }

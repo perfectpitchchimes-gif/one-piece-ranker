@@ -1,5 +1,5 @@
-/* Original parchment artwork; original portrait pixels and crop metadata remain
-   untouched. Scaling is visual only, so Judge targets retain their positions. */
+/* Authentic Eiichiro Oda / Marine Wanted Poster styling; original portrait pixels
+   and crop metadata remain untouched. Scaling is visual only, so Judge targets keep positions. */
 .wanted-poster-chrome{display:none}
 .journal-theme-options{width:248px;max-width:calc(100vw - 28px)}
 .wanted-mode-control{margin-top:10px;padding-top:8px;border-top:1px solid var(--journal-rule)}
@@ -9,14 +9,140 @@
 .wanted-mode-switch::after{content:'';position:absolute;width:12px;height:12px;top:3px;left:3px;border-radius:50%;background:var(--journal-muted)}
 [aria-checked='true']>.wanted-mode-switch{background:var(--journal-accent);border-color:var(--journal-accent)}
 [aria-checked='true']>.wanted-mode-switch::after{left:17px;background:var(--journal-on-accent)}
-html[data-wanted-posters='on'] [data-poster-frame]{position:relative;container-type:inline-size;background:#ecd29b url('journal/wanted-parchment.lossless.webp') center/100% 100% no-repeat!important;border-color:#9b713e!important;box-shadow:0 4px 9px #35241322,inset 0 0 0 1px #8b633344!important;border-radius:1px}
-html[data-wanted-posters='on'] [data-poster-frame]>[role='img']{transform:scale(.70);transform-origin:center;outline:2px solid #3e2b1d;outline-offset:1px;background:var(--portrait-background,#dfc898)!important;box-shadow:0 1px 3px #3e2b1d40}
-html[data-wanted-posters='on'] .wanted-poster-chrome{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;user-select:none;color:#342418!important;text-shadow:0 1px 0 #ffedc755;text-align:center;line-height:1;font-family:Georgia,'Times New Roman',serif}
-.wanted-poster-title{position:absolute;top:2%;left:5%;right:5%;font-size:13.4cqw;line-height:1;font-weight:900;letter-spacing:.015em;transform:scaleX(1.06)}
-.wanted-poster-footer{position:absolute;left:7%;right:7%;bottom:2.5%;height:11%;display:flex;flex-direction:column;justify-content:center;gap:1.1cqw}
-.wanted-poster-subtitle{font-weight:700;letter-spacing:.08em;font-size:3.3cqw;white-space:nowrap}
-.wanted-poster-name{font-weight:700;font-size:4.2cqw;line-height:1.05;letter-spacing:.025em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wanted-poster-name.is-long{font-size:3.3cqw}
+
+html[data-wanted-posters='on'] [data-poster-frame]{
+  position:relative;
+  container-type:inline-size;
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(255,244,214,.32) 0%,rgba(164,116,58,.18) 76%,rgba(84,52,20,.38) 100%),
+    linear-gradient(180deg,rgba(255,248,228,.16) 0%,transparent 48%,rgba(74,44,16,.14) 50%,transparent 52%,rgba(74,44,16,.2) 100%),
+    #e2cca0 url('journal/wanted-parchment.lossless.webp') center/100% 100% no-repeat!important;
+  border:2px solid #5c3d1e!important;
+  box-shadow:
+    0 8px 18px rgba(32,19,8,.32),
+    inset 0 0 18px rgba(92,58,22,.34),
+    inset 0 0 0 1px rgba(255,242,206,.45)!important;
+  border-radius:2px!important;
+}
+
+html[data-wanted-posters='on'] [data-poster-frame]>[role='img']{
+  transform:translateY(-3.5%) scale(.66);
+  transform-origin:center;
+  outline:2.5px solid #2e1b0b;
+  outline-offset:1px;
+  background:var(--portrait-background,#dfc898)!important;
+  box-shadow:0 2px 6px rgba(38,22,8,.42),0 0 0 4px rgba(242,226,192,.72);
+  filter:contrast(1.03) sepia(.06);
+}
+
+html[data-wanted-posters='on'] .wanted-poster-chrome{
+  display:block;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  user-select:none;
+  color:#2d1a0b!important;
+  text-shadow:0 1px 0 rgba(255,240,204,.48);
+  text-align:center;
+  line-height:1;
+  font-family:'Cinzel',Georgia,'Times New Roman',serif;
+}
+
+.wanted-poster-rule{
+  position:absolute;
+  inset:2.2%;
+  border:1.5px solid rgba(72,44,18,.52);
+  box-shadow:inset 0 0 0 1px rgba(132,90,42,.24);
+}
+
+.wanted-poster-title{
+  position:absolute;
+  top:2.8%;
+  left:4%;
+  right:4%;
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:13.2cqw;
+  line-height:.92;
+  font-weight:900;
+  letter-spacing:.06em;
+  transform:scaleY(1.18);
+  transform-origin:top center;
+  color:#2c1808;
+}
+
+.wanted-poster-footer{
+  position:absolute;
+  left:6.5%;
+  right:6.5%;
+  bottom:2.8%;
+  height:16.5%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:1.1cqw;
+}
+
+.wanted-poster-subtitle{
+  font-family:Georgia,'Times New Roman',serif;
+  font-weight:900;
+  letter-spacing:.22em;
+  font-size:3.5cqw;
+  white-space:nowrap;
+  color:#351e0c;
+}
+
+.wanted-poster-name{
+  font-family:Georgia,'Times New Roman',serif;
+  font-weight:900;
+  font-size:5.1cqw;
+  line-height:1.02;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+  color:#251407;
+}
+
+.wanted-poster-name.is-long{
+  font-size:3.7cqw;
+  letter-spacing:.025em;
+}
+
+.wanted-poster-bottom{
+  width:100%;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:4px;
+  margin-top:.6cqw;
+  padding-top:.5cqw;
+  border-top:1px solid rgba(72,44,18,.28);
+}
+
+.wanted-poster-fine{
+  font-family:Georgia,serif;
+  font-size:1.75cqw;
+  letter-spacing:.02em;
+  opacity:.72;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-align:left;
+}
+
+.wanted-poster-marine{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:3cqw;
+  font-weight:900;
+  letter-spacing:.26em;
+  color:#2a1708;
+  flex:none;
+}
+
 html[data-wanted-posters='on'] .judge-portrait>.journal-favorite{top:18%;right:17%;z-index:3}
 html[data-wanted-posters='on'] .judge-feedback[data-poster-frame]{inset:0;z-index:4;border:0;box-shadow:none!important}
 html[data-wanted-posters='on'] .judge-feedback-stamp{z-index:2;bottom:22%}
@@ -24,7 +150,29 @@ html[data-wanted-posters='on'] .roster-rank{z-index:2}
 html[data-wanted-posters='on'] .roster-card{container-type:inline-size}
 html[data-wanted-posters='on'] .roster-favorite{top:20cqw;right:15cqw}
 html[data-wanted-posters='on'] .board-card-menu{top:25%;right:5px}
-html[data-theme='dark'][data-wanted-posters='on'] [data-poster-frame]{box-shadow:0 4px 12px #020d124d,inset 0 0 0 1px #8b633344!important}
-@container(max-width:220px){.wanted-poster-name{display:none}.wanted-poster-footer{bottom:3%;height:10%}.wanted-poster-subtitle{font-size:4.1cqw;letter-spacing:.04em}}
-@media(max-width:650px){.judge-portrait>.wanted-poster-chrome>.wanted-poster-title,.judge-feedback>.wanted-poster-chrome>.wanted-poster-title{font-size:10.5cqw;top:1.5%}.judge-portrait>.wanted-poster-chrome>.wanted-poster-footer,.judge-feedback>.wanted-poster-chrome>.wanted-poster-footer{bottom:1.7%;gap:.6cqw}.judge-portrait .wanted-poster-subtitle{font-size:2.8cqw}.judge-portrait .wanted-poster-name{font-size:3.4cqw}.judge-portrait .wanted-poster-name.is-long{font-size:2.8cqw}}
-@media(forced-colors:active){html[data-wanted-posters='on'] [data-poster-frame]{background:Canvas!important;border:1px solid CanvasText!important}html[data-wanted-posters='on'] .wanted-poster-chrome{color:CanvasText!important;text-shadow:none}.wanted-mode-switch{forced-color-adjust:none}.wanted-mode-toggle{color:ButtonText!important}}
+html[data-theme='dark'][data-wanted-posters='on'] [data-poster-frame]{box-shadow:0 8px 20px rgba(2,10,16,.55),inset 0 0 18px rgba(92,58,22,.34)!important}
+
+@container(max-width:220px){
+  .wanted-poster-bottom{display:none}
+  .wanted-poster-name{font-size:4.4cqw}
+  .wanted-poster-footer{bottom:2.6%;height:13.5%}
+  .wanted-poster-subtitle{font-size:3.8cqw;letter-spacing:.09em}
+}
+@container(max-width:125px){
+  .wanted-poster-name,.wanted-poster-bottom{display:none}
+  .wanted-poster-footer{bottom:3%;height:11%}
+  .wanted-poster-subtitle{font-size:4.6cqw;letter-spacing:.04em}
+}
+@media(max-width:650px){
+  .judge-portrait>.wanted-poster-chrome>.wanted-poster-title,.judge-feedback>.wanted-poster-chrome>.wanted-poster-title{font-size:11cqw;top:2.2%}
+  .judge-portrait>.wanted-poster-chrome>.wanted-poster-footer,.judge-feedback>.wanted-poster-chrome>.wanted-poster-footer{bottom:2%;gap:.6cqw}
+  .judge-portrait .wanted-poster-subtitle{font-size:2.9cqw}
+  .judge-portrait .wanted-poster-name{font-size:4.1cqw}
+  .judge-portrait .wanted-poster-name.is-long{font-size:3.1cqw}
+}
+@media(forced-colors:active){
+  html[data-wanted-posters='on'] [data-poster-frame]{background:Canvas!important;border:1px solid CanvasText!important}
+  html[data-wanted-posters='on'] .wanted-poster-chrome{color:CanvasText!important;text-shadow:none}
+  .wanted-mode-switch{forced-color-adjust:none}
+  .wanted-mode-toggle{color:ButtonText!important}
+}

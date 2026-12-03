@@ -21,16 +21,16 @@ export function validatePrivatePayload(payload,knownIds){
   if(!object(value)||value.schemaVersion!==5||Object.keys(value).some(k=>!keys.has(k))||!object(value.assignments))throw new Error('SCHEMA');
   const validId=id=>Number.isSafeInteger(id)&&knownIds.has(id);
   const ids=list=>Array.isArray(list)&&list.length<=knownIds.size&&list.every(validId)&&new Set(list).size===list.length;
-  for(const [id,tier] of Object.entries(value.assignments))if(!/^(0|[1-9]\d*)$/.test(id)||!validId(Number(id))||!['S','A','B','C','D','F','?'].includes(tier))throw new Error('ASSIGNMENTS');
+  for(const [id,tier] of Object.entries(value.assignments))if(!/^(0|[1-9]\d*)$/.test(id)||!validId(Number(id))||!['S+','S','A','B','C','D','F','?'].includes(tier))throw new Error('ASSIGNMENTS');
   for(const key of ['skipped','favorites'])if(!ids(value[key]))throw new Error('IDS');
-  if(!object(value.tierOrders)||Object.entries(value.tierOrders).some(([tier,list])=>!['S','A','B','C','D','F','?'].includes(tier)||!ids(list)))throw new Error('ORDERS');
+  if(!object(value.tierOrders)||Object.entries(value.tierOrders).some(([tier,list])=>!['S+','S','A','B','C','D','F','?'].includes(tier)||!ids(list)))throw new Error('ORDERS');
   if(!Number.isSafeInteger(value.currentIdx)||value.currentIdx<0||value.currentCharacterId!==null&&!validId(value.currentCharacterId)||!object(value.sessionStats)||!Array.isArray(value.unlockedAchievements)||value.unlockedAchievements.some(a=>typeof a!=='string'||a.length>160)||!Array.isArray(value.ledgerSnapshots)||value.ledgerSnapshots.length>20)throw new Error('SCHEMA');
   if(value.characterNotes!==undefined){
     if(!object(value.characterNotes))throw new Error('NOTES');let count=0;
     for(const [id,note]of Object.entries(value.characterNotes)){if(!/^(0|[1-9]\d*)$/.test(id)||!validId(Number(id))||typeof note!=='string'||note.length>4000)throw new Error('NOTES');count+=note.length;}if(count>500000)throw new Error('NOTES');
   }
   if(value.revisitedIds!==undefined&&!ids(value.revisitedIds))throw new Error('REVISITS');
-  if(value.decisionLog!==undefined){if(!Array.isArray(value.decisionLog)||value.decisionLog.length>1000)throw new Error('DECISIONS');let seq=0;for(const d of value.decisionLog){if(!object(d)||!Number.isSafeInteger(d.seq)||d.seq<=seq||!validId(d.id)||!['S','A','B','C','D','F','?','skip'].includes(d.choice)||d.from!==null&&!['S','A','B','C','D','F','?'].includes(d.from)||!Number.isSafeInteger(d.at)||d.at<0||d.at>8640000000000000)throw new Error('DECISIONS');seq=d.seq;}}
+  if(value.decisionLog!==undefined){if(!Array.isArray(value.decisionLog)||value.decisionLog.length>1000)throw new Error('DECISIONS');let seq=0;for(const d of value.decisionLog){if(!object(d)||!Number.isSafeInteger(d.seq)||d.seq<=seq||!validId(d.id)||!['S+','S','A','B','C','D','F','?','skip'].includes(d.choice)||d.from!==null&&!['S+','S','A','B','C','D','F','?'].includes(d.from)||!Number.isSafeInteger(d.at)||d.at<0||d.at>8640000000000000)throw new Error('DECISIONS');seq=d.seq;}}
   if(value.trophyPins!==undefined&&(!Array.isArray(value.trophyPins)||value.trophyPins.length>3||new Set(value.trophyPins).size!==value.trophyPins.length||value.trophyPins.some(id=>typeof id!=='string'||!value.unlockedAchievements.includes(id))))throw new Error('PINS');
   let nodes=0;function visit(v,depth=0){if(++nodes>100000||depth>32)throw new Error('LIMIT');if(typeof v==='number'&&!Number.isFinite(v))throw new Error('NUMBER');if(typeof v==='string'&&v.length>20000)throw new Error('STRING');if(v&&typeof v==='object'){for(const [key,child]of Object.entries(v)){if(['__proto__','prototype','constructor'].includes(key))throw new Error('KEY');visit(child,depth+1);}}}visit(value);
   return value;

@@ -490,3 +490,141 @@ test('Reset-proof Crew Passcode restores rankings across devices and keeps updat
     community.close();
   }
 });
+
+test('S+ Pirate King tier enforces single-character limit on community API, reports sPlusCount, and rejects arc S+', async () => {
+  const validCharacterIds = new Set([0, 9, 25]);
+  const fighterLookup = {
+    validCharacterIds,
+    curatedEvidence: [],
+    getFighterProfile: id => ({ id, name: 'Char ' + id })
+  };
+  const community = createCommunityStore({ dbPath: ':memory:', validCharacterIds, validArcIds: ARC_IDS });
+  const rateLimiter = createRateLimiter();
+  const handler = createPortableHandler({
+    publicRoot: PUBLIC,
+    fighterLookup,
+    community,
+    rateLimiter,
+    allowPublicHost: true
+  });
+  const srv = http.createServer(handler);
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const { port } = srv.address();
+  const base = `http://127.0.0.1:${port}`;
+  try {
+    // Reject >1 S+ character
+    const tooManyRes = await fetch(`${base}/api/community/submit`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        displayName: 'Greedy Pirate',
+        assignments: { 0: 'S+', 9: 'S+' }
+      })
+    });
+    assert.equal(tooManyRes.status, 400);
+    const tooMany = await tooManyRes.json();
+    assert.equal(tooMany.code, 'SPLUS_LIMIT');
+
+    // Reject S+ on story arcs (arcs stay S-F/?)
+    const badArcRes = await fetch(`${base}/api/community/submit`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        displayName: 'Arc Pirate',
+        assignments: { 0: 'S+' },
+        arcAssignments: { 'enies-lobby': 'S+' }
+      })
+    });
+    assert.equal(badArcRes.status, 400);
+
+    // Accept exactly 1 S+ character and verify aggregate sPlusCount + restore
+    const okRes = await fetch(`${base}/api/community/submit`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        displayName: 'Pirate King Fan',
+        assignments: { 0: 'S+', 9: 'S', 25: 'A' },
+        tierOrders: { 'S+': [0], S: [9], A: [25] }
+      })
+    });
+    assert.equal(okRes.status, 200);
+    const okData = await okRes.json();
+    assert.ok(okData.submissionId);
+    assert.ok(okData.passcode);
+
+    const summary = await (await fetch(`${base}/api/community/summary`)).json();
+    const luffyRow = summary.characters.find(r => r.id === 0);
+    assert.ok(luffyRow);
+    assert.equal(luffyRow.consensusTier, 'S+');
+    assert.equal(luffyRow.sPlusCount, 1);
+
+    const restored = await (await fetch(`${base}/api/community/restore`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ passcode: okData.passcode })
+    })).json();
+    assert.equal(restored.assignments[0], 'S+');
+    assert.deepEqual(restored.tierOrders['S+'], [0]);
+  } finally {
+    srv.close();
+    community.close();
+  }
+});
+
+test('TrophyCosmetics unlocks cursors and pointer trails by trophy count and S+ crown', async () => {
+  const storage = new Map();
+  const ctx = vm.createContext({
+    console,
+    Math,
+    Date,
+    Object,
+    Array,
+    Number,
+    String,
+    Boolean,
+    JSON,
+    encodeURIComponent,
+    localStorage: {
+      getItem: k => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => storage.set(k, String(v)),
+      removeItem: k => storage.delete(k)
+    },
+    matchMedia: () => ({ matches: true }),
+    document: {
+      head: { appendChild() {} },
+      body: { appendChild() {} },
+      documentElement: { setAttribute() {}, removeAttribute() {} },
+      getElementById: () => null,
+      createElement: () => ({ style: {}, setAttribute() {}, remove() {} }),
+      addEventListener() {},
+      removeEventListener() {}
+    },
+    addEventListener() {},
+    removeEventListener() {}
+  });
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/trophy-cosmetics.js'), 'utf8'), ctx);
+
+  const tc = ctx.TrophyCosmetics;
+  assert.ok(tc && Array.isArray(tc.CURSORS) && Array.isArray(tc.TRAILS));
+  assert.ok(tc.CURSORS.length >= 6);
+  assert.ok(tc.TRAILS.length >= 7);
+
+  const pirateKingCursor = tc.CURSORS.find(c => c.id === 'pirate-king');
+  const hakiTrail = tc.TRAILS.find(t => t.id === 'haki');
+  const strawHatCursor = tc.CURSORS.find(c => c.id === 'straw-hat');
+
+  // At 0 trophies and no S+, only default is unlocked
+  assert.equal(tc.isItemUnlocked(strawHatCursor, 0, false), false);
+  assert.equal(tc.isItemUnlocked(pirateKingCursor, 0, false), false);
+
+  // At 1 trophy, Straw Hat cursor unlocks; Pirate King cursor still locked unless hasSPlus or >=25 trophies
+  assert.equal(tc.isItemUnlocked(strawHatCursor, 1, false), true);
+  assert.equal(tc.isItemUnlocked(pirateKingCursor, 1, true), true);
+  assert.equal(tc.isItemUnlocked(pirateKingCursor, 25, false), true);
+
+  // Conqueror's Haki trail requires 30 trophies
+  assert.equal(tc.isItemUnlocked(hakiTrail, 29, true), false);
+  assert.equal(tc.isItemUnlocked(hakiTrail, 30, false), true);
+});

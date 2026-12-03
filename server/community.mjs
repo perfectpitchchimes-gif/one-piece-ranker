@@ -3,10 +3,12 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-export const TIER_SCORE = Object.freeze({ S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 });
-export const VALID_TIERS = new Set(['S', 'A', 'B', 'C', 'D', 'F', '?']);
+export const TIER_SCORE = Object.freeze({ 'S+': 7, S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 });
+export const VALID_TIERS = new Set(['S+', 'S', 'A', 'B', 'C', 'D', 'F', '?']);
+export const VALID_ARC_TIERS = new Set(['S', 'A', 'B', 'C', 'D', 'F', '?']);
 
 export function scoreToTier(score) {
+  if (score >= 6.25) return 'S+';
   if (score >= 5.5) return 'S';
   if (score >= 4.5) return 'A';
   if (score >= 3.5) return 'B';
@@ -42,7 +44,7 @@ export function normalizePasscode(raw) {
 }
 
 function buildOrderedMap(rows, idKey) {
-  const buckets = { S: [], A: [], B: [], C: [], D: [], F: [] };
+  const buckets = { 'S+': [], S: [], A: [], B: [], C: [], D: [], F: [] };
   for (const row of rows) {
     if (!buckets[row.tier]) continue;
     buckets[row.tier].push(row);
@@ -164,6 +166,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
         throw new CommunityError('INVALID_ASSIGNMENTS', 'Character assignments must be an object.');
       }
       const tierOrders = input.tierOrders && typeof input.tierOrders === 'object' ? input.tierOrders : {};
+      let sPlusCount = 0;
       for (const [rawId, tier] of Object.entries(input.assignments)) {
         if (!/^(0|[1-9]\d*)$/.test(rawId)) continue;
         const id = Number(rawId);
@@ -172,6 +175,12 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
         }
         if (!VALID_TIERS.has(tier)) {
           throw new CommunityError('INVALID_TIER', `Invalid tier value: ${tier}`);
+        }
+        if (tier === 'S+') {
+          sPlusCount++;
+          if (sPlusCount > 1) {
+            throw new CommunityError('SPLUS_LIMIT', 'Only one character can hold the exclusive S+ Pirate King tier.');
+          }
         }
         const orderArr = Array.isArray(tierOrders[tier]) ? tierOrders[tier] : [];
         const idx = orderArr.indexOf(id);
@@ -189,7 +198,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
         if (validArcIds && !validArcIds.has(arcId)) {
           throw new CommunityError('INVALID_ARC', `Unknown arc ID: ${arcId}`);
         }
-        if (!VALID_TIERS.has(tier)) {
+        if (!VALID_ARC_TIERS.has(tier)) {
           throw new CommunityError('INVALID_TIER', `Invalid arc tier value: ${tier}`);
         }
         const orderArr = Array.isArray(arcOrders[tier]) ? arcOrders[tier] : [];
@@ -365,7 +374,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
           dontCareCount: 0,
           sum: 0,
           sumSq: 0,
-          tierCounts: { S: 0, A: 0, B: 0, C: 0, D: 0, F: 0, '?': 0 }
+          tierCounts: { 'S+': 0, S: 0, A: 0, B: 0, C: 0, D: 0, F: 0, '?': 0 }
         };
         byItem.set(id, acc);
       }
@@ -402,7 +411,8 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
         bayesianScore: Number(bayesianScore.toFixed(3)),
         stdDev: Number(stdDev.toFixed(3)),
         consensusTier: acc.voteCount > 0 ? scoreToTier(avgScore) : '?',
-        sTierRate: acc.voteCount > 0 ? Number((acc.tierCounts.S / acc.voteCount).toFixed(3)) : 0,
+        sTierRate: acc.voteCount > 0 ? Number(((acc.tierCounts['S+'] + acc.tierCounts.S) / acc.voteCount).toFixed(3)) : 0,
+        sPlusCount: acc.tierCounts['S+'] || 0,
         tierCounts: acc.tierCounts
       });
     }

@@ -17,15 +17,24 @@
     return e('div',{className:'wanted-mode-control'},
       e('button',{type:'button',className:'wanted-mode-toggle',role:'switch','aria-checked':on,'aria-describedby':'wanted-mode-description',onClick:()=>set(!enabled)},
         e('span',null,'Wanted Poster Mode'),e('span',{className:'wanted-mode-switch','aria-hidden':true})),
-      e('p',{id:'wanted-mode-description'},'Classic bounty-poster frames. Decorative, with no added bounty amounts.'));
+      e('p',{id:'wanted-mode-description'},'Authentic Grand Line Marine bounty posters. Decorative, with no added bounty amounts.'));
+  }
+  function formatPosterName(raw){
+    const clean=String(raw||'').split(' / ')[0].trim();
+    return clean.replace(/\s+/g,' · ');
   }
   function Chrome({name=''}){
     const e=root.React.createElement;
+    const displayName=formatPosterName(name);
     return e('span',{className:'wanted-poster-chrome','aria-hidden':true},
+      e('span',{className:'wanted-poster-rule'},null),
       e('span',{className:'wanted-poster-title'},'WANTED'),
       e('span',{className:'wanted-poster-footer'},
         e('span',{className:'wanted-poster-subtitle'},'DEAD OR ALIVE'),
-        e('span',{className:'wanted-poster-name'+(name.length>25?' is-long':'')},name)));
+        e('span',{className:'wanted-poster-name'+(displayName.length>18?' is-long':'')},displayName),
+        e('span',{className:'wanted-poster-bottom'},
+          e('span',{className:'wanted-poster-fine'},'KONO SAKUHIN HA FICTION · GRAND LINE LEDGER'),
+          e('span',{className:'wanted-poster-marine'},'MARINE'))));
   }
   root.WantedPosters={read:()=>enabled,set,subscribe,Toggle,Chrome};
 })(window);
