@@ -914,26 +914,28 @@ html,body{margin:0;min-width:320px;background:var(--journal-ink);color:var(--jou
 .duel-feedback{padding:12px 16px;border-left:3px solid #a4773d;background:#f1e6cf;color:#25454a;font-family:Georgia,serif;line-height:1.45;margin:0 0 16px}
 .duel-guidance{color:#395b5d;padding:4px 0 16px;font-family:Georgia,serif;line-height:1.45}.duel-guidance strong{font-size:17px}.duel-guidance p{margin:4px 0}.duel-guidance span{font-size:13px;color:#5d6861}.duel-tie-row{gap:12px;flex-wrap:wrap}.duel-toolbar-actions{flex-wrap:wrap}
 .roster-databook{margin:14px 0;border-top:1px solid #c5bba9;padding-top:12px}.roster-databook summary{cursor:pointer;font-weight:600}.roster-databook-sources{font-size:12px;margin-top:10px}.roster-databook-sources p{margin:7px 0}.roster-databook a{color:inherit;text-decoration:underline}
-/* Stable Judge stations: profile text scrolls, verdict targets do not move. */
+/* Natural flowing Judge card — no trapped inner scrollbar. */
 .judge-stage{align-items:start;overflow-anchor:none}
-.judge-portrait{align-self:start}
+.judge-portrait-col{display:flex;flex-direction:column;gap:10px;align-self:start;min-width:0}
+.judge-portrait{align-self:stretch}
 .judge-decision{justify-content:flex-start;min-height:0;padding-top:0}
-.judge-character{height:20rem;flex:none;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior-y:contain;padding:8px 12px 8px 8px;overflow-wrap:anywhere}
-.judge-description{font-size:15px;line-height:1.55;margin:0 0 12px;color:#495758;max-width:48ch}
+.judge-character{height:auto;flex:none;overflow:visible;padding:4px 4px 8px 0;overflow-wrap:anywhere}
+.judge-description{font-size:15px;line-height:1.55;margin:0 0 12px;color:#495758;max-width:52ch}
 .judge-character .judge-affiliation{margin-bottom:12px}
-.judge-verdict{margin-top:20px;flex:none}
+.judge-verdict{margin-top:18px;flex:none}
 .judge-stage .verdict-stamp:is(:hover,:active,.tier-pressed){transform:none}
 .judge-current-tier{min-height:1.5em;line-height:1.5}
-.judge-session-tools{min-height:112px;margin-top:24px}
+.judge-session-tools{min-height:48px;margin-top:18px}
 .judge-session-tools .journal-skip-status{margin:12px 0 0}
 .judge-session-tools .voyage-log-link{margin:0}
-@media(max-width:850px) and (min-width:651px){.judge-character{height:23rem}.judge-character h3{font-size:40px}}
+@media(max-width:850px) and (min-width:651px){.judge-character h3{font-size:40px}}
 @media(min-width:651px) and (max-width:740px){.judge-stage .verdict-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){
  .judge-stage{gap:20px}
- .judge-portrait{max-width:300px}
+ .judge-portrait-col{width:100%;max-width:320px;margin:0 auto}
+ .judge-portrait{max-width:320px}
  .judge-decision{display:flex;padding:0;width:100%;min-width:0}
- .judge-character{height:21rem;padding:8px 10px 8px 8px}
+ .judge-character{height:auto;padding:4px 0 8px}
  .judge-description{font-size:15px;line-height:1.5}
  .judge-verdict{margin-top:16px}
 }
@@ -1348,6 +1350,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <script src="assets/community-ranker.js"></script>
 <script src="assets/gemini-battle.js"></script>
 <script src="assets/grand-line-enhancements.js"></script>
+<script src="assets/grand-line-sfx.js"></script>
 <script src="assets/trophy-cosmetics.js"></script>
 <script id="ranker-app">function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 //// === STORAGE SHIM (use localStorage in place of artifact's window.storage) ===
@@ -5463,6 +5466,9 @@ function setRankerSound(ref, enabled) {
   ref.enabled = enabled;
   ref.generation = (ref.generation || 0) + 1;
   if (enabled) prepareRankerAudio(ref);
+  if (typeof window !== 'undefined' && window.GrandLineSFX) {
+    try { window.GrandLineSFX.setMuted(!enabled); } catch {}
+  }
   if (ref.current && ref.output) {
     try {
       const now = ref.current.currentTime;
@@ -5485,7 +5491,10 @@ function withRankerAudio(ref, render) {
 }
 
 // A soft paper-stamp: a rounded body and a tiny dry click. Identical for every rank and Skip.
-function playStampSound(ctxRef) {
+function playStampSound(ctxRef, tier) {
+  if (ctxRef.enabled && typeof window !== 'undefined' && window.GrandLineSFX) {
+    if (window.GrandLineSFX.play(tier === 'S+' ? 'crown-splus' : 'stamp-tier', { tier })) return;
+  }
   prepareRankerAudio(ctxRef);
   withRankerAudio(ctxRef, (ctx, output) => {
     const now = ctx.currentTime;
@@ -5512,6 +5521,9 @@ function playStampSound(ctxRef) {
 
 // Saga completion fanfare — short triumphant phrase based loosely on We Are! opening
 function playFanfare(ctxRef) {
+  if (ctxRef.enabled && typeof window !== 'undefined' && window.GrandLineSFX) {
+    if (window.GrandLineSFX.play('saga-fanfare')) return;
+  }
   withRankerAudio(ctxRef, (ctx, output) => {
   const now = ctx.currentTime;
   // We Are! opening melody (simplified; just a recognizable rising motif)
@@ -5561,6 +5573,9 @@ function playFanfare(ctxRef) {
 
 // A quick, warm two-note bell, distinct from the stamp without a long flourish.
 function playAchievementChime(ctxRef) {
+  if (ctxRef.enabled && typeof window !== 'undefined' && window.GrandLineSFX) {
+    if (window.GrandLineSFX.play('trophy-unlock')) return;
+  }
   withRankerAudio(ctxRef, (ctx, output) => {
     const now = ctx.currentTime;
     const notes = [{ f: 660, t: 0, d: 0.18 }, { f: 990, t: 0.075, d: 0.24 }];
@@ -6752,10 +6767,10 @@ function TrophiesScreen({unlockedAchievements,trophyPins=[],setTrophyPins,hasSPl
   const entry=a=>e('li',{className:'trophy-entry is-earned',key:a.id},e('span',{className:'trophy-mark','aria-hidden':true},e(TrophySprite,{id:a.id,earned:true})),e('div',{className:'trophy-copy'},e('h4',null,a.name),e('p',null,e('span',{className:'trophies-sr-only'},'Earned for: '),a.desc),setTrophyPins&&e('button',{type:'button',className:'trophy-pin','aria-pressed':trophyPins.includes(a.id),disabled:!trophyPins.includes(a.id)&&trophyPins.length>=3,onClick:()=>togglePin(a.id),'aria-label':`${trophyPins.includes(a.id)?'Unpin':'Pin'} ${a.name}`},trophyPins.includes(a.id)?'Pinned':'Pin')));
   return e('section',{className:'trophies-page','aria-labelledby':'trophies-title'},
     e('header',{className:'trophies-heading'},e('h2',{id:'trophies-title'},'Trophies'),e('div',{className:'trophies-total'},e('span',null,e('strong',null,earned.length),' discovered'))),
-    e('p',{className:'trophies-intro'},'A few souvenirs from your honest opinions. New trophies reveal themselves as you rank, compare and keep your journal — and unlock custom cursors & pointer trails below!'),
+    e('p',{className:'trophies-intro'},'Rank characters, settle duels, and clear sagas to earn trophies and unlock illustrated cursors & pointer trails below.'),
     typeof window!=='undefined'&&window.TrophyCosmetics&&e(window.TrophyCosmetics.LockerPanel,{trophyCount:earned.length,hasSPlus}),
-    pinned.length>0&&e('section',{className:'trophies-group trophies-pinned','aria-labelledby':'trophies-pinned-title'},e('header',{className:'trophies-group-heading'},e('h3',{id:'trophies-pinned-title'},'Pinned keepsakes'),e('span',null,'Up to three favorites')),e('ul',{className:'trophies-grid'},pinned.map(entry))),
-    earned.length===0?e('div',{className:'trophies-empty'},e(JournalIcon,{name:'Sparkles',size:25}),e('p',null,'Your discoveries will appear here.'),e('p',null,'Rank characters the way you really feel. There is nothing to chase.')):
+    pinned.length>0&&e('section',{className:'trophies-group trophies-pinned','aria-labelledby':'trophies-pinned-title'},e('header',{className:'trophies-group-heading'},e('h3',{id:'trophies-pinned-title'},'Pinned Trophies'),e('span',null,'Up to 3 pinned')),e('ul',{className:'trophies-grid'},pinned.map(entry))),
+    earned.length===0?e('div',{className:'trophies-empty'},e(JournalIcon,{name:'Sparkles',size:25}),e('p',null,'No trophies unlocked yet.'),e('p',null,'Start judging characters to unlock your first trophy and custom cursor.')):
     e(React.Fragment,null,e('div',{className:'trophies-filters'},e('label',{className:'trophies-category'},e('span',null,'Your collection'),e('select',{value:active,onChange:event=>setCategory(event.target.value),'aria-label':'Trophy category'},e('option',{value:'all'},'All discoveries'),groups.map(g=>e('option',{key:g.id,value:g.id},`${g.label} (${g.items.length})`))))),e('div',{className:'trophies-collection is-earned-overview'},visible.map(g=>e('section',{className:'trophies-group',key:g.id,'aria-labelledby':`trophies-category-${g.id}`},e('header',{className:'trophies-group-heading'},e('h3',{id:`trophies-category-${g.id}`},g.label),e('span',null,g.items.length,' discovered')),e('ul',{className:'trophies-grid'},g.items.map(entry)))))),
     e('details',{className:'battle-disclosure'},e('summary',null,'About your discoveries'),e('p',null,'Earned trophies stay earned even if your opinions change. Group trophies use this gameplay roster, not a canon-complete census. Pin up to three favorites without changing any ranking.')));
 }
@@ -6912,9 +6927,27 @@ function App() {
   const [ledgerSnapshots, setLedgerSnapshots] = useState([]);
   const [characterNotes, setCharacterNotes] = useState({});
   const [decisionLog,setDecisionLog]=useState([]);
+  const [fastMode, setFastMode] = useState(() => {
+    try { return typeof window !== 'undefined' && window.localStorage?.getItem('op-judge-fast-mode') === '1'; }
+    catch { return false; }
+  });
+  const toggleFastMode = useCallback(() => {
+    setFastMode(prev => {
+      const next = !prev;
+      try { window.localStorage?.setItem('op-judge-fast-mode', next ? '1' : '0'); } catch {}
+      if (next) { clearTimeout(feedbackTimer.current); setJudgmentFeedback(null); }
+      return next;
+    });
+  }, []);
   const [judgmentFeedback,setJudgmentFeedback]=useState(null);
   const feedbackTimer=useRef(null);
-  const showJudgment=(id,choice)=>{clearTimeout(feedbackTimer.current);setJudgmentFeedback({id,choice,at:Date.now()});feedbackTimer.current=setTimeout(()=>setJudgmentFeedback(null),190);};
+  const showJudgment=(id,choice)=>{
+    clearTimeout(feedbackTimer.current);
+    if (fastMode) { setJudgmentFeedback(null); return; }
+    const duration = choice === 'S+' ? 780 : choice === 'S' ? 600 : 500;
+    setJudgmentFeedback({id,choice,at:Date.now(),duration});
+    feedbackTimer.current=setTimeout(()=>setJudgmentFeedback(null),duration);
+  };
   useEffect(()=>()=>clearTimeout(feedbackTimer.current),[]);
   const [trophyPins, setTrophyPins] = useState([]);
   const [skipped, setSkipped] = useState(() => new Set());
@@ -7318,6 +7351,44 @@ function App() {
   const achievementState = useMemo(() => ({...buildAchievementState(assignments, tierOrders, sessionStats, unlockedAchievements.size, skipped, tierEvidence),characterNotes,ledgerSnapshots,revisitedIds}), [assignments, tierOrders, sessionStats, unlockedAchievements.size, skipped, tierEvidence, characterNotes, ledgerSnapshots, revisitedIds]);
   const bounty = achievementState.bounty;
   const bountyTitle = useMemo(() => getBountyTitle(bounty.total), [bounty.total]);
+  const [displayBounty, setDisplayBounty] = useState(0);
+  const [bountyDelta, setBountyDelta] = useState(null);
+  const bountyAnimFrom = useRef(null);
+  const bountyDeltaTimer = useRef(null);
+  useEffect(() => {
+    if (!loaded) return;
+    if (bountyAnimFrom.current === null) {
+      bountyAnimFrom.current = bounty.total;
+      setDisplayBounty(bounty.total);
+      return;
+    }
+    const from = bountyAnimFrom.current;
+    const to = bounty.total;
+    if (from === to) return;
+    const diff = to - from;
+    bountyAnimFrom.current = to;
+    if (diff !== 0) {
+      clearTimeout(bountyDeltaTimer.current);
+      setBountyDelta({ diff, ts: Date.now() });
+      bountyDeltaTimer.current = setTimeout(() => setBountyDelta(null), 1350);
+    }
+    if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') {
+      setDisplayBounty(to);
+      return;
+    }
+    const start = performance.now();
+    const dur = 520;
+    let raf = 0;
+    const step = now => {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setDisplayBounty(Math.round(from + diff * eased));
+      if (p < 1) raf = window.requestAnimationFrame(step);
+    };
+    raf = window.requestAnimationFrame(step);
+    return () => { if (raf) window.cancelAnimationFrame(raf); };
+  }, [bounty.total, loaded]);
+  useEffect(() => () => clearTimeout(bountyDeltaTimer.current), []);
 
   // Recompute achievements when state changes; toast new ones
   useEffect(() => {
@@ -7334,13 +7405,24 @@ function App() {
         return next;
       });
       const now = Date.now();
+      const prevCount = unlockedAchievements.size;
+      const nextCount = prevCount + additions.length;
+      let lockerBonus = '';
+      if (typeof window !== 'undefined' && window.TrophyCosmetics) {
+        const newlyCur = (window.TrophyCosmetics.CURSORS || []).find(c => c.reqTrophies > prevCount && c.reqTrophies <= nextCount);
+        const newlyTr = (window.TrophyCosmetics.TRAILS || []).find(tr => tr.reqTrophies > prevCount && tr.reqTrophies <= nextCount);
+        if (newlyCur && newlyTr) lockerBonus = `Unlocked: ${newlyCur.name} cursor & ${newlyTr.name} trail!`;
+        else if (newlyCur) lockerBonus = `Unlocked Cursor: ${newlyCur.name}!`;
+        else if (newlyTr) lockerBonus = `Unlocked Trail: ${newlyTr.name}!`;
+      }
       setAchievementToasts(prev => {
-        const newToasts = additions.map(id => {
+        const newToasts = additions.map((id, idx) => {
           const a = ACHIEVEMENTS.find(x => x.id === id);
           return {
             id,
             name: a?.name || id,
             desc: a?.desc || '',
+            lockerBonus: idx === additions.length - 1 ? lockerBonus : '',
             ts: now
           };
         });
@@ -7372,12 +7454,12 @@ function App() {
       );
     }
   }, [loaded, unlockedAchievements.size, currentSPlusEntry]);
-  // Auto-dismiss toasts after 5s
+  // Auto-dismiss toasts after 5.6s
   useEffect(() => {
     if (achievementToasts.length === 0) return;
     const timer = setTimeout(() => {
       setAchievementToasts(prev => prev.slice(1));
-    }, 5000);
+    }, 5600);
     return () => clearTimeout(timer);
   }, [achievementToasts]);
 
@@ -8150,7 +8232,9 @@ function App() {
       onClick:()=>setMode(key)
     },label,key==='report'&&totalRanked<400&&React.createElement(JournalIcon,{name:'LockKeyhole',size:11}))))),
   React.createElement('div',{className:'journal-utility'},
-    React.createElement('button',{className:'journal-bounty',type:'button','aria-expanded':showBountyDetail,'aria-label':'Show bounty breakdown',onClick:()=>setShowBountyDetail(v=>!v)},formatBounty(bounty.total),React.createElement(JournalIcon,{name:'ChevronDown',size:13})),
+    React.createElement('div',{className:'gl-bounty-wrap'},
+      React.createElement('button',{className:'journal-bounty'+(bountyDelta?' is-bounty-pop':''),type:'button','aria-expanded':showBountyDetail,'aria-label':'Show bounty breakdown',onClick:()=>setShowBountyDetail(v=>!v)},formatBounty(displayBounty),React.createElement(JournalIcon,{name:'ChevronDown',size:13})),
+      bountyDelta&&React.createElement('span',{key:bountyDelta.ts,className:'gl-bounty-delta'+(bountyDelta.diff<0?' is-neg':''),'aria-live':'polite'},(bountyDelta.diff>0?'+':'')+formatBounty(Math.abs(bountyDelta.diff)).replace('฿',bountyDelta.diff>0?'฿':'-฿'))),
     React.createElement('div',{className:'journal-progress'},
       React.createElement('span',null,totalActiveRanked.toLocaleString(),' / ',totalChars.toLocaleString(),' active judged'),
       React.createElement('div',{className:'journal-progress-track',role:'progressbar','aria-label':'Characters judged','aria-valuenow':totalActiveRanked,'aria-valuemin':0,'aria-valuemax':totalChars},React.createElement('div',{style:{width:`${totalActiveRanked/totalChars*100}%`}}))),
@@ -8216,38 +8300,38 @@ function App() {
   React.createElement('header',{className:'judge-toolbar'},
     React.createElement('h2',{id:'judge-title'},'Judge'),
     React.createElement('div',{className:'judge-toolbar-actions'},
-      React.createElement('select',{value:voyage?.scope||filterSaga,disabled:!!voyage,'aria-label':'Filter characters by saga',onChange:e=>{setFilterSaga(e.target.value);setCurrentIdx(0)}},sagas.map(s=>React.createElement('option',{key:s,value:s},s==='All'?'All sagas':s))),
+      React.createElement('select',{value:filterSaga,'aria-label':'Filter characters by saga',onChange:e=>{setFilterSaga(e.target.value);setCurrentIdx(0)}},sagas.map(s=>React.createElement('option',{key:s,value:s},s==='All'?'All sagas':s))),
       React.createElement('details',{className:'judge-filter-menu'},
         React.createElement('summary',null,React.createElement(JournalIcon,{name:'SlidersHorizontal',size:17}),'Filters'),
         React.createElement('div',{className:'judge-filter-panel'},
-          React.createElement('label',null,React.createElement('input',{type:'checkbox',disabled:!!voyage,checked:hideRanked,onChange:e=>{setHideRanked(e.target.checked);setCurrentIdx(0)}}),'Hide judged'),
-          React.createElement('label',null,React.createElement('input',{type:'checkbox',disabled:!!voyage,checked:hideSkipped,onChange:e=>{setHideSkipped(e.target.checked);setCurrentIdx(0)}}),'Hide skipped'),
+          React.createElement('label',null,React.createElement('input',{type:'checkbox',checked:hideRanked,onChange:e=>{setHideRanked(e.target.checked);setCurrentIdx(0)}}),'Hide judged'),
+          React.createElement('label',null,React.createElement('input',{type:'checkbox',checked:hideSkipped,onChange:e=>{setHideSkipped(e.target.checked);setCurrentIdx(0)}}),'Hide skipped'),
           React.createElement('button',{className:resetStage>0?'journal-reset is-armed':'journal-reset',onClick:handleReset},resetStage===0?'Reset progress':'Confirm reset'))),
-      React.createElement('button',{className:'judge-undo',onClick:undo,disabled:history.length===0},React.createElement(JournalIcon,{name:'Undo2',size:17}),'Undo'))),
-  !voyage?React.createElement('div',{className:'voyage-strip'},React.createElement('div',null,React.createElement('h3',null,'One small voyage'),React.createElement('p',null,createVoyage(filterSaga,assignments,skipped)?`${createVoyage(filterSaga,assignments,skipped).goal} decisions · ${filterSaga==='All'?'all sagas':filterSaga}. A page to keep.`:'This scope is charted. Choose another saga, or bring skipped characters back.')),React.createElement('button',{type:'button',className:'voyage-primary',disabled:!createVoyage(filterSaga,assignments,skipped),onClick:()=>startVoyage()},'Start a voyage'))
-  :React.createElement('div',{className:'voyage-strip'},React.createElement('div',{className:'voyage-progress-copy'},React.createElement('div',null,React.createElement('strong',null,voyage.topicLabel||(voyage.scope==='All'?'All sagas':voyage.scope)),React.createElement('span',null,voyage.decisions.length,' / ',voyage.goal,' decisions')),React.createElement('progress',{'aria-label':'Voyage decisions','aria-valuetext':`${voyage.decisions.length} of ${voyage.goal} decisions`,value:voyage.decisions.length,max:voyage.goal})),!voyageComplete&&voyage.status==='active'&&React.createElement('button',{type:'button',onClick:pauseVoyage},'Pause voyage')),
-  !voyage&&window.VoyageTopics&&React.createElement(window.VoyageTopics.Picker,{choices:voyageTopics,onStart:startTopicVoyage,onDuel:()=>setMode('compare')}),
-  React.createElement('div',{className:'sr-only',role:'status','aria-live':'polite','aria-atomic':'true'},currentChar?`Now judging ${currentChar.name}. ${queue.length} characters in this filtered queue.`:voyage?(voyageComplete?'Voyage finished. Your recap is ready.':'Voyage paused. Your progress is saved.'):'No characters remain in this filtered queue.'),
-  voyage&&(voyageComplete||voyage.status==='paused')?React.createElement('section',{className:'voyage-rest','aria-label':voyageComplete?'Voyage recap':'Paused voyage'},
-    React.createElement('span',{className:'journal-eyebrow'},voyageComplete?'A stopping place':'Saved for later'),
-    React.createElement('h3',{ref:voyageRestHeading,tabIndex:-1},voyageComplete?(voyage.decisions.length>=voyage.goal?'Voyage complete':'This stretch is charted'):'Your voyage can wait'),
-    React.createElement('p',null,voyageComplete?(voyage.decisions.length>=voyage.goal?'A small chapter, finished. Your choices are part of your journal.':'No characters remain on this route. Your choices are kept; anything skipped can wait.'):'Resume from the same character whenever you are ready. Your existing rankings stay in place.'),
-    React.createElement('div',{className:'voyage-rest-counts'},React.createElement('div',null,React.createElement('strong',null,voyage.decisions.filter(d=>d.tier!=='?').length),React.createElement('span',null,'tier choices')),React.createElement('div',null,React.createElement('strong',null,voyage.decisions.filter(d=>d.tier==='?').length),React.createElement('span',null,'Don’t Care')),React.createElement('div',null,React.createElement('strong',null,(voyage.skippedIds||[]).length),React.createElement('span',null,'skipped for later'))),
-    voyageComplete&&(voyage.decisions.length>0||(voyage.skippedIds||[]).length>0)&&React.createElement('div',{className:'voyage-recap'},React.createElement('p',{className:'voyage-recap-caption'},'Recorded on this voyage · ',voyage.scope==='All'?'All sagas':voyage.scope),React.createElement('ul',{className:'voyage-recap-list','aria-label':'Choices recorded this voyage; skipped characters listed last'},[...voyage.decisions,...(voyage.skippedIds||[]).filter(id=>!voyage.decisions.some(d=>d.id===id)).map(id=>({id,tier:'skip'}))].map(d=>React.createElement('li',{key:d.id},React.createElement('div',{className:'voyage-recap-portrait','aria-hidden':'true'},React.createElement(CharacterPortrait,{char:CHARACTER_BY_ID[d.id],size:80,rounded:0})),React.createElement('div',{className:'voyage-recap-entry'},React.createElement('span',null,CHARACTER_BY_ID[d.id].name),React.createElement('strong',{className:`voyage-recap-tier tier-label-${d.tier==='?'?'none':d.tier}`},d.tier==='skip'?'Skipped':d.tier==='?'?'Don’t Care':`Tier ${d.tier}`)))))),
-    voyageComplete&&voyage.decisions.length>0&&React.createElement('p',{className:'voyage-keepsake-hint'},'Your Captain’s Log brings these choices together with everything you’ve judged in this scope.'),
-    React.createElement('div',{className:'voyage-controls'},!voyageComplete&&React.createElement('button',{type:'button',className:'voyage-primary',onClick:resumeVoyage},'Resume voyage'),voyageComplete&&React.createElement('button',{type:'button',className:'voyage-primary',onClick:openCaptainLog},'Open Captain’s Log'),voyageComplete&&React.createElement('button',{type:'button',disabled:!voyage.topic&&!createVoyage(voyage.scope,assignments,skipped),onClick:()=>voyage.topic?leaveVoyage():startVoyage(voyage.scope)},voyage.topic?'Choose another topic':'Continue'),React.createElement('button',{type:'button',onClick:leaveVoyage},voyageComplete?'Close journal':'Leave voyage')))
-  :currentChar?React.createElement('article',{className:'judge-stage wanted-poster','aria-labelledby':'judge-character-name'},
-    React.createElement('div',{className:'judge-portrait','data-poster-frame':true,'data-tier':assignments[currentChar.id]||undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:currentChar.name}),
-      React.createElement(CharacterPortrait,{char:currentChar,size:320,rounded:0}),
-      judgmentFeedback&&React.createElement('div',{key:judgmentFeedback.at,className:'judge-feedback'+((judgmentFeedback.choice==='S'||judgmentFeedback.choice==='S+')?' is-emperor-burst':''),'aria-hidden':true,'data-poster-frame':true,'data-tier':judgmentFeedback.choice||undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:CHARACTER_BY_ID[judgmentFeedback.id].name}),React.createElement(CharacterPortrait,{char:CHARACTER_BY_ID[judgmentFeedback.id],size:320,rounded:0}),React.createElement('span',{className:'judge-feedback-stamp'+((judgmentFeedback.choice==='S'||judgmentFeedback.choice==='S+')?' is-emperor-slam':'')},window.JudgeJournal.choiceLabel(judgmentFeedback.choice))),
-      React.createElement('button',{className:'journal-favorite',type:'button','aria-label':`${favorites.has(currentChar.id)?'Remove':'Add'} ${currentChar.name} ${favorites.has(currentChar.id)?'from':'to'} favorites`,'aria-pressed':favorites.has(currentChar.id),onClick:()=>toggleFavorite(currentChar.id)},React.createElement(JournalIcon,{name:'Star',size:21}))),
+      React.createElement('button',{className:'judge-undo'+(history.length>0?' is-ready':''),onClick:undo,disabled:history.length===0,title:'Undo last decision (Ctrl/⌘Z)'},React.createElement(JournalIcon,{name:'Undo2',size:17}),history.length>0?`Undo ${CHARACTER_BY_ID[history[history.length-1].id]?.name?.split(' / ')[0]||'last'}`:'Undo'))),
+  React.createElement('div',{className:'sr-only',role:'status','aria-live':'polite','aria-atomic':'true'},currentChar?`Now judging ${currentChar.name}. ${queue.length} characters in this filtered queue.`:'No characters remain in this filtered queue.'),
+  currentChar?React.createElement('article',{className:'judge-stage wanted-poster','aria-labelledby':'judge-character-name'},
+    React.createElement('div',{className:'judge-portrait-col'},
+      React.createElement('div',{className:'judge-portrait','data-poster-frame':true,'data-tier':assignments[currentChar.id]||undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:currentChar.name}),
+        React.createElement(CharacterPortrait,{char:currentChar,size:320,rounded:0}),
+        judgmentFeedback&&React.createElement('div',{key:judgmentFeedback.at,className:'judge-feedback'+(judgmentFeedback.choice==='S+'?' is-splus-burst':judgmentFeedback.choice==='S'?' is-emperor-burst':''),'aria-hidden':true,'data-poster-frame':true,'data-tier':judgmentFeedback.choice||undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:CHARACTER_BY_ID[judgmentFeedback.id].name}),React.createElement(CharacterPortrait,{char:CHARACTER_BY_ID[judgmentFeedback.id],size:320,rounded:0}),React.createElement('span',{className:'judge-feedback-stamp'+(judgmentFeedback.choice==='S+'?' is-splus-slam':judgmentFeedback.choice==='S'?' is-emperor-slam':' is-standard-slam')},window.JudgeJournal.choiceLabel(judgmentFeedback.choice))),
+        React.createElement('button',{className:'journal-favorite',type:'button','aria-label':`${favorites.has(currentChar.id)?'Remove':'Add'} ${currentChar.name} ${favorites.has(currentChar.id)?'from':'to'} favorites`,'aria-pressed':favorites.has(currentChar.id),onClick:()=>toggleFavorite(currentChar.id)},React.createElement(JournalIcon,{name:'Star',size:21}))),
+      React.createElement('button',{
+        type:'button',
+        className:'gl-fast-mode-toggle'+(fastMode?' is-on':''),
+        'aria-pressed':fastMode,
+        title:'Skip stamp animation for instant rapid ranking',
+        onClick:toggleFastMode
+      },
+        React.createElement('span',{className:'gl-fast-dot','aria-hidden':true},'⚡'),
+        React.createElement('span',null,fastMode?'Fast Mode: ON':'Fast Mode'),
+        React.createElement('span',{className:'gl-fast-pill','aria-hidden':true},fastMode?'Instant':'Stamp')
+      )),
     React.createElement('div',{className:'judge-decision'},
-      React.createElement('div',{className:'judge-character',key:currentChar.id,role:'region',tabIndex:0,'aria-label':'Character profile','aria-describedby':'judge-profile-help'},
+      React.createElement('div',{className:'judge-character',key:currentChar.id,role:'region','aria-label':'Character profile'},
         React.createElement('h3',{id:'judge-character-name'},displayCharacterName(currentChar)),
         React.createElement('p',{className:'judge-affiliation'},rosterAffiliation(currentChar)),
-        React.createElement('p',{className:'judge-description'},characterSummaryText(currentChar)||'No verified short description is available for this entry yet.'),
+        React.createElement('p',{className:'judge-description'},characterSummaryText(currentChar)||'No short description available for this character yet.'),
         window.GrandLineUI?.JudgeFactBadges&&React.createElement(window.GrandLineUI.JudgeFactBadges,{char:currentChar,displayFields:rosterDisplayFields(currentChar),currentTier:assignments[currentChar.id],sagaColors:SAGA_COLORS,tierInfo:TIER_INFO}),
-        React.createElement('span',{id:'judge-profile-help',className:'sr-only'},'Long profiles can be scrolled. More facts and sources are in Details.'),
         React.createElement('div',{className:'judge-character-links'},
           React.createElement('details',{className:'character-notes'},React.createElement('summary',null,'Details',React.createElement(JournalIcon,{name:'ChevronDown',size:13})),React.createElement(RosterCharacterDetails,{char:currentChar})),
           React.createElement('a',{href:getWikiUrl(currentChar.name),target:'_blank',rel:'noopener noreferrer'},'Wiki',React.createElement(JournalIcon,{name:'ExternalLink',size:13})))),
@@ -8266,15 +8350,14 @@ function App() {
         ),
         React.createElement('div',{className:'verdict-grid'},['S','A','B','C','D','F'].map(t=>React.createElement('button',{key:t,className:`verdict-stamp verdict-${t}${pressedTier===t?' tier-pressed':''}`,title:TIER_INFO[t].label,'aria-label':`Assign ${currentChar.name} to tier ${t}`,'aria-pressed':assignments[currentChar.id]===t,onClick:()=>assign(t)},t))),
         React.createElement('div',{className:'verdict-secondary'},
+          React.createElement('button',{type:'button',className:'verdict-undo-btn'+(history.length>0?' is-ready':''),onClick:undo,disabled:history.length===0,title:'Undo last decision (Ctrl/⌘Z)'},React.createElement(JournalIcon,{name:'Undo2',size:16}),'Undo'),
           React.createElement('button',{onClick:skipChar,title:'Set aside and return to this character later'},'Skip',React.createElement(JournalIcon,{name:'ArrowRight',size:17})),
           React.createElement('button',{onClick:()=>assign('?'),title:"Assign to Don't Care; excluded from numbered ranking"},'Don’t care')),
         React.createElement('div',{className:'judge-current-tier','aria-hidden':assignments[currentChar.id]?undefined:true},assignments[currentChar.id]?(assignments[currentChar.id]==='S+'?'Current tier: 👑 S+ (Pirate King #1)':'Current tier: '+assignments[currentChar.id]):'\u00a0'),
         React.createElement('details',{className:'keyboard-help'},React.createElement('summary',null,'Keyboard shortcuts'),React.createElement('div',null,'1 / + = S+ (#1 Crown) · S A B C D F · ? = Don’t care · K = Skip · Space / → = Pass · Ctrl/⌘Z = Undo · Tab = Navigate')))))
-  :React.createElement('div',{className:'judge-empty'},React.createElement('h3',null,'The Roll is Complete'),React.createElement('p',null,'No characters remain in this filtered queue.'),totalSkipped>0&&React.createElement('button',{onClick:restoreSkipped},'Restore ',totalSkipped,' skipped')),
+  :React.createElement('div',{className:'judge-empty'},React.createElement('h3',null,'All Characters Judged!'),React.createElement('p',null,'No characters remain in this filtered queue.'),totalSkipped>0&&React.createElement('button',{onClick:restoreSkipped},'Restore ',totalSkipped,' skipped')),
   window.JudgeJournal&&React.createElement(window.JudgeJournal.Recent,{decisions:decisionLog,characters:CHARACTER_BY_ID,Portrait:CharacterPortrait,onRevisit:openDossier,onUndo:undo,canUndo:history.length>0}),
-  React.createElement('div',{className:'judge-session-tools'},
-  totalRanked>0&&!voyage&&React.createElement('div',{className:'voyage-log-link'},React.createElement('button',{type:'button',onClick:openCaptainLog},'Open Captain’s Log')),
-  totalSkipped>0&&hideSkipped&&React.createElement('div',{className:'journal-skip-status'},React.createElement('span',null,totalSkipped,' skipped'),React.createElement('button',{onClick:restoreSkipped},'Bring back'))))
+  totalSkipped>0&&hideSkipped&&React.createElement('div',{className:'judge-session-tools'},React.createElement('div',{className:'journal-skip-status'},React.createElement('span',null,totalSkipped,' skipped'),React.createElement('button',{onClick:restoreSkipped},'Bring back'))))
 , mode === 'board' && React.createElement('section',{className:'board-workspace','data-board-density':boardDensity,'aria-labelledby':'board-title'},
   React.createElement('header',{className:'board-heading'},
     React.createElement('div',{className:'board-title'},React.createElement('h2',{id:'board-title'},'Board'),React.createElement('span',{className:'board-count'},totalRanked.toLocaleString(),' judged')),
@@ -8289,7 +8372,7 @@ function App() {
   totalRanked===0&&React.createElement('div',{className:'board-empty-state'},
     React.createElement('p',null,'Place your first character in a tier.'),
     React.createElement('button',{type:'button',onClick:()=>setMode('rank')},'Judge characters')),
-  React.createElement('p',{className:'board-order-note'},'Positions within a tier may be provisional or tied. See the Ledger for comparison evidence and shared ranks.'),
+  React.createElement('p',{className:'board-order-note'},'Use the Duel tab to fine-tune rankings inside each tier.'),
   React.createElement('div',{className:'board-tiers'},TIERS.map(t=>{
     const charsInTier=orderedTierEntries(assignments,tierOrders,t).map(entry=>CHARACTER_BY_ID[entry.id]).filter(c=>boardSaga==='All'||c.saga===boardSaga);
     const isQ=t==='?';
@@ -8354,68 +8437,36 @@ function App() {
       marginTop: 16,
       fontFamily: '"EB Garamond", serif'
     }
-  }, "\"Every saga's end is another's beginning.\""))), /*#__PURE__*/React.createElement("div", {
-    className:'journal-souvenirs',
-    style: {
-      position: 'fixed',
-      bottom: 20,
-      right: 20,
-      zIndex: 50,
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 8,
-      pointerEvents: 'none',
-      maxWidth: 360
-    }
+  }, "100% Ranked — Full Saga Cleared!"))), /*#__PURE__*/React.createElement("div", {
+    className: 'gl-trophy-banner-stack',
+    role: 'status',
+    'aria-live': 'polite'
   }, achievementToasts.slice(-1).map((t, i) => /*#__PURE__*/React.createElement("div", {
     key: `${t.id}-${t.ts}-${i}`,
-    className:'journal-souvenir',
-    style: {
-      background: C.parchment,
-      color: C.ink,
-      padding: '12px 16px',
-      border: `3px solid ${C.gold}`,
-      borderRadius: 2,
-      boxShadow: `0 8px 24px rgba(0,0,0,0.5)`,
-      animation: 'slideInRight 0.4s ease',
-      pointerEvents: 'auto'
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 10
-    }
-  }, React.createElement('span', {className: 'trophy-toast-mark', 'aria-hidden': true}, React.createElement(TrophySprite, {id: t.id, earned: true})), /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: 1,
-      minWidth: 0
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: '"Cinzel", serif',
-      fontWeight: 900,
-      fontSize: 10,
-      letterSpacing: '0.2em',
-      color: C.redDark,
-      marginBottom: 2
-    }
-  }, "Added to Trophies"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: '"Cinzel", serif',
-      fontWeight: 800,
-      fontSize: 14,
-      color: C.ink
-    }
-  }, t.name), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: C.inkSoft,
-      fontStyle: 'italic',
-      fontFamily: '"EB Garamond", serif',
-      marginTop: 2
-    }
-  }, achievementToasts.length>1?`${achievementToasts.length-1} more keepsakes saved`:'Saved in your journal.'))))))), /*#__PURE__*/React.createElement("footer", {
+    className: 'gl-trophy-banner'
+  },
+    React.createElement('div', { className: 'gl-trophy-banner-shine', 'aria-hidden': true }),
+    React.createElement('div', { className: 'gl-trophy-banner-medal', 'aria-hidden': true },
+      React.createElement('span', { className: 'gl-trophy-sunburst' }),
+      React.createElement(TrophySprite, { id: t.id, earned: true })
+    ),
+    React.createElement('div', { className: 'gl-trophy-banner-body' },
+      React.createElement('div', { className: 'gl-trophy-banner-kicker' }, '🏆 TROPHY UNLOCKED', achievementToasts.length > 1 ? ` · +${achievementToasts.length - 1} MORE` : ''),
+      React.createElement('div', { className: 'gl-trophy-banner-title' }, t.name),
+      t.desc && React.createElement('div', { className: 'gl-trophy-banner-desc' }, t.desc),
+      t.lockerBonus && React.createElement('button', {
+        type: 'button',
+        className: 'gl-trophy-locker-pill',
+        onClick: () => { setMode('trophies'); setAchievementToasts(prev => prev.slice(1)); }
+      }, '✨ ', t.lockerBonus, ' →')
+    ),
+    React.createElement('button', {
+      type: 'button',
+      className: 'gl-trophy-banner-close',
+      'aria-label': 'Dismiss trophy notification',
+      onClick: () => setAchievementToasts(prev => prev.slice(1))
+    }, '×')
+  )))), /*#__PURE__*/React.createElement("footer", {
     className: "voyage-notes"
   }, /*#__PURE__*/React.createElement("aside", {
     "aria-label": "Roster coverage notice",

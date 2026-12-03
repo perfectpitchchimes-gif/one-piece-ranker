@@ -631,14 +631,27 @@ test('TrophyCosmetics unlocks cursors and pointer trails by trophy count and S+ 
 
   const tc = ctx.TrophyCosmetics;
   assert.ok(tc && Array.isArray(tc.CURSORS) && Array.isArray(tc.TRAILS));
-  assert.equal(tc.CURSORS.length, 12);
+  assert.equal(tc.CURSORS.length, 13);
   assert.equal(tc.TRAILS.length, 13);
-  for (const id of ['den-den', 'merry', 'marine-gull', 'devil-fruit', 'enma', 'vivre-card']) {
-    const c = tc.CURSORS.find(x => x.id === id);
-    assert.ok(c && c.css.startsWith('url("data:image/svg+xml,'), `Missing SVG cursor ${id}`);
+  for (const c of tc.CURSORS.filter(x => x.id !== 'default')) {
+    assert.match(c.css, /^url\("assets\/cursors\/[a-z0-9-]+\.png"\)/, `Cursor ${c.id} should use illustrated PNG`);
+    const curStat = await stat(resolve(PUBLIC, `assets/cursors/${c.id}.png`));
+    const prevStat = await stat(resolve(PUBLIC, `assets/cursors/${c.id}-preview.png`));
+    assert.ok(curStat.size > 500, `Missing cursor PNG for ${c.id}`);
+    assert.ok(prevStat.size > 1000, `Missing preview PNG for ${c.id}`);
   }
   for (const id of ['beli-coins', 'sabaody-bubbles', 'brook-notes', 'aokiji-frost', 'vivre-embers', 'kizaru-light']) {
     assert.ok(tc.TRAILS.some(x => x.id === id), `Missing trail ${id}`);
+  }
+
+  // Verify GrandLineSFX parses cleanly and all 8 studio WAV buffers exist on disk
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/grand-line-sfx.js'), 'utf8'), ctx);
+  assert.ok(ctx.GrandLineSFX && ctx.GrandLineSFX.SOUND_FILES);
+  const sfxKeys = Object.keys(ctx.GrandLineSFX.SOUND_FILES);
+  assert.equal(sfxKeys.length, 8);
+  for (const rel of Object.values(ctx.GrandLineSFX.SOUND_FILES)) {
+    const info = await stat(resolve(PUBLIC, rel));
+    assert.ok(info.size > 5000, `SFX asset too small: ${rel}`);
   }
 
   const pirateKingCursor = tc.CURSORS.find(c => c.id === 'pirate-king');

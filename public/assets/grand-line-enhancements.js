@@ -29,64 +29,16 @@
   }
   const NauticalAudio = Object.freeze({
     playPageFlip() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      try {
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(320, now);
-        osc.frequency.exponentialRampToValueAtTime(160, now + 0.055);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.04, now + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.065);
-      } catch {}
+      if (global.GrandLineSFX && global.GrandLineSFX.play('page-flip')) return;
     },
     playDenDenMushi() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      try {
-        const now = ctx.currentTime;
-        [0, 0.11, 0.22].forEach((offset, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          const base = i === 2 ? 980 : 740;
-          osc.frequency.setValueAtTime(base, now + offset);
-          osc.frequency.exponentialRampToValueAtTime(base * 1.24, now + offset + 0.07);
-          gain.gain.setValueAtTime(0.001, now + offset);
-          gain.gain.linearRampToValueAtTime(0.055, now + offset + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.085);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + offset);
-          osc.stop(now + offset + 0.09);
-        });
-      } catch {}
+      if (global.GrandLineSFX && global.GrandLineSFX.play('den-den-mushi')) return;
     },
     playClashImpact() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      try {
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(145, now);
-        osc.frequency.exponentialRampToValueAtTime(42, now + 0.18);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.07, now + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.2);
-      } catch {}
+      if (global.GrandLineSFX && global.GrandLineSFX.play('clash-impact')) return;
+    },
+    playEquipCosmetic() {
+      if (global.GrandLineSFX && global.GrandLineSFX.play('equip-cosmetic')) return;
     }
   });
 
