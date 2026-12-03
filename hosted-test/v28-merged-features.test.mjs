@@ -30,16 +30,39 @@ test('v28 frontend add-ons and End-of-Egghead expansion parse cleanly and verify
   vm.runInContext(await readFile(resolve(PUBLIC, 'assets/egghead-expansion.js'), 'utf8'), ctx);
   vm.runInContext(await readFile(resolve(PUBLIC, 'assets/arc-ranker.js'), 'utf8'), ctx);
 
-  // Verify 32 canonical arcs through Egghead Island (Ch. 1–1125)
+  // Verify 32 canonical arcs through Egghead Island (Spoiler-Safe Ep. 1138 / Ch. 1104)
   assert.equal(ctx.ArcRanker.ARCS.length, 32);
   assert.equal(ctx.ArcRanker.ARC_IDS.size, 32);
   assert.ok(ARC_IDS.has('egghead-island'));
-  assert.equal(ctx.ArcRanker.ARC_BY_ID['egghead-island'].chapters, '1058–1125');
+  assert.equal(ctx.ArcRanker.ARC_BY_ID['egghead-island'].chapters, '1058–1104 (Ep. 1138)');
 
-  // Verify all 63 Egghead additions & portraits exist on disk
+  // Verify all 63 Egghead additions & portraits exist on disk and contain zero post-Ep 1138 / Ch 1104 spoilers
   assert.equal(ctx.EGGHEAD_ROSTER_ADDITIONS.length, 63);
-  assert.equal(ctx.EGGHEAD_CUTOFF_CHAPTER, 1125);
-  assert.match(BATTLE_RULES, /chapter 1125/i);
+  assert.equal(ctx.EGGHEAD_CUTOFF_CHAPTER, 1104);
+  assert.equal(ctx.EGGHEAD_CUTOFF_EPISODE, 1138);
+  assert.match(BATTLE_RULES, /Episode 1138.*Chapter 1104/i);
+  const allEggheadText = [
+    ...ctx.EGGHEAD_ROSTER_ADDITIONS.map(r => r[4]),
+    ...Object.values(ctx.EGGHEAD_PROFILE_UPDATES),
+    ctx.ArcRanker.ARC_BY_ID['egghead-island'].summary,
+    ...ctx.ArcRanker.ARC_BY_ID['egghead-island'].highlights
+  ].join('\n');
+  for (const forbidden of [
+    /1\.8B/i,
+    /Haki knot/i,
+    /worldwide broadcast/i,
+    /Itsumade|Fengxi|Bakotsu|Sandworm/i,
+    /Clou D\. Clover/i,
+    /sole satellite/i,
+    /sacrifices herself/i,
+    /promoted to Warrior God/i,
+    /Catarina Devon/i,
+    /Former Warrior God/i,
+    /rescue Sun God Nika/i,
+    /escort the Sunny/i
+  ]) {
+    assert.doesNotMatch(allEggheadText, forbidden, `Found post-Ep 1138 spoiler matching ${forbidden}`);
+  }
   for (const row of ctx.EGGHEAD_ROSTER_ADDITIONS) {
     const id = row[5];
     const p = ctx.getEmbeddedPortrait(id);

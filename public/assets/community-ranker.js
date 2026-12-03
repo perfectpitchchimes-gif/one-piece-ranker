@@ -691,7 +691,7 @@
         e('div', { className: 'opx-wej-kicker' },
           e('span', null, 'WORLD ECONOMIC JOURNAL'),
           e('span', { className: 'opx-wej-stamp' }, 'BIG NEWS!'),
-          e('span', null, 'CH. 1–1125 EDITION')
+          e('span', null, 'EP. 1138 / CH. 1104 EDITION')
         ),
         e('div', { className: 'opx-wej-crest' },
           e('svg', { viewBox: '0 0 36 36', fill: 'none', 'aria-hidden': true },
@@ -1191,7 +1191,7 @@
         e('div', { className: 'gl-welcome-crest', 'aria-hidden': true },
           e('img', { src: 'assets/brand/straw-hat-medallion.webp', alt: '', width: 80, height: 80 })
         ),
-        e('div', { className: 'gl-welcome-kicker' }, 'GRAND LINE LOGBOOK · CH. 1–1125'),
+        e('div', { className: 'gl-welcome-kicker' }, 'GRAND LINE LOGBOOK · EP. 1138 / CH. 1104'),
         e('h2', { id: 'gl-welcome-title', className: 'gl-welcome-title' }, showRestore ? 'Restore Your Logbook' : 'Welcome Aboard, Captain!'),
         !showRestore
           ? e('form', { onSubmit: handleSubmit },

@@ -172,7 +172,7 @@
         e('span', null, char.saga + ' Saga')
       ),
       race && e('span', { className: 'gl-fact-chip' }, race),
-      isEggheadNew && e('span', { className: 'gl-fact-chip is-egghead' }, 'Egghead · Ch. 1125'),
+      isEggheadNew && e('span', { className: 'gl-fact-chip is-egghead' }, 'Egghead · Ep. 1138'),
       currentTier && tInfo && e('span', {
         className: 'gl-fact-chip is-tier',
         style: { background: tInfo.bg, color: tInfo.text, borderColor: 'rgba(20,14,8,0.45)' }
@@ -310,7 +310,7 @@
 
     ctx.fillStyle = '#ebcb82';
     ctx.font = '700 13px Georgia, serif';
-    ctx.fillText('WORLD ECONOMIC JOURNAL · ONE PIECE RANKER (CH. 1–1125)', pad + 36, pad + 44);
+    ctx.fillText('WORLD ECONOMIC JOURNAL · ONE PIECE RANKER (EP. 1138 / CH. 1104)', pad + 36, pad + 44);
 
     ctx.fillStyle = '#fff7e2';
     ctx.font = '700 38px Georgia, serif';
@@ -611,7 +611,7 @@
   /* ---------- Ctrl+K Command Palette ---------- */
   const SECTIONS = [
     { id: 'rank', label: 'Judge', desc: 'Grade characters one by one at the Bounty Desk' },
-    { id: 'roster', label: 'Roster', desc: 'Browse all 1,321 characters through End of Egghead' },
+    { id: 'roster', label: 'Roster', desc: 'Browse all 1,318+ characters (Spoiler-Safe · Ep. 1138)' },
     { id: 'board', label: 'Board', desc: 'View your Grand Line Tier Chart & export PNG' },
     { id: 'compare', label: 'Duel', desc: 'Refine rankings with Precise, Quick & Boundary Duels' },
     { id: 'battle', label: 'Battle', desc: 'Manga Clash Spread, Stages & Gemini Hall of Clashes' },

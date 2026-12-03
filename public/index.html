@@ -5,18 +5,18 @@
 <script src="assets/journal-appearance.js"></script>
 <script src="assets/wanted-posters.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>One Piece Ranker — End of Egghead Edition (Ch. 1125)</title>
-<meta name="description" content="Rank 1,318+ One Piece characters and all 32 story arcs through Egghead Island (Ch. 1125), compare crews on the live Community leaderboard, and generate AI manga battles with Gemini.">
+<title>One Piece Ranker — Egghead Edition (Ep. 1138 / Ch. 1104)</title>
+<meta name="description" content="Rank 1,318+ One Piece characters and all 32 story arcs spoiler-safe through Anime Ep. 1138 (Manga Ch. 1104), compare crews live, and generate AI manga battles with Gemini.">
 <meta name="theme-color" content="#0d2533">
 <meta property="og:type" content="website">
-<meta property="og:title" content="One Piece Ranker — End of Egghead Edition (Ch. 1125)">
-<meta property="og:description" content="Judge 1,318+ characters & 32 story arcs, auto-sync to your crew's live consensus leaderboard, and generate 16:9 manga clash spreads in the Gemini Live Battle Arena.">
+<meta property="og:title" content="One Piece Ranker — Egghead Edition (Ep. 1138 / Ch. 1104)">
+<meta property="og:description" content="Judge 1,318+ characters & 32 story arcs (spoiler-safe through Anime Ep. 1138 / Manga Ch. 1104), auto-sync to your crew's leaderboard, and clash in the Gemini Battle Arena.">
 <meta property="og:image" content="https://onepiece.srv1317283.hstgr.cloud/assets/journal/og-share-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Monkey D. Luffy Wanted Poster pinned over the Grand Line nautical chart">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="One Piece Ranker — End of Egghead Edition (Ch. 1125)">
+<meta name="twitter:title" content="One Piece Ranker — Egghead Edition (Ep. 1138 / Ch. 1104)">
 <meta name="twitter:description" content="Rank 1,318+ One Piece characters & 32 arcs, compare crews live, and clash in the Gemini Battle Arena.">
 <meta name="twitter:image" content="https://onepiece.srv1317283.hstgr.cloud/assets/journal/og-share-card.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -5715,7 +5715,7 @@ async function exportBoardAsPNG(assignments, tierOrders, bountyText, titleText) 
   // Subtitle
   ctx.fillStyle = '#D4B576';
   ctx.font = '14px "Cinzel", serif';
-  ctx.fillText('End of Egghead (ch. 1125) roster · ' + Object.keys(assignments).filter(k => assignments[k] && assignments[k] !== '?').length + ' characters ranked', W / 2, 140);
+  ctx.fillText('Egghead Edition (Ep. 1138 / Ch. 1104) · ' + Object.keys(assignments).filter(k => assignments[k] && assignments[k] !== '?').length + ' characters ranked', W / 2, 140);
   ctx.fillText('Within-tier positions may be provisional or tied; no exact ranks implied.', W / 2, 164);
 
   // Helper to draw rounded rect
@@ -5949,7 +5949,7 @@ function calculateProgress(characters, assignments, skipped, tierOrders, favorit
 }
 function buildRankingSummary(stats, rankedList, charactersById, favorites, limit = 10, includeFavorites = false) {
   const entries = limit === 'all' ? rankedList : rankedList.slice(0, Number(limit));
-  const lines = ['My One Piece character ranking', 'Canonical roster through End of Egghead (chapter 1125).', `Current active roster: ${stats.total} characters. Decisions: ${stats.decided}/${stats.total} (${stats.percent}%).`, `${stats.ranked} tier-ranked; ${stats.excluded} Don't Care; ${stats.skipped} skipped awaiting a decision; ${stats.untouched} untouched.`, 'Tier counts: ' + Object.entries(stats.tiers).map(([t, n]) => `${t}: ${n}`).join(' · '), `Refined positions: ${stats.refined}/${stats.ranked} tier-ranked characters.`, '', entries.length ? `Ledger excerpt (${entries.length} of ${rankedList.length} tier-ranked):` : 'No tier rankings yet.'];
+  const lines = ['My One Piece character ranking', 'Spoiler-safe roster through Anime Ep. 1138 (Manga Ch. 1104).', `Current active roster: ${stats.total} characters. Decisions: ${stats.decided}/${stats.total} (${stats.percent}%).`, `${stats.ranked} tier-ranked; ${stats.excluded} Don't Care; ${stats.skipped} skipped awaiting a decision; ${stats.untouched} untouched.`, 'Tier counts: ' + Object.entries(stats.tiers).map(([t, n]) => `${t}: ${n}`).join(' · '), `Refined positions: ${stats.refined}/${stats.ranked} tier-ranked characters.`, '', entries.length ? `Ledger excerpt (${entries.length} of ${rankedList.length} tier-ranked):` : 'No tier rankings yet.'];
   if(stats.archivedDecisions)lines.push(`${stats.archivedDecisions} archived decisions retained in saved rankings, outside active completion.`);
   for (let i = 0; i < entries.length; i++) {
     const e = entries[i],
@@ -6494,7 +6494,7 @@ function BattleMode() {
   return e('section',{className:'battle-page','aria-labelledby':'battle-heading'},
     e('div',{className:'battle-header'},e('header',{className:'battle-toolbar'},e('h2',{id:'battle-heading'},'Battle'),
       e('div',{className:'battle-toolbar-actions'},e('button',{type:'button',className:'battle-swap',onClick:swap},'Swap fighters'),
-        e('details',{className:'battle-rules'},e('summary',null,'Rules',e(JournalIcon,{name:'ChevronDown',size:14})),e('div',{className:'battle-rules-content'},e('p',null,'End of Egghead, chapter 1125. Pick your battlefield stage and ruleset below — healthy starts, canon abilities & equipment, win by incapacitation or surrender.'),e(RosterSourceDetails,{char:CHARACTER_BY_ID[left],title:CHARACTER_BY_ID[left].name+' sources'}),e(RosterSourceDetails,{char:CHARACTER_BY_ID[right],title:CHARACTER_BY_ID[right].name+' sources'}))))),
+        e('details',{className:'battle-rules'},e('summary',null,'Rules',e(JournalIcon,{name:'ChevronDown',size:14})),e('div',{className:'battle-rules-content'},e('p',null,'Spoiler-safe through Anime Ep. 1138 (Manga Ch. 1104). Pick your battlefield stage and ruleset below — healthy starts, canon abilities & equipment, win by incapacitation or surrender.'),e(RosterSourceDetails,{char:CHARACTER_BY_ID[left],title:CHARACTER_BY_ID[left].name+' sources'}),e(RosterSourceDetails,{char:CHARACTER_BY_ID[right],title:CHARACTER_BY_ID[right].name+' sources'}))))),
     !useGeminiOnly&&e(BattleHistory,null)),
     e('div',{className:'battle-grid'},fighter(left,setLeft,'left'),e('span',{className:'battle-versus','aria-hidden':true},'vs'),fighter(right,setRight,'right')),
     (!isRankableCharacter(left)||!isRankableCharacter(right))&&e('p',{role:'status'},'This saved battle includes an archived / unverified entry. Choose active fighters to start a new battle.'),
@@ -8426,7 +8426,7 @@ function App() {
       background: C.parchment,
       color: C.ink
     }
-  }, /*#__PURE__*/React.createElement("strong", null, "End of Egghead Edition (through Ch. 1125): ", ACTIVE_CHARACTERS.length, " active characters (", CHARACTERS.length, " immutable roster entries) & ", (window.OnePieceArcs && window.OnePieceArcs.ARCS ? window.OnePieceArcs.ARCS.length : 32), " story arcs."), /*#__PURE__*/React.createElement("details", null, /*#__PURE__*/React.createElement("summary", null, "What this roster includes"), /*#__PURE__*/React.createElement("p", null, "Covers canon One Piece characters and story arcs from Romance Dawn (Ch. 1) through the conclusion of the Egghead Island Arc (Ch. 1125), including Dr. Vegapunk and all six Satellites, the Seraphim, the Five Elders' awakened forms, Egghead Marines/SWORD, Cross Guild, and Elbaf-bound Giant Warrior Pirates. Events and reveals beyond Ch. 1125 (Elbaf Arc onward) are intentionally excluded."), /*#__PURE__*/React.createElement("p", null, "Three legacy unverified entries \u2014 Bagi (273), Solon (450), and Tank (451) \u2014 remain archived and excluded from active queues while preserving any historical saved ranks. Shiki and Indigo from authored Chapter 0 are included and labeled separately from main-story sagas."), /*#__PURE__*/React.createElement("p", null, "Mentioned-only or silhouette-only historical figures (such as Joy Boy, Kotetsu, Louis Arnot, Willie Gallon, and unnamed Baroque Works codenames) use clean initials placeholders rather than guessed or live-action substitute faces. Bounties reflect official manga reveals through Ch. 1125; unknown race/affiliation metadata is left blank rather than guessed."))), /*#__PURE__*/React.createElement("details", {
+  }, /*#__PURE__*/React.createElement("strong", null, "Egghead Edition (Spoiler-Safe through Anime Ep. 1138 / Manga Ch. 1104): ", ACTIVE_CHARACTERS.length, " active characters (", CHARACTERS.length, " immutable roster entries) & ", (window.OnePieceArcs && window.OnePieceArcs.ARCS ? window.OnePieceArcs.ARCS.length : 32), " story arcs."), /*#__PURE__*/React.createElement("details", null, /*#__PURE__*/React.createElement("summary", null, "What this roster includes"), /*#__PURE__*/React.createElement("p", null, "Covers canon One Piece characters and story arcs from Romance Dawn (Ch. 1) spoiler-safe through Anime Episode 1138 / Manga Chapter 1104 (Dr. Vegapunk and all six Satellites, the Seraphim, SWORD & Egghead Marines, Cross Guild, Hachinosu, Kuma's backstory, and Saint Saturn's arrival on Egghead). Plot twists, bounties, and character reveals beyond Ep. 1138 / Ch. 1104 (late Egghead climax and Elbaf onward) are scrubbed so anime watchers and their crew stay spoiler-free."), /*#__PURE__*/React.createElement("p", null, "Three legacy unverified entries \u2014 Bagi (273), Solon (450), and Tank (451) \u2014 remain archived and excluded from active queues while preserving any historical saved ranks. Shiki and Indigo from authored Chapter 0 are included and labeled separately from main-story sagas."), /*#__PURE__*/React.createElement("p", null, "Mentioned-only or silhouette-only historical figures (such as Joy Boy, Kotetsu, Louis Arnot, Willie Gallon, and unnamed Baroque Works codenames) use clean initials placeholders rather than guessed or live-action substitute faces. Bounties and descriptions reflect official reveals through Ep. 1138 / Ch. 1104 only; unknown race/affiliation metadata is left blank rather than guessed."))), /*#__PURE__*/React.createElement("details", {
     "aria-label": "Portrait sources and attribution notice",
     style: {
       maxWidth: 1168,

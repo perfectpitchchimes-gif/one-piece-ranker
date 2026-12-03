@@ -313,12 +313,12 @@
       ]
     },
     {
-      id: 'egghead-island', order: 32, name: 'Egghead Island', saga: 'Final Saga', chapters: '1058–1125', chapterCount: 68, featuredCharId: 1233,
-      summary: "Future Island Labophase, Vegapunk's six satellites, the Seraphim, Kuma's heartbreaking past, the Five Elders' descent, and Vegapunk's broadcast to the world.",
+      id: 'egghead-island', order: 32, name: 'Egghead Island', saga: 'Final Saga', chapters: '1058–1104 (Ep. 1138)', chapterCount: 47, featuredCharId: 1233,
+      summary: "Future Island Labophase, Vegapunk's six satellites, the Seraphim, global cutaways, Kuma's heartbreaking past, and Saint Saturn's arrival.",
       highlights: [
         'Dr. Vegapunk’s Future Island, his six Satellites, the Seraphim, and global cutaways (Shanks vs. Kid, Garp on Hachinosu, Cross Guild).',
-        'Bartholomew Kuma & Ginny’s devastating life story — culminating in Kuma’s punch across the sea for Bonney.',
-        'Gear 5 vs. Admiral Kizaru, all Five Elders descending in Yokai forms, Emet’s Joy Boy Haki knot, and Vegapunk’s world-shaking Void Century broadcast.'
+        'Bartholomew Kuma & Ginny’s devastating life story — culminating in Kuma racing across the sea to save Bonney.',
+        'Gear 5 Luffy vs. Rob Lucci and Admiral Kizaru, Saint Saturn’s ominous arrival on Egghead, and Kuma’s unforgettable punch.'
       ]
     }
   ]);
@@ -683,7 +683,7 @@
     }, [subView, duelState, pickWinner]);
 
     const summaryText = useMemo(() => {
-      const lines = [`One Piece Story Arc Ranking (${rankedCount}/${ARCS.length} ranked · Ch. 1–1125)`, ''];
+      const lines = [`One Piece Story Arc Ranking (${rankedCount}/${ARCS.length} ranked · Ep. 1138 / Ch. 1104)`, ''];
       for (const t of COMPARE_TIERS) {
         const items = getOrderedArcsInTier(arcAssignments, arcTierOrders, t);
         if (!items.length) continue;
@@ -722,7 +722,7 @@
     return e('section', { className: 'opx-workspace opx-workspace--arcs', 'aria-label': 'Story Arc Ranker' },
       e('header', { className: 'opx-header' },
         e('div', null,
-          e('div', { className: 'opx-folio-kicker' }, 'LOG POSE VOYAGE CHART · CH. 1–1125'),
+          e('div', { className: 'opx-folio-kicker' }, 'LOG POSE VOYAGE CHART · EP. 1138 / CH. 1104'),
           e('h2', null, 'Story Arcs'),
           e('p', { className: 'opx-sub' }, `Grade all ${ARCS.length} canonical One Piece arcs through Egghead Island, log your Pros & Cons, and chart your Grand Line voyage. ${rankedCount}/${ARCS.length} charted.`)
         ),
@@ -868,7 +868,7 @@
           { title: 'East Blue Sea', sub: 'Chapters 1–100 · Where the Straw Hat crew sets sail', sagas: ['East Blue'] },
           { title: 'Grand Line · Paradise', sub: 'Chapters 101–597 · Alabasta through the Summit War', sagas: ['Alabasta', 'Sky Island', 'Water 7', 'Thriller Bark', 'Summit War'] },
           { title: 'Grand Line · New World', sub: 'Chapters 598–1057 · Fish-Man Island through Wano Country', sagas: ['Fishman Island', 'Dressrosa', 'Four Emperors'] },
-          { title: 'Final Saga · Egghead', sub: 'Chapters 1058–1125 · Future Island, the Five Elders & Vegapunk’s Broadcast', sagas: ['Final Saga'] }
+          { title: 'Final Saga · Egghead', sub: 'Ep. 1138 / Ch. 1104 · Future Island, Kuma’s Past & Saint Saturn’s Arrival', sagas: ['Final Saga'] }
         ];
 
         return e('div', { className: 'opx-voyage-map' },

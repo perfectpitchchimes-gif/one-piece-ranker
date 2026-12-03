@@ -18,7 +18,7 @@
   const STAGE_LABEL = Object.fromEntries(STAGES.map(([k, v]) => [k, v.replace(/^Stage:\s*/, '')]));
 
   const MODES = [
-    ['canon', 'Mode: Canon Current (Ch. 1125)'],
+    ['canon', 'Mode: Canon (Ep. 1138 / Ch. 1104)'],
     ['prime', 'Mode: All-Time Prime'],
     ['awakening', 'Mode: All-Out Haki & Awakening'],
     ['comedy', 'Mode: Oda Banquet Chaos']
@@ -247,7 +247,7 @@
     return e('section', { className: 'opx-gemini-arena', 'aria-label': 'Gemini Live Battle Arena' },
       e('div', { className: 'opx-gemini-top' },
         e('div', null,
-          e('div', { className: 'opx-gemini-kicker' }, 'MANGA CLASH SPREAD · END OF EGGHEAD (CH. 1125)'),
+          e('div', { className: 'opx-gemini-kicker' }, 'MANGA CLASH SPREAD · EGGHEAD (EP. 1138 / CH. 1104)'),
           e('h3', null, 'Gemini Live Battle Arena')
         ),
         e('div', { style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
@@ -265,7 +265,7 @@
       ),
       e('p', { className: 'opx-gemini-lead' },
         enabled
-          ? `Pick an iconic Grand Line battlefield & ruleset for ${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}, narrate the clash through Ch. 1125, and generate a 16:9 manga spread.`
+          ? `Pick an iconic Grand Line battlefield & ruleset for ${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}, narrate the clash spoiler-safe through Ep. 1138 (Ch. 1104), and generate a 16:9 manga spread.`
           : 'Add GEMINI_API_KEY=... to .env.local (or your cloud host environment variables) and restart the server to unlock live Gemini fight narration, stage-aware manga panels, and the shared Hall of Clashes.'
       ),
 
