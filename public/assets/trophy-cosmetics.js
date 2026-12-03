@@ -28,12 +28,28 @@
       css: svgCursor(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><ellipse cx="16" cy="21" rx="13" ry="4.2" fill="#f3c63f" stroke="#1b120a" stroke-width="2"/><path d="M7.5 19.5Q8 8 16 8Q24 8 24.5 19.5Z" fill="#f6cf4e" stroke="#1b120a" stroke-width="2"/><path d="M8 16.5Q16 19 24 16.5L24.4 19.8Q16 22 7.6 19.8Z" fill="#c92920" stroke="#1b120a" stroke-width="1.3"/></svg>`, 6, 10)
     },
     {
+      id: 'den-den',
+      name: 'Den Den Mushi',
+      reqTrophies: 2,
+      desc: 'Puru-puru-puru! Reliable Grand Line transponder snail.',
+      preview: '🐌',
+      css: svgCursor(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M5 24 Q10 27 24 25 Q27 24 26 21 Q22 20 12 20 Q6 20 5 24Z" fill="#e9c89b" stroke="#1b120a" stroke-width="1.8"/><circle cx="18" cy="15" r="8" fill="#529e66" stroke="#1b120a" stroke-width="1.8"/><path d="M18 10 a5 5 0 1 1 -3.8 8.2 a3 3 0 1 1 4.4 -3.8" fill="none" stroke="#1d4d2c" stroke-width="1.6" stroke-linecap="round"/><line x1="9" y1="20" x2="6" y2="11" stroke="#1b120a" stroke-width="1.8" stroke-linecap="round"/><line x1="12" y1="20" x2="11" y2="11" stroke="#1b120a" stroke-width="1.8" stroke-linecap="round"/><circle cx="6" cy="10" r="2.6" fill="#fffdf6" stroke="#1b120a" stroke-width="1.4"/><circle cx="11" cy="10" r="2.6" fill="#fffdf6" stroke="#1b120a" stroke-width="1.4"/><circle cx="6" cy="10" r="1" fill="#1b120a"/><circle cx="11" cy="10" r="1" fill="#1b120a"/><rect x="14" y="5" width="9" height="3" rx="1.5" fill="#c92920" stroke="#1b120a" stroke-width="1.3"/></svg>`, 6, 10)
+    },
+    {
       id: 'katana',
       name: 'Wado Ichimonji Blade',
       reqTrophies: 3,
       desc: 'Zoro’s master-grade white-hilted katana.',
       preview: '⚔',
       css: svgCursor(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M3 3 L12 8 L25 21 L21 25 L8 12 Z" fill="#eef6fb" stroke="#15212b" stroke-width="1.8"/><path d="M5 5 L22 22" stroke="#9ec5dc" stroke-width="1.2"/><rect x="19" y="18" width="6" height="3" rx="1" transform="rotate(45 22 19.5)" fill="#d4a017" stroke="#1b120a" stroke-width="1.3"/><path d="M23 23 L29 29" stroke="#f7f4ec" stroke-width="4" stroke-linecap="round"/><path d="M23 23 L29 29" stroke="#1b120a" stroke-width="1.2" stroke-dasharray="2 2"/></svg>`, 3, 3)
+    },
+    {
+      id: 'merry',
+      name: 'Going Merry Figurehead',
+      reqTrophies: 5,
+      desc: 'Beloved white ram figurehead of the Straw Hats’ first ship.',
+      preview: '🐏',
+      css: svgCursor(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M9 13 Q3 9 6 19 Q9 22 11 18" fill="#d9b26f" stroke="#1b120a" stroke-width="1.7"/><path d="M23 13 Q29 9 26 19 Q23 22 21 18" fill="#d9b26f" stroke="#1b120a" stroke-width="1.7"/><ellipse cx="16" cy="16" rx="8" ry="9" fill="#fffdf7" stroke="#1b120a" stroke-width="1.8"/><circle cx="13" cy="14" r="1.4" fill="#1b120a"/><circle cx="19" cy="14" r="1.4" fill="#1b120a"/><path d="M13 19 Q16 22 19 19" fill="none" stroke="#1b120a" stroke-width="1.5" stroke-linecap="round"/><path d="M10 9 Q16 5 22 9" fill="#fffdf7" stroke="#1b120a" stroke-width="1.6"/></svg>`, 16, 7)
     },
     {
       id: 'log-pose',
@@ -44,12 +60,44 @@
       css: svgCursor(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#133447" stroke="#e2b44f" stroke-width="2.6"/><circle cx="16" cy="16" r="8.5" fill="#d9f4fb" stroke="#6f4e16" stroke-width="1.2"/><polygon points="16,4 19,16 16,14 13,16" fill="#c92920" stroke="#1b120a" stroke-width="1"/><polygon points="16,28 19,16 16,18 13,16" fill="#f7eed8" stroke="#1b120a" stroke-width="1"/><circle cx="16" cy="16" r="2" fill="#d4a017"/></svg>`, 16, 4)
     },
     {
+      id: 'marine-gull',
+      name: 'Marine Justice Seagull',
+      reqTrophies: 10,
+      desc: 'Naval Headquarters emblem of Absolute Justice.',
+      preview: '⚓',
+      css: svgCursor(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#0d3556" stroke="#eef6ff" stroke-width="2"/><path d="M5 17 Q10 8 16 15 Q22 8 27 17 Q22 14 16 19 Q10 14 5 17Z" fill="#ffffff" stroke="#081d30" stroke-width="1.2"/><polygon points="16,20 19,25 13,25" fill="#e2b44f"/></svg>`, 16, 4)
+    },
+    {
+      id: 'devil-fruit',
+      name: 'Gomu Gomu Devil Fruit',
+      reqTrophies: 12,
+      desc: 'Mysterious swirled purple fruit stolen by Shanks’s crew.',
+      preview: '🍇',
+      css: svgCursor(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M16 9 Q16 3 22 4" fill="none" stroke="#47a44b" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="19" r="10.5" fill="#7c42b8" stroke="#241038" stroke-width="2"/><path d="M12 16 a3 3 0 1 1 3 3 M19 15 a2.5 2.5 0 1 0 2 4 M13 23 a2.5 2.5 0 1 1 4 -1" fill="none" stroke="#d8b5ff" stroke-width="1.6" stroke-linecap="round"/></svg>`, 16, 9)
+    },
+    {
       id: 'nika-swirl',
       name: 'Gear 5 Nika Spiral',
       reqTrophies: 15,
       desc: 'Radiant Sun God devil-fruit swirl.',
       preview: '☀',
       css: svgCursor(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#fffdf6" stroke="#d4a017" stroke-width="2.4"/><path d="M16 7a9 9 0 1 1-7.5 13.8a6.5 6.5 0 1 1 9.8-8.2a3.8 3.8 0 1 1-3.4 4.8" fill="none" stroke="#b92128" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#d4a017"/></svg>`, 16, 16)
+    },
+    {
+      id: 'enma',
+      name: 'Enma Demon Blade',
+      reqTrophies: 18,
+      desc: 'Kozuki Oden’s legendary lilac-hilted katana that draws out Haki.',
+      preview: '🗡',
+      css: svgCursor(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M3 3 L12 8 L25 21 L21 25 L8 12 Z" fill="#2d1d3a" stroke="#b96dff" stroke-width="1.8"/><path d="M5 5 L22 22" stroke="#f2dcff" stroke-width="1.4"/><circle cx="21" cy="21" r="3.4" fill="#e6b835" stroke="#1b120a" stroke-width="1.3"/><path d="M23.5 23.5 L29 29" stroke="#8f4dc4" stroke-width="4.2" stroke-linecap="round"/><path d="M24 24 L28.5 28.5" stroke="#e6b835" stroke-width="1.3" stroke-dasharray="2 2"/></svg>`, 3, 3)
+    },
+    {
+      id: 'vivre-card',
+      name: 'Glowing Vivre Card',
+      reqTrophies: 22,
+      desc: 'Waterproof paper of life drifting toward your nakama.',
+      preview: '📜',
+      css: svgCursor(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M7 5 L23 7 L25 25 L9 27 Z" fill="#fcf3d9" stroke="#5d3b14" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 6 L25 12 L22 14 L18 9 Z" fill="#ff7d1a"/><circle cx="23" cy="9" r="3.2" fill="#ffd659" opacity="0.9"/><path d="M11 13 L19 14 M11 18 L18 19" stroke="#b59461" stroke-width="1.4" stroke-linecap="round"/></svg>`, 7, 5)
     },
     {
       id: 'pirate-king',
@@ -80,12 +128,36 @@
       swatch: 'linear-gradient(135deg, #43c6db, #e9faff)'
     },
     {
+      id: 'beli-coins',
+      name: 'Beli Coins (฿)',
+      reqTrophies: 4,
+      desc: 'Gleaming gold Belly coins & Nami-approved treasure sparkles.',
+      preview: '฿',
+      swatch: 'linear-gradient(135deg, #d49415, #ffe270)'
+    },
+    {
       id: 'sakura',
       name: 'Drum Island Sakura',
       reqTrophies: 5,
       desc: 'Drifting Hiriluk pink cherry blossom petals.',
       preview: '🌸',
       swatch: 'linear-gradient(135deg, #ff9ebb, #ffd6e6)'
+    },
+    {
+      id: 'sabaody-bubbles',
+      name: 'Sabaody Yarukiman Bubbles',
+      reqTrophies: 7,
+      desc: 'Floating iridescent resin bubbles drifting up from the mangroves.',
+      preview: '🫧',
+      swatch: 'linear-gradient(135deg, #8ae8ff, #f2b8ff)'
+    },
+    {
+      id: 'brook-notes',
+      name: 'Soul King Musical Notes',
+      reqTrophies: 9,
+      desc: 'Yohohoho! Floating golden-violet Binks’ Sake notes.',
+      preview: '♪',
+      swatch: 'linear-gradient(135deg, #5c369c, #f4c652)'
     },
     {
       id: 'mera-mera',
@@ -96,12 +168,36 @@
       swatch: 'linear-gradient(135deg, #ff511a, #ffd24d)'
     },
     {
+      id: 'aokiji-frost',
+      name: 'Ice Age Frost Crystals',
+      reqTrophies: 14,
+      desc: 'Spinning crystalline snowflakes & frozen Grand Line mist.',
+      preview: '❄',
+      swatch: 'linear-gradient(135deg, #7cd2ff, #eef9ff)'
+    },
+    {
       id: 'ope-ope',
       name: 'Ope Ope ROOM Sparks',
       reqTrophies: 18,
       desc: 'Electric cyan spatial rings & surgical arcs.',
       preview: '⚡',
       swatch: 'linear-gradient(135deg, #1ad1ff, #7df9ff)'
+    },
+    {
+      id: 'vivre-embers',
+      name: 'Vivre Card Embers',
+      reqTrophies: 22,
+      desc: 'Drifting warm parchment scraps with glowing amber edges.',
+      preview: '📜',
+      swatch: 'linear-gradient(135deg, #f5e2b0, #ff7b1c)'
+    },
+    {
+      id: 'kizaru-light',
+      name: 'Pika Pika Light Sparks',
+      reqTrophies: 26,
+      desc: 'Blinding golden 4-point star bursts moving at lightspeed.',
+      preview: '✦',
+      swatch: 'linear-gradient(135deg, #ffdd2e, #fff8cc)'
     },
     {
       id: 'haki',
@@ -189,9 +285,12 @@
     const now = performance.now();
     if (now - lastSpawn < 22) return;
     lastSpawn = now;
-    const count = trailId === 'haki' ? 2 : trailId === 'nika-clouds' ? 2 : 3;
+    const count =
+      trailId === 'haki' || trailId === 'nika-clouds' || trailId === 'sabaody-bubbles' || trailId === 'brook-notes' || trailId === 'beli-coins'
+        ? 2
+        : 3;
     for (let i = 0; i < count; i++) {
-      if (particles.length > 90) particles.shift();
+      if (particles.length > 95) particles.shift();
       const angle = Math.random() * Math.PI * 2;
       const speed = 0.4 + Math.random() * 1.4;
       const base = {
@@ -204,6 +303,8 @@
         size: 3 + Math.random() * 4,
         rot: Math.random() * Math.PI * 2,
         vrot: (Math.random() - 0.5) * 0.14,
+        glyph: Math.random() > 0.5 ? '♪' : '♫',
+        hue: Math.floor(Math.random() * 360),
         kind: trailId
       };
       if (trailId === 'mera-mera') {
@@ -215,6 +316,40 @@
         base.vx = (Math.random() - 0.5) * 1.5;
         base.decay = 0.016 + Math.random() * 0.012;
         base.size = 5 + Math.random() * 4;
+      } else if (trailId === 'beli-coins') {
+        base.vy = -(0.8 + Math.random() * 1.4);
+        base.vx = (Math.random() - 0.5) * 1.5;
+        base.decay = 0.02 + Math.random() * 0.014;
+        base.size = 6 + Math.random() * 3;
+        base.rot = 0;
+        base.vrot = (Math.random() - 0.5) * 0.12;
+      } else if (trailId === 'sabaody-bubbles') {
+        base.vy = -(0.55 + Math.random() * 0.95);
+        base.vx = (Math.random() - 0.5) * 0.85;
+        base.decay = 0.014 + Math.random() * 0.012;
+        base.size = 5 + Math.random() * 6;
+      } else if (trailId === 'brook-notes') {
+        base.vy = -(0.7 + Math.random() * 1.0);
+        base.vx = (Math.random() - 0.5) * 1.0;
+        base.decay = 0.018 + Math.random() * 0.012;
+        base.size = 12 + Math.random() * 5;
+        base.rot = (Math.random() - 0.5) * 0.4;
+        base.vrot = (Math.random() - 0.5) * 0.04;
+      } else if (trailId === 'aokiji-frost') {
+        base.vy = 0.35 + Math.random() * 0.85;
+        base.vx = (Math.random() - 0.5) * 0.9;
+        base.decay = 0.018 + Math.random() * 0.014;
+        base.size = 5 + Math.random() * 5;
+      } else if (trailId === 'vivre-embers') {
+        base.vy = -(0.45 + Math.random() * 0.9);
+        base.vx = 0.35 + (Math.random() - 0.3) * 1.2;
+        base.decay = 0.017 + Math.random() * 0.012;
+        base.size = 6 + Math.random() * 4;
+      } else if (trailId === 'kizaru-light') {
+        base.vx = Math.cos(angle) * (1.8 + Math.random() * 2.2);
+        base.vy = Math.sin(angle) * (1.8 + Math.random() * 2.2);
+        base.decay = 0.045 + Math.random() * 0.03;
+        base.size = 6 + Math.random() * 6;
       } else if (trailId === 'nika-clouds') {
         base.vy = -(0.4 + Math.random() * 0.8);
         base.size = 6 + Math.random() * 6;
@@ -252,22 +387,91 @@
         ctx.beginPath();
         ctx.arc(0, 0, p.size * p.life, 0, Math.PI * 2);
         ctx.fill();
+      } else if (p.kind === 'beli-coins') {
+        const r = p.size * (0.7 + p.life * 0.35);
+        ctx.fillStyle = '#f6c744';
+        ctx.strokeStyle = '#7a4b04';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#5a3300';
+        ctx.font = `700 ${Math.max(8, Math.round(r * 1.35))}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('฿', 0, 0.5);
       } else if (p.kind === 'sakura') {
         ctx.fillStyle = p.life > 0.4 ? '#ff9ebb' : '#ffdbe8';
         ctx.beginPath();
         ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
         ctx.fill();
+      } else if (p.kind === 'sabaody-bubbles') {
+        const r = p.size * (0.8 + (1 - p.life) * 0.45);
+        ctx.fillStyle = `hsla(${(p.hue + (1 - p.life) * 80) % 360}, 92%, 82%, 0.28)`;
+        ctx.strokeStyle = `hsla(${(p.hue + 140) % 360}, 95%, 78%, 0.85)`;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.beginPath();
+        ctx.arc(-r * 0.34, -r * 0.34, Math.max(1.2, r * 0.22), 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.kind === 'brook-notes') {
+        ctx.font = `700 ${Math.round(p.size)}px Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = p.life > 0.45 ? '#f5c84b' : '#b784ff';
+        ctx.strokeStyle = '#25103d';
+        ctx.lineWidth = 2;
+        ctx.strokeText(p.glyph, 0, 0);
+        ctx.fillText(p.glyph, 0, 0);
       } else if (p.kind === 'mera-mera') {
         ctx.fillStyle = p.life > 0.65 ? '#fff08a' : p.life > 0.35 ? '#ff8b1f' : '#cc2214';
         ctx.beginPath();
         ctx.arc(0, 0, p.size * (0.4 + p.life * 0.7), 0, Math.PI * 2);
         ctx.fill();
+      } else if (p.kind === 'aokiji-frost') {
+        const r = p.size * (0.55 + p.life * 0.5);
+        ctx.strokeStyle = p.life > 0.4 ? '#dff6ff' : '#63c5ff';
+        ctx.lineWidth = 1.4;
+        for (let k = 0; k < 3; k++) {
+          ctx.rotate(Math.PI / 3);
+          ctx.beginPath();
+          ctx.moveTo(-r, 0);
+          ctx.lineTo(r, 0);
+          ctx.stroke();
+        }
       } else if (p.kind === 'ope-ope') {
         ctx.strokeStyle = '#38e8ff';
         ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.arc(0, 0, p.size * (1.8 - p.life), 0, Math.PI * 2);
         ctx.stroke();
+      } else if (p.kind === 'vivre-embers') {
+        const w = p.size * 1.15;
+        const h = p.size * 0.85;
+        ctx.fillStyle = '#fcf2d4';
+        ctx.strokeStyle = p.life > 0.45 ? '#ff8c24' : '#d63b13';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(-w / 2, -h / 2, w, h);
+        ctx.strokeRect(-w / 2, -h / 2, w, h);
+      } else if (p.kind === 'kizaru-light') {
+        const r = p.size * (0.5 + p.life * 0.85);
+        ctx.fillStyle = p.life > 0.5 ? '#fffbe0' : '#ffda2b';
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.lineTo(r * 0.24, -r * 0.24);
+        ctx.lineTo(r, 0);
+        ctx.lineTo(r * 0.24, r * 0.24);
+        ctx.lineTo(0, r);
+        ctx.lineTo(-r * 0.24, r * 0.24);
+        ctx.lineTo(-r, 0);
+        ctx.lineTo(-r * 0.24, -r * 0.24);
+        ctx.closePath();
+        ctx.fill();
       } else if (p.kind === 'haki') {
         ctx.strokeStyle = '#140507';
         ctx.lineWidth = 3.2;
@@ -377,7 +581,7 @@
               e('span', { className: 'gl-cosmetic-icon', 'aria-hidden': true }, unlocked ? item.preview : '🔒'),
               e('span', { className: 'gl-cosmetic-copy' },
                 e('strong', null, item.name),
-                e('small', null, unlocked ? (active ? 'Equipped ✓' : item.desc) : `Unlock at ${item.reqTrophies} trophies (${trophyCount}/${item.reqTrophies})${item.allowSPlusUnlock ? ' or crown S+' : ''}`)
+                e('small', null, unlocked ? (active ? 'Equipped ✓' : item.desc) : `Unlock at ${item.reqTrophies} ${item.reqTrophies === 1 ? 'trophy' : 'trophies'} (${trophyCount}/${item.reqTrophies})${item.allowSPlusUnlock ? ' or crown S+' : ''}`)
               )
             );
           })
@@ -400,7 +604,7 @@
               e('span', { className: 'gl-cosmetic-icon', style: unlocked ? { background: item.swatch } : undefined, 'aria-hidden': true }, unlocked ? item.preview : '🔒'),
               e('span', { className: 'gl-cosmetic-copy' },
                 e('strong', null, item.name),
-                e('small', null, unlocked ? (active ? 'Active Trail ✓' : item.desc) : `Unlock at ${item.reqTrophies} trophies (${trophyCount}/${item.reqTrophies})`)
+                e('small', null, unlocked ? (active ? 'Active Trail ✓' : item.desc) : `Unlock at ${item.reqTrophies} ${item.reqTrophies === 1 ? 'trophy' : 'trophies'} (${trophyCount}/${item.reqTrophies})`)
               )
             );
           })

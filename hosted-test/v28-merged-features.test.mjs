@@ -631,8 +631,15 @@ test('TrophyCosmetics unlocks cursors and pointer trails by trophy count and S+ 
 
   const tc = ctx.TrophyCosmetics;
   assert.ok(tc && Array.isArray(tc.CURSORS) && Array.isArray(tc.TRAILS));
-  assert.ok(tc.CURSORS.length >= 6);
-  assert.ok(tc.TRAILS.length >= 7);
+  assert.equal(tc.CURSORS.length, 12);
+  assert.equal(tc.TRAILS.length, 13);
+  for (const id of ['den-den', 'merry', 'marine-gull', 'devil-fruit', 'enma', 'vivre-card']) {
+    const c = tc.CURSORS.find(x => x.id === id);
+    assert.ok(c && c.css.startsWith('url("data:image/svg+xml,'), `Missing SVG cursor ${id}`);
+  }
+  for (const id of ['beli-coins', 'sabaody-bubbles', 'brook-notes', 'aokiji-frost', 'vivre-embers', 'kizaru-light']) {
+    assert.ok(tc.TRAILS.some(x => x.id === id), `Missing trail ${id}`);
+  }
 
   const pirateKingCursor = tc.CURSORS.find(c => c.id === 'pirate-king');
   const hakiTrail = tc.TRAILS.find(t => t.id === 'haki');
