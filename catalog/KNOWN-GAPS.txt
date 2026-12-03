@@ -1,0 +1,53 @@
+ONE PIECE CATALOG: CURRENT COVERAGE AND EVIDENCE LIMITS
+Snapshot: catalog v11, 2,849 supplemental facts across 674 of 1,258 immutable roster IDs. 584 IDs have no supplemental facts; that does not mean no canon information exists.
+
+Completed in this finite research pass
+- Added 154 source-attributed facts, including 96 official birthdays. All 2,695 previously admitted facts and their sources are unchanged.
+- Resolved 95 of the 121 single-calendar birthday leads. Added Vegapunk's official August 9 birthday outside that initial lead list.
+- Reviewed field-cited Japanese card transcriptions and SBS passages, preserving era/form qualifications. Secondary transcriptions are not original-card certification.
+- No roster ID/name replacement, accepted-portrait edit, Battle change or personal-save mutation.
+
+Original candidate reconciliation
+- 1510 original candidate keys: 1444 same-field represented, 20 as age at death, 3 as historical age and 2 as ship height.
+- 41 unadmitted keys across 38 characters: 12 age, 15 blood type, 14 height cm.
+- These are evidence limitations, not broken features or a promise that every value is published. Do not import an index value without an exact identity and source.
+
+Birthday disposition
+26 dates remain unadmitted, all Charlotte siblings. One checked official profile (Custard) has no date field; targeted official searches did not find explicit named dates for the other 25. Birthdays are not inherited from siblings. These records can reopen when a concrete named primary source is available; no indefinite monitoring is scheduled.
+
+Identity and portrait disposition
+Bagi (273), Solon (450), Tank (451): source searches did not establish separate identities. The user approved retiring them from new queues. They are archived / unverified, with immutable IDs, old ranks, grades and history retained. They are not merged with Buggy, Zoro or Tank Lepanto. This editorial decision is closed; identity uncertainty remains explicit.
+After the user authorized later manga/anime portraits, verified art was added for Ochoku (1231), Silver Axe/Kyo (1232) and Dr. Vegapunk (1233). There are 1,241 portraits, 14 active holds and 3 archived identity holds (17 reviewed holds total): 3 identity holds, 2 silhouette cases, 1 discarded-concept case, 1 live-action-only candidate and 10 entries without a verified character face. The review is complete; remaining initials reflect evidence/scope limits, not queued tasks. The active ranking roster contains 1,255 characters, with 3 archived records retained outside new queues. All 139 accepted portraits remain accepted and unchanged. See portrait-gap-review-2026-11-11.json for exact source provenance and dispositions.
+
+Specific unresolved source conflicts and scope limits
+- Emporio Ivankov: age; Fresh official-errata search did not recover an exact age correction. Repeated secondary 53 claims do not themselves explain the older 58 transcription. Original Japanese field still needed.
+- Koshiro: height_cm; Fresh secondary profiles and source-index entries favor 184, but no exact primary correction or original-card field was recovered. Existing contradiction retained.
+- Chess: age; Fresh official-errata search did not resolve inconsistent pre/post-timeskip labels. Do not repair chronology arithmetically.
+- Heracles: age; Secondary profiles favor 51; no original field or exact correction recovered to resolve same-edition conflicting table/narrative values.
+- Zambai: height_cm; Secondary Japanese profiles favor 227, but no original-card field or exact official height correction recovered. Older translated-panel conflict remains.
+- Hogback: height_cm; Secondary profiles favor 223; no original field or exact correction recovered to resolve the translated-panel conflict.
+- Sicilian: age; Fresh secondary references still disagree between 34 and 35. No exact official correction recovered.
+- Caribou: height_cm; Independent Japanese secondary profiles favor 228, but original character labels remain unverified in this pass. Do not silently relabel the older duplicate Caribou rows.
+- Coribou: height_cm; Secondary profiles and card-number index favor 250 for card 0692; original field still needed to conclusively resolve duplicate translated labels.
+- Urouge: blood_type; Japanese secondary sources favor S, but no primary row or later individual card was recovered to replace contradictory translated columns.
+- Bagi: identity; Immutable legacy identity retained as archived / unverified under the user-approved queue retirement. Old ranks/history preserved; no merge, rename or portrait substitution.
+- Solon: identity; Immutable legacy identity retained as archived / unverified under the user-approved queue retirement. Old ranks/history preserved; no merge, rename or portrait substitution.
+- Tank: identity; Immutable legacy identity retained as archived / unverified under the user-approved queue retirement. Old ranks/history preserved; no merge, rename or portrait substitution.
+- Killer: hypothetical_real_world_origin; No separate country stated for Killer in retrieved table. His pasta-shop entry is grouped with Kid, but that is insufficient to infer Scotland.
+- Urouge: hobby; English/Italian table says drinking, lovemaking, traveling; contemporaneous Portuguese report says drinking, love affairs, mountain climbing. Hold complete field pending original-text resolution. Dated OnePiece.it translation also renders the third activity as trekking.
+- Gol D. Roger: age; SBS82 gives 77 for Roger; translation explicitly suggests hypothetical current age if alive. Do not replace existing age_at_death 53 or admit as ordinary age.
+- Kozuki Toki: favorite_food; Portuguese report says combo roll; probable mistranscription of kombu roll, not normalized without exact evidence.
+- Killer: hypothetical_real_world_origin; New Japanese secondary transcription says Killer image is with/same as Kid; Italian article explicitly says Scotland, but the English translation interprets the statement as grouping their picture. Original page still required to resolve the exact country implication.
+- Jarul: age; Dated card summary reports345 at63 years earlier. Historical age is admitted separately; current408 is not derived arithmetically.
+- Kyros: age; Official hosted commentary frames44 as a deduction and separately discusses physical age34 from toy years. No direct individually labeled profile was inspected this round; ordinary age remains held.
+- Carmel: age_at_death; Retrieved card review labels80 at disappearance; admitted as explicitly historical, not an inferred death age.
+- Kamijiro: blood_type; Index lists F, but Kamijiro is part of Holed’em’s card. No independently read text explicitly assigns this blood type to the lion entity. Do not inherit Holed’em’s blood type merely because they share a card/body.
+- Kozuki Toki: favorite_food; Existing combo-roll / kombu-roll translation hold retained. No original Japanese food line was visually inspected in this pass.
+- Kuroobi: blood_type; New secondary-source conflict: Optaizen explicitly attributes S to card 0103, whereas Nandemo Ichiran profile says XF. Do not resolve by counting agreeing sources.
+- Jaguar D. Saul: age; Optaizen labels127 current, but its footnote describes card105 at22 years earlier and later survival; no independently exact modern primary age recovered. Preserve no-arithmetic hold.
+- Michael: age; Candidate card477 belongs to Lola. Independent profile gives12 at debut only. Historical12 admitted separately; current14 not imported.
+- Pascia: age; Secondary profile reports22 but does not footnote the age or explicitly label its age row post-timeskip; chapter501 reports20 at debut. Do not calculate current22.
+- Byron: age; Secondary profile reports27, but chapter501 reports25 at debut and no exact card current-age field was recovered. Do not calculate current27.
+- Smiley: age; Secondary profile marks age-at-death4 with an explicit ambiguity note: card says4 while creation chronology could imply3. Exact card wording/context required before admitting ordinary age or death age.
+
+Full per-record sources and dispositions are in the reviewed round11 artifacts and coverage-gap-audit.json. A complete canon-wide inventory is not claimed. Empty means not admitted to this catalog, not necessarily unknown in canon.

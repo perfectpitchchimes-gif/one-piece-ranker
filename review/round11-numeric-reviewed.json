@@ -1,0 +1,809 @@
+{
+  "reviewDate": "2026-11-11",
+  "scope": "Standalone research only; no Site files, roster IDs, saves, or deployment changed. All sources below are honestly classified: no original card/page images were certified in this pass.",
+  "sources": [
+    {
+      "id": "r11-optaizen-57",
+      "title": "Gaimon profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n57",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0057; webpage 最終更新日：2024-06-08",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-71",
+      "title": "Yosaku profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n71",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0071; webpage 最終更新日：2024-06-07",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-93",
+      "title": "Nezumi profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n93",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0093; webpage 最終更新日：2024-06-07",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-97",
+      "title": "Nojiko profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n97",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0097; webpage 最終更新日：2024-06-07",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-102",
+      "title": "Chew profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n102",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0102; webpage 最終更新日：2024-06-07",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-103",
+      "title": "Kuroobi profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n103",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0103; webpage 最終更新日：2024-06-07",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-107",
+      "title": "Bell-mère profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n107",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0107; webpage 最終更新日：2024-06-02",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-118",
+      "title": "Ipponmatsu profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n118",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0118; webpage 最終更新日：2024-06-10",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-122",
+      "title": "Smoker profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n122",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0122; webpage 最終更新日：2024-06-16",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-124",
+      "title": "Tashigi profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n124",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0124; webpage 最終更新日：2024-06-09",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-127",
+      "title": "Crocus profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n127",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0127; webpage 最終更新日：2025-04-15",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-538",
+      "title": "Borsalino / Kizaru profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n538",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0538; webpage 最終更新日：2024-05-03",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-571",
+      "title": "Hannyabal profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n571",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0571; webpage 最終更新日：2023-04-19",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-575",
+      "title": "Magellan profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n575",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0575; webpage 最終更新日：2023-04-19",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-580",
+      "title": "Saldeath profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n580",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0580; webpage 最終更新日：2023-03-31",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-589",
+      "title": "Emporio Ivankov profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n589",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0589; webpage 最終更新日：2024-05-26",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-595",
+      "title": "Sakazuki / Akainu profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n595",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0595; webpage 最終更新日：2024-05-03",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-sbs58-translation",
+      "title": "SBS Volume 58, chapter 567 p.100, English transcription",
+      "url": "https://onepiece.fandom.com/wiki/SBS_Volume_58",
+      "kind": "secondary_translation",
+      "edition": "ONE PIECE volume 58; chapter 567 p.100",
+      "access": "Search-returned full SBS section inspected. Original Japanese page not inspected; distinct named age/height rows read.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-sbs68-japanese-transcription",
+      "title": "SBS Volume 68, p.82 Japanese transcription",
+      "url": "https://www5b.biglobe.ne.jp/~ryu-tn/onepiece/sbs/op.sbs68.html",
+      "kind": "secondary_transcription",
+      "edition": "ONE PIECE volume 68 p.82; page updated 2022-06-07",
+      "access": "Read individual named numeric rows and explicit editorial note that ages are two years earlier and heights do not change. Page acknowledges some editing; original page not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-sbs68-contemporary-review",
+      "title": "LOGPIECE SBS68 contemporary review",
+      "url": "https://onepiece.ria10.com/Entry/2150/",
+      "kind": "secondary_review",
+      "edition": "Review dated 2012-11-04; volume 68",
+      "access": "Read named measurements and explicit note that heights do not change in the two-years-later setting; used as independent contextual corroboration.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-sbs72-japanese-transcription",
+      "title": "SBS72 Japanese transcription, Bartolomeo answer",
+      "url": "https://www.hellominju.com/2026/09/ONEPIECE-SBS72.html?m=0",
+      "kind": "secondary_transcription",
+      "edition": "ONE PIECE volume 72, chapter 714 p.66; transcription published September 2026",
+      "access": "Read named Bartolomeo question and answer giving 220 cm. Original printed page not inspected.",
+      "reviewedAt": "2026-11-11"
+    }
+  ],
+  "facts": [
+    {
+      "id": "r11-numeric-21-blood_type",
+      "characterId": 21,
+      "characterName": "Gaimon",
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-57"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0057",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 X型; card 0057 cited in the blood-type source footnote.",
+      "candidateId": "candidate-21-58-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-44-blood_type",
+      "characterId": 44,
+      "characterName": "Yosaku",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-71"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0071",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 F型; card 0071 cited in the blood-type source footnote.",
+      "candidateId": "candidate-44-72-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-57-blood_type",
+      "characterId": 57,
+      "characterName": "Nezumi",
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-93"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0093",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 XF型; card 0093 cited in the blood-type source footnote.",
+      "candidateId": "candidate-57-94-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-55-blood_type",
+      "characterId": 55,
+      "characterName": "Nojiko",
+      "field": "blood_type",
+      "value": "S",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-97"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0097",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 S型; card 0097 cited in the blood-type source footnote.",
+      "candidateId": "candidate-55-98-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-55-age",
+      "characterId": 55,
+      "characterName": "Nojiko",
+      "field": "age",
+      "value": 22,
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-97"
+      ],
+      "locator": "Basic information age row and card 0097 footnote",
+      "note": "Explicitly labeled New World/post-timeskip age in the Japanese profile, with age footnoted to card 0097. Not calculated by this review. Secondary transcription; original card not inspected.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "22歳 （『 新世界編 』）",
+      "candidateId": "candidate-55-98-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-51-blood_type",
+      "characterId": 51,
+      "characterName": "Chew",
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-102"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0102",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 X型; card 0102 cited in the blood-type source footnote.",
+      "candidateId": "candidate-51-103-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-54-blood_type",
+      "characterId": 54,
+      "characterName": "Bell-mère",
+      "field": "blood_type",
+      "value": "S",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-107"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0107",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Historical character profile; no current living-age inference.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 S型; card 0107 cited in the blood-type source footnote.",
+      "candidateId": "candidate-54-108-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-54-height_cm",
+      "characterId": 54,
+      "characterName": "Bell-mère",
+      "field": "height_cm",
+      "value": 186,
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-107"
+      ],
+      "locator": "Basic information height row and card 0107 footnote",
+      "note": "Historical adult profile. Secondary transcription explicitly footnotes height to card 0107; original card not inspected. Also corroborated by Nandemo Ichiran Bellemere profile.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "身長 186 cm",
+      "candidateId": "candidate-54-108-height",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-64-blood_type",
+      "characterId": 64,
+      "characterName": "Ipponmatsu",
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-118"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0118",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 X型; card 0118 cited in the blood-type source footnote.",
+      "candidateId": "candidate-64-119-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-58-blood_type",
+      "characterId": 58,
+      "characterName": "Smoker",
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-122"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0122",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 XF型; card 0122 cited in the blood-type source footnote.",
+      "candidateId": "candidate-58-123-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-59-blood_type",
+      "characterId": 59,
+      "characterName": "Tashigi",
+      "field": "blood_type",
+      "value": "S",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-124"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0124",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 S型; card 0124 cited in the blood-type source footnote.",
+      "candidateId": "candidate-59-125-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-67-blood_type",
+      "characterId": 67,
+      "characterName": "Crocus",
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-127"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0127",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. The profile explicitly explains original chapter 103 AB terminology as the regional name for XF; not a blind ABO conversion.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 XF型; card 0127 cited in the blood-type source footnote.",
+      "candidateId": "candidate-67-128-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-254-blood_type",
+      "characterId": 254,
+      "characterName": "Borsalino / Kizaru",
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-538"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0538",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 XF型; card 0538 cited in the blood-type source footnote.",
+      "candidateId": "candidate-254-483-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-268-blood_type",
+      "characterId": 268,
+      "characterName": "Hannyabal",
+      "field": "blood_type",
+      "value": "S",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-571"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0571",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 S型; card 0571 cited in the blood-type source footnote.",
+      "candidateId": "candidate-268-517-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-267-blood_type",
+      "characterId": 267,
+      "characterName": "Magellan",
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-575"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0575",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 X型; card 0575 cited in the blood-type source footnote.",
+      "candidateId": "candidate-267-521-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-271-blood_type",
+      "characterId": 271,
+      "characterName": "Saldeath",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-580"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0580",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 F型; card 0580 cited in the blood-type source footnote.",
+      "candidateId": "candidate-271-526-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-281-blood_type",
+      "characterId": 281,
+      "characterName": "Emporio Ivankov",
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-589"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0589",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Ivankov age remains held separately; this admits blood type only.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 XF型; card 0589 cited in the blood-type source footnote.",
+      "candidateId": "candidate-281-535-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-315-blood_type",
+      "characterId": 315,
+      "characterName": "Sakazuki / Akainu",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-595"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0595",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 F型; card 0595 cited in the blood-type source footnote.",
+      "candidateId": "candidate-315-541-blood_type",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-217-height_cm",
+      "characterId": 217,
+      "characterName": "Bartholomew Kuma",
+      "field": "height_cm",
+      "value": 689,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs58-translation"
+      ],
+      "locator": "SBS58 chapter 567 p.100; named Warlord height row",
+      "note": "Height reported in pre-timeskip Warlord profile. The accompanying pre-timeskip age is NOT imported as current age and no two-year arithmetic is used.",
+      "evidenceTier": "reviewed_secondary_sbs_translation",
+      "sourceSupport": "Kuma: 45 years old, 689cm",
+      "candidateId": "candidate-217-261-height",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-219-height_cm",
+      "characterId": 219,
+      "characterName": "Gecko Moria",
+      "field": "height_cm",
+      "value": 692,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs58-translation"
+      ],
+      "locator": "SBS58 chapter 567 p.100; named Warlord height row",
+      "note": "Height reported in pre-timeskip Warlord profile. The accompanying pre-timeskip age is NOT imported as current age and no two-year arithmetic is used.",
+      "evidenceTier": "reviewed_secondary_sbs_translation",
+      "sourceSupport": "Moria: 48 years old, 692cm",
+      "candidateId": "candidate-219-434-height",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-256-height_cm",
+      "characterId": 256,
+      "characterName": "Boa Hancock",
+      "field": "height_cm",
+      "value": 191,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs58-translation"
+      ],
+      "locator": "SBS58 chapter 567 p.100; named Warlord height row",
+      "note": "Height reported in pre-timeskip Warlord profile. The accompanying pre-timeskip age is NOT imported as current age and no two-year arithmetic is used.",
+      "evidenceTier": "reviewed_secondary_sbs_translation",
+      "sourceSupport": "Hancock: 29 years old, 191cm",
+      "candidateId": "candidate-256-503-height",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-247-height_cm",
+      "characterId": 247,
+      "characterName": "Capone Bege",
+      "field": "height_cm",
+      "value": 166,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs68-japanese-transcription",
+        "r11-sbs68-contemporary-review"
+      ],
+      "locator": "SBS68 p.82 rookies table; named row",
+      "note": "SBS68 p.82 reports pre-timeskip measurements and explicitly allows unchanged height in the post-timeskip setting. No age value is imported here.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "sourceSupport": "カポネ：166 cm (numerals normalized from full-width transcription).",
+      "candidateId": "candidate-247-452-height",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-252-height_cm",
+      "characterId": 252,
+      "characterName": "Urouge",
+      "field": "height_cm",
+      "value": 388,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs68-japanese-transcription",
+        "r11-sbs68-contemporary-review"
+      ],
+      "locator": "SBS68 p.82 rookies table; named row",
+      "note": "SBS68 p.82 reports pre-timeskip measurements and explicitly allows unchanged height in the post-timeskip setting. No age value is imported here.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "sourceSupport": "ウルージ：388 cm (numerals normalized from full-width transcription).",
+      "candidateId": "candidate-252-458-height",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-251-height_cm",
+      "characterId": 251,
+      "characterName": "Jewelry Bonney",
+      "field": "height_cm",
+      "value": 174,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs68-japanese-transcription",
+        "r11-sbs68-contemporary-review"
+      ],
+      "locator": "SBS68 p.82 rookies table; named row",
+      "note": "SBS68 p.82 reports pre-timeskip measurements and explicitly allows unchanged height in the post-timeskip setting. 174 cm refers to her depicted Sabaody/adult appearance, not an assertion of her natural child-form height. Estimated SBS age 22 is NOT admitted as actual age.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "sourceSupport": "ボニー：174 cm (numerals normalized from full-width transcription).",
+      "candidateId": "candidate-251-453-height",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-numeric-420-height_cm",
+      "characterId": 420,
+      "characterName": "Bartolomeo",
+      "field": "height_cm",
+      "value": 220,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs72-japanese-transcription"
+      ],
+      "locator": "SBS72 chapter 714 p.66, Bartolomeo profile question",
+      "note": "Explicit height answer for Bartolomeo; Dressrosa/post-timeskip context. Secondary Japanese transcription, not original-page certification.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "sourceSupport": "身長は220cm",
+      "candidateId": "candidate-420-730-height",
+      "reviewedAt": "2026-11-11"
+    }
+  ],
+  "held": [
+    {
+      "characterId": 50,
+      "name": "Kuroobi",
+      "field": "blood_type",
+      "candidateValue": "S",
+      "reason": "New secondary-source conflict: Optaizen explicitly attributes S to card 0103, whereas Nandemo Ichiran profile says XF. Do not resolve by counting agreeing sources.",
+      "sources": [
+        "https://optaizen.com/character/n103",
+        "https://nandemoichiran.com/%E3%82%AF%E3%83%AD%E3%82%AA%E3%83%93/"
+      ],
+      "nextStep": "Inspect original Japanese card 0103 Profile blood-type row or exact official correction."
+    }
+  ],
+  "retrievalNotes": [
+    "Official character pages and Vivre listing returned HTTP 403; no claimed primary verification.",
+    "Ohara November 2018 images 1–11 were retrieved/OCR inspected. Their published table omits the blood-type rows sought; it still says Ivankov 58, so the 53 conflict remains held.",
+    "Other Optaizen targets (Penguin, Shachi, Sentomaru, Inazuma, Shiryu, Sanjuan Wolf, Vasco Shot, Catarina Devon, Avalo Pizarro, Wanda, Raizo) were placeholder profiles without blood-type data. No values imported from them.",
+    "No claim that agreement of two secondary sites resolves a known disputed primary value. Existing conflict holds are preserved; Kuroobi newly held."
+  ],
+  "counts": {
+    "facts": 25,
+    "characters": 23,
+    "blood_type": 16,
+    "height_cm": 8,
+    "age": 1,
+    "new_conflict_holds": 1
+  },
+  "remainingDispositions": [
+    {
+      "candidateId": "candidate-50-104-blood_type",
+      "characterId": 50,
+      "name": "Kuroobi",
+      "field": "blood_type",
+      "disposition": "conflicting_secondary_values",
+      "status": "closed_for_this_research_pass",
+      "action": "Leave catalog field empty. Do not continue polling or indefinite source hunts. Reopen only on original Japanese card/profile evidence supplied or newly located.",
+      "checkedSource": "https://optaizen.com/character/n103",
+      "observed": "S on card-cited Optaizen; XF on Nandemo Ichiran.",
+      "sourceNeeded": "Vivre Card 103 Profile blood-type row"
+    },
+    {
+      "candidateId": "candidate-460-461-blood_type",
+      "characterId": 460,
+      "name": "Penguin",
+      "field": "blood_type",
+      "disposition": "bounded_search_completed_without_usable_evidence",
+      "status": "closed_for_this_research_pass",
+      "action": "Leave catalog field empty. Do not continue polling or indefinite source hunts. Reopen only on original Japanese card/profile evidence supplied or newly located.",
+      "checkedSource": "https://optaizen.com/character/n519",
+      "observed": "Profile exists only as unfinished placeholder; no field value was available.",
+      "sourceNeeded": "Vivre Card 519 Profile blood-type row"
+    },
+    {
+      "candidateId": "candidate-459-463-blood_type",
+      "characterId": 459,
+      "name": "Shachi",
+      "field": "blood_type",
+      "disposition": "bounded_search_completed_without_usable_evidence",
+      "status": "closed_for_this_research_pass",
+      "action": "Leave catalog field empty. Do not continue polling or indefinite source hunts. Reopen only on original Japanese card/profile evidence supplied or newly located.",
+      "checkedSource": "https://optaizen.com/character/n521",
+      "observed": "Profile exists only as unfinished placeholder; no field value was available.",
+      "sourceNeeded": "Vivre Card 521 Profile blood-type row"
+    },
+    {
+      "candidateId": "candidate-253-486-blood_type",
+      "characterId": 253,
+      "name": "Sentomaru",
+      "field": "blood_type",
+      "disposition": "bounded_search_completed_without_usable_evidence",
+      "status": "closed_for_this_research_pass",
+      "action": "Leave catalog field empty. Do not continue polling or indefinite source hunts. Reopen only on original Japanese card/profile evidence supplied or newly located.",
+      "checkedSource": "https://optaizen.com/character/n541",
+      "observed": "Profile exists only as unfinished placeholder; no field value was available.",
+      "sourceNeeded": "Vivre Card 541 Profile blood-type row"
+    },
+    {
+      "candidateId": "candidate-282-534-blood_type",
+      "characterId": 282,
+      "name": "Inazuma",
+      "field": "blood_type",
+      "disposition": "bounded_search_completed_without_usable_evidence",
+      "status": "closed_for_this_research_pass",
+      "action": "Leave catalog field empty. Do not continue polling or indefinite source hunts. Reopen only on original Japanese card/profile evidence supplied or newly located.",
+      "checkedSource": "https://optaizen.com/character/n588",
+      "observed": "Profile exists only as unfinished placeholder; no field value was available.",
+      "sourceNeeded": "Vivre Card 588 Profile blood-type row"
+    },
+    {
+      "candidateId": "candidate-272-537-blood_type",
+      "characterId": 272,
+      "name": "Shiryu / Shiliew",
+      "field": "blood_type",
+      "disposition": "bounded_search_completed_without_usable_evidence",
+      "status": "closed_for_this_research_pass",
+      "action": "Leave catalog field empty. Do not continue polling or indefinite source hunts. Reopen only on original Japanese card/profile evidence supplied or newly located.",
+      "checkedSource": "https://optaizen.com/character/n591",
+      "observed": "Profile exists only as unfinished placeholder; no field value was available.",
+      "sourceNeeded": "Vivre Card 591 Profile blood-type row"
+    },
+    {
+      "candidateId": "candidate-284-590-blood_type",
+      "characterId": 284,
+      "name": "Sanjuan Wolf",
+      "field": "blood_type",
+      "disposition": "bounded_search_completed_without_usable_evidence",
+      "status": "closed_for_this_research_pass",
+      "action": "Leave catalog field empty. Do not continue polling or indefinite source hunts. Reopen only on original Japanese card/profile evidence supplied or newly located.",
+      "checkedSource": "https://optaizen.com/character/n648",
+      "observed": "Profile exists only as unfinished placeholder; no field value was available.",
+      "sourceNeeded": "Vivre Card 648 Profile blood-type row"
+    },
+    {
+      "candidateId": "candidate-285-591-blood_type",
+      "characterId": 285,
+      "name": "Vasco Shot",
+      "field": "blood_type",
+      "disposition": "bounded_search_completed_without_usable_evidence",
+      "status": "closed_for_this_research_pass",
+      "action": "Leave catalog field empty. Do not continue polling or indefinite source hunts. Reopen only on original Japanese card/profile evidence supplied or newly located.",
+      "checkedSource": "https://optaizen.com/character/n649",
+      "observed": "Profile exists only as unfinished placeholder; no field value was available.",
+      "sourceNeeded": "Vivre Card 649 Profile blood-type row"
+    },
+    {
+      "candidateId": "candidate-283-592-blood_type",
+      "characterId": 283,
+      "name": "Catarina Devon",
+      "field": "blood_type",
+      "disposition": "bounded_search_completed_without_usable_evidence",
+      "status": "closed_for_this_research_pass",
+      "action": "Leave catalog field empty. Do not continue polling or indefinite source hunts. Reopen only on original Japanese card/profile evidence supplied or newly located.",
+      "checkedSource": "https://optaizen.com/character/n650",
+      "observed": "Profile exists only as unfinished placeholder; no field value was available.",
+      "sourceNeeded": "Vivre Card 650 Profile blood-type row"
+    },
+    {
+      "candidateId": "candidate-286-593-blood_type",
+      "characterId": 286,
+      "name": "Avalo Pizarro",
+      "field": "blood_type",
+      "disposition": "bounded_search_completed_without_usable_evidence",
+      "status": "closed_for_this_research_pass",
+      "action": "Leave catalog field empty. Do not continue polling or indefinite source hunts. Reopen only on original Japanese card/profile evidence supplied or newly located.",
+      "checkedSource": "https://optaizen.com/character/n651",
+      "observed": "Profile exists only as unfinished placeholder; no field value was available.",
+      "sourceNeeded": "Vivre Card 651 Profile blood-type row"
+    },
+    {
+      "candidateId": "candidate-468-755-blood_type",
+      "characterId": 468,
+      "name": "Wanda",
+      "field": "blood_type",
+      "disposition": "bounded_search_completed_without_usable_evidence",
+      "status": "closed_for_this_research_pass",
+      "action": "Leave catalog field empty. Do not continue polling or indefinite source hunts. Reopen only on original Japanese card/profile evidence supplied or newly located.",
+      "checkedSource": "https://optaizen.com/character/n954",
+      "observed": "Profile exists only as unfinished placeholder; no field value was available.",
+      "sourceNeeded": "Vivre Card 954 Profile blood-type row"
+    },
+    {
+      "candidateId": "candidate-481-766-blood_type",
+      "characterId": 481,
+      "name": "Raizo",
+      "field": "blood_type",
+      "disposition": "bounded_search_completed_without_usable_evidence",
+      "status": "closed_for_this_research_pass",
+      "action": "Leave catalog field empty. Do not continue polling or indefinite source hunts. Reopen only on original Japanese card/profile evidence supplied or newly located.",
+      "checkedSource": "https://optaizen.com/character/n981",
+      "observed": "Profile exists only as unfinished placeholder; no field value was available.",
+      "sourceNeeded": "Vivre Card 981 Profile blood-type row"
+    },
+    {
+      "characterId": 281,
+      "name": "Emporio Ivankov",
+      "field": "age",
+      "disposition": "existing_conflict_preserved",
+      "status": "closed_for_this_research_pass",
+      "observed": "Freshly retrieved 2018 English table still reads 58; Japanese secondary profile reads 53. No original field or correction recovered.",
+      "action": "Leave age empty. Reopen only with card 0589 original Profile age field or exact official correction. Blood type XF can be used independently."
+    }
+  ],
+  "specificOptionalUserQuestion": "If you own the cards, could you share a clear photo of the Profile rows on Kuroobi 0103 and Ivankov 0589? Those two images would settle the S/XF blood-type disagreement and 53/58 age disagreement without guessing."
+}

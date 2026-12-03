@@ -1,0 +1,1718 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-09",
+  "scope": "Targeted missing SBS and Vivre profile fields, plus later SBS112 crew-role profiles. No database cutoff. Research-only artifact; no site/merge/deployment changes.",
+  "sources": [
+    {
+      "id": "further-sbs75-opex",
+      "title": "One Piece Ex: SBS 75 age table",
+      "url": "https://opexcast.com.br/aquecimento-sbs-75/",
+      "kind": "secondary_translation",
+      "edition": "SBS Volume 75, page 162 (2014)",
+      "access": "Dated Portuguese report explicitly lists named ages. Original Japanese image is linked, but this artifact relies on the reviewed transcription, not primary-page certification.",
+      "accessedAt": "2026-11-09",
+      "publishedAt": "2014-09-02"
+    },
+    {
+      "id": "further-sbs75-oppower",
+      "title": "One Piece Power: SBS75 Sugar age explanation",
+      "url": "https://onepiecepower.com/manga8/onepiece/sbs/pagine/075",
+      "kind": "secondary_translation",
+      "edition": "SBS Volume 75, chapter750/page162",
+      "access": "Italian translation read directly. Distinguishes chronological age22 from physical appearance frozen at10; unrelated text not imported.",
+      "accessedAt": "2026-11-09"
+    },
+    {
+      "id": "further-sbs77-opex",
+      "title": "One Piece Ex: SBS77 Rosinante and Revolutionary profiles",
+      "url": "https://opexcast.com.br/aquecimento-sbs-77/",
+      "kind": "secondary_translation",
+      "edition": "SBS Volume77, pages116 and154 (2015)",
+      "access": "Dated Portuguese translation explicitly supplies ages and Rosinante death age. Its metre/centimetre punctuation is not used alone for height.",
+      "accessedAt": "2026-11-09",
+      "publishedAt": "2015-04-02"
+    },
+    {
+      "id": "further-sbs77-oppower",
+      "title": "One Piece Power: SBS77",
+      "url": "https://onepiecepower.com/manga8/onepiece/sbs/pagine/077",
+      "kind": "secondary_translation",
+      "edition": "SBS Volume77, chapter769/page116 and chapter771/page154",
+      "access": "Read named Sabo/Koala/Hack profiles and Rosinante death-age wording. Koala160cm is explicitly printed in this transcription.",
+      "accessedAt": "2026-11-09"
+    },
+    {
+      "id": "further-sbs83-talkop",
+      "title": "TalkOP: SBS83 Japanese summary and Chinese translation",
+      "url": "https://www.sohu.com/a/118100464_502837",
+      "kind": "secondary_translation",
+      "edition": "SBS Volume83, page190 (2016)",
+      "access": "Dated article directly read, both Japanese and Chinese named Grand Fleet age lists. Secondary transcription; not original-page certification.",
+      "accessedAt": "2026-11-09",
+      "publishedAt": "2016-11-04"
+    },
+    {
+      "id": "further-sbs83-oppower",
+      "title": "One Piece Power: SBS83 Grand Fleet ages",
+      "url": "https://onepiecepower.com/manga8/onepiece/sbs/pagine/083",
+      "kind": "secondary_translation",
+      "edition": "SBS Volume83, chapter837/page190",
+      "access": "Indexed exact named age list read and initial direct page opened. Later section fetch returned403, not retried. Used as corroboration to dated TalkOP article.",
+      "accessedAt": "2026-11-09"
+    },
+    {
+      "id": "further-sbs84-opgt",
+      "title": "OnePiece.it: SBS84 profile summary",
+      "url": "https://www.opgt.it/anticipazioni-sbs-volume-84/",
+      "kind": "secondary_translation",
+      "edition": "SBS Volume84 (2017)",
+      "access": "Dated Italian summary read directly; explicit Reiju age and four named heights only. No ages derived from historical meeting chronology.",
+      "accessedAt": "2026-11-09",
+      "publishedAt": "2017-02-01",
+      "updatedAt": "2018-07-26"
+    },
+    {
+      "id": "further-sbs88-jp",
+      "title": "Japanese SBS88 transcription",
+      "url": "https://www5b.biglobe.ne.jp/~ryu-tn/onepiece/sbs/op.sbs88.html",
+      "kind": "secondary_transcription",
+      "edition": "SBS Volume88, pages42 and96 (2018); page updated2022-07-19",
+      "access": "Named numerical/food table and Big Mom height paragraph read directly. Secondary Japanese transcription states some answers edited, not original-page certification.",
+      "accessedAt": "2026-11-09",
+      "updatedAt": "2022-07-19"
+    },
+    {
+      "id": "further-sbs88-mania",
+      "title": "One Piece Mania: SBS88",
+      "url": "https://www.onepiecemania.it/big-news/sbs-volume-88-one-piece/",
+      "kind": "secondary_translation",
+      "edition": "SBS Volume88 (2018)",
+      "access": "Dated Italian translation read directly for numerical profiles and least-favorite foods. Other table mistakes (e.g. Bonney occupation) are not adopted.",
+      "accessedAt": "2026-11-09",
+      "publishedAt": "2018-03-01"
+    },
+    {
+      "id": "further-vivre-aug2019-opex",
+      "title": "One Piece Ex: August2019 Vivre Card profiles",
+      "url": "https://opexcast.com.br/informacoes-rapidas-databook-vivrecard-agosto/",
+      "kind": "secondary_card_review",
+      "edition": "August2019 Germa66 and Big Mom Pirates boosters",
+      "access": "Dated Portuguese named card-profile transcription read directly. Retains explicit historical, disappearance and death labels. Niji heading duplicates Ichiji card number in source; named profile and independent SBS84 height distinguish the entries.",
+      "accessedAt": "2026-11-09",
+      "publishedAt": "2019-08-05"
+    },
+    {
+      "id": "further-sbs112-geekdama",
+      "title": "Geekdama: SBS112 Roger and Giant Pirates profiles",
+      "url": "https://geekdama.com.br/news/one-piece-volume-112-sbs/",
+      "kind": "secondary_translation",
+      "edition": "SBS Volume112, pages114 and150; volume release2025-07-04",
+      "access": "Dated Portuguese transcription directly read; individual identities and roles compared with Japanese transcription. Linked page images were not readable via web tool, so no primary-page certification.",
+      "accessedAt": "2026-11-09",
+      "publishedAt": "2025-07-03"
+    },
+    {
+      "id": "further-sbs112-jp",
+      "title": "Japanese SBS112 transcription",
+      "url": "https://www5b.biglobe.ne.jp/~ryu-tn/onepiece/sbs/op.sbs112.html",
+      "kind": "secondary_transcription",
+      "edition": "SBS Volume112, pages114 and150; page updated2025-08-05",
+      "access": "Japanese names and role columns, giant heights, ages and food rows directly read. Secondary transcription declares some editing. Current profile rows kept separate from childhood illustrations.",
+      "accessedAt": "2026-11-09",
+      "updatedAt": "2025-08-05"
+    },
+    {
+      "id": "further-monet-death-context",
+      "title": "One Piece Wiki: Monet age-at-death citation",
+      "url": "https://onepiece.fandom.com/wiki/Monet",
+      "kind": "secondary_reference",
+      "edition": "SBS Volume75 page162 reference",
+      "access": "Indexed source excerpt explicitly identifies SBS75 as Monet age at death. Used only to qualify the value transcribed by the dated SBS75 article.",
+      "accessedAt": "2026-11-09"
+    },
+    {
+      "id": "further-vergo-death-context",
+      "title": "One Piece Wiki: Vergo age-at-death citation",
+      "url": "https://onepiece.fandom.com/wiki/Vergo",
+      "kind": "secondary_reference",
+      "edition": "SBS Volume75 page162 reference",
+      "access": "Indexed named profile and citation explicitly identify age41 as age at death. Used only to qualify the value transcribed by the dated SBS75 article.",
+      "accessedAt": "2026-11-09"
+    }
+  ],
+  "facts": [
+    {
+      "id": "further-sbs-2026-399-age",
+      "characterId": 399,
+      "name": "Trebol",
+      "field": "age",
+      "value": 49,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS75 Dressrosa-era chronological age"
+    },
+    {
+      "id": "further-sbs-2026-402-age",
+      "characterId": 402,
+      "name": "Sugar",
+      "field": "age",
+      "value": 22,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex",
+        "further-sbs75-oppower"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS75 Dressrosa-era chronological age; appearance stopped at10"
+    },
+    {
+      "id": "further-sbs-2026-453-age",
+      "characterId": 453,
+      "name": "Viola / Violet",
+      "field": "age",
+      "value": 29,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS75 Dressrosa-era chronological age"
+    },
+    {
+      "id": "further-sbs-2026-410-age",
+      "characterId": 410,
+      "name": "Jora / Giolla",
+      "field": "age",
+      "value": 61,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS75 Dressrosa-era chronological age"
+    },
+    {
+      "id": "further-sbs-2026-400-age",
+      "characterId": 400,
+      "name": "Diamante",
+      "field": "age",
+      "value": 45,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS75 Dressrosa-era chronological age"
+    },
+    {
+      "id": "further-sbs-2026-403-age",
+      "characterId": 403,
+      "name": "Lao G",
+      "field": "age",
+      "value": 70,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS75 Dressrosa-era chronological age"
+    },
+    {
+      "id": "further-sbs-2026-406-age",
+      "characterId": 406,
+      "name": "Machvise",
+      "field": "age",
+      "value": 52,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS75 Dressrosa-era chronological age"
+    },
+    {
+      "id": "further-sbs-2026-404-age",
+      "characterId": 404,
+      "name": "Senor Pink",
+      "field": "age",
+      "value": 46,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS75 Dressrosa-era chronological age"
+    },
+    {
+      "id": "further-sbs-2026-405-age",
+      "characterId": 405,
+      "name": "Dellinger",
+      "field": "age",
+      "value": 16,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS75 Dressrosa-era chronological age"
+    },
+    {
+      "id": "further-sbs-2026-401-age",
+      "characterId": 401,
+      "name": "Pica",
+      "field": "age",
+      "value": 40,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS75 Dressrosa-era chronological age"
+    },
+    {
+      "id": "further-sbs-2026-407-age",
+      "characterId": 407,
+      "name": "Gladius",
+      "field": "age",
+      "value": 33,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS75 Dressrosa-era chronological age"
+    },
+    {
+      "id": "further-sbs-2026-408-age",
+      "characterId": 408,
+      "name": "Buffalo",
+      "field": "age",
+      "value": 30,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS75 Dressrosa-era chronological age"
+    },
+    {
+      "id": "further-sbs-2026-409-age",
+      "characterId": 409,
+      "name": "Baby 5",
+      "field": "age",
+      "value": 24,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex",
+        "further-sbs83-talkop",
+        "further-sbs83-oppower"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS75 Dressrosa-era chronological age"
+    },
+    {
+      "id": "further-sbs-2026-386-age_at_death",
+      "characterId": 386,
+      "name": "Monet",
+      "field": "age_at_death",
+      "value": 30,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex",
+        "further-monet-death-context"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "at death; not a current age"
+    },
+    {
+      "id": "further-sbs-2026-385-age_at_death",
+      "characterId": 385,
+      "name": "Vergo",
+      "field": "age_at_death",
+      "value": 41,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs75-opex",
+        "further-vergo-death-context"
+      ],
+      "locator": "SBS75 p162; named Family age table",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "at death; not a current age"
+    },
+    {
+      "id": "further-sbs-2026-411-age_at_death",
+      "characterId": 411,
+      "name": "Donquixote Rosinante / Corazon",
+      "field": "age_at_death",
+      "value": 26,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs77-opex",
+        "further-sbs77-oppower"
+      ],
+      "locator": "SBS77 p116; Corazon question",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "at death"
+    },
+    {
+      "id": "further-sbs-2026-333-age",
+      "characterId": 333,
+      "name": "Sabo",
+      "field": "age",
+      "value": 22,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs77-opex",
+        "further-sbs77-oppower"
+      ],
+      "locator": "SBS77 p154; Revolutionary profile",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS77 post-timeskip profile age"
+    },
+    {
+      "id": "further-sbs-2026-418-age",
+      "characterId": 418,
+      "name": "Koala",
+      "field": "age",
+      "value": 23,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs77-opex",
+        "further-sbs77-oppower"
+      ],
+      "locator": "SBS77 p154; Revolutionary profile",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS77 post-timeskip profile age"
+    },
+    {
+      "id": "further-sbs-2026-418-height_cm",
+      "characterId": 418,
+      "name": "Koala",
+      "field": "height_cm",
+      "value": 160,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs77-oppower",
+        "further-sbs77-opex"
+      ],
+      "locator": "SBS77 p154; Koala named profile",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS77 post-timeskip profile"
+    },
+    {
+      "id": "further-sbs-2026-425-age",
+      "characterId": 425,
+      "name": "Sai",
+      "field": "age",
+      "value": 28,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs83-talkop",
+        "further-sbs83-oppower"
+      ],
+      "locator": "SBS83 p190; Grand Fleet captains age list",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS83 post-timeskip age"
+    },
+    {
+      "id": "further-sbs-2026-429-age",
+      "characterId": 429,
+      "name": "Hajrudin",
+      "field": "age",
+      "value": 81,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs83-talkop",
+        "further-sbs83-oppower",
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS83 p190; Grand Fleet captains age list",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS83 post-timeskip age"
+    },
+    {
+      "id": "further-sbs-2026-420-age",
+      "characterId": 420,
+      "name": "Bartolomeo",
+      "field": "age",
+      "value": 24,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs83-talkop",
+        "further-sbs83-oppower"
+      ],
+      "locator": "SBS83 p190; Grand Fleet captains age list",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS83 post-timeskip age"
+    },
+    {
+      "id": "further-sbs-2026-422-age",
+      "characterId": 422,
+      "name": "Cavendish",
+      "field": "age",
+      "value": 26,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs83-talkop",
+        "further-sbs83-oppower"
+      ],
+      "locator": "SBS83 p190; Grand Fleet captains age list",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS83 post-timeskip age"
+    },
+    {
+      "id": "further-sbs-2026-438-age",
+      "characterId": 438,
+      "name": "Orlumbus",
+      "field": "age",
+      "value": 42,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs83-talkop",
+        "further-sbs83-oppower"
+      ],
+      "locator": "SBS83 p190; Grand Fleet captains age list",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS83 post-timeskip age"
+    },
+    {
+      "id": "further-sbs-2026-430-age",
+      "characterId": 430,
+      "name": "Ideo",
+      "field": "age",
+      "value": 22,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs83-talkop",
+        "further-sbs83-oppower"
+      ],
+      "locator": "SBS83 p190; Grand Fleet captains age list",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS83 post-timeskip age"
+    },
+    {
+      "id": "further-sbs-2026-442-age",
+      "characterId": 442,
+      "name": "Leo",
+      "field": "age",
+      "value": 25,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs83-talkop",
+        "further-sbs83-oppower"
+      ],
+      "locator": "SBS83 p190; Grand Fleet captains age list",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS83 post-timeskip age"
+    },
+    {
+      "id": "further-sbs-2026-534-age",
+      "characterId": 534,
+      "name": "Vinsmoke Yonji",
+      "field": "age",
+      "value": 21,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile 0987",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "August2019 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-534-height_cm",
+      "characterId": 534,
+      "name": "Vinsmoke Yonji",
+      "field": "height_cm",
+      "value": 194,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs84-opgt",
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "SBS84; August2019 profile 0987",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "adult profile"
+    },
+    {
+      "id": "further-sbs-2026-531-age",
+      "characterId": 531,
+      "name": "Vinsmoke Reiju",
+      "field": "age",
+      "value": 24,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex",
+        "further-sbs84-opgt"
+      ],
+      "locator": "August2019 profile 0988",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "August2019 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-531-height_cm",
+      "characterId": 531,
+      "name": "Vinsmoke Reiju",
+      "field": "height_cm",
+      "value": 173,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs84-opgt",
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "SBS84; August2019 profile 0988",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "adult profile"
+    },
+    {
+      "id": "further-sbs-2026-532-age",
+      "characterId": 532,
+      "name": "Vinsmoke Ichiji",
+      "field": "age",
+      "value": 21,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile 1013",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "August2019 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-532-height_cm",
+      "characterId": 532,
+      "name": "Vinsmoke Ichiji",
+      "field": "height_cm",
+      "value": 186,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs84-opgt",
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "SBS84; August2019 profile 1013",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "adult profile"
+    },
+    {
+      "id": "further-sbs-2026-533-age",
+      "characterId": 533,
+      "name": "Vinsmoke Niji",
+      "field": "age",
+      "value": 21,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile named Niji subsection",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "August2019 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-533-height_cm",
+      "characterId": 533,
+      "name": "Vinsmoke Niji",
+      "field": "height_cm",
+      "value": 185,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs84-opgt",
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "SBS84; August2019 profile named Niji subsection",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "adult profile"
+    },
+    {
+      "id": "further-sbs-2026-372-age",
+      "characterId": 372,
+      "name": "Charlotte Praline",
+      "field": "age",
+      "value": 29,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile 0997",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "August2019 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-538-age",
+      "characterId": 538,
+      "name": "Charlotte Chiffon",
+      "field": "age",
+      "value": 26,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile 1007",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "August2019 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-633-age",
+      "characterId": 633,
+      "name": "Capone Pez",
+      "field": "age",
+      "value": 1,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile 1008",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "August2019 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-380-age",
+      "characterId": 380,
+      "name": "Charlotte Linlin / Big Mom",
+      "field": "age",
+      "value": 68,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile 0996",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "August2019 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-545-age",
+      "characterId": 545,
+      "name": "Charlotte Brûlée",
+      "field": "age",
+      "value": 43,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile 1003",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "August2019 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-548-age",
+      "characterId": 548,
+      "name": "Charlotte Mont-d'Or",
+      "field": "age",
+      "value": 38,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile 1033",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "August2019 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-544-age",
+      "characterId": 544,
+      "name": "Charlotte Pudding",
+      "field": "age",
+      "value": 16,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile 0983",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "August2019 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-557-age",
+      "characterId": 557,
+      "name": "Charlotte Flampe",
+      "field": "age",
+      "value": 15,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile 1147",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "August2019 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-554-height_cm",
+      "characterId": 554,
+      "name": "Charlotte Daifuku",
+      "field": "height_cm",
+      "value": 489,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile1087 Daifuku",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "Whole Cake-era profile"
+    },
+    {
+      "id": "further-sbs-2026-554-blood_type",
+      "characterId": 554,
+      "name": "Charlotte Daifuku",
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile1087 Daifuku",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-sbs-2026-542-age_at_death",
+      "characterId": 542,
+      "name": "Jorul",
+      "field": "age_at_death",
+      "value": 344,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile1113 Jorul",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "at death"
+    },
+    {
+      "id": "further-sbs-2026-543-historical_age",
+      "characterId": 543,
+      "name": "Jarul",
+      "field": "historical_age",
+      "value": 345,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile1114 Jarul",
+      "note": "The source explicitly labels 345 as the age 63 years earlier. Do not calculate or substitute a current age.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "63 years before the card’s present"
+    },
+    {
+      "id": "further-sbs-2026-556-historical_age",
+      "characterId": 556,
+      "name": "Carmel",
+      "field": "historical_age",
+      "value": 80,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "August2019 profile1100 Carmel",
+      "note": "The source labels age80 when she disappeared. It is not promoted to an asserted death age or current age.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "at disappearance"
+    },
+    {
+      "id": "further-sbs-2026-546-age",
+      "characterId": 546,
+      "name": "Charlotte Perospero",
+      "field": "age",
+      "value": 50,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs88-jp",
+        "further-sbs88-mania",
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "SBS88 p42; named Charlotte profile",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS88 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-546-height_cm",
+      "characterId": 546,
+      "name": "Charlotte Perospero",
+      "field": "height_cm",
+      "value": 333,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs88-jp",
+        "further-sbs88-mania",
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "SBS88 p42; named Charlotte profile",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-sbs-2026-546-least_favorite_food",
+      "characterId": 546,
+      "name": "Charlotte Perospero",
+      "field": "least_favorite_food",
+      "value": "Peppermint candy",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs88-jp",
+        "further-sbs88-mania"
+      ],
+      "locator": "SBS88 p42; named Charlotte profile",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-sbs-2026-547-age",
+      "characterId": 547,
+      "name": "Charlotte Cracker",
+      "field": "age",
+      "value": 45,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs88-jp",
+        "further-sbs88-mania",
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "SBS88 p42; named Charlotte profile",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS88 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-547-height_cm",
+      "characterId": 547,
+      "name": "Charlotte Cracker",
+      "field": "height_cm",
+      "value": 307,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs88-jp",
+        "further-sbs88-mania",
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "SBS88 p42; named Charlotte profile",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-sbs-2026-547-least_favorite_food",
+      "characterId": 547,
+      "name": "Charlotte Cracker",
+      "field": "least_favorite_food",
+      "value": "Kimchi and carbonated drinks",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs88-jp",
+        "further-sbs88-mania"
+      ],
+      "locator": "SBS88 p42; named Charlotte profile",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-sbs-2026-549-age",
+      "characterId": 549,
+      "name": "Charlotte Smoothie",
+      "field": "age",
+      "value": 35,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs88-jp",
+        "further-sbs88-mania",
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "SBS88 p42; named Charlotte profile",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS88 Whole Cake-era profile age"
+    },
+    {
+      "id": "further-sbs-2026-549-height_cm",
+      "characterId": 549,
+      "name": "Charlotte Smoothie",
+      "field": "height_cm",
+      "value": 464,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs88-jp",
+        "further-sbs88-mania",
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "SBS88 p42; named Charlotte profile",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-sbs-2026-549-least_favorite_food",
+      "characterId": 549,
+      "name": "Charlotte Smoothie",
+      "field": "least_favorite_food",
+      "value": "Meat",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs88-jp",
+        "further-sbs88-mania"
+      ],
+      "locator": "SBS88 p42; named Charlotte profile",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-sbs-2026-380-height_cm",
+      "characterId": 380,
+      "name": "Charlotte Linlin / Big Mom",
+      "field": "height_cm",
+      "value": 880,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs88-jp",
+        "further-sbs88-mania",
+        "further-vivre-aug2019-opex"
+      ],
+      "locator": "SBS88 p96; Big Mom height answer",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-sbs-2026-429-crew_role",
+      "characterId": 429,
+      "name": "Hajrudin",
+      "field": "crew_role",
+      "value": "Captain",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-429-favorite_food",
+      "characterId": 429,
+      "name": "Hajrudin",
+      "field": "favorite_food",
+      "value": "Meatballs",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-602-crew_role",
+      "characterId": 602,
+      "name": "Stansen",
+      "field": "crew_role",
+      "value": "Shipwright",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-602-age",
+      "characterId": 602,
+      "name": "Stansen",
+      "field": "age",
+      "value": 81,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-602-height_cm",
+      "characterId": 602,
+      "name": "Stansen",
+      "field": "height_cm",
+      "value": 1950,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-602-favorite_food",
+      "characterId": 602,
+      "name": "Stansen",
+      "field": "favorite_food",
+      "value": "Battlefield meals",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-541-crew_role",
+      "characterId": 541,
+      "name": "Gerd",
+      "field": "crew_role",
+      "value": "Ship doctor",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-541-age",
+      "characterId": 541,
+      "name": "Gerd",
+      "field": "age",
+      "value": 75,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-604-crew_role",
+      "characterId": 604,
+      "name": "Goldberg",
+      "field": "crew_role",
+      "value": "Cook",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-604-age",
+      "characterId": 604,
+      "name": "Goldberg",
+      "field": "age",
+      "value": 63,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-604-height_cm",
+      "characterId": 604,
+      "name": "Goldberg",
+      "field": "height_cm",
+      "value": 2100,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-604-favorite_food",
+      "characterId": 604,
+      "name": "Goldberg",
+      "field": "favorite_food",
+      "value": "Roast lamb",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-603-crew_role",
+      "characterId": 603,
+      "name": "Road",
+      "field": "crew_role",
+      "value": "Navigator",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-603-age",
+      "characterId": 603,
+      "name": "Road",
+      "field": "age",
+      "value": 63,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-603-height_cm",
+      "characterId": 603,
+      "name": "Road",
+      "field": "height_cm",
+      "value": 2600,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-603-favorite_food",
+      "characterId": 603,
+      "name": "Road",
+      "field": "favorite_food",
+      "value": "Berry pie",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p150; individually named current-profile row",
+      "note": "Explicit named value in the cited secondary source. Source edition and qualifications are retained; no age is calculated from elapsed real-world years.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "New Giant Warrior Pirates; SBS112 (2025) current profile"
+    },
+    {
+      "id": "further-sbs-2026-161-crew_role",
+      "characterId": 161,
+      "name": "Gol D. Roger",
+      "field": "crew_role",
+      "value": "Captain",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p114; individually labeled Roger Pirates role",
+      "note": "Named role in Roger’s crew as described by SBS112. Does not assert current employment, survival or post-disbandment affiliation.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "historical role in the Roger Pirates"
+    },
+    {
+      "id": "further-sbs-2026-162-crew_role",
+      "characterId": 162,
+      "name": "Silvers Rayleigh",
+      "field": "crew_role",
+      "value": "First mate",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p114; individually labeled Roger Pirates role",
+      "note": "Named role in Roger’s crew as described by SBS112. Does not assert current employment, survival or post-disbandment affiliation.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "historical role in the Roger Pirates"
+    },
+    {
+      "id": "further-sbs-2026-734-crew_role",
+      "characterId": 734,
+      "name": "Scopper Gaban",
+      "field": "crew_role",
+      "value": "Navigator",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p114; individually labeled Roger Pirates role",
+      "note": "Named role in Roger’s crew as described by SBS112. Does not assert current employment, survival or post-disbandment affiliation.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "historical role in the Roger Pirates"
+    },
+    {
+      "id": "further-sbs-2026-928-crew_role",
+      "characterId": 928,
+      "name": "Moon Isaac Jr.",
+      "field": "crew_role",
+      "value": "Tactical officer",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p114; individually labeled Roger Pirates role",
+      "note": "Named role in Roger’s crew as described by SBS112. Does not assert current employment, survival or post-disbandment affiliation.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "historical role in the Roger Pirates"
+    },
+    {
+      "id": "further-sbs-2026-67-crew_role",
+      "characterId": 67,
+      "name": "Crocus",
+      "field": "crew_role",
+      "value": "Ship doctor",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p114; individually labeled Roger Pirates role",
+      "note": "Named role in Roger’s crew as described by SBS112. Does not assert current employment, survival or post-disbandment affiliation.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "historical role in the Roger Pirates"
+    },
+    {
+      "id": "further-sbs-2026-924-crew_role",
+      "characterId": 924,
+      "name": "Donquino",
+      "field": "crew_role",
+      "value": "Helmsman",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p114; individually labeled Roger Pirates role",
+      "note": "Named role in Roger’s crew as described by SBS112. Does not assert current employment, survival or post-disbandment affiliation.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "historical role in the Roger Pirates"
+    },
+    {
+      "id": "further-sbs-2026-927-crew_role",
+      "characterId": 927,
+      "name": "Millet Pine",
+      "field": "crew_role",
+      "value": "Torturer / interrogator",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p114; individually labeled Roger Pirates role",
+      "note": "Named role in Roger’s crew as described by SBS112. Does not assert current employment, survival or post-disbandment affiliation.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "historical role in the Roger Pirates"
+    },
+    {
+      "id": "further-sbs-2026-937-crew_role",
+      "characterId": 937,
+      "name": "Rowing",
+      "field": "crew_role",
+      "value": "Scholar",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p114; individually labeled Roger Pirates role",
+      "note": "Named role in Roger’s crew as described by SBS112. Does not assert current employment, survival or post-disbandment affiliation.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "historical role in the Roger Pirates"
+    },
+    {
+      "id": "further-sbs-2026-935-crew_role",
+      "characterId": 935,
+      "name": "Erio",
+      "field": "crew_role",
+      "value": "Informant",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p114; individually labeled Roger Pirates role",
+      "note": "Named role in Roger’s crew as described by SBS112. Does not assert current employment, survival or post-disbandment affiliation.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "historical role in the Roger Pirates"
+    },
+    {
+      "id": "further-sbs-2026-933-crew_role",
+      "characterId": 933,
+      "name": "Spencer",
+      "field": "crew_role",
+      "value": "Intelligence officer",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p114; individually labeled Roger Pirates role",
+      "note": "Named role in Roger’s crew as described by SBS112. Does not assert current employment, survival or post-disbandment affiliation.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "historical role in the Roger Pirates"
+    },
+    {
+      "id": "further-sbs-2026-931-crew_role",
+      "characterId": 931,
+      "name": "Petermoo",
+      "field": "crew_role",
+      "value": "Gunner",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p114; individually labeled Roger Pirates role",
+      "note": "Named role in Roger’s crew as described by SBS112. Does not assert current employment, survival or post-disbandment affiliation.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "historical role in the Roger Pirates"
+    },
+    {
+      "id": "further-sbs-2026-936-crew_role",
+      "characterId": 936,
+      "name": "Jacksonbanner",
+      "field": "crew_role",
+      "value": "Musician",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p114; individually labeled Roger Pirates role",
+      "note": "Named role in Roger’s crew as described by SBS112. Does not assert current employment, survival or post-disbandment affiliation.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "historical role in the Roger Pirates"
+    },
+    {
+      "id": "further-sbs-2026-1030-crew_role",
+      "characterId": 1030,
+      "name": "Blumarine",
+      "field": "crew_role",
+      "value": "Shipwright",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-sbs112-jp",
+        "further-sbs112-geekdama"
+      ],
+      "locator": "SBS112 p114; individually labeled Roger Pirates role",
+      "note": "Named role in Roger’s crew as described by SBS112. Does not assert current employment, survival or post-disbandment affiliation.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "historical role in the Roger Pirates"
+    }
+  ],
+  "holds": [
+    {
+      "characterId": 246,
+      "name": "Killer",
+      "field": "hypothetical_real_world_origin",
+      "status": "held",
+      "reason": "New Japanese secondary transcription says Killer image is with/same as Kid; Italian article explicitly says Scotland, but the English translation interprets the statement as grouping their picture. Original page still required to resolve the exact country implication.",
+      "sources": [
+        "further-sbs88-jp",
+        "further-sbs88-mania"
+      ]
+    },
+    {
+      "characterId": 543,
+      "name": "Jarul",
+      "field": "age",
+      "candidateValue": 408,
+      "status": "held",
+      "reason": "Dated card summary reports345 at63 years earlier. Historical age is admitted separately; current408 is not derived arithmetically."
+    },
+    {
+      "characterId": 456,
+      "name": "Kyros",
+      "field": "age",
+      "candidateValue": 44,
+      "status": "held",
+      "reason": "Official hosted commentary frames44 as a deduction and separately discusses physical age34 from toy years. No direct individually labeled profile was inspected this round; ordinary age remains held."
+    },
+    {
+      "characterId": 556,
+      "name": "Carmel",
+      "field": "age_at_death",
+      "candidateValue": 80,
+      "status": "held",
+      "reason": "Retrieved card review labels80 at disappearance; admitted as explicitly historical, not an inferred death age."
+    }
+  ],
+  "counts": {
+    "facts": 86,
+    "characters": 61,
+    "newFieldKeys": 86,
+    "holds": 4
+  },
+  "integrationNotes": [
+    "Historical ages at disappearance or63 years earlier are not current/death ages.",
+    "Vergo, Monet, Rosinante and Jorul are age_at_death; ordinary SBS ages preserve edition-era context.",
+    "SBS112 Roger crew roles are historical and do not change Battle, roster identities or saved ranks.",
+    "Reused existing field keys only. Secondary transcriptions, not original-page certification.",
+    "No explicit numeric conflicts were overwritten."
+  ]
+}

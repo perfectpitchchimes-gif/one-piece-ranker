@@ -1,0 +1,3762 @@
+{
+  "sources": [
+    {
+      "id": "round11-official-dff8f975e09e",
+      "url": "https://one-piece.com/character/Albion/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-6af8d3be5d91",
+      "url": "https://one-piece.com/character/Ankoro/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-8c0bacaeaf37",
+      "url": "https://one-piece.com/character/Bon_Clay_Mr2/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-e3be11e74373",
+      "url": "https://one-piece.com/character/Brandnew/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-1a5c13dea435",
+      "url": "https://one-piece.com/character/CharlotteLinlin/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-d1afc2673c06",
+      "url": "https://one-piece.com/character/Chieftain/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-1ab5c3917b78",
+      "url": "https://one-piece.com/character/Clione/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-97804ca88892",
+      "url": "https://one-piece.com/character/Corgy/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-066889988700",
+      "url": "https://one-piece.com/character/Dagama/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-3aeec017dc07",
+      "url": "https://one-piece.com/character/Daz_Bonez/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-a69017ba0b3f",
+      "url": "https://one-piece.com/character/DiCarvan_Brothers/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-ba3b8d29e3d9",
+      "url": "https://one-piece.com/character/Don_Krieg/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-3b528ea52761",
+      "url": "https://one-piece.com/character/Fukuro/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-5bc8991a18d9",
+      "url": "https://one-piece.com/character/Gyro/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-f8692d2157fe",
+      "url": "https://one-piece.com/character/Hammond/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-a8588935bfa1",
+      "url": "https://one-piece.com/character/Hyougoro/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-82da2ab93b4b",
+      "url": "https://one-piece.com/character/Indigo/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-b8c8c8cfdead",
+      "url": "https://one-piece.com/character/Kalgara/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-58e088986afc",
+      "url": "https://one-piece.com/character/Koza/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-6d5465d6b5cc",
+      "url": "https://one-piece.com/character/Lafitte/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-008e89c0e3fa",
+      "url": "https://one-piece.com/character/Makuro/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-1111d4358c18",
+      "url": "https://one-piece.com/character/Mikazuki/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-f4a32e65b323",
+      "url": "https://one-piece.com/character/Ms_Goldenweek/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-84c44fe8d550",
+      "url": "https://one-piece.com/character/Ms_Valentine/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-68fa1966a94c",
+      "url": "https://one-piece.com/character/Napoleon/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-d0e9f3d145af",
+      "url": "https://one-piece.com/character/Nefeltari_Cobra/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-e8eac25a637f",
+      "url": "https://one-piece.com/character/Nefeltari_Vivi/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-f60c99d11e99",
+      "url": "https://one-piece.com/character/Onigumo/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-a4bc5e0a7a8b",
+      "url": "https://one-piece.com/character/Raki/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-b76db7d35586",
+      "url": "https://one-piece.com/character/Scotch/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-0be39b438021",
+      "url": "https://one-piece.com/character/Shiki/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-a4ea3477639b",
+      "url": "https://one-piece.com/character/Sodomu_Gomora/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-cee12532a0e5",
+      "url": "https://one-piece.com/character/Splash_Splatter/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-03966797a9b8",
+      "url": "https://one-piece.com/character/Spoil/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-384ed9e6a0ca",
+      "url": "https://one-piece.com/character/Stelly/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-b5aa6b61485e",
+      "url": "https://one-piece.com/character/Strawberry/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-9cc9656f7ede",
+      "url": "https://one-piece.com/character/boo/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-5fda714c7f61",
+      "url": "https://one-piece.com/character/brownbeard/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-d5589bda7938",
+      "url": "https://one-piece.com/character/flapper/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-024d96a822a7",
+      "url": "https://one-piece.com/character/gambia/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-021054a31400",
+      "url": "https://one-piece.com/character/hack/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-07198ccb0d95",
+      "url": "https://one-piece.com/character/kurozumi_kanjuro/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-b87dcb6cf1ae",
+      "url": "https://one-piece.com/character/rock/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-4c278da1eea3",
+      "url": "https://one-piece.com/character/sora/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-1566c915b14a",
+      "url": "https://one-piece.com/sbs/",
+      "title": "ONE PIECE.com official SBS birthday announcements",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "round11-official-e2d33c228e9b",
+      "url": "https://one-piece.com/character/Vegapunk/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed page text reviewed 2026-11-11."
+    },
+    {
+      "id": "round11-official-a4ffa3c68f5b",
+      "url": "https://one-piece.com/character/Charlotte_Dragee/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed page text reviewed 2026-11-11."
+    },
+    {
+      "id": "r11-optaizen-57",
+      "title": "Gaimon profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n57",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0057; webpage 最終更新日：2024-06-08",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-71",
+      "title": "Yosaku profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n71",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0071; webpage 最終更新日：2024-06-07",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-93",
+      "title": "Nezumi profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n93",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0093; webpage 最終更新日：2024-06-07",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-97",
+      "title": "Nojiko profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n97",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0097; webpage 最終更新日：2024-06-07",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-102",
+      "title": "Chew profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n102",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0102; webpage 最終更新日：2024-06-07",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-103",
+      "title": "Kuroobi profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n103",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0103; webpage 最終更新日：2024-06-07",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-107",
+      "title": "Bell-mère profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n107",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0107; webpage 最終更新日：2024-06-02",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-118",
+      "title": "Ipponmatsu profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n118",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0118; webpage 最終更新日：2024-06-10",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-122",
+      "title": "Smoker profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n122",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0122; webpage 最終更新日：2024-06-16",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-124",
+      "title": "Tashigi profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n124",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0124; webpage 最終更新日：2024-06-09",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-127",
+      "title": "Crocus profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n127",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0127; webpage 最終更新日：2025-04-15",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-538",
+      "title": "Borsalino / Kizaru profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n538",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0538; webpage 最終更新日：2024-05-03",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-571",
+      "title": "Hannyabal profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n571",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0571; webpage 最終更新日：2023-04-19",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-575",
+      "title": "Magellan profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n575",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0575; webpage 最終更新日：2023-04-19",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-580",
+      "title": "Saldeath profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n580",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0580; webpage 最終更新日：2023-03-31",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-589",
+      "title": "Emporio Ivankov profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n589",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0589; webpage 最終更新日：2024-05-26",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-optaizen-595",
+      "title": "Sakazuki / Akainu profile; Japanese secondary transcription",
+      "url": "https://optaizen.com/character/n595",
+      "kind": "secondary_card_transcription",
+      "edition": "Vivre Card 0595; webpage 最終更新日：2024-05-03",
+      "access": "Visible HTML profile and field-specific reference footnote inspected; HTML comments/scripts excluded. Original card image was not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-sbs58-translation",
+      "title": "SBS Volume 58, chapter 567 p.100, English transcription",
+      "url": "https://onepiece.fandom.com/wiki/SBS_Volume_58",
+      "kind": "secondary_translation",
+      "edition": "ONE PIECE volume 58; chapter 567 p.100",
+      "access": "Search-returned full SBS section inspected. Original Japanese page not inspected; distinct named age/height rows read.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-sbs68-japanese-transcription",
+      "title": "SBS Volume 68, p.82 Japanese transcription",
+      "url": "https://www5b.biglobe.ne.jp/~ryu-tn/onepiece/sbs/op.sbs68.html",
+      "kind": "secondary_transcription",
+      "edition": "ONE PIECE volume 68 p.82; page updated 2022-06-07",
+      "access": "Read individual named numeric rows and explicit editorial note that ages are two years earlier and heights do not change. Page acknowledges some editing; original page not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-sbs68-contemporary-review",
+      "title": "LOGPIECE SBS68 contemporary review",
+      "url": "https://onepiece.ria10.com/Entry/2150/",
+      "kind": "secondary_review",
+      "edition": "Review dated 2012-11-04; volume 68",
+      "access": "Read named measurements and explicit note that heights do not change in the two-years-later setting; used as independent contextual corroboration.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-sbs72-japanese-transcription",
+      "title": "SBS72 Japanese transcription, Bartolomeo answer",
+      "url": "https://www.hellominju.com/2026/09/ONEPIECE-SBS72.html?m=0",
+      "kind": "secondary_transcription",
+      "edition": "ONE PIECE volume 72, chapter 714 p.66; transcription published September 2026",
+      "access": "Read named Bartolomeo question and answer giving 220 cm. Original printed page not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "official-round11-642-profile",
+      "title": "ONE PIECE.com official character profile: Charlotte Dolce",
+      "url": "https://one-piece.com/character/Charlotte_Dolce/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current post-timeskip character profile, indexed November 11, 2026",
+      "access": "Named official character profile and explicit 年齢 field read in web-search indexed page text. No original SBS/card image certification.",
+      "accessedAt": "2026-11-11"
+    },
+    {
+      "id": "official-round11-643-profile",
+      "title": "ONE PIECE.com official character profile: Charlotte Dragée",
+      "url": "https://one-piece.com/character/Charlotte_Dragee/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current post-timeskip character profile, indexed November 11, 2026",
+      "access": "Named official character profile and explicit 年齢 field read in web-search indexed page text. No original SBS/card image certification.",
+      "accessedAt": "2026-11-11"
+    },
+    {
+      "id": "official-round11-640-profile",
+      "title": "ONE PIECE.com official character profile: Charlotte Noisette",
+      "url": "https://one-piece.com/character/Charlotte_noisette/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current post-timeskip character profile, indexed November 11, 2026",
+      "access": "Named official character profile and explicit 年齢 field read in web-search indexed page text. No original SBS/card image certification.",
+      "accessedAt": "2026-11-11"
+    },
+    {
+      "id": "official-round11-656-profile",
+      "title": "ONE PIECE.com official character profile: Charlotte Myukuru",
+      "url": "https://one-piece.com/character/Charlotte_Myukuru/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current post-timeskip character profile, indexed November 11, 2026",
+      "access": "Named official character profile and explicit 年齢 field read in web-search indexed page text. No original SBS/card image certification.",
+      "accessedAt": "2026-11-11"
+    },
+    {
+      "id": "official-round11-658-profile",
+      "title": "ONE PIECE.com official character profile: Charlotte Anana",
+      "url": "https://one-piece.com/character/Charlotte_Anana/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current post-timeskip character profile, indexed November 11, 2026",
+      "access": "Named official character profile and explicit 年齢 field read in web-search indexed page text. No original SBS/card image certification.",
+      "accessedAt": "2026-11-11"
+    },
+    {
+      "id": "official-round11-648-profile",
+      "title": "ONE PIECE.com official character profile: Charlotte Anglais",
+      "url": "https://one-piece.com/character/Charlotte_Anglaise/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current post-timeskip character profile, indexed November 11, 2026",
+      "access": "Named official character profile and explicit 年齢 field read in web-search indexed page text. No original SBS/card image certification.",
+      "accessedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-85",
+      "title": "Dracule Mihawk Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n85",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-06-08",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-94",
+      "title": "Arlong Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n94",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-06-07",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-127",
+      "title": "Crocus Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n127",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2025-04-15",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-224",
+      "title": "Hina Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n224",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2023-05-16",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-267",
+      "title": "Bartholomew Kuma Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n267",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-26",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-375",
+      "title": "Kalifa Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n375",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-13",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-387",
+      "title": "Blueno Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n387",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-13",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-404",
+      "title": "Jabra Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n404",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-13",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-477",
+      "title": "Charlotte Lola Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n477",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2023-03-31",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-483",
+      "title": "Gecko Moria Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n483",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-09",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-538",
+      "title": "Borsalino / Kizaru Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n538",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-03",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-557",
+      "title": "Boa Hancock Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n557",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-13",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-595",
+      "title": "Sakazuki / Akainu Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n595",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-03",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-179",
+      "title": "Kaku Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%82%AB%E3%82%AF/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-204",
+      "title": "Spandam Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%82%B9%E3%83%91%E3%83%B3%E3%83%80%E3%83%A0/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-207",
+      "title": "Kumadori Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%82%AF%E3%83%9E%E3%83%89%E3%83%AA/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-247",
+      "title": "Capone Bege Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%82%AB%E3%83%9D%E3%83%8D%E3%83%BB%E3%83%99%E3%83%83%E3%82%B8/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-250",
+      "title": "X Drake Japanese profile and era context",
+      "url": "https://nandemoichiran.com/x%E3%83%BB%E3%83%89%E3%83%AC%E3%83%BC%E3%82%AF/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-252",
+      "title": "Urouge Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%82%A6%E3%83%AB%E3%83%BC%E3%82%B8/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-334",
+      "title": "Bluejam Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%83%96%E3%83%AB%E3%83%BC%E3%82%B8%E3%83%A3%E3%83%A0/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-347",
+      "title": "Shirahoshi Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%81%97%E3%82%89%E3%81%BB%E3%81%97/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-455",
+      "title": "Rebecca Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%83%AC%E3%83%99%E3%83%83%E3%82%AB/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-481",
+      "title": "Raizo Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E9%9B%B7%E3%81%9E%E3%81%86/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-722",
+      "title": "Michael Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%83%9E%E3%82%A4%E3%82%B1%E3%83%AB/",
+      "kind": "secondary_profile",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-sbs84-log",
+      "title": "SBS84 Japanese transcription, Heart Pirates founding",
+      "url": "https://onepiece-log.com/blog-entry-217.html",
+      "kind": "secondary_transcription",
+      "edition": "SBS84; article2017-02-03",
+      "access": "Read explicitly labeled current ages in the founding-story answer, not calculated from historical ages.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-sbs67-log",
+      "title": "SBS67 Japanese transcription, Shyarly/Arlong/Hody answer",
+      "url": "https://onepiece-log.com/blog-entry-1397.html",
+      "kind": "secondary_transcription",
+      "edition": "SBS67; article2015-02-20",
+      "access": "Search-indexed Japanese answer explicitly names Arlong41 and Hody30; post-timeskip SBS context.",
+      "reviewedAt": "2026-11-11"
+    }
+  ],
+  "facts": [
+    {
+      "id": "official-round11-446-birthday",
+      "characterId": 446,
+      "name": "Kabu",
+      "field": "birthday",
+      "value": "July 1",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 91; Kabu entry",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "カブ",
+      "identityMapping": "Official Japanese label カブ corresponds to existing roster Kabu. Existing ID retained; no new or merged identity. カブ is Kabu, the Tontatta beetle warrior; SBS announcement names him directly.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-850-birthday",
+      "characterId": 850,
+      "name": "Agyo",
+      "field": "birthday",
+      "value": "November 29",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "アギョウ",
+      "identityMapping": "Official Japanese label アギョウ corresponds to existing roster Agyo. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-600-birthday",
+      "characterId": 600,
+      "name": "Farul",
+      "field": "birthday",
+      "value": "August 29",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ファルル",
+      "identityMapping": "Official Japanese label ファルル corresponds to existing roster Farul. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-95-birthday",
+      "characterId": 95,
+      "name": "Miss Doublefinger",
+      "field": "birthday",
+      "value": "July 30",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ザラ(ミス・ダブルフィンガー)",
+      "identityMapping": "Official Japanese label ザラ(ミス・ダブルフィンガー) corresponds to existing roster Miss Doublefinger. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-639-birthday",
+      "characterId": 639,
+      "name": "Charlotte Nusstorte",
+      "field": "birthday",
+      "value": "January 23",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ヌストルテ",
+      "identityMapping": "Official Japanese label シャーロット・ヌストルテ corresponds to existing roster Charlotte Nusstorte. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-603-birthday",
+      "characterId": 603,
+      "name": "Road",
+      "field": "birthday",
+      "value": "February 19",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ロード",
+      "identityMapping": "Official Japanese label ロード corresponds to existing roster Road. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-642-birthday",
+      "characterId": 642,
+      "name": "Charlotte Dolce",
+      "field": "birthday",
+      "value": "February 21",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ドルチェ",
+      "identityMapping": "Official Japanese label シャーロット・ドルチェ corresponds to existing roster Charlotte Dolce. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-643-birthday",
+      "characterId": 643,
+      "name": "Charlotte Dragée",
+      "field": "birthday",
+      "value": "February 21",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a",
+        "round11-official-a4ffa3c68f5b"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ドラジェ",
+      "identityMapping": "Official Japanese label シャーロット・ドラジェ corresponds to existing roster Charlotte Dragée. Existing ID retained; no new or merged identity. ドラジェ is Dragée; accent/transliteration only.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-644-birthday",
+      "characterId": 644,
+      "name": "Charlotte Raisin",
+      "field": "birthday",
+      "value": "March 23",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・レザン",
+      "identityMapping": "Official Japanese label シャーロット・レザン corresponds to existing roster Charlotte Raisin. Existing ID retained; no new or merged identity. レザン is the French raisin-name rendered Raisin in the roster; not another Charlotte sibling.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-604-birthday",
+      "characterId": 604,
+      "name": "Goldberg",
+      "field": "birthday",
+      "value": "May 11",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ゴールドバーグ",
+      "identityMapping": "Official Japanese label ゴールドバーグ corresponds to existing roster Goldberg. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-454-birthday",
+      "characterId": 454,
+      "name": "Tank Lepanto",
+      "field": "birthday",
+      "value": "November 28",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "タンク・レパント",
+      "identityMapping": "Official Japanese label タンク・レパント corresponds to existing roster Tank Lepanto. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-232-birthday",
+      "characterId": 232,
+      "name": "Inuppe",
+      "field": "birthday",
+      "value": "December 16",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "犬ッペ",
+      "identityMapping": "Official Japanese label 犬ッペ corresponds to existing roster Inuppe. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-233-birthday",
+      "characterId": 233,
+      "name": "Jigoro",
+      "field": "birthday",
+      "value": "February 21",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ジゴロウ(ゾンビ)",
+      "identityMapping": "Official Japanese label ジゴロウ(ゾンビ) corresponds to existing roster Jigoro. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-767-birthday",
+      "characterId": 767,
+      "name": "Giberson",
+      "field": "birthday",
+      "value": "August 14",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ギバーソン",
+      "identityMapping": "Official Japanese label ギバーソン corresponds to existing roster Giberson. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-914-birthday",
+      "characterId": 914,
+      "name": "Raideen",
+      "field": "birthday",
+      "value": "November 14",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ライディーン",
+      "identityMapping": "Official Japanese label ライディーン corresponds to existing roster Raideen. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-766-birthday",
+      "characterId": 766,
+      "name": "Du Feld",
+      "field": "birthday",
+      "value": "December 29",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 89 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ル・フェルド",
+      "identityMapping": "Official Japanese label ル・フェルド corresponds to existing roster Du Feld. Existing ID retained; no new or merged identity. Japanese ル・フェルド (Ru/Le Feld) is the roster localization Du Feld.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-786-birthday",
+      "characterId": 786,
+      "name": "Ucy",
+      "field": "birthday",
+      "value": "April 21",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 89 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "闘牛（ウーシー）",
+      "identityMapping": "Official Japanese label 闘牛（ウーシー） corresponds to existing roster Ucy. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-536-birthday",
+      "characterId": 536,
+      "name": "Cosette",
+      "field": "birthday",
+      "value": "May 2",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 89 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "コゼット",
+      "identityMapping": "Official Japanese label コゼット corresponds to existing roster Cosette. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-911-birthday",
+      "characterId": 911,
+      "name": "Époni",
+      "field": "birthday",
+      "value": "August 2",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 89 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "エポニー",
+      "identityMapping": "Official Japanese label エポニー corresponds to existing roster Époni. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-731-birthday",
+      "characterId": 731,
+      "name": "Miyagi",
+      "field": "birthday",
+      "value": "December 22",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 89 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ミヤギ",
+      "identityMapping": "Official Japanese label ミヤギ corresponds to existing roster Miyagi. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-649-birthday",
+      "characterId": 649,
+      "name": "Charlotte Compote",
+      "field": "birthday",
+      "value": "October 15",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・コンポート",
+      "identityMapping": "Official Japanese label シャーロット・コンポート corresponds to existing roster Charlotte Compote. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-646-birthday",
+      "characterId": 646,
+      "name": "Charlotte Yuen",
+      "field": "birthday",
+      "value": "October 15",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ユーエン",
+      "identityMapping": "Official Japanese label シャーロット・ユーエン corresponds to existing roster Charlotte Yuen. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-655-birthday",
+      "characterId": 655,
+      "name": "Charlotte Poire",
+      "field": "birthday",
+      "value": "October 19",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ポワール",
+      "identityMapping": "Official Japanese label シャーロット・ポワール corresponds to existing roster Charlotte Poire. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-654-birthday",
+      "characterId": 654,
+      "name": "Charlotte Galette",
+      "field": "birthday",
+      "value": "October 19",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ガレット",
+      "identityMapping": "Official Japanese label シャーロット・ガレット corresponds to existing roster Charlotte Galette. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-634-birthday",
+      "characterId": 634,
+      "name": "Charlotte Snack",
+      "field": "birthday",
+      "value": "October 29",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・スナック",
+      "identityMapping": "Official Japanese label シャーロット・スナック corresponds to existing roster Charlotte Snack. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-656-birthday",
+      "characterId": 656,
+      "name": "Charlotte Myukuru",
+      "field": "birthday",
+      "value": "November 17",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ミュークル",
+      "identityMapping": "Official Japanese label シャーロット・ミュークル corresponds to existing roster Charlotte Myukuru. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-461-birthday",
+      "characterId": 461,
+      "name": "Ikkaku",
+      "field": "birthday",
+      "value": "December 7",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "イッカク",
+      "identityMapping": "Official Japanese label イッカク corresponds to existing roster Ikkaku. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-650-birthday",
+      "characterId": 650,
+      "name": "Charlotte Amande",
+      "field": "birthday",
+      "value": "December 10",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・アマンド",
+      "identityMapping": "Official Japanese label シャーロット・アマンド corresponds to existing roster Charlotte Amande. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-647-birthday",
+      "characterId": 647,
+      "name": "Charlotte Newgo",
+      "field": "birthday",
+      "value": "December 2",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ニューゴ",
+      "identityMapping": "Official Japanese label シャーロット・ニューゴ corresponds to existing roster Charlotte Newgo. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-640-birthday",
+      "characterId": 640,
+      "name": "Charlotte Noisette",
+      "field": "birthday",
+      "value": "December 15",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ノアゼット",
+      "identityMapping": "Official Japanese label シャーロット・ノアゼット corresponds to existing roster Charlotte Noisette. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-641-birthday",
+      "characterId": 641,
+      "name": "Charlotte Moscato",
+      "field": "birthday",
+      "value": "December 16",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・モスカート",
+      "identityMapping": "Official Japanese label シャーロット・モスカート corresponds to existing roster Charlotte Moscato. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-653-birthday",
+      "characterId": 653,
+      "name": "Charlotte Marnier",
+      "field": "birthday",
+      "value": "December 20",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・マルニエ",
+      "identityMapping": "Official Japanese label シャーロット・マルニエ corresponds to existing roster Charlotte Marnier. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-416-birthday",
+      "characterId": 416,
+      "name": "Maynard",
+      "field": "birthday",
+      "value": "May 7",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "メイナード",
+      "identityMapping": "Official Japanese label メイナード corresponds to existing roster Maynard. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-658-birthday",
+      "characterId": 658,
+      "name": "Charlotte Anana",
+      "field": "birthday",
+      "value": "April 17",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・アナナ",
+      "identityMapping": "Official Japanese label シャーロット・アナナ corresponds to existing roster Charlotte Anana. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-787-birthday",
+      "characterId": 787,
+      "name": "Kyuin",
+      "field": "birthday",
+      "value": "May 30",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 88 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "キュイーン",
+      "identityMapping": "Official Japanese label キュイーン corresponds to existing roster Kyuin. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-657-birthday",
+      "characterId": 657,
+      "name": "Charlotte Joscarpone",
+      "field": "birthday",
+      "value": "February 27",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 88 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ジョスカルポーネ",
+      "identityMapping": "Official Japanese label シャーロット・ジョスカルポーネ corresponds to existing roster Charlotte Joscarpone. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-645-birthday",
+      "characterId": 645,
+      "name": "Charlotte Mascarpone",
+      "field": "birthday",
+      "value": "February 27",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, volume 88 announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・マスカルポーネ",
+      "identityMapping": "Official Japanese label シャーロット・マスカルポーネ corresponds to existing roster Charlotte Mascarpone. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-437-birthday",
+      "characterId": 437,
+      "name": "Jean Ango",
+      "field": "birthday",
+      "value": "August 14",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ジャン・アンゴ",
+      "identityMapping": "Official Japanese label ジャン・アンゴ corresponds to existing roster Jean Ango. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-484-birthday",
+      "characterId": 484,
+      "name": "Ginrummy",
+      "field": "birthday",
+      "value": "January 23",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ジンラミー",
+      "identityMapping": "Official Japanese label ジンラミー corresponds to existing roster Ginrummy. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-448-birthday",
+      "characterId": 448,
+      "name": "Bomba",
+      "field": "birthday",
+      "value": "August 14",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ボンバ",
+      "identityMapping": "Official Japanese label ボンバ corresponds to existing roster Bomba. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-715-birthday",
+      "characterId": 715,
+      "name": "Drug Peclo",
+      "field": "birthday",
+      "value": "September 29",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ドラッグ・ピエクロ",
+      "identityMapping": "Official Japanese label ドラッグ・ピエクロ corresponds to existing roster Drug Peclo. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-648-birthday",
+      "characterId": 648,
+      "name": "Charlotte Anglais",
+      "field": "birthday",
+      "value": "October 19",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・アングレ",
+      "identityMapping": "Official Japanese label シャーロット・アングレ corresponds to existing roster Charlotte Anglais. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-480-birthday",
+      "characterId": 480,
+      "name": "Zunisha",
+      "field": "birthday",
+      "value": "December 18",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "象主（ズニーシャ）",
+      "identityMapping": "Official Japanese label 象主（ズニーシャ） corresponds to existing roster Zunisha. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-716-birthday",
+      "characterId": 716,
+      "name": "Umit",
+      "field": "birthday",
+      "value": "September 23",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ウミット",
+      "identityMapping": "Official Japanese label ウミット corresponds to existing roster Umit. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-913-birthday",
+      "characterId": 913,
+      "name": "Noble Croc",
+      "field": "birthday",
+      "value": "October 17",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "貴族ワニ",
+      "identityMapping": "Official Japanese label 貴族ワニ corresponds to existing roster Noble Croc. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page."
+    },
+    {
+      "id": "official-round11-94-birthday",
+      "characterId": 94,
+      "name": "Mr. 1 / Daz Bones",
+      "field": "birthday",
+      "value": "January 1",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-3aeec017dc07"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ダズ・ボーネス(Mr.1)",
+      "identityMapping": "Official Japanese label ダズ・ボーネス(Mr.1) corresponds to existing roster Mr. 1 / Daz Bones. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-318-birthday",
+      "characterId": 318,
+      "name": "Strawberry",
+      "field": "birthday",
+      "value": "January 5",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-b5aa6b61485e"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ストロベリー",
+      "identityMapping": "Official Japanese label ストロベリー corresponds to existing roster Strawberry. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-74-birthday",
+      "characterId": 74,
+      "name": "Nefertari Vivi",
+      "field": "birthday",
+      "value": "February 2",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-e8eac25a637f"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ネフェルタリ・ビビ",
+      "identityMapping": "Official Japanese label ネフェルタリ・ビビ corresponds to existing roster Nefertari Vivi. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-659-birthday",
+      "characterId": 659,
+      "name": "Napoleon",
+      "field": "birthday",
+      "value": "December 2",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-68fa1966a94c"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ナポレオン",
+      "identityMapping": "Official Japanese label ナポレオン corresponds to existing roster Napoleon. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-316-birthday",
+      "characterId": 316,
+      "name": "Onigumo",
+      "field": "birthday",
+      "value": "February 8",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-f60c99d11e99"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "オニグモ",
+      "identityMapping": "Official Japanese label オニグモ corresponds to existing roster Onigumo. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-175-birthday",
+      "characterId": 175,
+      "name": "Mikazuki",
+      "field": "birthday",
+      "value": "February 10",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1111d4358c18"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ミカヅキ",
+      "identityMapping": "Official Japanese label ミカヅキ corresponds to existing roster Mikazuki. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-76-birthday",
+      "characterId": 76,
+      "name": "Miss Valentine",
+      "field": "birthday",
+      "value": "February 14",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-84c44fe8d550"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ミキータ(ミス・バレンタイン)",
+      "identityMapping": "Official Japanese label ミキータ(ミス・バレンタイン) corresponds to existing roster Miss Valentine. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-388-birthday",
+      "characterId": 388,
+      "name": "Brownbeard",
+      "field": "birthday",
+      "value": "February 3",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-5fda714c7f61"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "チャドロス・ヒゲリゲス(茶ひげ)",
+      "identityMapping": "Official Japanese label チャドロス・ヒゲリゲス(茶ひげ) corresponds to existing roster Brownbeard. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-102-birthday",
+      "characterId": 102,
+      "name": "Nefertari Cobra",
+      "field": "birthday",
+      "value": "February 13",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-d0e9f3d145af"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ネフェルタリ・コブラ",
+      "identityMapping": "Official Japanese label ネフェルタリ・コブラ corresponds to existing roster Nefertari Cobra. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-421-birthday",
+      "characterId": 421,
+      "name": "Gambia",
+      "field": "birthday",
+      "value": "February 18",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-024d96a822a7"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ガンビア",
+      "identityMapping": "Official Japanese label ガンビア corresponds to existing roster Gambia. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-613-birthday",
+      "characterId": 613,
+      "name": "Hyogoro",
+      "field": "birthday",
+      "value": "February 14",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-a8588935bfa1"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ヒョウ五郎(ヒョウじい)",
+      "identityMapping": "Official Japanese label ヒョウ五郎(ヒョウじい) corresponds to existing roster Hyogoro. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-719-birthday",
+      "characterId": 719,
+      "name": "Clione",
+      "field": "birthday",
+      "value": "February 17",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1ab5c3917b78"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "クリオネ",
+      "identityMapping": "Official Japanese label クリオネ corresponds to existing roster Clione. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-136-birthday",
+      "characterId": 136,
+      "name": "Lafitte",
+      "field": "birthday",
+      "value": "March 13",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-6d5465d6b5cc"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ラフィット",
+      "identityMapping": "Official Japanese label ラフィット corresponds to existing roster Lafitte. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-104-birthday",
+      "characterId": 104,
+      "name": "Kohza",
+      "field": "birthday",
+      "value": "May 26",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-58e088986afc"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "コーザ",
+      "identityMapping": "Official Japanese label コーザ corresponds to existing roster Kohza. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-208-birthday",
+      "characterId": 208,
+      "name": "Fukuro",
+      "field": "birthday",
+      "value": "June 29",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-3b528ea52761"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "フクロウ",
+      "identityMapping": "Official Japanese label フクロウ corresponds to existing roster Fukuro. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-338-birthday",
+      "characterId": 338,
+      "name": "Stelly",
+      "field": "birthday",
+      "value": "March 12",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-384ed9e6a0ca"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ステリー",
+      "identityMapping": "Official Japanese label ステリー corresponds to existing roster Stelly. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-751-birthday",
+      "characterId": 751,
+      "name": "Hammond",
+      "field": "birthday",
+      "value": "July 17",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-f8692d2157fe"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ハモンド",
+      "identityMapping": "Official Japanese label ハモンド corresponds to existing roster Hammond. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-157-birthday",
+      "characterId": 157,
+      "name": "Laki",
+      "field": "birthday",
+      "value": "July 7",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-a4bc5e0a7a8b"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ラキ",
+      "identityMapping": "Official Japanese label ラキ corresponds to existing roster Laki. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-465-birthday",
+      "characterId": 465,
+      "name": "Kanjuro",
+      "field": "birthday",
+      "value": "July 21",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-07198ccb0d95"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "黒炭カン十郎",
+      "identityMapping": "Official Japanese label 黒炭カン十郎 corresponds to existing roster Kanjuro. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-535-birthday",
+      "characterId": 535,
+      "name": "Vinsmoke Sora",
+      "field": "birthday",
+      "value": "July 9",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-4c278da1eea3"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ヴィンスモーク・ソラ",
+      "identityMapping": "Official Japanese label ヴィンスモーク・ソラ corresponds to existing roster Vinsmoke Sora. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-419-birthday",
+      "characterId": 419,
+      "name": "Hack",
+      "field": "birthday",
+      "value": "August 9",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-021054a31400"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ハック",
+      "identityMapping": "Official Japanese label ハック corresponds to existing roster Hack. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-712-birthday",
+      "characterId": 712,
+      "name": "Corgi",
+      "field": "birthday",
+      "value": "August 25",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-97804ca88892"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "コーギー",
+      "identityMapping": "Official Japanese label コーギー corresponds to existing roster Corgi. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-96-birthday",
+      "characterId": 96,
+      "name": "Mr. 2 Bon Clay",
+      "field": "birthday",
+      "value": "August 15",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-8c0bacaeaf37"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ベンサム(Mr.2・ボン・クレー)",
+      "identityMapping": "Official Japanese label ベンサム(Mr.2・ボン・クレー) corresponds to existing roster Mr. 2 Bon Clay. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-195-birthday",
+      "characterId": 195,
+      "name": "Sodom",
+      "field": "birthday",
+      "value": "August 6",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-a4ea3477639b"
+      ],
+      "locator": "Sodom & Gomorrah combined profile > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ソドム＆ゴモラ",
+      "identityMapping": "Official Japanese label ソドム＆ゴモラ corresponds to existing roster Sodom. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official combined profile explicitly labels Sodom & Gomorrah with August 6. Applied to both existing individual roster IDs without merging them."
+    },
+    {
+      "id": "official-round11-196-birthday",
+      "characterId": 196,
+      "name": "Gomorrah",
+      "field": "birthday",
+      "value": "August 6",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-a4ea3477639b"
+      ],
+      "locator": "Sodom & Gomorrah combined profile > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ソドム＆ゴモラ",
+      "identityMapping": "Official Japanese label ソドム＆ゴモラ corresponds to existing roster Gomorrah. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official combined profile explicitly labels Sodom & Gomorrah with August 6. Applied to both existing individual roster IDs without merging them."
+    },
+    {
+      "id": "official-round11-319-birthday",
+      "characterId": 319,
+      "name": "Yamakaji",
+      "field": "birthday",
+      "value": "April 5",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-e3be11e74373"
+      ],
+      "locator": "Marine Headquarters related-character list; each named row gives birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ヤマカジ",
+      "identityMapping": "Official Japanese label ヤマカジ corresponds to existing roster Yamakaji. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-317-birthday",
+      "characterId": 317,
+      "name": "Doberman",
+      "field": "birthday",
+      "value": "October 8",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-e3be11e74373"
+      ],
+      "locator": "Marine Headquarters related-character list; each named row gives birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ドーベルマン",
+      "identityMapping": "Official Japanese label ドーベルマン corresponds to existing roster Doberman. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-325-birthday",
+      "characterId": 325,
+      "name": "Ronse",
+      "field": "birthday",
+      "value": "June 2",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-e3be11e74373"
+      ],
+      "locator": "Marine Headquarters related-character list; each named row gives birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ロンズ",
+      "identityMapping": "Official Japanese label ロンズ corresponds to existing roster Ronse. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-635-birthday",
+      "characterId": 635,
+      "name": "Charlotte Opera",
+      "field": "birthday",
+      "value": "September 29",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1a5c13dea435",
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "Big Mom Pirates related-character list; each named row gives birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "シャーロット・オペラ",
+      "identityMapping": "Official Japanese label シャーロット・オペラ corresponds to existing roster Charlotte Opera. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Named official related-character entry and explicit SBS online extension announcement each give September 29."
+    },
+    {
+      "id": "official-round11-636-birthday",
+      "characterId": 636,
+      "name": "Charlotte Counter",
+      "field": "birthday",
+      "value": "September 29",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1a5c13dea435",
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "Big Mom Pirates related-character list; each named row gives birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "シャーロット・カウンター",
+      "identityMapping": "Official Japanese label シャーロット・カウンター corresponds to existing roster Charlotte Counter. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Named official related-character entry and explicit SBS online extension announcement each give September 29."
+    },
+    {
+      "id": "official-round11-637-birthday",
+      "characterId": 637,
+      "name": "Charlotte Cadenza",
+      "field": "birthday",
+      "value": "September 29",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1a5c13dea435",
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "Big Mom Pirates related-character list; each named row gives birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "シャーロット・カデンツァ",
+      "identityMapping": "Official Japanese label シャーロット・カデンツァ corresponds to existing roster Charlotte Cadenza. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Named official related-character entry and explicit SBS online extension announcement each give September 29."
+    },
+    {
+      "id": "official-round11-638-birthday",
+      "characterId": 638,
+      "name": "Charlotte Cabaletta",
+      "field": "birthday",
+      "value": "September 29",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-1a5c13dea435",
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "Big Mom Pirates related-character list; each named row gives birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "シャーロット・カバレッタ",
+      "identityMapping": "Official Japanese label シャーロット・カバレッタ corresponds to existing roster Charlotte Cabaletta. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Named official related-character entry and explicit SBS online extension announcement each give September 29."
+    },
+    {
+      "id": "official-round11-82-birthday",
+      "characterId": 82,
+      "name": "Miss Goldenweek",
+      "field": "birthday",
+      "value": "April 29",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-f4a32e65b323"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "マリアンヌ(ミス・ゴールデンウィーク)",
+      "identityMapping": "Official Japanese label マリアンヌ(ミス・ゴールデンウィーク) corresponds to existing roster Miss Goldenweek. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-963-birthday",
+      "characterId": 963,
+      "name": "Gyro",
+      "field": "birthday",
+      "value": "June 22",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-5bc8991a18d9"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ジャイロ",
+      "identityMapping": "Official Japanese label ジャイロ corresponds to existing roster Gyro. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-426-birthday",
+      "characterId": 426,
+      "name": "Boo",
+      "field": "birthday",
+      "value": "August 20",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-9cc9656f7ede"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ブー",
+      "identityMapping": "Official Japanese label ブー corresponds to existing roster Boo. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-373-birthday",
+      "characterId": 373,
+      "name": "Macro",
+      "field": "birthday",
+      "value": "September 6",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-008e89c0e3fa"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "マクロ",
+      "identityMapping": "Official Japanese label マクロ corresponds to existing roster Macro. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-40-birthday",
+      "characterId": 40,
+      "name": "Don Krieg",
+      "field": "birthday",
+      "value": "September 19",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-ba3b8d29e3d9"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "クリーク",
+      "identityMapping": "Official Japanese label クリーク corresponds to existing roster Don Krieg. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-128-birthday",
+      "characterId": 128,
+      "name": "Calgara",
+      "field": "birthday",
+      "value": "October 4",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-b8c8c8cfdead"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "カルガラ",
+      "identityMapping": "Official Japanese label カルガラ corresponds to existing roster Calgara. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-427-birthday",
+      "characterId": 427,
+      "name": "Dagama",
+      "field": "birthday",
+      "value": "September 26",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-066889988700"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ダガマ",
+      "identityMapping": "Official Japanese label ダガマ corresponds to existing roster Dagama. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-678-birthday",
+      "characterId": 678,
+      "name": "Spoil",
+      "field": "birthday",
+      "value": "September 15",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-03966797a9b8"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "スポイル",
+      "identityMapping": "Official Japanese label スポイル corresponds to existing roster Spoil. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-761-birthday",
+      "characterId": 761,
+      "name": "Albion",
+      "field": "birthday",
+      "value": "November 9",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-dff8f975e09e"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "アルビオン",
+      "identityMapping": "Official Japanese label アルビオン corresponds to existing roster Albion. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-762-birthday",
+      "characterId": 762,
+      "name": "Ankoro",
+      "field": "birthday",
+      "value": "November 23",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-6af8d3be5d91"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "アンコロ",
+      "identityMapping": "Official Japanese label アンコロ corresponds to existing roster Ankoro. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-601-birthday",
+      "characterId": 601,
+      "name": "Flapper",
+      "field": "birthday",
+      "value": "July 28",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-d5589bda7938"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "フラッパー",
+      "identityMapping": "Official Japanese label フラッパー corresponds to existing roster Flapper. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-1214-birthday",
+      "characterId": 1214,
+      "name": "Shiki",
+      "field": "birthday",
+      "value": "March 20",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-0be39b438021"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "シキ",
+      "identityMapping": "Official Japanese label シキ corresponds to existing roster Shiki. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-1215-birthday",
+      "characterId": 1215,
+      "name": "Indigo",
+      "field": "birthday",
+      "value": "December 5",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-82da2ab93b4b"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "インディゴ",
+      "identityMapping": "Official Japanese label インディゴ corresponds to existing roster Indigo. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-815-birthday",
+      "characterId": 815,
+      "name": "Shandia Chief",
+      "field": "birthday",
+      "value": "October 4",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-d1afc2673c06"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "酋長",
+      "identityMapping": "Official Japanese label 酋長 corresponds to existing roster Shandia Chief. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-308-birthday",
+      "characterId": 308,
+      "name": "Decalvan Brothers",
+      "field": "birthday",
+      "value": "May 22",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-a69017ba0b3f"
+      ],
+      "locator": "Character overview > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ディカルバン兄弟",
+      "identityMapping": "Official Japanese label ディカルバン兄弟 corresponds to existing roster Decalvan Brothers. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead."
+    },
+    {
+      "id": "official-round11-1081-birthday",
+      "characterId": 1081,
+      "name": "Splash",
+      "field": "birthday",
+      "value": "January 18",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-cee12532a0e5"
+      ],
+      "locator": "Splash & Splatter combined profile > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "スプラッシュ＆スプラッタ",
+      "identityMapping": "Official Japanese label スプラッシュ＆スプラッタ corresponds to existing roster Splash. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official combined profile explicitly labels Splash & Splatter with January 18. Applied to both existing individual roster IDs without merging them."
+    },
+    {
+      "id": "official-round11-1082-birthday",
+      "characterId": 1082,
+      "name": "Splatter",
+      "field": "birthday",
+      "value": "January 18",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-cee12532a0e5"
+      ],
+      "locator": "Splash & Splatter combined profile > Birthday",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "スプラッシュ＆スプラッタ",
+      "identityMapping": "Official Japanese label スプラッシュ＆スプラッタ corresponds to existing roster Splatter. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official combined profile explicitly labels Splash & Splatter with January 18. Applied to both existing individual roster IDs without merging them."
+    },
+    {
+      "id": "official-round11-395-birthday",
+      "characterId": 395,
+      "name": "Yeti Cool Brothers",
+      "field": "birthday",
+      "value": "December 11",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-b87dcb6cf1ae",
+        "round11-official-b76db7d35586",
+        "round11-official-1566c915b14a"
+      ],
+      "locator": "Rock profile > Birthday and named Scotch related entry",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ロック / スコッチ",
+      "identityMapping": "Official Japanese label ロック / スコッチ corresponds to existing roster Yeti Cool Brothers. Existing ID retained; no new or merged identity.",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Both Rock and Scotch are explicitly individually listed with December 11; shared date represented on the existing Yeti Cool Brothers group ID. SBS online announcement also explicitly lists both men separately on December 11."
+    },
+    {
+      "id": "official-round11-1233-birthday",
+      "characterId": 1233,
+      "name": "Dr. Vegapunk",
+      "field": "birthday",
+      "value": "August 9",
+      "status": "reviewed",
+      "sources": [
+        "round11-official-e2d33c228e9b"
+      ],
+      "sourceKind": "official_profile",
+      "locator": "Character overview > Birthday",
+      "sourceLabel": "ベガパンク",
+      "identityMapping": "Official Vegapunk profile identifies the scientist and Nomi Nomi no Mi user, matching existing roster id1233.",
+      "evidenceAccess": "Official page text returned in web search index, reviewed 2026-11-11.",
+      "outsideOriginal121": true,
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "note": "Official named Vegapunk profile explicitly states August 9. Extra beyond the 121 original birthday candidates."
+    },
+    {
+      "id": "r11-numeric-21-blood_type",
+      "characterId": 21,
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-57"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0057",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 X型; card 0057 cited in the blood-type source footnote.",
+      "candidateId": "candidate-21-58-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Gaimon",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-44-blood_type",
+      "characterId": 44,
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-71"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0071",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 F型; card 0071 cited in the blood-type source footnote.",
+      "candidateId": "candidate-44-72-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Yosaku",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-57-blood_type",
+      "characterId": 57,
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-93"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0093",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 XF型; card 0093 cited in the blood-type source footnote.",
+      "candidateId": "candidate-57-94-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Nezumi",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-55-blood_type",
+      "characterId": 55,
+      "field": "blood_type",
+      "value": "S",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-97"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0097",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 S型; card 0097 cited in the blood-type source footnote.",
+      "candidateId": "candidate-55-98-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Nojiko",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-55-age",
+      "characterId": 55,
+      "field": "age",
+      "value": 22,
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-97"
+      ],
+      "locator": "Basic information age row and card 0097 footnote",
+      "note": "Explicitly labeled New World/post-timeskip age in the Japanese profile, with age footnoted to card 0097. Not calculated by this review. Secondary transcription; original card not inspected.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "22歳 （『 新世界編 』）",
+      "candidateId": "candidate-55-98-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Nojiko",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "measurementContext": "New World / post-timeskip profile age; explicitly stated, not calculated."
+    },
+    {
+      "id": "r11-numeric-51-blood_type",
+      "characterId": 51,
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-102"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0102",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 X型; card 0102 cited in the blood-type source footnote.",
+      "candidateId": "candidate-51-103-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Chew",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-54-blood_type",
+      "characterId": 54,
+      "field": "blood_type",
+      "value": "S",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-107"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0107",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Historical character profile; no current living-age inference.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 S型; card 0107 cited in the blood-type source footnote.",
+      "candidateId": "candidate-54-108-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Bell-mère",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-54-height_cm",
+      "characterId": 54,
+      "field": "height_cm",
+      "value": 186,
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-107"
+      ],
+      "locator": "Basic information height row and card 0107 footnote",
+      "note": "Historical adult profile. Secondary transcription explicitly footnotes height to card 0107; original card not inspected. Also corroborated by Nandemo Ichiran Bellemere profile.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "身長 186 cm",
+      "candidateId": "candidate-54-108-height",
+      "reviewedAt": "2026-11-11",
+      "name": "Bell-mère",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "measurementContext": "Historical adult profile."
+    },
+    {
+      "id": "r11-numeric-64-blood_type",
+      "characterId": 64,
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-118"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0118",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 X型; card 0118 cited in the blood-type source footnote.",
+      "candidateId": "candidate-64-119-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Ipponmatsu",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-58-blood_type",
+      "characterId": 58,
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-122"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0122",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 XF型; card 0122 cited in the blood-type source footnote.",
+      "candidateId": "candidate-58-123-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Smoker",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-59-blood_type",
+      "characterId": 59,
+      "field": "blood_type",
+      "value": "S",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-124"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0124",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 S型; card 0124 cited in the blood-type source footnote.",
+      "candidateId": "candidate-59-125-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Tashigi",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-67-blood_type",
+      "characterId": 67,
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-127"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0127",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. The profile explicitly explains original chapter 103 AB terminology as the regional name for XF; not a blind ABO conversion.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 XF型; card 0127 cited in the blood-type source footnote.",
+      "candidateId": "candidate-67-128-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Crocus",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-254-blood_type",
+      "characterId": 254,
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-538"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0538",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 XF型; card 0538 cited in the blood-type source footnote.",
+      "candidateId": "candidate-254-483-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Borsalino / Kizaru",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-268-blood_type",
+      "characterId": 268,
+      "field": "blood_type",
+      "value": "S",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-571"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0571",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 S型; card 0571 cited in the blood-type source footnote.",
+      "candidateId": "candidate-268-517-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Hannyabal",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-267-blood_type",
+      "characterId": 267,
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-575"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0575",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 X型; card 0575 cited in the blood-type source footnote.",
+      "candidateId": "candidate-267-521-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Magellan",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-271-blood_type",
+      "characterId": 271,
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-580"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0580",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 F型; card 0580 cited in the blood-type source footnote.",
+      "candidateId": "candidate-271-526-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Saldeath",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-281-blood_type",
+      "characterId": 281,
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-589"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0589",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Ivankov age remains held separately; this admits blood type only.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 XF型; card 0589 cited in the blood-type source footnote.",
+      "candidateId": "candidate-281-535-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Emporio Ivankov",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-315-blood_type",
+      "characterId": 315,
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "sources": [
+        "r11-optaizen-595"
+      ],
+      "locator": "Basic information blood-type row; field-specific footnote to card 0595",
+      "note": "Japanese secondary profile explicitly attributes this blood-type field to the numbered Vivre Card. Matches existing candidate index; not original-card certification. Blood type is not era-adjusted.",
+      "evidenceTier": "reviewed_secondary_card_transcription",
+      "sourceSupport": "血液型 F型; card 0595 cited in the blood-type source footnote.",
+      "candidateId": "candidate-315-541-blood_type",
+      "reviewedAt": "2026-11-11",
+      "name": "Sakazuki / Akainu",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null
+    },
+    {
+      "id": "r11-numeric-217-height_cm",
+      "characterId": 217,
+      "field": "height_cm",
+      "value": 689,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs58-translation"
+      ],
+      "locator": "SBS58 chapter 567 p.100; named Warlord height row",
+      "note": "Height reported in pre-timeskip Warlord profile. The accompanying pre-timeskip age is NOT imported as current age and no two-year arithmetic is used.",
+      "evidenceTier": "reviewed_secondary_sbs_translation",
+      "sourceSupport": "Kuma: 45 years old, 689cm",
+      "candidateId": "candidate-217-261-height",
+      "reviewedAt": "2026-11-11",
+      "name": "Bartholomew Kuma",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "measurementContext": "Height in SBS58 pre-timeskip Warlord profile."
+    },
+    {
+      "id": "r11-numeric-219-height_cm",
+      "characterId": 219,
+      "field": "height_cm",
+      "value": 692,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs58-translation"
+      ],
+      "locator": "SBS58 chapter 567 p.100; named Warlord height row",
+      "note": "Height reported in pre-timeskip Warlord profile. The accompanying pre-timeskip age is NOT imported as current age and no two-year arithmetic is used.",
+      "evidenceTier": "reviewed_secondary_sbs_translation",
+      "sourceSupport": "Moria: 48 years old, 692cm",
+      "candidateId": "candidate-219-434-height",
+      "reviewedAt": "2026-11-11",
+      "name": "Gecko Moria",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "measurementContext": "Height in SBS58 pre-timeskip Warlord profile."
+    },
+    {
+      "id": "r11-numeric-256-height_cm",
+      "characterId": 256,
+      "field": "height_cm",
+      "value": 191,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs58-translation"
+      ],
+      "locator": "SBS58 chapter 567 p.100; named Warlord height row",
+      "note": "Height reported in pre-timeskip Warlord profile. The accompanying pre-timeskip age is NOT imported as current age and no two-year arithmetic is used.",
+      "evidenceTier": "reviewed_secondary_sbs_translation",
+      "sourceSupport": "Hancock: 29 years old, 191cm",
+      "candidateId": "candidate-256-503-height",
+      "reviewedAt": "2026-11-11",
+      "name": "Boa Hancock",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "measurementContext": "Height in SBS58 pre-timeskip Warlord profile."
+    },
+    {
+      "id": "r11-numeric-247-height_cm",
+      "characterId": 247,
+      "field": "height_cm",
+      "value": 166,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs68-japanese-transcription",
+        "r11-sbs68-contemporary-review"
+      ],
+      "locator": "SBS68 p.82 rookies table; named row",
+      "note": "SBS68 p.82 reports pre-timeskip measurements and explicitly allows unchanged height in the post-timeskip setting. No age value is imported here.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "sourceSupport": "カポネ：166 cm (numerals normalized from full-width transcription).",
+      "candidateId": "candidate-247-452-height",
+      "reviewedAt": "2026-11-11",
+      "name": "Capone Bege",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "measurementContext": "SBS68 height; the cited answer explicitly preserves height after the timeskip."
+    },
+    {
+      "id": "r11-numeric-252-height_cm",
+      "characterId": 252,
+      "field": "height_cm",
+      "value": 388,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs68-japanese-transcription",
+        "r11-sbs68-contemporary-review"
+      ],
+      "locator": "SBS68 p.82 rookies table; named row",
+      "note": "SBS68 p.82 reports pre-timeskip measurements and explicitly allows unchanged height in the post-timeskip setting. No age value is imported here.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "sourceSupport": "ウルージ：388 cm (numerals normalized from full-width transcription).",
+      "candidateId": "candidate-252-458-height",
+      "reviewedAt": "2026-11-11",
+      "name": "Urouge",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "measurementContext": "SBS68 height; the cited answer explicitly preserves height after the timeskip."
+    },
+    {
+      "id": "r11-numeric-251-height_cm",
+      "characterId": 251,
+      "field": "height_cm",
+      "value": 174,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs68-japanese-transcription",
+        "r11-sbs68-contemporary-review"
+      ],
+      "locator": "SBS68 p.82 rookies table; named row",
+      "note": "SBS68 p.82 reports pre-timeskip measurements and explicitly allows unchanged height in the post-timeskip setting. 174 cm refers to her depicted Sabaody/adult appearance, not an assertion of her natural child-form height. Estimated SBS age 22 is NOT admitted as actual age.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "sourceSupport": "ボニー：174 cm (numerals normalized from full-width transcription).",
+      "candidateId": "candidate-251-453-height",
+      "reviewedAt": "2026-11-11",
+      "name": "Jewelry Bonney",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "measurementContext": "Depicted adult / Sabaody appearance, not natural child-form height."
+    },
+    {
+      "id": "r11-numeric-420-height_cm",
+      "characterId": 420,
+      "field": "height_cm",
+      "value": 220,
+      "status": "reviewed",
+      "sources": [
+        "r11-sbs72-japanese-transcription"
+      ],
+      "locator": "SBS72 chapter 714 p.66, Bartolomeo profile question",
+      "note": "Explicit height answer for Bartolomeo; Dressrosa/post-timeskip context. Secondary Japanese transcription, not original-page certification.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "sourceSupport": "身長は220cm",
+      "candidateId": "candidate-420-730-height",
+      "reviewedAt": "2026-11-11",
+      "name": "Bartolomeo",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "measurementContext": "Dressrosa / post-timeskip height in SBS72."
+    },
+    {
+      "id": "official-round11-642-age",
+      "characterId": 642,
+      "name": "Charlotte Dolce",
+      "field": "age",
+      "value": 9,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "official-round11-642-profile"
+      ],
+      "locator": "Character overview, 年齢: 9歳",
+      "measurementContext": "Post-timeskip age explicitly listed on the official character profile; not calculated from another character or historical date."
+    },
+    {
+      "id": "official-round11-643-age",
+      "characterId": 643,
+      "name": "Charlotte Dragée",
+      "field": "age",
+      "value": 9,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "official-round11-643-profile"
+      ],
+      "locator": "Character overview, 年齢: 9歳",
+      "measurementContext": "Post-timeskip age explicitly listed on the official character profile; not calculated from another character or historical date."
+    },
+    {
+      "id": "official-round11-640-age",
+      "characterId": 640,
+      "name": "Charlotte Noisette",
+      "field": "age",
+      "value": 41,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "official-round11-640-profile"
+      ],
+      "locator": "Character overview, 年齢: 41歳",
+      "measurementContext": "Post-timeskip age explicitly listed on the official character profile; not calculated from another character or historical date."
+    },
+    {
+      "id": "official-round11-656-age",
+      "characterId": 656,
+      "name": "Charlotte Myukuru",
+      "field": "age",
+      "value": 25,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "official-round11-656-profile"
+      ],
+      "locator": "Character overview, 年齢: 25歳",
+      "measurementContext": "Post-timeskip age explicitly listed on the official character profile; not calculated from another character or historical date."
+    },
+    {
+      "id": "official-round11-658-age",
+      "characterId": 658,
+      "name": "Charlotte Anana",
+      "field": "age",
+      "value": 8,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "official-round11-658-profile"
+      ],
+      "locator": "Character overview, 年齢: 8歳",
+      "measurementContext": "Post-timeskip age explicitly listed on the official character profile; not calculated from another character or historical date."
+    },
+    {
+      "id": "official-round11-648-age",
+      "characterId": 648,
+      "name": "Charlotte Anglais",
+      "field": "age",
+      "value": 14,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "official-round11-648-profile"
+      ],
+      "locator": "Character overview, 年齢: 14歳",
+      "measurementContext": "Post-timeskip age explicitly listed on the official character profile; not calculated from another character or historical date."
+    },
+    {
+      "id": "r11-age-47-age",
+      "characterId": 47,
+      "field": "age",
+      "value": 43,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-85"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "43歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 43 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS58. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-47-86-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Dracule Mihawk"
+    },
+    {
+      "id": "r11-age-48-age",
+      "characterId": 48,
+      "field": "age",
+      "value": 41,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-94",
+        "r11-age-sbs67-log"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "41歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 41 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS67. Secondary transcription/report; original printed age field not certified. SBS67 Japanese answer independently inspected explicitly names Arlong41.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-48-95-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Arlong"
+    },
+    {
+      "id": "r11-age-67-age",
+      "characterId": 67,
+      "field": "age",
+      "value": 73,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-127"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "73歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 73 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites chapter103. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-67-128-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Crocus"
+    },
+    {
+      "id": "r11-age-121-age",
+      "characterId": 121,
+      "field": "age",
+      "value": 34,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-224"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "34歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 34 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS27. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-121-225-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Hina"
+    },
+    {
+      "id": "r11-age-217-age",
+      "characterId": 217,
+      "field": "age",
+      "value": 47,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-267"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "47歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 47 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS58. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-217-261-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Bartholomew Kuma"
+    },
+    {
+      "id": "r11-age-180-age",
+      "characterId": 180,
+      "field": "age",
+      "value": 27,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-375"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "27歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 27 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS47. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-180-359-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Kalifa"
+    },
+    {
+      "id": "r11-age-183-age",
+      "characterId": 183,
+      "field": "age",
+      "value": 32,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-387"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "32歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 32 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS47. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-183-367-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Blueno"
+    },
+    {
+      "id": "r11-age-206-age",
+      "characterId": 206,
+      "field": "age",
+      "value": 37,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-404"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "37歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 37 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS47. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-206-374-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Jabra"
+    },
+    {
+      "id": "r11-age-381-age",
+      "characterId": 381,
+      "field": "age",
+      "value": 26,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-477"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "26歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 26 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites Vivre Card0477. Secondary transcription/report; original printed age field not certified.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-381-430-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Charlotte Lola"
+    },
+    {
+      "id": "r11-age-219-age",
+      "characterId": 219,
+      "field": "age",
+      "value": 50,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-483"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "50歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 50 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS58. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-219-434-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Gecko Moria"
+    },
+    {
+      "id": "r11-age-254-age",
+      "characterId": 254,
+      "field": "age",
+      "value": 58,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-538"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "58歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 58 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites Volume1000. Secondary transcription/report; original printed age field not certified.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-254-483-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Borsalino / Kizaru"
+    },
+    {
+      "id": "r11-age-256-age",
+      "characterId": 256,
+      "field": "age",
+      "value": 31,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-557"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "31歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 31 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS58. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-256-503-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Boa Hancock"
+    },
+    {
+      "id": "r11-age-315-age",
+      "characterId": 315,
+      "field": "age",
+      "value": 55,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-595"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "55歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 55 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites Volume1000. Secondary transcription/report; original printed age field not certified.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-315-541-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Sakazuki / Akainu"
+    },
+    {
+      "id": "r11-age-179-age",
+      "characterId": 179,
+      "field": "age",
+      "value": 25,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-179"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：25歳",
+      "note": "CP0-era current profile (not CP9-age row); corresponding history separates the Water Seven incident as two years earlier. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-179-356-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Kaku"
+    },
+    {
+      "id": "r11-age-204-age",
+      "characterId": 204,
+      "field": "age",
+      "value": 41,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-204"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：41歳",
+      "note": "CP0-era current profile; old douriki separately marked two years earlier. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-204-369-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Spandam"
+    },
+    {
+      "id": "r11-age-207-age",
+      "characterId": 207,
+      "field": "age",
+      "value": 36,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-207"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：36歳",
+      "note": "CP0-era current profile; old douriki separately marked two years earlier. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-207-376-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Kumadori"
+    },
+    {
+      "id": "r11-age-247-age",
+      "characterId": 247,
+      "field": "age",
+      "value": 42,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-247"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：42歳",
+      "note": "Current profile after Whole Cake Island; history explicitly separates Sabaody as two years earlier. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-247-452-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Capone Bege"
+    },
+    {
+      "id": "r11-age-250-age",
+      "characterId": 250,
+      "field": "age",
+      "value": 33,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-250"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：33歳",
+      "note": "Wano/SWORD-era current profile, not initial pre-timeskip captain age. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-250-457-age",
+      "reviewedAt": "2026-11-11",
+      "name": "X Drake"
+    },
+    {
+      "id": "r11-age-252-age",
+      "characterId": 252,
+      "field": "age",
+      "value": 47,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-252"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：47歳",
+      "note": "Current profile; Sabaody explicitly placed two years earlier in same profile history. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-252-458-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Urouge"
+    },
+    {
+      "id": "r11-age-334-historical_age",
+      "characterId": 334,
+      "field": "historical_age",
+      "value": 42,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-334"
+      ],
+      "locator": "Profile explicitly dates age to12 years earlier",
+      "sourceSupport": "42歳(12年前)",
+      "note": "Historical age only. The source does not require claiming that Bluejam died; do not import as age_at_death or current age.",
+      "evidenceTier": "reviewed_secondary_explicit_historical_age",
+      "measurementContext": "12 years before present",
+      "candidateId": "candidate-334-603-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Bluejam"
+    },
+    {
+      "id": "r11-age-347-age",
+      "characterId": 347,
+      "field": "age",
+      "value": 16,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-347"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：16歳",
+      "note": "Post-timeskip Fish-Man Island/Levely profile; no pre-timeskip debut age conversion. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-347-663-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Shirahoshi"
+    },
+    {
+      "id": "r11-age-455-age",
+      "characterId": 455,
+      "field": "age",
+      "value": 16,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-455"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：16歳",
+      "note": "Post-Dressrosa profile after becoming a royal attendant; no pre-timeskip conversion. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-455-729-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Rebecca"
+    },
+    {
+      "id": "r11-age-481-age",
+      "characterId": 481,
+      "field": "age",
+      "value": 35,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-481"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：35歳",
+      "note": "Wano current biological age35; page explicitly separately states birth55 years earlier. Do not substitute chronological55. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-481-766-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Raizo"
+    },
+    {
+      "id": "r11-age-722-historical_age",
+      "characterId": 722,
+      "field": "historical_age",
+      "value": 12,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-722"
+      ],
+      "locator": "Profile explicitly labels debut age",
+      "sourceSupport": "12歳(初登場時)",
+      "note": "Debut/historical age only. The original candidate14 is not supported as an independently stated current age by this page. Card477 is Lola, not an identity match for Michael.",
+      "evidenceTier": "reviewed_secondary_explicit_historical_age",
+      "measurementContext": "Debut; pre-timeskip",
+      "candidateId": "candidate-722-431-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Michael"
+    },
+    {
+      "id": "r11-age-460-age",
+      "characterId": 460,
+      "field": "age",
+      "value": 28,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-sbs84-log"
+      ],
+      "locator": "SBS84, Heart Pirates founding Q&A",
+      "sourceSupport": "ペンギン（現在28歳）",
+      "note": "Explicit current age in the SBS transcription. Historical15/14 are not imported or arithmetically advanced. Original Japanese printed page not inspected.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-460-461-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Penguin"
+    },
+    {
+      "id": "r11-age-459-age",
+      "characterId": 459,
+      "field": "age",
+      "value": 27,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-sbs84-log"
+      ],
+      "locator": "SBS84, Heart Pirates founding Q&A",
+      "sourceSupport": "シャチ（現在27歳）",
+      "note": "Explicit current age in the SBS transcription. Historical15/14 are not imported or arithmetically advanced. Original Japanese printed page not inspected.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-459-463-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Shachi"
+    },
+    {
+      "id": "r11-age-362-age",
+      "characterId": 362,
+      "field": "age",
+      "value": 30,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-sbs67-log"
+      ],
+      "locator": "SBS67 Shyarly family/age answer",
+      "sourceSupport": "ホーディは30歳",
+      "note": "Directly named age in post-timeskip SBS67 answer as transcribed, not inferred from a flashback. Original Japanese printed page not inspected.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-362-653-age",
+      "reviewedAt": "2026-11-11",
+      "name": "Hody Jones"
+    }
+  ]
+}

@@ -1,0 +1,1310 @@
+{
+  "reviewedAt": "2026-11-09T21:42:30.766554+00:00",
+  "scope": "Targeted missing 2021 Wano and Revolutionary commander profiles. Database cutoff removed. No Battle, immutable roster, or shared merge changed.",
+  "sources": [
+    {
+      "id": "opex-wano-july2021-additional",
+      "title": "OPEX: Revelado Vivre Cards Wano Julho 2021",
+      "url": "https://opexcast.com.br/revelado-vivre-cards-wano-julho-2021/",
+      "kind": "secondary_translation",
+      "edition": "July 2021 Wano packs; article dated 2021-07-01",
+      "access": "Portuguese dated translation/report text read directly. Not original-card certification. Contains unrelated translation errors; only explicit profile facts below admitted; Denjiro blood conflict held.",
+      "accessedAt": "2026-11-09T21:42:30.766554+00:00"
+    },
+    {
+      "id": "opex-wano-sept2021-additional",
+      "title": "OPEX: Revelado Vivre Cards Wano Setembro 2021",
+      "url": "https://opexcast.com.br/revelado-vivre-cards-wano-setembro-2021/",
+      "kind": "secondary_translation",
+      "edition": "September 2021 Wano/Beasts packs; article dated 2021-09-01",
+      "access": "Portuguese dated translation/report text read directly. Original Japanese photos not certified. Excludes superseded Hitetsu age and ambiguous Hatcha dimensions; conflicting Denjiro blood held.",
+      "accessedAt": "2026-11-09T21:42:30.766554+00:00"
+    },
+    {
+      "id": "mangasfr-wano-june2021-additional",
+      "title": "Mahoumaru: newly received Wano Vivre Cards, June 30 2021",
+      "url": "https://forums.mangas-fr.com/topic/43626-one-piece-databook-vc-discussions-m%C3%A0j-remarques/page/10/",
+      "kind": "secondary_translation",
+      "edition": "July 2021 pack; post 2021-06-30, edited 2021-07-01",
+      "access": "Dated French first-hand card reader summary. Explicit Shinobu age and Scabbard ages read directly; not primary image review.",
+      "accessedAt": "2026-11-09T21:42:30.766554+00:00"
+    }
+  ],
+  "facts": [
+    {
+      "id": "additional-wano-2026-605-age",
+      "characterId": 605,
+      "name": "Belo Betty",
+      "field": "age",
+      "value": 34,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Outras informações: named Revolutionary commander profile",
+      "note": "Dated secondary translation, not original Japanese certification.  Age reported for the 2021 Wano-era profile; not elapsed real-world age or a new assertion of current alive/dead status.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-605-height_cm",
+      "characterId": 605,
+      "name": "Belo Betty",
+      "field": "height_cm",
+      "value": 196,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Outras informações: named Revolutionary commander profile",
+      "note": "Dated secondary translation, not original Japanese certification. Height converted from the explicitly reported meters to cm."
+    },
+    {
+      "id": "additional-wano-2026-606-age",
+      "characterId": 606,
+      "name": "Karasu",
+      "field": "age",
+      "value": 47,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Outras informações: named Revolutionary commander profile",
+      "note": "Dated secondary translation, not original Japanese certification.  Age reported for the 2021 Wano-era profile; not elapsed real-world age or a new assertion of current alive/dead status.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-606-height_cm",
+      "characterId": 606,
+      "name": "Karasu",
+      "field": "height_cm",
+      "value": 265,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Outras informações: named Revolutionary commander profile",
+      "note": "Dated secondary translation, not original Japanese certification. Height converted from the explicitly reported meters to cm."
+    },
+    {
+      "id": "additional-wano-2026-607-age",
+      "characterId": 607,
+      "name": "Lindbergh",
+      "field": "age",
+      "value": 37,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Outras informações: named Revolutionary commander profile",
+      "note": "Dated secondary translation, not original Japanese certification.  Age reported for the 2021 Wano-era profile; not elapsed real-world age or a new assertion of current alive/dead status.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-607-height_cm",
+      "characterId": 607,
+      "name": "Lindbergh",
+      "field": "height_cm",
+      "value": 149,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Outras informações: named Revolutionary commander profile",
+      "note": "Dated secondary translation, not original Japanese certification. Height converted from the explicitly reported meters to cm."
+    },
+    {
+      "id": "additional-wano-2026-608-age",
+      "characterId": 608,
+      "name": "Morley",
+      "field": "age",
+      "value": 160,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Outras informações: named Revolutionary commander profile",
+      "note": "Dated secondary translation, not original Japanese certification.  Age reported for the 2021 Wano-era profile; not elapsed real-world age or a new assertion of current alive/dead status.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-608-height_cm",
+      "characterId": 608,
+      "name": "Morley",
+      "field": "height_cm",
+      "value": 1253,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Outras informações: named Revolutionary commander profile",
+      "note": "Dated secondary translation, not original Japanese certification. Height converted from the explicitly reported meters to cm."
+    },
+    {
+      "id": "additional-wano-2026-612-age",
+      "characterId": 612,
+      "name": "Tsurujo",
+      "field": "age",
+      "value": 55,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Mais informações sobre alguns cidadãos de Wano: O-Tsuru paragraph",
+      "note": "Dated secondary translation, not original Japanese certification. O-Tsuru is roster Tsurujo (not Marine Tsuru). Age reported for the 2021 Wano-era profile; not elapsed real-world age or a new assertion of current alive/dead status.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-612-height_cm",
+      "characterId": 612,
+      "name": "Tsurujo",
+      "field": "height_cm",
+      "value": 191,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Mais informações sobre alguns cidadãos de Wano: O-Tsuru paragraph",
+      "note": "Dated secondary translation, not original Japanese certification. O-Tsuru is roster Tsurujo (not Marine Tsuru)."
+    },
+    {
+      "id": "additional-wano-2026-612-blood_type",
+      "characterId": 612,
+      "name": "Tsurujo",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Mais informações sobre alguns cidadãos de Wano: O-Tsuru paragraph",
+      "note": "Dated secondary translation, not original Japanese certification. O-Tsuru is roster Tsurujo (not Marine Tsuru)."
+    },
+    {
+      "id": "additional-wano-2026-526-age",
+      "characterId": 526,
+      "name": "Ashura Doji",
+      "field": "age",
+      "value": 56,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Idade dos Bainhas Vermelhas: named Scabbard age",
+      "note": "Dated secondary translation, not original Japanese certification. Age reported for Ashura Doji in the 2021 Wano-era profile, before death confirmation; not a current alive-status assertion.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-526-blood_type",
+      "characterId": 526,
+      "name": "Ashura Doji",
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Outras Informações: named Scabbard blood-type sentence",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-528-age",
+      "characterId": 528,
+      "name": "Denjiro",
+      "field": "age",
+      "value": 47,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Idade dos Bainhas Vermelhas: named Scabbard age",
+      "note": "Dated secondary translation, not original Japanese certification. Kyoshiro is Denjiro. Age reported for the 2021 Wano-era profile, not elapsed real-world age.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-527-age",
+      "characterId": 527,
+      "name": "Kawamatsu",
+      "field": "age",
+      "value": 41,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Idade dos Bainhas Vermelhas: named Scabbard age",
+      "note": "Dated secondary translation, not original Japanese certification.  Age reported for the 2021 Wano-era profile; not elapsed real-world age or a new assertion of current alive/dead status.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-527-blood_type",
+      "characterId": 527,
+      "name": "Kawamatsu",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Outras Informações: named Scabbard blood-type sentence",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-529-age",
+      "characterId": 529,
+      "name": "Shinobu",
+      "field": "age",
+      "value": 49,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-wano-june2021-additional"
+      ],
+      "locator": "Mahoumaru post June 30 2021, l’âge des fourreaux rouges ainsi que de Shinobu: Shinobu 49 ans",
+      "note": "Dated secondary translation, not original Japanese certification.  Age reported for the 2021 Wano-era profile; not elapsed real-world age or a new assertion of current alive/dead status.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-499-age",
+      "characterId": 499,
+      "name": "Speed",
+      "field": "age",
+      "value": 24,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "SPEED profile",
+      "note": "Dated secondary translation, not original Japanese certification.  Age reported for the 2021 Wano-era profile; not elapsed real-world age or a new assertion of current alive/dead status.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-499-height_cm",
+      "characterId": 499,
+      "name": "Speed",
+      "field": "height_cm",
+      "value": 298,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "SPEED profile",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-499-blood_type",
+      "characterId": 499,
+      "name": "Speed",
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "SPEED profile",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-615-age",
+      "characterId": 615,
+      "name": "Page One",
+      "field": "age",
+      "value": 20,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "PAGE ONE profile",
+      "note": "Dated secondary translation, not original Japanese certification.  Age reported for the 2021 Wano-era profile; not elapsed real-world age or a new assertion of current alive/dead status.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-615-height_cm",
+      "characterId": 615,
+      "name": "Page One",
+      "field": "height_cm",
+      "value": 171,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "PAGE ONE profile",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-615-blood_type",
+      "characterId": 615,
+      "name": "Page One",
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "PAGE ONE profile",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-521-age",
+      "characterId": 521,
+      "name": "Kurozumi Orochi",
+      "field": "age",
+      "value": 54,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "KUROZUMI OROCHI profile",
+      "note": "Dated secondary translation, not original Japanese certification.  Age reported for the 2021 Wano-era profile; not elapsed real-world age or a new assertion of current alive/dead status.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-521-height_cm",
+      "characterId": 521,
+      "name": "Kurozumi Orochi",
+      "field": "height_cm",
+      "value": 350,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "KUROZUMI OROCHI profile",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-521-blood_type",
+      "characterId": 521,
+      "name": "Kurozumi Orochi",
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "KUROZUMI OROCHI profile",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-660-age",
+      "characterId": 660,
+      "name": "Fukurokuju",
+      "field": "age",
+      "value": 61,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "FUKUROKUJU / ONIWABANSHU profile",
+      "note": "Dated secondary translation, not original Japanese certification. Named individual profile; not the whole Oniwabanshu group. Age reported for the 2021 Wano-era profile; not elapsed real-world age or a new assertion of current alive/dead status.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-660-height_cm",
+      "characterId": 660,
+      "name": "Fukurokuju",
+      "field": "height_cm",
+      "value": 221,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "FUKUROKUJU / ONIWABANSHU profile",
+      "note": "Dated secondary translation, not original Japanese certification. Named individual profile; not the whole Oniwabanshu group."
+    },
+    {
+      "id": "additional-wano-2026-660-blood_type",
+      "characterId": 660,
+      "name": "Fukurokuju",
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "FUKUROKUJU / ONIWABANSHU profile",
+      "note": "Dated secondary translation, not original Japanese certification. Named individual profile; not the whole Oniwabanshu group."
+    },
+    {
+      "id": "additional-wano-2026-528-height_cm",
+      "characterId": 528,
+      "name": "Denjiro",
+      "field": "height_cm",
+      "value": 306,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "KYOSHIRO profile: Altura 3,06m",
+      "note": "Dated secondary translation, not original Japanese certification. Kyoshiro is Denjiro. Blood type in this same section conflicts with July report and is not imported."
+    },
+    {
+      "id": "additional-wano-2026-618-age",
+      "characterId": 618,
+      "name": "Onimaru",
+      "field": "age",
+      "value": 69,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "ONIMARU profile",
+      "note": "Dated secondary translation, not original Japanese certification. Height excluded pending explicit transformed-body measurement scope. Age reported for the 2021 Wano-era profile; not elapsed real-world age or a new assertion of current alive/dead status.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "additional-wano-2026-618-blood_type",
+      "characterId": 618,
+      "name": "Onimaru",
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "ONIMARU profile",
+      "note": "Dated secondary translation, not original Japanese certification. Height excluded pending explicit transformed-body measurement scope."
+    },
+    {
+      "id": "additional-wano-2026-605-ocean_of_origin",
+      "characterId": 605,
+      "name": "Belo Betty",
+      "field": "ocean_of_origin",
+      "value": "East Blue",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Named profile: origin",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-606-ocean_of_origin",
+      "characterId": 606,
+      "name": "Karasu",
+      "field": "ocean_of_origin",
+      "value": "North Blue",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Named profile: origin",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-608-ocean_of_origin",
+      "characterId": 608,
+      "name": "Morley",
+      "field": "ocean_of_origin",
+      "value": "West Blue",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Named profile: origin",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-615-ocean_of_origin",
+      "characterId": 615,
+      "name": "Page One",
+      "field": "ocean_of_origin",
+      "value": "Grand Line",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "Named profile: origin",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-499-place_of_origin",
+      "characterId": 499,
+      "name": "Speed",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "SPEED profile: Local de Nascimento",
+      "note": "Dated secondary translation, not original Japanese certification. Source labels this birthplace; kept in the catalog origin field."
+    },
+    {
+      "id": "additional-wano-2026-521-place_of_origin",
+      "characterId": 521,
+      "name": "Kurozumi Orochi",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "KUROZUMI OROCHI profile: Local de Nascimento",
+      "note": "Dated secondary translation, not original Japanese certification. Source labels this birthplace; kept in the catalog origin field."
+    },
+    {
+      "id": "additional-wano-2026-660-place_of_origin",
+      "characterId": 660,
+      "name": "Fukurokuju",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "FUKUROKUJU / ONIWABANSHU profile: Local de Nascimento",
+      "note": "Dated secondary translation, not original Japanese certification. Source labels this birthplace; kept in the catalog origin field."
+    },
+    {
+      "id": "additional-wano-2026-618-place_of_origin",
+      "characterId": 618,
+      "name": "Onimaru",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "ONIMARU profile: Local de Nascimento",
+      "note": "Dated secondary translation, not original Japanese certification. Source labels this birthplace; kept in the catalog origin field."
+    },
+    {
+      "id": "additional-wano-2026-528-place_of_origin",
+      "characterId": 528,
+      "name": "Denjiro",
+      "field": "place_of_origin",
+      "value": "Flower Capital, Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "KYOSHIRO profile: Local de Nascimento",
+      "note": "Dated secondary translation, not original Japanese certification. Source labels this birthplace; kept in the catalog origin field."
+    },
+    {
+      "id": "additional-wano-2026-607-favorite_food",
+      "characterId": 607,
+      "name": "Lindbergh",
+      "field": "favorite_food",
+      "value": "Hamburgers",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Mais algumas informações sobre Lindbergh: favorite food",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-615-favorite_food",
+      "characterId": 615,
+      "name": "Page One",
+      "field": "favorite_food",
+      "value": "Nachos",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ],
+      "locator": "PAGE ONE profile: favorite food",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-10-animal_association",
+      "characterId": 10,
+      "name": "Coby",
+      "field": "animal_association",
+      "value": "Dolphin",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Animais que representam alguns personagens: named character",
+      "note": "Dated secondary translation, not original Japanese certification. Illustrative animal association, not species or Devil Fruit."
+    },
+    {
+      "id": "additional-wano-2026-131-animal_association",
+      "characterId": 131,
+      "name": "Marshall D. Teach / Blackbeard",
+      "field": "animal_association",
+      "value": "Hippopotamus",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Animais que representam alguns personagens: named character",
+      "note": "Dated secondary translation, not original Japanese certification. Illustrative animal association, not species or Devil Fruit."
+    },
+    {
+      "id": "additional-wano-2026-287-animal_association",
+      "characterId": 287,
+      "name": "Edward Newgate / Whitebeard",
+      "field": "animal_association",
+      "value": "White whale",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Animais que representam alguns personagens: named character",
+      "note": "Dated secondary translation, not original Japanese certification. Illustrative animal association, not species or Devil Fruit."
+    },
+    {
+      "id": "additional-wano-2026-288-animal_association",
+      "characterId": 288,
+      "name": "Marco",
+      "field": "animal_association",
+      "value": "Phoenix",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Animais que representam alguns personagens: named character",
+      "note": "Dated secondary translation, not original Japanese certification. Illustrative animal association, not species or Devil Fruit."
+    },
+    {
+      "id": "additional-wano-2026-161-animal_association",
+      "characterId": 161,
+      "name": "Gol D. Roger",
+      "field": "animal_association",
+      "value": "Quokka",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Animais que representam alguns personagens: named character",
+      "note": "Dated secondary translation, not original Japanese certification. Illustrative animal association, not species or Devil Fruit."
+    },
+    {
+      "id": "additional-wano-2026-15-animal_association",
+      "characterId": 15,
+      "name": "Buggy",
+      "field": "animal_association",
+      "value": "Panda",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Animais que representam alguns personagens: named character",
+      "note": "Dated secondary translation, not original Japanese certification. Illustrative animal association, not species or Devil Fruit."
+    },
+    {
+      "id": "additional-wano-2026-1-animal_association",
+      "characterId": 1,
+      "name": "Shanks",
+      "field": "animal_association",
+      "value": "Lion",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Animais que representam alguns personagens: named character",
+      "note": "Dated secondary translation, not original Japanese certification. Illustrative animal association, not species or Devil Fruit."
+    },
+    {
+      "id": "additional-wano-2026-396-animal_association",
+      "characterId": 396,
+      "name": "Kin'emon",
+      "field": "animal_association",
+      "value": "Fox",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Animais que representam alguns personagens: named character",
+      "note": "Dated secondary translation, not original Japanese certification. Illustrative animal association, not species or Devil Fruit."
+    },
+    {
+      "id": "additional-wano-2026-465-animal_association",
+      "characterId": 465,
+      "name": "Kanjuro",
+      "field": "animal_association",
+      "value": "Lesser cuckoo",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Animais que representam alguns personagens: named character",
+      "note": "Dated secondary translation, not original Japanese certification. Illustrative animal association, not species or Devil Fruit."
+    },
+    {
+      "id": "additional-wano-2026-525-animal_association",
+      "characterId": 525,
+      "name": "Kikunojo",
+      "field": "animal_association",
+      "value": "Ferret",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Animais que representam alguns personagens: named character",
+      "note": "Dated secondary translation, not original Japanese certification. Illustrative animal association, not species or Devil Fruit."
+    },
+    {
+      "id": "additional-wano-2026-466-animal_association",
+      "characterId": 466,
+      "name": "Inuarashi",
+      "field": "animal_association",
+      "value": "Golden retriever",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Animais que representam alguns personagens: named character",
+      "note": "Dated secondary translation, not original Japanese certification. Illustrative animal association, not species or Devil Fruit."
+    },
+    {
+      "id": "additional-wano-2026-467-animal_association",
+      "characterId": 467,
+      "name": "Nekomamushi",
+      "field": "animal_association",
+      "value": "Mountain cat",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Animais que representam alguns personagens: named character",
+      "note": "Dated secondary translation, not original Japanese certification. Literal translation of Portuguese gato da montanha; illustrative animal association, not species or Devil Fruit."
+    },
+    {
+      "id": "additional-wano-2026-161-least_favorite_food",
+      "characterId": 161,
+      "name": "Gol D. Roger",
+      "field": "least_favorite_food",
+      "value": "Medicine",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Named character profile: Comida Menos Favorita",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-288-least_favorite_food",
+      "characterId": 288,
+      "name": "Marco",
+      "field": "least_favorite_food",
+      "value": "Beans",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Named character profile: Comida Menos Favorita",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-131-least_favorite_food",
+      "characterId": 131,
+      "name": "Marshall D. Teach / Blackbeard",
+      "field": "least_favorite_food",
+      "value": "Gravy",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Named character profile: Comida Menos Favorita",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-10-least_favorite_food",
+      "characterId": 10,
+      "name": "Coby",
+      "field": "least_favorite_food",
+      "value": "Black coffee",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Named character profile: Comida Menos Favorita",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-161-hobby",
+      "characterId": 161,
+      "name": "Gol D. Roger",
+      "field": "hobby",
+      "value": "Adventure",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Named character profile: Hobby",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-288-hobby",
+      "characterId": 288,
+      "name": "Marco",
+      "field": "hobby",
+      "value": "Collecting bar coasters",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Named character profile: Hobby",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-10-hobby",
+      "characterId": 10,
+      "name": "Coby",
+      "field": "hobby",
+      "value": "Sea fishing",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Named character profile: Hobby",
+      "note": "Dated secondary translation, not original Japanese certification. "
+    },
+    {
+      "id": "additional-wano-2026-518-age_at_death",
+      "characterId": 518,
+      "name": "Kozuki Toki",
+      "field": "age_at_death",
+      "value": 36,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Toki profile: age at death, height and birthday",
+      "note": "Dated secondary translation, not original Japanese certification. Kozuki Toki; age explicitly at death, not chronological years since birth or time travel."
+    },
+    {
+      "id": "additional-wano-2026-518-height_cm",
+      "characterId": 518,
+      "name": "Kozuki Toki",
+      "field": "height_cm",
+      "value": 190,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Toki profile: age at death, height and birthday",
+      "note": "Dated secondary translation, not original Japanese certification. Kozuki Toki; age explicitly at death, not chronological years since birth or time travel."
+    },
+    {
+      "id": "additional-wano-2026-518-birthday",
+      "characterId": 518,
+      "name": "Kozuki Toki",
+      "field": "birthday",
+      "value": "January 19",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opex-wano-july2021-additional"
+      ],
+      "locator": "Toki profile: age at death, height and birthday",
+      "note": "Dated secondary translation, not original Japanese certification. Kozuki Toki; age explicitly at death, not chronological years since birth or time travel."
+    }
+  ],
+  "holds": [
+    {
+      "characterId": 528,
+      "name": "Denjiro",
+      "field": "blood_type",
+      "status": "held",
+      "reason": "July OPEX says XF; September KYOSHIRO section says X. Do not choose by agreement with the index; inspect original card or correction.",
+      "sources": [
+        "opex-wano-july2021-additional",
+        "opex-wano-sept2021-additional"
+      ]
+    },
+    {
+      "characterId": 618,
+      "name": "Onimaru",
+      "field": "height_cm",
+      "candidateValue": 428,
+      "status": "held",
+      "reason": "Reported 4.28m lacks explicit form qualifier in inspected summary; fox vs Gyukimaru form must be settled before unqualified import.",
+      "sources": [
+        "opex-wano-sept2021-additional"
+      ]
+    },
+    {
+      "characterId": 273,
+      "status": "held",
+      "reason": "Existing Bagi identity hold unchanged."
+    },
+    {
+      "characterId": 450,
+      "status": "held",
+      "reason": "Existing Solon identity hold unchanged."
+    },
+    {
+      "characterId": 451,
+      "status": "held",
+      "reason": "Existing Tank identity hold unchanged."
+    },
+    {
+      "characterId": 518,
+      "name": "Kozuki Toki",
+      "field": "favorite_food",
+      "status": "held",
+      "reason": "Portuguese report says combo roll; probable mistranscription of kombu roll, not normalized without exact evidence.",
+      "sources": [
+        "opex-wano-july2021-additional"
+      ]
+    }
+  ],
+  "limitations": [
+    "No readable original Japanese photo independently certified in this pass.",
+    "Dated summaries selectively omit fields; absent fields remain unresolved, not unknown in canon.",
+    "Article errors outside admitted facts are not imported. OPEX July gives Kanjuro 39 while other sources say 34; this batch does not alter his age.",
+    "Source counts are not independent corroboration counts. Copied Romance Dawn text was reviewed but not counted as independent evidence."
+  ],
+  "candidateCorroboration": {
+    "checked": 32,
+    "disagreements": 0,
+    "checks": [
+      {
+        "characterId": 605,
+        "field": "age",
+        "reviewedValue": 34,
+        "candidateValue": 34,
+        "agrees": true
+      },
+      {
+        "characterId": 605,
+        "field": "height_cm",
+        "reviewedValue": 196,
+        "candidateValue": 196.0,
+        "agrees": true
+      },
+      {
+        "characterId": 606,
+        "field": "age",
+        "reviewedValue": 47,
+        "candidateValue": 47,
+        "agrees": true
+      },
+      {
+        "characterId": 606,
+        "field": "height_cm",
+        "reviewedValue": 265,
+        "candidateValue": 265.0,
+        "agrees": true
+      },
+      {
+        "characterId": 607,
+        "field": "age",
+        "reviewedValue": 37,
+        "candidateValue": 37,
+        "agrees": true
+      },
+      {
+        "characterId": 607,
+        "field": "height_cm",
+        "reviewedValue": 149,
+        "candidateValue": 149.0,
+        "agrees": true
+      },
+      {
+        "characterId": 608,
+        "field": "age",
+        "reviewedValue": 160,
+        "candidateValue": 160,
+        "agrees": true
+      },
+      {
+        "characterId": 608,
+        "field": "height_cm",
+        "reviewedValue": 1253,
+        "candidateValue": 1253.0,
+        "agrees": true
+      },
+      {
+        "characterId": 612,
+        "field": "age",
+        "reviewedValue": 55,
+        "candidateValue": 55,
+        "agrees": true
+      },
+      {
+        "characterId": 612,
+        "field": "height_cm",
+        "reviewedValue": 191,
+        "candidateValue": 191.0,
+        "agrees": true
+      },
+      {
+        "characterId": 612,
+        "field": "blood_type",
+        "reviewedValue": "F",
+        "candidateValue": "F",
+        "agrees": true
+      },
+      {
+        "characterId": 526,
+        "field": "age",
+        "reviewedValue": 56,
+        "candidateValue": 56,
+        "agrees": true
+      },
+      {
+        "characterId": 526,
+        "field": "blood_type",
+        "reviewedValue": "X",
+        "candidateValue": "X",
+        "agrees": true
+      },
+      {
+        "characterId": 528,
+        "field": "age",
+        "reviewedValue": 47,
+        "candidateValue": 47,
+        "agrees": true
+      },
+      {
+        "characterId": 527,
+        "field": "age",
+        "reviewedValue": 41,
+        "candidateValue": 41,
+        "agrees": true
+      },
+      {
+        "characterId": 527,
+        "field": "blood_type",
+        "reviewedValue": "F",
+        "candidateValue": "F",
+        "agrees": true
+      },
+      {
+        "characterId": 529,
+        "field": "age",
+        "reviewedValue": 49,
+        "candidateValue": 49,
+        "agrees": true
+      },
+      {
+        "characterId": 499,
+        "field": "age",
+        "reviewedValue": 24,
+        "candidateValue": 24,
+        "agrees": true
+      },
+      {
+        "characterId": 499,
+        "field": "height_cm",
+        "reviewedValue": 298,
+        "candidateValue": 298.0,
+        "agrees": true
+      },
+      {
+        "characterId": 499,
+        "field": "blood_type",
+        "reviewedValue": "X",
+        "candidateValue": "X",
+        "agrees": true
+      },
+      {
+        "characterId": 615,
+        "field": "age",
+        "reviewedValue": 20,
+        "candidateValue": 20,
+        "agrees": true
+      },
+      {
+        "characterId": 615,
+        "field": "height_cm",
+        "reviewedValue": 171,
+        "candidateValue": 171.0,
+        "agrees": true
+      },
+      {
+        "characterId": 615,
+        "field": "blood_type",
+        "reviewedValue": "X",
+        "candidateValue": "X",
+        "agrees": true
+      },
+      {
+        "characterId": 521,
+        "field": "age",
+        "reviewedValue": 54,
+        "candidateValue": 54,
+        "agrees": true
+      },
+      {
+        "characterId": 521,
+        "field": "height_cm",
+        "reviewedValue": 350,
+        "candidateValue": 350.0,
+        "agrees": true
+      },
+      {
+        "characterId": 521,
+        "field": "blood_type",
+        "reviewedValue": "XF",
+        "candidateValue": "XF",
+        "agrees": true
+      },
+      {
+        "characterId": 660,
+        "field": "age",
+        "reviewedValue": 61,
+        "candidateValue": 61,
+        "agrees": true
+      },
+      {
+        "characterId": 660,
+        "field": "height_cm",
+        "reviewedValue": 221,
+        "candidateValue": 221.0,
+        "agrees": true
+      },
+      {
+        "characterId": 660,
+        "field": "blood_type",
+        "reviewedValue": "X",
+        "candidateValue": "X",
+        "agrees": true
+      },
+      {
+        "characterId": 528,
+        "field": "height_cm",
+        "reviewedValue": 306,
+        "candidateValue": 306.0,
+        "agrees": true
+      },
+      {
+        "characterId": 618,
+        "field": "age",
+        "reviewedValue": 69,
+        "candidateValue": 69,
+        "agrees": true
+      },
+      {
+        "characterId": 618,
+        "field": "blood_type",
+        "reviewedValue": "X",
+        "candidateValue": "X",
+        "agrees": true
+      }
+    ],
+    "note": "Original index used only as a secondary cross-check after directly reading dated sources. Denjiro blood remains held despite index agreeing with one source."
+  }
+}

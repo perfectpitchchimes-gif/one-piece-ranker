@@ -1,0 +1,913 @@
+{
+  "reviewDate": "2026-11-11",
+  "scope": "Follow-on bounded age review. No calculations used to construct values. Explicit era reports are attributed to their secondary source; old primary citations are not misrepresented as printing a later-era age.",
+  "sources": [
+    {
+      "id": "r11-age-optaizen-85",
+      "title": "Dracule Mihawk Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n85",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-06-08",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-94",
+      "title": "Arlong Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n94",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-06-07",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-127",
+      "title": "Crocus Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n127",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2025-04-15",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-224",
+      "title": "Hina Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n224",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2023-05-16",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-267",
+      "title": "Bartholomew Kuma Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n267",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-26",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-375",
+      "title": "Kalifa Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n375",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-13",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-387",
+      "title": "Blueno Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n387",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-13",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-404",
+      "title": "Jabra Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n404",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-13",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-477",
+      "title": "Charlotte Lola Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n477",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2023-03-31",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-483",
+      "title": "Gecko Moria Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n483",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-09",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-538",
+      "title": "Borsalino / Kizaru Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n538",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-03",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-557",
+      "title": "Boa Hancock Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n557",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-13",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-optaizen-595",
+      "title": "Sakazuki / Akainu Japanese era-labeled profile",
+      "url": "https://optaizen.com/character/n595",
+      "kind": "secondary_profile",
+      "edition": "最終更新日：2024-05-03",
+      "access": "Visible HTML age rows and reference footnotes inspected with comments/scripts excluded. Original printed reference not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-179",
+      "title": "Kaku Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%82%AB%E3%82%AF/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-204",
+      "title": "Spandam Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%82%B9%E3%83%91%E3%83%B3%E3%83%80%E3%83%A0/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-207",
+      "title": "Kumadori Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%82%AF%E3%83%9E%E3%83%89%E3%83%AA/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-247",
+      "title": "Capone Bege Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%82%AB%E3%83%9D%E3%83%8D%E3%83%BB%E3%83%99%E3%83%83%E3%82%B8/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-250",
+      "title": "X Drake Japanese profile and era context",
+      "url": "https://nandemoichiran.com/x%E3%83%BB%E3%83%89%E3%83%AC%E3%83%BC%E3%82%AF/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-252",
+      "title": "Urouge Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%82%A6%E3%83%AB%E3%83%BC%E3%82%B8/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-334",
+      "title": "Bluejam Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%83%96%E3%83%AB%E3%83%BC%E3%82%B8%E3%83%A3%E3%83%A0/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-347",
+      "title": "Shirahoshi Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%81%97%E3%82%89%E3%81%BB%E3%81%97/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-455",
+      "title": "Rebecca Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%83%AC%E3%83%99%E3%83%83%E3%82%AB/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-481",
+      "title": "Raizo Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E9%9B%B7%E3%81%9E%E3%81%86/",
+      "kind": "secondary_card_transcription",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-nandemo-722",
+      "title": "Michael Japanese profile and era context",
+      "url": "https://nandemoichiran.com/%E3%83%9E%E3%82%A4%E3%82%B1%E3%83%AB/",
+      "kind": "secondary_profile",
+      "edition": "Cited Vivre Card pack and manga; page publication date not established",
+      "access": "Visible profile numeric age and era/role/history context inspected. Pack attribution read where supplied; original card not inspected.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-sbs84-log",
+      "title": "SBS84 Japanese transcription, Heart Pirates founding",
+      "url": "https://onepiece-log.com/blog-entry-217.html",
+      "kind": "secondary_transcription",
+      "edition": "SBS84; article2017-02-03",
+      "access": "Read explicitly labeled current ages in the founding-story answer, not calculated from historical ages.",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-sbs67-log",
+      "title": "SBS67 Japanese transcription, Shyarly/Arlong/Hody answer",
+      "url": "https://onepiece-log.com/blog-entry-1397.html",
+      "kind": "secondary_transcription",
+      "edition": "SBS67; article2015-02-20",
+      "access": "Search-indexed Japanese answer explicitly names Arlong41 and Hody30; post-timeskip SBS context.",
+      "reviewedAt": "2026-11-11"
+    }
+  ],
+  "facts": [
+    {
+      "id": "r11-age-47-age",
+      "characterId": 47,
+      "characterName": "Dracule Mihawk",
+      "field": "age",
+      "value": 43,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-85"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "43歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 43 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS58. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-47-86-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-48-age",
+      "characterId": 48,
+      "characterName": "Arlong",
+      "field": "age",
+      "value": 41,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-94",
+        "r11-age-sbs67-log"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "41歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 41 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS67. Secondary transcription/report; original printed age field not certified. SBS67 Japanese answer independently inspected explicitly names Arlong41.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-48-95-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-67-age",
+      "characterId": 67,
+      "characterName": "Crocus",
+      "field": "age",
+      "value": 73,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-127"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "73歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 73 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites chapter103. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-67-128-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-121-age",
+      "characterId": 121,
+      "characterName": "Hina",
+      "field": "age",
+      "value": 34,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-224"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "34歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 34 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS27. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-121-225-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-217-age",
+      "characterId": 217,
+      "characterName": "Bartholomew Kuma",
+      "field": "age",
+      "value": 47,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-267"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "47歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 47 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS58. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-217-261-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-180-age",
+      "characterId": 180,
+      "characterName": "Kalifa",
+      "field": "age",
+      "value": 27,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-375"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "27歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 27 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS47. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-180-359-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-183-age",
+      "characterId": 183,
+      "characterName": "Blueno",
+      "field": "age",
+      "value": 32,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-387"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "32歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 32 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS47. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-183-367-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-206-age",
+      "characterId": 206,
+      "characterName": "Jabra",
+      "field": "age",
+      "value": 37,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-404"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "37歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 37 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS47. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-206-374-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-381-age",
+      "characterId": 381,
+      "characterName": "Charlotte Lola",
+      "field": "age",
+      "value": 26,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-477"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "26歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 26 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites Vivre Card0477. Secondary transcription/report; original printed age field not certified.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-381-430-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-219-age",
+      "characterId": 219,
+      "characterName": "Gecko Moria",
+      "field": "age",
+      "value": 50,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-483"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "50歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 50 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS58. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-219-434-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-254-age",
+      "characterId": 254,
+      "characterName": "Borsalino / Kizaru",
+      "field": "age",
+      "value": 58,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-538"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "58歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 58 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites Volume1000. Secondary transcription/report; original printed age field not certified.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-254-483-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-256-age",
+      "characterId": 256,
+      "characterName": "Boa Hancock",
+      "field": "age",
+      "value": 31,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-557"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "31歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 31 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites SBS58. The cited original reference predates the timeskip, so this is the secondary profile’s explicit modern-era report, NOT a claim that the old primary printed this modern age.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-256-503-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-315-age",
+      "characterId": 315,
+      "characterName": "Sakazuki / Akainu",
+      "field": "age",
+      "value": 55,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-optaizen-595"
+      ],
+      "locator": "Basic information, age row labeled 新世界編",
+      "sourceSupport": "55歳 （『 新世界編 』）",
+      "note": "Source explicitly prints 55 for 新世界編 (New World/post-timeskip). No arithmetic performed here. Its age footnote cites Volume1000. Secondary transcription/report; original printed age field not certified.",
+      "evidenceTier": "reviewed_secondary_explicit_era_profile",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-315-541-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-179-age",
+      "characterId": 179,
+      "characterName": "Kaku",
+      "field": "age",
+      "value": 25,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-179"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：25歳",
+      "note": "CP0-era current profile (not CP9-age row); corresponding history separates the Water Seven incident as two years earlier. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-179-356-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-204-age",
+      "characterId": 204,
+      "characterName": "Spandam",
+      "field": "age",
+      "value": 41,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-204"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：41歳",
+      "note": "CP0-era current profile; old douriki separately marked two years earlier. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-204-369-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-207-age",
+      "characterId": 207,
+      "characterName": "Kumadori",
+      "field": "age",
+      "value": 36,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-207"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：36歳",
+      "note": "CP0-era current profile; old douriki separately marked two years earlier. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-207-376-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-247-age",
+      "characterId": 247,
+      "characterName": "Capone Bege",
+      "field": "age",
+      "value": 42,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-247"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：42歳",
+      "note": "Current profile after Whole Cake Island; history explicitly separates Sabaody as two years earlier. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-247-452-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-250-age",
+      "characterId": 250,
+      "characterName": "X Drake",
+      "field": "age",
+      "value": 33,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-250"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：33歳",
+      "note": "Wano/SWORD-era current profile, not initial pre-timeskip captain age. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-250-457-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-252-age",
+      "characterId": 252,
+      "characterName": "Urouge",
+      "field": "age",
+      "value": 47,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-252"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：47歳",
+      "note": "Current profile; Sabaody explicitly placed two years earlier in same profile history. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-252-458-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-334-historical_age",
+      "characterId": 334,
+      "characterName": "Bluejam",
+      "field": "historical_age",
+      "value": 42,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-334"
+      ],
+      "locator": "Profile explicitly dates age to12 years earlier",
+      "sourceSupport": "42歳(12年前)",
+      "note": "Historical age only. The source does not require claiming that Bluejam died; do not import as age_at_death or current age.",
+      "evidenceTier": "reviewed_secondary_explicit_historical_age",
+      "measurementContext": "12 years before present",
+      "candidateId": "candidate-334-603-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-347-age",
+      "characterId": 347,
+      "characterName": "Shirahoshi",
+      "field": "age",
+      "value": 16,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-347"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：16歳",
+      "note": "Post-timeskip Fish-Man Island/Levely profile; no pre-timeskip debut age conversion. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-347-663-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-455-age",
+      "characterId": 455,
+      "characterName": "Rebecca",
+      "field": "age",
+      "value": 16,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-455"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：16歳",
+      "note": "Post-Dressrosa profile after becoming a royal attendant; no pre-timeskip conversion. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-455-729-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-481-age",
+      "characterId": 481,
+      "characterName": "Raizo",
+      "field": "age",
+      "value": 35,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-481"
+      ],
+      "locator": "Profile age, corresponding current role/history, and pack-attribution footer",
+      "sourceSupport": "年齢：35歳",
+      "note": "Wano current biological age35; page explicitly separately states birth55 years earlier. Do not substitute chronological55. Japanese secondary profile; no arithmetic used and no original-card certification.",
+      "evidenceTier": "reviewed_secondary_card_profile_with_era_context",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-481-766-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-722-historical_age",
+      "characterId": 722,
+      "characterName": "Michael",
+      "field": "historical_age",
+      "value": 12,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-nandemo-722"
+      ],
+      "locator": "Profile explicitly labels debut age",
+      "sourceSupport": "12歳(初登場時)",
+      "note": "Debut/historical age only. The original candidate14 is not supported as an independently stated current age by this page. Card477 is Lola, not an identity match for Michael.",
+      "evidenceTier": "reviewed_secondary_explicit_historical_age",
+      "measurementContext": "Debut; pre-timeskip",
+      "candidateId": "candidate-722-431-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-460-age",
+      "characterId": 460,
+      "characterName": "Penguin",
+      "field": "age",
+      "value": 28,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-sbs84-log"
+      ],
+      "locator": "SBS84, Heart Pirates founding Q&A",
+      "sourceSupport": "ペンギン（現在28歳）",
+      "note": "Explicit current age in the SBS transcription. Historical15/14 are not imported or arithmetically advanced. Original Japanese printed page not inspected.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-460-461-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-459-age",
+      "characterId": 459,
+      "characterName": "Shachi",
+      "field": "age",
+      "value": 27,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-sbs84-log"
+      ],
+      "locator": "SBS84, Heart Pirates founding Q&A",
+      "sourceSupport": "シャチ（現在27歳）",
+      "note": "Explicit current age in the SBS transcription. Historical15/14 are not imported or arithmetically advanced. Original Japanese printed page not inspected.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-459-463-age",
+      "reviewedAt": "2026-11-11"
+    },
+    {
+      "id": "r11-age-362-age",
+      "characterId": 362,
+      "characterName": "Hody Jones",
+      "field": "age",
+      "value": 30,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "r11-age-sbs67-log"
+      ],
+      "locator": "SBS67 Shyarly family/age answer",
+      "sourceSupport": "ホーディは30歳",
+      "note": "Directly named age in post-timeskip SBS67 answer as transcribed, not inferred from a flashback. Original Japanese printed page not inspected.",
+      "evidenceTier": "reviewed_secondary_sbs_transcription",
+      "measurementContext": "New World/post-timeskip",
+      "candidateId": "candidate-362-653-age",
+      "reviewedAt": "2026-11-11"
+    }
+  ],
+  "held": [
+    {
+      "characterId": 215,
+      "name": "Jaguar D. Saul",
+      "field": "age",
+      "candidateValue": 127,
+      "candidateId": "candidate-215-396-age",
+      "status": "closed_for_this_research_pass",
+      "disposition": "specific_era_or_attribution_hold",
+      "reason": "Optaizen labels127 current, but its footnote describes card105 at22 years earlier and later survival; no independently exact modern primary age recovered. Preserve no-arithmetic hold.",
+      "checkedSource": "https://optaizen.com/character/n427",
+      "action": "Retain empty current-age field; reopen only when exact original current-era row or explicit published era statement becomes available. No recurring search or polling scheduled."
+    },
+    {
+      "characterId": 722,
+      "name": "Michael",
+      "field": "age",
+      "candidateValue": 14,
+      "candidateId": "candidate-722-431-age",
+      "status": "closed_for_this_research_pass",
+      "disposition": "specific_era_or_attribution_hold",
+      "reason": "Candidate card477 belongs to Lola. Independent profile gives12 at debut only. Historical12 admitted separately; current14 not imported.",
+      "checkedSource": "https://nandemoichiran.com/%E3%83%9E%E3%82%A4%E3%82%B1%E3%83%AB/",
+      "action": "Retain empty current-age field; reopen only when exact original current-era row or explicit published era statement becomes available. No recurring search or polling scheduled."
+    },
+    {
+      "characterId": 828,
+      "name": "Pascia",
+      "field": "age",
+      "candidateValue": 22,
+      "candidateId": "candidate-828-474-age",
+      "status": "closed_for_this_research_pass",
+      "disposition": "specific_era_or_attribution_hold",
+      "reason": "Secondary profile reports22 but does not footnote the age or explicitly label its age row post-timeskip; chapter501 reports20 at debut. Do not calculate current22.",
+      "checkedSource": "https://nandemoichiran.com/%E3%83%91%E3%82%B7%E3%82%A2/",
+      "action": "Retain empty current-age field; reopen only when exact original current-era row or explicit published era statement becomes available. No recurring search or polling scheduled."
+    },
+    {
+      "characterId": 959,
+      "name": "Byron",
+      "field": "age",
+      "candidateValue": 27,
+      "candidateId": "candidate-959-475-age",
+      "status": "closed_for_this_research_pass",
+      "disposition": "specific_era_or_attribution_hold",
+      "reason": "Secondary profile reports27, but chapter501 reports25 at debut and no exact card current-age field was recovered. Do not calculate current27.",
+      "checkedSource": "https://nandemoichiran.com/%E3%83%90%E3%82%A4%E3%83%AD%E3%83%B3/",
+      "action": "Retain empty current-age field; reopen only when exact original current-era row or explicit published era statement becomes available. No recurring search or polling scheduled."
+    },
+    {
+      "characterId": 387,
+      "name": "Smiley",
+      "field": "age",
+      "candidateValue": 4,
+      "candidateId": "candidate-387-708-age",
+      "status": "closed_for_this_research_pass",
+      "disposition": "specific_era_or_attribution_hold",
+      "reason": "Secondary profile marks age-at-death4 with an explicit ambiguity note: card says4 while creation chronology could imply3. Exact card wording/context required before admitting ordinary age or death age.",
+      "checkedSource": "https://nandemoichiran.com/%E3%82%B9%E3%83%9E%E3%82%A4%E3%83%AA%E3%83%BC/",
+      "action": "Retain empty current-age field; reopen only when exact original current-era row or explicit published era statement becomes available. No recurring search or polling scheduled."
+    }
+  ],
+  "remainingDispositions": [
+    {
+      "characterId": 215,
+      "name": "Jaguar D. Saul",
+      "field": "age",
+      "candidateValue": 127,
+      "candidateId": "candidate-215-396-age",
+      "status": "closed_for_this_research_pass",
+      "disposition": "specific_era_or_attribution_hold",
+      "reason": "Optaizen labels127 current, but its footnote describes card105 at22 years earlier and later survival; no independently exact modern primary age recovered. Preserve no-arithmetic hold.",
+      "checkedSource": "https://optaizen.com/character/n427",
+      "action": "Retain empty current-age field; reopen only when exact original current-era row or explicit published era statement becomes available. No recurring search or polling scheduled."
+    },
+    {
+      "characterId": 722,
+      "name": "Michael",
+      "field": "age",
+      "candidateValue": 14,
+      "candidateId": "candidate-722-431-age",
+      "status": "closed_for_this_research_pass",
+      "disposition": "specific_era_or_attribution_hold",
+      "reason": "Candidate card477 belongs to Lola. Independent profile gives12 at debut only. Historical12 admitted separately; current14 not imported.",
+      "checkedSource": "https://nandemoichiran.com/%E3%83%9E%E3%82%A4%E3%82%B1%E3%83%AB/",
+      "action": "Retain empty current-age field; reopen only when exact original current-era row or explicit published era statement becomes available. No recurring search or polling scheduled."
+    },
+    {
+      "characterId": 828,
+      "name": "Pascia",
+      "field": "age",
+      "candidateValue": 22,
+      "candidateId": "candidate-828-474-age",
+      "status": "closed_for_this_research_pass",
+      "disposition": "specific_era_or_attribution_hold",
+      "reason": "Secondary profile reports22 but does not footnote the age or explicitly label its age row post-timeskip; chapter501 reports20 at debut. Do not calculate current22.",
+      "checkedSource": "https://nandemoichiran.com/%E3%83%91%E3%82%B7%E3%82%A2/",
+      "action": "Retain empty current-age field; reopen only when exact original current-era row or explicit published era statement becomes available. No recurring search or polling scheduled."
+    },
+    {
+      "characterId": 959,
+      "name": "Byron",
+      "field": "age",
+      "candidateValue": 27,
+      "candidateId": "candidate-959-475-age",
+      "status": "closed_for_this_research_pass",
+      "disposition": "specific_era_or_attribution_hold",
+      "reason": "Secondary profile reports27, but chapter501 reports25 at debut and no exact card current-age field was recovered. Do not calculate current27.",
+      "checkedSource": "https://nandemoichiran.com/%E3%83%90%E3%82%A4%E3%83%AD%E3%83%B3/",
+      "action": "Retain empty current-age field; reopen only when exact original current-era row or explicit published era statement becomes available. No recurring search or polling scheduled."
+    },
+    {
+      "characterId": 387,
+      "name": "Smiley",
+      "field": "age",
+      "candidateValue": 4,
+      "candidateId": "candidate-387-708-age",
+      "status": "closed_for_this_research_pass",
+      "disposition": "specific_era_or_attribution_hold",
+      "reason": "Secondary profile marks age-at-death4 with an explicit ambiguity note: card says4 while creation chronology could imply3. Exact card wording/context required before admitting ordinary age or death age.",
+      "checkedSource": "https://nandemoichiran.com/%E3%82%B9%E3%83%9E%E3%82%A4%E3%83%AA%E3%83%BC/",
+      "action": "Retain empty current-age field; reopen only when exact original current-era row or explicit published era statement becomes available. No recurring search or polling scheduled."
+    }
+  ],
+  "counts": {
+    "facts": 27,
+    "age": 25,
+    "historical_age": 2,
+    "held_current_age_candidates": 5
+  }
+}

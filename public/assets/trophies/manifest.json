@@ -1,0 +1,1403 @@
+{
+  "version": 1,
+  "width": 256,
+  "height": 256,
+  "style": "16-bit-inspired pixel art",
+  "assets": [
+    {
+      "id": "true_pirate",
+      "name": "True Pirate",
+      "concept": "Buggy\u2019s red clown nose mounted on a tiny gold crown, with blue tassels."
+    },
+    {
+      "id": "iconoclast",
+      "name": "Iconoclast",
+      "concept": "A cracked stone pedestal, its fallen pirate crown lying at the base."
+    },
+    {
+      "id": "loyal_crew",
+      "name": "Loyal Crew",
+      "concept": "A straw hat encircled by ten small brass studs, like a complete crew seal."
+    },
+    {
+      "id": "eleventh_supernova",
+      "name": "11th Supernova",
+      "concept": "A brass compass with an eleven-point star bursting behind it."
+    },
+    {
+      "id": "mink_diplomat",
+      "name": "Mink Diplomat",
+      "concept": "Two furred paws clasped over a small olive-green diplomatic ribbon."
+    },
+    {
+      "id": "decisive",
+      "name": "Decisive",
+      "concept": "A brass stopwatch pierced by a clean red lightning streak."
+    },
+    {
+      "id": "sworn_enemy",
+      "name": "Sworn Enemy of Marineford",
+      "concept": "A shattered Marine seagull crest with a pirate-black slash through it."
+    },
+    {
+      "id": "forgot_usopp",
+      "name": "Forgot Usopp",
+      "concept": "Usopp\u2019s goggles left on an empty little wooden stool."
+    },
+    {
+      "id": "anti_crew",
+      "name": "Anti-Crew",
+      "concept": "A straw-hat crew flag with one corner torn away and a red mutiny pin."
+    },
+    {
+      "id": "captains_choice",
+      "name": "Captain's Choice",
+      "concept": "Luffy\u2019s straw hat resting on the tallest of three gold steps."
+    },
+    {
+      "id": "mutiny",
+      "name": "Mutiny",
+      "concept": "A captain\u2019s wheel with its straw hat knocked onto a lower rung."
+    },
+    {
+      "id": "best_cook",
+      "name": "Best Cook in the World",
+      "concept": "Sanji\u2019s black shoe and smoking skillet raised above a sheathed green sword."
+    },
+    {
+      "id": "best_swordsman",
+      "name": "Best Swordsman in the World",
+      "concept": "Zoro\u2019s three swords fanned above a small overturned frying pan."
+    },
+    {
+      "id": "sanji_zoro_tied",
+      "name": "Sanji vs Zoro: Tied",
+      "concept": "A skillet and katana balanced perfectly on a tiny brass scale."
+    },
+    {
+      "id": "brook_defender",
+      "name": "Brook Defender",
+      "concept": "Brook\u2019s afro skull, top hat and violet bow tie as a compact cameo."
+    },
+    {
+      "id": "founding_members",
+      "name": "Founding Members",
+      "concept": "A small Going Merry barrel topped with five differently colored crew tokens."
+    },
+    {
+      "id": "skypiea_crew",
+      "name": "Skypiea Crew",
+      "concept": "Robin\u2019s flower tucked beside Chopper\u2019s pink hat on a white cloud."
+    },
+    {
+      "id": "post_skip_recruits",
+      "name": "Post-Skip Recruits",
+      "concept": "Jinbei\u2019s orange kimono sleeve curling around a blue wave and helm spoke."
+    },
+    {
+      "id": "true_pirate_king",
+      "name": "True Pirate King",
+      "concept": "A straw hat, Roger-style tricorn and white crescent mustache arranged as a royal crest."
+    },
+    {
+      "id": "surgeon_supremacy",
+      "name": "Surgeon Supremacy",
+      "concept": "Law\u2019s spotted cap above crossed scalpel and long nodachi silhouettes."
+    },
+    {
+      "id": "kid_was_robbed",
+      "name": "Captain Kid Was Robbed",
+      "concept": "Kid\u2019s red mechanical fist hoisting a straw hat on its highest finger."
+    },
+    {
+      "id": "mad_monk",
+      "name": "Mad Monk Believer",
+      "concept": "Urouge\u2019s oversized prayer beads looped around a raised stone-colored fist."
+    },
+    {
+      "id": "hawkins_knew",
+      "name": "Hawkins Knew",
+      "concept": "Three fanned tarot cards behind a small straw voodoo doll."
+    },
+    {
+      "id": "apoo_apologist",
+      "name": "Apoo Apologist",
+      "concept": "Apoo\u2019s keyboard teeth framed by a bright green musical flourish."
+    },
+    {
+      "id": "bonney_theory",
+      "name": "Bonney Theory",
+      "concept": "Bonney\u2019s pink hair and green hat cameo beside an oversized pizza slice."
+    },
+    {
+      "id": "drakes_double_cross",
+      "name": "Drake's Double Cross",
+      "concept": "A two-sided shield split between a dinosaur tooth and crossed naval blades."
+    },
+    {
+      "id": "four_emperors",
+      "name": "Four Emperors",
+      "concept": "Four miniature emperor crowns surrounding a central black pirate flag."
+    },
+    {
+      "id": "yonko_truther",
+      "name": "Yonko Truther",
+      "concept": "Big Mom\u2019s pink tricorne rising above a small white crescent ornament."
+    },
+    {
+      "id": "shanks_apologist",
+      "name": "Shanks Apologist",
+      "concept": "Shanks\u2019s scarred red-haired cameo with a small gold halo of sword sparks."
+    },
+    {
+      "id": "blackbeard_skeptic",
+      "name": "Blackbeard Skeptic",
+      "concept": "Blackbeard\u2019s three-skull flag hanging upside down from a cracked pole."
+    },
+    {
+      "id": "hawk_eyed",
+      "name": "Hawk-Eyed",
+      "concept": "Mihawk\u2019s golden hawk eye reflected in the cross-shaped blade Yoru."
+    },
+    {
+      "id": "warlord_sweep",
+      "name": "Warlord Sweep",
+      "concept": "A fan of eleven polished blade tips behind a stamped maritime charter."
+    },
+    {
+      "id": "hancock_defender",
+      "name": "Boa Hancock Defender",
+      "concept": "Salome\u2019s white snake head curled protectively around Hancock\u2019s gold earring."
+    },
+    {
+      "id": "doflamingo_truther",
+      "name": "Doflamingo Truther",
+      "concept": "Doflamingo\u2019s red glasses nestled in a burst of pink feathers."
+    },
+    {
+      "id": "crocodile_stan",
+      "name": "Crocodile Stan",
+      "concept": "Crocodile\u2019s gold hook emerging from a little sand dune."
+    },
+    {
+      "id": "enel_was_right",
+      "name": "Enel Was Right",
+      "concept": "Enel\u2019s four-drum ring around a bright lightning bolt."
+    },
+    {
+      "id": "lucci_respect",
+      "name": "Lucci Respect",
+      "concept": "A spotted leopard paw gripping a black top hat."
+    },
+    {
+      "id": "magellan_did_nothing",
+      "name": "Magellan Did Nothing Wrong",
+      "concept": "A purple poison droplet shaped into Magellan\u2019s horned silhouette."
+    },
+    {
+      "id": "caesar_apologist",
+      "name": "Caesar Apologist",
+      "concept": "Caesar\u2019s horned collar enclosing a grinning lavender gas cloud."
+    },
+    {
+      "id": "hody_defender",
+      "name": "Hody Defender: The Impossible Take",
+      "concept": "A shark tooth lodged in a red-and-white energy-pill capsule."
+    },
+    {
+      "id": "sugar_sympathy",
+      "name": "Sugar Sympathy",
+      "concept": "Sugar\u2019s grape bunch beside a tiny patchwork toy soldier."
+    },
+    {
+      "id": "spandam_stan",
+      "name": "Spandam Stan",
+      "concept": "Spandam\u2019s spotted mask propped on an absurdly polished gold pedestal."
+    },
+    {
+      "id": "tyrant_apologist",
+      "name": "Tyrant Apologist",
+      "concept": "Wapol\u2019s tin crown and Spandam\u2019s mask squeezed onto one lopsided throne."
+    },
+    {
+      "id": "doffys_family",
+      "name": "Doffy's Family",
+      "concept": "Three playing-card suit relics: dripping club, red diamond and stone spade."
+    },
+    {
+      "id": "absolute_justice",
+      "name": "Absolute Justice",
+      "concept": "Four gems in one justice crest: magma red, light yellow, ice blue and gravity violet."
+    },
+    {
+      "id": "marine_hero",
+      "name": "Marine Hero",
+      "concept": "A white Marine coat draped over a bronze anchor medal."
+    },
+    {
+      "id": "akainu_apologist",
+      "name": "Akainu Apologist",
+      "concept": "A smoking magma fist beneath Akainu\u2019s white cap."
+    },
+    {
+      "id": "aokiji_truther",
+      "name": "Aokiji Truther",
+      "concept": "A blue ice pheasant perched over a cooled lump of magma."
+    },
+    {
+      "id": "garp_worship",
+      "name": "Garp Worship",
+      "concept": "Garp\u2019s massive clenched fist wearing a tiny dog-mask cuff."
+    },
+    {
+      "id": "cobys_future",
+      "name": "Coby's Future",
+      "concept": "Coby\u2019s round glasses and pink forelock above a fresh naval shoulder knot."
+    },
+    {
+      "id": "smoker_believer",
+      "name": "Smoker Believer",
+      "concept": "Smoker\u2019s twin cigars crossing behind the hooked tip of his jitte."
+    },
+    {
+      "id": "tashigi_defender",
+      "name": "Tashigi Defender",
+      "concept": "Tashigi\u2019s red glasses resting on a neatly sheathed katana."
+    },
+    {
+      "id": "sengoku_buddha",
+      "name": "Sengoku the Buddha",
+      "concept": "Sengoku\u2019s golden Buddha palm with a white seagull perched above it."
+    },
+    {
+      "id": "court_martial",
+      "name": "Court-Martial Material",
+      "concept": "A naval officer\u2019s cap beside a snapped ceremonial saber and red wax seal."
+    },
+    {
+      "id": "pandaman_knows",
+      "name": "Pandaman Knows",
+      "concept": "Pandaman\u2019s black-and-white head peeking from a rolled parchment map."
+    },
+    {
+      "id": "bon_clay_defender",
+      "name": "Mr. 2 Bon Clay Defender",
+      "concept": "Bon Clay\u2019s pink swan slippers forming a heart around a ballet ribbon."
+    },
+    {
+      "id": "foxy_forever",
+      "name": "Foxy Forever",
+      "concept": "Foxy\u2019s split silver hairstyle framing a small purple slow-beam spiral."
+    },
+    {
+      "id": "galdino_hour",
+      "name": "Galdino Hour",
+      "concept": "A curled candle shaped like Mr. 3\u2019s hair, with a warm amber flame."
+    },
+    {
+      "id": "karoos_loyalty",
+      "name": "Karoo's Loyalty",
+      "concept": "Karoo\u2019s blue cap, goggles and beak in a proud compact duck bust."
+    },
+    {
+      "id": "lassoo_knows",
+      "name": "Lassoo Knows",
+      "concept": "Lassoo as a squat dachshund-shaped cannon, barrel nose tilted upward."
+    },
+    {
+      "id": "going_merry",
+      "name": "Going Merry",
+      "concept": "Going Merry\u2019s sheep figurehead afloat on one gentle blue wave."
+    },
+    {
+      "id": "frog_defender",
+      "name": "The Frog Defender",
+      "concept": "Yokozuna\u2019s green fist resting on a short steel rail segment."
+    },
+    {
+      "id": "pigeon_hearted",
+      "name": "Pigeon-Hearted",
+      "concept": "Hattori\u2019s pigeon bust in a tiny red tie and black top hat."
+    },
+    {
+      "id": "surume_friend",
+      "name": "Surume Was a Friend",
+      "concept": "One red kraken tentacle coiled into a friendly raised salute."
+    },
+    {
+      "id": "unluckie_pair",
+      "name": "Mr. 13 & Miss Friday",
+      "concept": "Mr. 13\u2019s sunglasses crossed with Miss Friday\u2019s little aviator goggles."
+    },
+    {
+      "id": "tomato_gang",
+      "name": "Tomato Gang Connoisseur",
+      "concept": "A bright tomato wearing a tiny bandit eye mask and curled green stem."
+    },
+    {
+      "id": "foosha_faithful",
+      "name": "Foosha Faithful",
+      "concept": "A windmill beside a green tavern bottle, bound with a village ribbon."
+    },
+    {
+      "id": "childhood_heroes",
+      "name": "Childhood Heroes",
+      "concept": "Shanks\u2019s sword, Ace\u2019s orange hat and Sabo\u2019s goggles arranged as three keepsakes."
+    },
+    {
+      "id": "bellmere_loyalty",
+      "name": "Bell-m\u00e8re Loyalty",
+      "concept": "Three ripe tangerines beside Bell-m\u00e8re\u2019s worn Marine cap."
+    },
+    {
+      "id": "hiriluk_cherry",
+      "name": "Hiriluk's Cherry Blossoms",
+      "concept": "A pink blossom growing from Hiriluk\u2019s small medicine flask."
+    },
+    {
+      "id": "toms_sacrifice",
+      "name": "Tom's Sacrifice",
+      "concept": "A shipwright\u2019s mallet and sea-train wheel tied with Tom\u2019s bandanna."
+    },
+    {
+      "id": "saul_survivor",
+      "name": "Saul Survivor",
+      "concept": "Saul\u2019s orange beard and giant straw hat emerging from a broken ice crystal."
+    },
+    {
+      "id": "otohime_dream",
+      "name": "Otohime's Dream",
+      "concept": "Otohime\u2019s signed petition scroll secured by a coral crown clasp."
+    },
+    {
+      "id": "kuina_forever",
+      "name": "Kuina Forever",
+      "concept": "Kuina\u2019s white sword laid beneath a single white flower."
+    },
+    {
+      "id": "east_blue_max",
+      "name": "East Blue Maximalist",
+      "concept": "A blue sea chart rolled around a tiny East Blue windmill token."
+    },
+    {
+      "id": "sky_island_truther",
+      "name": "Sky Island Truther",
+      "concept": "A golden bell nestled in a cloud with a winged Skypiean shell."
+    },
+    {
+      "id": "water7_peak",
+      "name": "Water 7 Was Peak",
+      "concept": "A miniature fountain crest with a shipwright\u2019s hammer across its basin."
+    },
+    {
+      "id": "thriller_apologist",
+      "name": "Thriller Bark Apologist",
+      "concept": "A crooked Thriller Bark gate crowned by a purple moon and stitched bat."
+    },
+    {
+      "id": "marineford_trauma",
+      "name": "Marineford Trauma",
+      "concept": "Whitebeard\u2019s white crescent above a memorial anchor ringed with sixteen rivets."
+    },
+    {
+      "id": "fi_defender",
+      "name": "Fishman Island Defender",
+      "concept": "A coral palace crown above a pearl held in a blue wave."
+    },
+    {
+      "id": "punk_hazard_ok",
+      "name": "Punk Hazard Wasn't That Bad",
+      "concept": "A divided ice-and-fire flask capped with a small laboratory hazard clasp."
+    },
+    {
+      "id": "dressrosa_max",
+      "name": "Dressrosa Maximalist",
+      "concept": "A red rose growing from a striped coliseum arch."
+    },
+    {
+      "id": "wano_prep",
+      "name": "Wano Prep",
+      "concept": "A folded red kimono sash binding a katana, brush and ninja scroll."
+    },
+    {
+      "id": "preskip_purist",
+      "name": "Pre-Timeskip Purist",
+      "concept": "A weathered Merry figurehead token on the left half of an antique compass."
+    },
+    {
+      "id": "postskip_modernist",
+      "name": "Post-Timeskip Modernist",
+      "concept": "A bright Sunny lion figurehead token on the right half of a fresh compass."
+    },
+    {
+      "id": "romance_dawn_romantic",
+      "name": "Romance Dawn Romantic",
+      "concept": "A straw hat drifting toward a small golden sunrise over the sea."
+    },
+    {
+      "id": "rookie",
+      "name": "Rookie",
+      "concept": "A single bronze bounty coin beside a modest rolled wanted poster."
+    },
+    {
+      "id": "notable",
+      "name": "Notable Pirate",
+      "concept": "Three stacked silver-edged bounty coins pinned with a red pirate ribbon."
+    },
+    {
+      "id": "supernova",
+      "name": "Supernova",
+      "concept": "A gold bounty coin exploding into a sharp eleven-point star."
+    },
+    {
+      "id": "yonko_commander",
+      "name": "Yonko Commander",
+      "concept": "A heavy black-and-gold shoulder epaulette with a hanging bounty coin."
+    },
+    {
+      "id": "true_yonko",
+      "name": "True Yonko",
+      "concept": "A large emperor\u2019s crown above a red velvet bounty purse."
+    },
+    {
+      "id": "wg_threat",
+      "name": "World Government Threat",
+      "concept": "A burning World Government wax seal pierced by a black pirate flag."
+    },
+    {
+      "id": "pirate_king_b",
+      "name": "Pirate King",
+      "concept": "A jeweled pirate crown resting on an overflowing treasure chest."
+    },
+    {
+      "id": "marine_sympathizer",
+      "name": "Marine Sympathizer",
+      "concept": "A small white seagull pin set on a blue ribbon."
+    },
+    {
+      "id": "marine_ally",
+      "name": "Marine Ally",
+      "concept": "A silver anchor clasp linking two navy-blue loyalty ribbons."
+    },
+    {
+      "id": "admiral_candidate",
+      "name": "Admiral Candidate",
+      "concept": "A white admiral epaulette with three gold tassels and a blue gem."
+    },
+    {
+      "id": "fleet_admiral_mat",
+      "name": "Fleet Admiral Material",
+      "concept": "A paired gold epaulette crest behind a white fleet commander cap."
+    },
+    {
+      "id": "wg_asset",
+      "name": "World Government Asset",
+      "concept": "A pristine government seal beneath a glass Celestial Dragon helmet dome."
+    },
+    {
+      "id": "long_haul",
+      "name": "The Long Haul",
+      "concept": "A weathered travel boot beside a fully unfurled, stamped sea chart."
+    },
+    {
+      "id": "refined_taste",
+      "name": "Refined Taste",
+      "concept": "A jeweler\u2019s loupe over a perfectly aligned row of colored ranking gems."
+    },
+    {
+      "id": "boundary_pusher",
+      "name": "Boundary Pusher",
+      "concept": "A brass rank token breaking through a red wax boundary line, with one sharp upward spark."
+    },
+    {
+      "id": "indecisive",
+      "name": "Indecisive",
+      "concept": "A curled parchment arrow wrapping twice around an overturned inkpot."
+    },
+    {
+      "id": "switzerland",
+      "name": "Switzerland of the Grand Line",
+      "concept": "A tiny white sail balanced perfectly between a pirate coin and a Marine medal."
+    },
+    {
+      "id": "reformed",
+      "name": "Reformed",
+      "concept": "A reversible half-pirate, half-Marine medallion spinning on its rim."
+    },
+    {
+      "id": "celestial_sympathizer",
+      "name": "Celestial Dragon Sympathizer",
+      "concept": "A Celestial Dragon bubble helmet resting on a pearl-white velvet cushion."
+    },
+    {
+      "id": "df_connoisseur",
+      "name": "Devil Fruit Connoisseur",
+      "concept": "An open collector\u2019s case holding three vividly colored, unmistakably swirled Devil Fruits."
+    },
+    {
+      "id": "speed_demon",
+      "name": "Speed Demon",
+      "concept": "A red-hot quill with a forked flame tail racing over a miniature ledger."
+    },
+    {
+      "id": "completionist",
+      "name": "Completionist",
+      "concept": "A gold-clasped atlas with three neatly aligned rank tabs and a compass rose seal."
+    },
+    {
+      "id": "final_ledger",
+      "name": "The Final Ledger",
+      "concept": "A thick red-bound captain\u2019s ledger opened to a gold-edged page, feather quill tucked into its spine."
+    },
+    {
+      "id": "saga_sweep",
+      "name": "Saga Sweep",
+      "concept": "A rolled island chart tied with a finished voyage\u2019s bright red ribbon."
+    },
+    {
+      "id": "king_of_pirates",
+      "name": "I'm Gonna Be King of the Pirates",
+      "concept": "Luffy\u2019s straw hat atop a single tall gold pedestal, its red ribbon streaming like a victory pennant."
+    },
+    {
+      "id": "d_will",
+      "name": "D. Will of the Century",
+      "concept": "A glowing dawn breaking behind a weathered stone initial-shaped emblem; use a crescent sunrise motif rather than text."
+    },
+    {
+      "id": "inherited_will",
+      "name": "Inherited Will",
+      "concept": "Roger\u2019s red captain hat, Luffy\u2019s straw hat and Ace\u2019s orange hat stacked as a three-generation keepsake."
+    },
+    {
+      "id": "strongest_creature",
+      "name": "The Strongest Creature Alive",
+      "concept": "Whitebeard\u2019s crescent moustache and bisento mounted above a solitary gold plinth."
+    },
+    {
+      "id": "no_country_old",
+      "name": "No Country for Old Pirates",
+      "concept": "A battered old pirate tricorne hanging from a retired wooden peg, with a sunset-orange tassel."
+    },
+    {
+      "id": "brotherhood",
+      "name": "Brotherhood",
+      "concept": "Three sake cups touching rims in a tight triangular toast."
+    },
+    {
+      "id": "animal_kingdom",
+      "name": "Animal Kingdom",
+      "concept": "A paw-print island surrounded by five tiny species silhouettes in contrasting colors."
+    },
+    {
+      "id": "two_year_promise",
+      "name": "The Two-Year Promise",
+      "concept": "A weathered training sword bound to a small island compass with a straw-hat-red cord."
+    },
+    {
+      "id": "dramatic_irony",
+      "name": "Dramatic Irony",
+      "concept": "Buggy\u2019s red nose balanced triumphantly on the tip of Mihawk\u2019s lowered black blade."
+    },
+    {
+      "id": "roger_pirates",
+      "name": "Will of the Roger Pirates",
+      "concept": "Roger\u2019s captain hat over crossed sword and harpoon silhouettes, with Crocus\u2019s flower-like headgear tucked behind."
+    },
+    {
+      "id": "bear_necessity",
+      "name": "Bear Necessity",
+      "concept": "A rounded Kuma paw pad rendered as a warm bronze charm with a soft pink center."
+    },
+    {
+      "id": "heartless",
+      "name": "Heartless",
+      "concept": "The same Kuma paw charm split by one clean dark crack, with its pink center dimmed."
+    },
+    {
+      "id": "locked_in_genius",
+      "name": "Locked-In Genius",
+      "concept": "Gaimon\u2019s green curls spilling from an ornate open treasure chest, a single gold glint at the latch."
+    },
+    {
+      "id": "threw_away_key",
+      "name": "Threw Away the Key",
+      "concept": "Gaimon\u2019s recognizable curly-haired chest with a tiny brass key sinking below it."
+    },
+    {
+      "id": "carrot_cake",
+      "name": "Carrot Cake Lover",
+      "concept": "Carrot\u2019s rabbit ears rising behind a carrot-shaped cake slice, accented with a yellow frosting star."
+    },
+    {
+      "id": "stew_ingredient",
+      "name": "Stew Ingredient",
+      "concept": "An untouched carrot resting beside a tiny black stew pot; no injured character imagery."
+    },
+    {
+      "id": "fi_diva",
+      "name": "The Diva of Fish-Man Island",
+      "concept": "A pink-and-pearl seashell microphone framed by a mermaid-tail flourish."
+    },
+    {
+      "id": "tone_deaf",
+      "name": "Tone Deaf",
+      "concept": "The matching shell microphone lying sideways beside a broken musical-note ornament."
+    },
+    {
+      "id": "lammy_sympathizer",
+      "name": "Lammy Sympathizer",
+      "concept": "A small white Flevance house charm with a gentle pink heart in its window."
+    },
+    {
+      "id": "flevance_forgotten",
+      "name": "Flevance Forgotten",
+      "concept": "The same white house charm covered by a gray dust veil, its window dark."
+    },
+    {
+      "id": "tin_throne",
+      "name": "King of the Tin Throne",
+      "concept": "Wapol\u2019s hinged metal jaw and crown assembled into a squat tin throne."
+    },
+    {
+      "id": "off_with_crown",
+      "name": "Off With His Crown",
+      "concept": "Wapol\u2019s dented crown tumbling off a miniature metal throne."
+    },
+    {
+      "id": "acefluencer",
+      "name": "Acefluencer",
+      "concept": "Ace\u2019s orange hat with its blue and orange face badges, framed by a crisp ring of flame."
+    },
+    {
+      "id": "worst_brother",
+      "name": "Worst Brother Ever",
+      "concept": "Ace\u2019s orange hat resting beside an extinguished ember, subdued rather than graphic."
+    },
+    {
+      "id": "pell_of_a_guy",
+      "name": "Pell of a Guy",
+      "concept": "Pell\u2019s white falcon wings spread around a gold sun medallion."
+    },
+    {
+      "id": "wing_clipped",
+      "name": "Wing Clipped",
+      "concept": "A single white falcon feather falling past Pell\u2019s striped headcloth charm."
+    },
+    {
+      "id": "sabo_did_nothing",
+      "name": "Sabo Did Nothing",
+      "concept": "Sabo\u2019s blue goggles and black top hat with a small flame curling from the brim."
+    },
+    {
+      "id": "sabo_oc",
+      "name": "Sabo OC Detector",
+      "concept": "Sabo\u2019s top hat and goggles reflected in a polished miniature vanity mirror."
+    },
+    {
+      "id": "no_memory_no_loss",
+      "name": "No Memory, No Loss",
+      "concept": "Sabo\u2019s goggles laid over a torn, blank sepia memory photograph."
+    },
+    {
+      "id": "bug_apologist",
+      "name": "Bug Apologist",
+      "concept": "Batchee as a gloriously oversized jeweled fly brooch, with bottle-green wings."
+    },
+    {
+      "id": "pest_control",
+      "name": "Pest Control",
+      "concept": "A tiny silver fly swatter beside a toppled soup spoon, with Batchee buzzing safely above."
+    },
+    {
+      "id": "good_dog",
+      "name": "Good Dog",
+      "concept": "Chouchou\u2019s white canine face holding a small shop key, ears perked."
+    },
+    {
+      "id": "kicked_a_dog",
+      "name": "Kicked a Dog",
+      "concept": "Chouchou\u2019s shop key left beside an empty food bowl; no violence depicted."
+    },
+    {
+      "id": "anti_sentimental",
+      "name": "Anti-Sentimental",
+      "concept": "Three memorial keepsakes\u2014a cherry blossom, tangerine leaf and pink scale\u2014inside a frost-rimmed glass locket."
+    },
+    {
+      "id": "yonko_equality",
+      "name": "Yonko Equality",
+      "concept": "Four distinct Emperor crowns sitting level on a single brass ruler."
+    },
+    {
+      "id": "cruel_unusual",
+      "name": "Cruel and Unusual",
+      "concept": "The Unluckies\u2019 otter and vulture silhouettes peeking from one battered, locked dispatch case."
+    },
+    {
+      "id": "friendship_ended_mihawk",
+      "name": "Friendship Ended with Mihawk",
+      "concept": "Zoro\u2019s three-sword fan standing upright while Mihawk\u2019s cross-shaped black sword tilts behind it."
+    },
+    {
+      "id": "sea_train_truther",
+      "name": "Sea Train Truther",
+      "concept": "Puffing Tom\u2019s green nose and Rocketman\u2019s red nose paired above a short length of sea railway."
+    },
+    {
+      "id": "object_permanence",
+      "name": "Object Permanence",
+      "concept": "A polished display shelf holding a cannon, ship\u2019s bell and miniature barrel as treasured relics."
+    },
+    {
+      "id": "spirit_believer",
+      "name": "Spirit Believer",
+      "concept": "A tiny translucent Klabautermann in a raincoat, holding a luminous wooden mallet."
+    },
+    {
+      "id": "animal_squadron",
+      "name": "Animal Squadron",
+      "concept": "Karoo\u2019s blue flight cap leading a compact V-shaped flight of duck-feather badges."
+    },
+    {
+      "id": "quintuplet_sync",
+      "name": "Quintuplet Synchrony",
+      "concept": "Five matching little mermaid-tail charms linked into a perfectly spaced bracelet."
+    },
+    {
+      "id": "sunny_sister_ship",
+      "name": "Sister Ships",
+      "concept": "Merry\u2019s sheep figurehead and Sunny\u2019s lion figurehead sharing one blue wave-shaped base."
+    },
+    {
+      "id": "hipster",
+      "name": "Hipster",
+      "concept": "An obscure, asymmetrical pirate relic in a plain wooden frame, with no crown or admiral epaulettes."
+    },
+    {
+      "id": "mainstream",
+      "name": "Mainstream",
+      "concept": "A glossy red velvet fan-favorite display case with a straw-hat centerpiece and gold corner stars."
+    },
+    {
+      "id": "dwarf_fortress",
+      "name": "Dwarf Fortress",
+      "concept": "A walnut-shell fortress with leaf banners and a tiny Tontatta tail curling around its wall."
+    },
+    {
+      "id": "doctor_doctor_doctor",
+      "name": "Doctor Doctor Doctor",
+      "concept": "Chopper\u2019s pink hat above a medicine bottle, cherry blossom and Kureha-style glasses arranged as a compact healer crest."
+    },
+    {
+      "id": "three_swords_three_eyes",
+      "name": "Three Swords, Three Eyes",
+      "concept": "Zoro\u2019s three blades crossed beneath Mihawk\u2019s gold eye medallion."
+    },
+    {
+      "id": "skeleton_crew",
+      "name": "Skeleton Crew",
+      "concept": "Brook\u2019s afro skull and Ryuma\u2019s bandaged skull facing outward above crossed cane-sword and katana."
+    },
+    {
+      "id": "fish_friends",
+      "name": "Fish Are Friends",
+      "concept": "A fish tail and mermaid tail curling together into a welcoming turquoise heart."
+    },
+    {
+      "id": "cooks_before_crooks",
+      "name": "Cooks Before Crooks",
+      "concept": "A frying pan, chef\u2019s knife and Zeff\u2019s tall hat tied with a Baratie-red ribbon."
+    },
+    {
+      "id": "gov_conspiracy",
+      "name": "Government Conspiracy",
+      "concept": "A black dossier sealed with a bubble-helmet stamp, a small magma-red edge glowing beneath it."
+    },
+    {
+      "id": "reverse_worst_gen",
+      "name": "Reverse Supernovas",
+      "concept": "An eleven-point star crest turned downward, its gold replaced by stormy purple."
+    },
+    {
+      "id": "banana_apologist",
+      "name": "Banana Apologist",
+      "concept": "A cheerful Bananawani head with banana-shaped growth and broad crocodile grin."
+    },
+    {
+      "id": "saruyama_risen",
+      "name": "The Saruyama Has Risen",
+      "concept": "A golden diving helmet between two compact ape-shaped salvage hooks."
+    },
+    {
+      "id": "filler_canon",
+      "name": "Filler Canon",
+      "concept": "Mikazuki\u2019s crescent-headed pirate silhouette inside a silver moon-shaped frame."
+    },
+    {
+      "id": "eccentric_loner",
+      "name": "Eccentric Loner",
+      "concept": "A green barrier shard, Cavendish\u2019s rose and a giant\u2019s horned helmet arranged as a mismatched heroic crest."
+    },
+    {
+      "id": "gaimon_friend",
+      "name": "Gaimon's Friend",
+      "concept": "Gaimon\u2019s chest and Sarfunkel\u2019s barrel leaning together, joined by a little red heart."
+    },
+    {
+      "id": "first_duel",
+      "name": "First Blood",
+      "concept": "Two simple iron cutlasses meeting with one bright impact spark."
+    },
+    {
+      "id": "duel_10",
+      "name": "The Tournament Begins",
+      "concept": "A rolled tournament bracket tied behind crossed bronze cutlasses."
+    },
+    {
+      "id": "duel_50",
+      "name": "Coliseum Regular",
+      "concept": "A weathered coliseum arch with crossed silver cutlasses in its doorway."
+    },
+    {
+      "id": "duel_200",
+      "name": "Coliseum Champion",
+      "concept": "A gold gladiator helmet with a red crest and laurel wings, distinct from a generic cup."
+    },
+    {
+      "id": "duel_500",
+      "name": "Davy Back Veteran",
+      "concept": "A battered Davy Back pennant wrapped around a gold ship\u2019s wheel, showing veteran wear."
+    },
+    {
+      "id": "tier_perfectionist",
+      "name": "Tier Perfectionist",
+      "concept": "A flawless ruby rank gem sitting at the top of a precisely stepped miniature podium."
+    },
+    {
+      "id": "order_all_tiers",
+      "name": "Total Order",
+      "concept": "Five orderly colored ledger tabs rising like a compact staircase beneath one gold clasp."
+    },
+    {
+      "id": "speed_dueler",
+      "name": "Speed Dueler",
+      "concept": "A crossed-sword counter medallion with a ring of small tally notches; no speed effect because this is a volume milestone."
+    },
+    {
+      "id": "tied_pairs",
+      "name": "Couldn't Pick",
+      "concept": "Two identical bronze tokens resting on perfectly level scale pans."
+    },
+    {
+      "id": "chronic_indecisive",
+      "name": "Chronic Indecisive",
+      "concept": "The same balanced scales with a tangled red decision cord looping around the stand."
+    },
+    {
+      "id": "quickrank_initiate",
+      "name": "Quick Rank Initiate",
+      "concept": "A first brass sorting token sliding into an open rank-card rack."
+    },
+    {
+      "id": "rating_master",
+      "name": "Rating Master",
+      "concept": "An ornate rank-card rack filled with neatly stacked polished tokens and a gold crest."
+    },
+    {
+      "id": "boundary_master",
+      "name": "Boundary Master",
+      "concept": "A brass compass dividing five colored rank bands, with its needle crossing the central seam."
+    },
+    {
+      "id": "arbitration_panel",
+      "name": "Arbitration Panel",
+      "concept": "A tiny judge\u2019s gavel laid across two opposing rank tokens on a parchment mat."
+    },
+    {
+      "id": "top_heavy",
+      "name": "Top Heavy",
+      "concept": "A top-heavy miniature tower crowned with oversized Emperor and admiral insignia."
+    },
+    {
+      "id": "kid_friendly",
+      "name": "Kid Friendly",
+      "concept": "A cheerful paw-print shield with a duck feather and soft animal-ear silhouette."
+    },
+    {
+      "id": "female_first",
+      "name": "Female-First Captain",
+      "concept": "A ship\u2019s wheel crowned by a captain\u2019s feathered hat, with five small jewel points around its rim."
+    },
+    {
+      "id": "all_animal_top",
+      "name": "Animal Crusaders",
+      "concept": "A paw, ship\u2019s bell and translucent spirit flame united on one adventure shield."
+    },
+    {
+      "id": "pirate_purist",
+      "name": "Pirate Purist",
+      "concept": "A pristine black pirate pennant with a bold bone-white skull and unbroken red trim."
+    },
+    {
+      "id": "marine_purist",
+      "name": "Marine Purist",
+      "concept": "A clean Marine-blue anchor medallion framed by ivory laurel leaves."
+    },
+    {
+      "id": "no_skips",
+      "name": "Decisive to a Fault",
+      "concept": "A sharp quill piercing a stack of fully sealed decision cards, with no loose card left behind."
+    },
+    {
+      "id": "i_have_opinions",
+      "name": "I Have Opinions",
+      "concept": "A captain\u2019s speaking trumpet beside a heavily inked ledger page."
+    },
+    {
+      "id": "careful_curator",
+      "name": "Careful Curator",
+      "concept": "A tiny glass-front cabinet holding a neatly arranged row of ruby star gems."
+    },
+    {
+      "id": "merciless",
+      "name": "Merciless",
+      "concept": "A stern black sorting chute dropping dark rank tokens into a heavy iron tray."
+    },
+    {
+      "id": "balanced_judge",
+      "name": "Balanced Judge",
+      "concept": "Six equal-weight colored rank stones arranged around a balanced brass scale."
+    },
+    {
+      "id": "b_tier_lover",
+      "name": "B-Tier Lover",
+      "concept": "A generous amber rank-token pouch overflowing onto a simple wooden stand."
+    },
+    {
+      "id": "all_or_nothing",
+      "name": "All or Nothing",
+      "concept": "A split pedestal with a glowing ruby peak on one side and black iron pit on the other, no middle steps."
+    },
+    {
+      "id": "middle_seas",
+      "name": "Middle of the Grand Line",
+      "concept": "A calm blue current flowing between two middle-height golden channel markers."
+    },
+    {
+      "id": "all_sagas_loved",
+      "name": "Saga Catholic",
+      "concept": "A ring of differently colored island-map fragments joined by one gold compass clasp."
+    },
+    {
+      "id": "one_saga_hater",
+      "name": "Single-Saga Hater",
+      "concept": "One island chart stamped by a large dark seal, its edges curled inward."
+    },
+    {
+      "id": "cohesive_taste",
+      "name": "Cohesive Taste",
+      "concept": "Six distinct island charms linked into one harmonious bracelet."
+    },
+    {
+      "id": "tunnel_vision",
+      "name": "Tunnel Vision",
+      "concept": "A narrow brass spyglass whose lenses reveal just two tiny island silhouettes."
+    },
+    {
+      "id": "pirate_recruiter",
+      "name": "Pirate Recruiter",
+      "concept": "A rolled recruitment parchment pinned beneath a red pirate flag and gold coin."
+    },
+    {
+      "id": "paid_informant",
+      "name": "Paid Informant",
+      "concept": "A sealed Marine-blue envelope with a coin slipping from beneath its wax seal."
+    },
+    {
+      "id": "final_judgment",
+      "name": "The Final Judgment",
+      "concept": "A black-and-gold judge\u2019s gavel resting on a completed sea chart."
+    },
+    {
+      "id": "speedrunner",
+      "name": "Speedrunner",
+      "concept": "A tiny running ship\u2019s figurehead with a brass stopwatch and long wake."
+    },
+    {
+      "id": "monk_mode",
+      "name": "Monk Mode",
+      "concept": "A calm brass temple bell suspended above a perfectly still inkstone."
+    },
+    {
+      "id": "collector",
+      "name": "Trophy Collector",
+      "concept": "An open wooden display case holding a neat row of miniature relics."
+    },
+    {
+      "id": "trophy_hoarder",
+      "name": "Trophy Hoarder",
+      "concept": "An overflowing sea chest of differently shaped collectible relics, one spilling out."
+    },
+    {
+      "id": "completionist_real",
+      "name": "True Completionist",
+      "concept": "A gold-bound completed atlas, locked with a compass-shaped clasp and laurel corners."
+    },
+    {
+      "id": "pell_ssj",
+      "name": "Pell Outlived a Nuke",
+      "concept": "Pell\u2019s white falcon wings shielding a tiny blast cloud, one gold feather above."
+    },
+    {
+      "id": "shanks_truth",
+      "name": "Shanks Truther",
+      "concept": "Shanks\u2019s red hair and three-scar silhouette beneath a single gold crown."
+    },
+    {
+      "id": "tashigi_zoro_swap",
+      "name": "Sword Switcheroo",
+      "concept": "Tashigi\u2019s red glasses and sword raised above a lowered green sword sash."
+    },
+    {
+      "id": "koby_above_garp",
+      "name": "Coby Surpasses Garp",
+      "concept": "Coby\u2019s pink hair and goggles above Garp\u2019s dog-eared cap on a small pedestal."
+    },
+    {
+      "id": "foxy_above_luffy",
+      "name": "Foxy Above Luffy",
+      "concept": "Foxy\u2019s silver split-hair crest firing a pink slow beam around a straw hat."
+    },
+    {
+      "id": "all_buggy_pirates",
+      "name": "Buggy Pirates Fan Club",
+      "concept": "Buggy\u2019s red nose medallion framed by a lion mane, unicycle wheel and iron club."
+    },
+    {
+      "id": "east_blue_diehard",
+      "name": "East Blue Diehard",
+      "concept": "A sturdy blue anchor decorated with a familiar East Blue pirate flag and rope."
+    },
+    {
+      "id": "bartolo_real_one",
+      "name": "Bartolo Knew",
+      "concept": "Bartolomeo\u2019s green crest behind a translucent barrier shielding a straw-hat keepsake."
+    },
+    {
+      "id": "caesar_above_law",
+      "name": "Hot Take: Caesar > Law",
+      "concept": "Caesar\u2019s purple gas flask perched above Law\u2019s spotted cap, with an unstable bubble."
+    },
+    {
+      "id": "higuma_god",
+      "name": "Higuma Was Right",
+      "concept": "Higuma\u2019s mountain-bandit bottle and sword arranged beneath an absurdly grand gold halo."
+    },
+    {
+      "id": "arlong_pre_redemption",
+      "name": "No Redemption for Arlong",
+      "concept": "Arlong\u2019s broken saw-nose crest lying below a snapped park gate."
+    },
+    {
+      "id": "arlong_apologist",
+      "name": "Arlong Apologist",
+      "concept": "Arlong\u2019s saw-nose silhouette with a shark-tooth necklace and a tiny laurel."
+    },
+    {
+      "id": "old_man_zeff",
+      "name": "Old Man Zeff",
+      "concept": "Zeff\u2019s tall chef hat balanced atop his wooden peg leg, with a copper pan behind."
+    },
+    {
+      "id": "krieg_pirates_above",
+      "name": "Krieg Pirates Survivor",
+      "concept": "Krieg\u2019s gold shoulder plate sheltering a battered spiked battle shield."
+    },
+    {
+      "id": "gin_was_better",
+      "name": "Gin Deserved Better",
+      "concept": "Gin\u2019s crossed tonfa above a humble steaming bowl of food."
+    },
+    {
+      "id": "jango_dance",
+      "name": "Jango Dance Party",
+      "concept": "Jango\u2019s striped hat and heart-shaped glasses swaying around a hypnotist\u2019s ring."
+    },
+    {
+      "id": "kuro_was_robbed",
+      "name": "Kuro Was Robbed",
+      "concept": "Kuro\u2019s black cat-claw glove set beside his round spectacles on a velvet cushion."
+    },
+    {
+      "id": "cricket_man",
+      "name": "Cricket Vindicated",
+      "concept": "Cricket\u2019s chestnut-shaped head silhouette beside a golden bell and salvage rope."
+    },
+    {
+      "id": "daisy_chain",
+      "name": "Daisy Chain",
+      "concept": "Five linked daisy blossoms forming a chain around a gold star; a visual wordplay relic."
+    },
+    {
+      "id": "true_neutral",
+      "name": "True Neutral",
+      "concept": "A balanced scale carrying a pirate skull on one side and Marine gull on the other."
+    },
+    {
+      "id": "samurai_culture",
+      "name": "Samurai Culture",
+      "concept": "A lacquered katana stand with two sheathed blades and a small folding fan."
+    },
+    {
+      "id": "mink_culture",
+      "name": "Mink Tribe Culture",
+      "concept": "A paired cat-and-dog crest, split between moonlit blue and warm gold."
+    },
+    {
+      "id": "okama_pride",
+      "name": "Okama Pride",
+      "concept": "A flamboyant pink feather fan with Bon Clay\u2019s swan motif, a crown and scissor charm."
+    },
+    {
+      "id": "cipher_pol_thirsty",
+      "name": "Cipher Pol Connoisseur",
+      "concept": "A polished black agent mask surrounded by a neat fan of dark feathers."
+    },
+    {
+      "id": "fish_man_island_clean",
+      "name": "Fish-Man Island Sweep",
+      "concept": "A complete pearl wreath around coral towers and a small seahorse finial."
+    },
+    {
+      "id": "arlong_park_redux",
+      "name": "Arlong Park Redux",
+      "concept": "Four broken shark-tooth tokens beneath a collapsed Arlong Park arch."
+    },
+    {
+      "id": "spandam_above_lucci",
+      "name": "Spandam Above Lucci",
+      "concept": "Spandam\u2019s studded mask absurdly perched atop Lucci\u2019s leopard-spotted hat."
+    },
+    {
+      "id": "ohara_remembered",
+      "name": "Ohara Remembered",
+      "concept": "A tiny Tree of Knowledge growing from an open book, with three preserved leaves."
+    },
+    {
+      "id": "galley_la_clean",
+      "name": "Galley-La Day",
+      "concept": "Crossed shipwright\u2019s hammer and saw over a sturdy new wooden hull section."
+    },
+    {
+      "id": "klabautermann_only",
+      "name": "Spirit Animal",
+      "concept": "A glowing Klabautermann lantern hovering above a small straw-hat keepsake."
+    },
+    {
+      "id": "antimainstream",
+      "name": "Anti-Mainstream",
+      "concept": "A sealed crate bearing a straw hat, pushed outside a gilded ranking frame."
+    },
+    {
+      "id": "all_or_zou",
+      "name": "All Roads Lead to Zou",
+      "concept": "Zunesha carrying a miniature forest, with several chart routes converging beneath."
+    },
+    {
+      "id": "just_minks",
+      "name": "Just Give Me Minks",
+      "concept": "A fluffy paw-print medallion ringed with tiny rabbit, lion, cat and dog ears."
+    },
+    {
+      "id": "three_brothers",
+      "name": "Three Brothers Forever",
+      "concept": "Three sake cups beneath a joined straw hat, orange hat and blue top-hat silhouette."
+    },
+    {
+      "id": "whitebeard_truth",
+      "name": "Whitebeard's Sons",
+      "concept": "Whitebeard\u2019s crescent moustache above five small crew pendants on a paternal chain."
+    },
+    {
+      "id": "not_a_phase",
+      "name": "It's Not a Phase",
+      "concept": "A deliberately gaudy triple charm: red clown nose, silver fox crest and tin crown."
+    },
+    {
+      "id": "momo_high",
+      "name": "Cute Cinnamon Roll",
+      "concept": "A small pink dragon curled comfortably around a cinnamon-roll-shaped cloud."
+    },
+    {
+      "id": "momo_low",
+      "name": "Spoiled Brat",
+      "concept": "Momonosuke\u2019s pink dragon with crossed arms, cheeks puffed and a crumpled fan."
+    },
+    {
+      "id": "shirahoshi_high",
+      "name": "Weak But Lovable",
+      "concept": "Shirahoshi\u2019s pink tail and golden hair ornaments cradling a tiny pearl heart."
+    },
+    {
+      "id": "shirahoshi_low",
+      "name": "Crybaby Princess",
+      "concept": "Shirahoshi\u2019s pearl tiara beneath an oversized tear bubble, expressive rather than cruel."
+    },
+    {
+      "id": "crocus_legend",
+      "name": "Lighthouse Keeper",
+      "concept": "Twin Cape\u2019s striped lighthouse beside Crocus\u2019s flower headdress and a little medical bag."
+    },
+    {
+      "id": "rayleigh_god",
+      "name": "Dark King",
+      "concept": "Rayleigh\u2019s spectacles, scarred eye silhouette and sword framed by a dark silver crown."
+    },
+    {
+      "id": "rayleigh_meh",
+      "name": "Just an Old Man",
+      "concept": "Rayleigh\u2019s round spectacles resting beside a plain mug on a weathered stool."
+    },
+    {
+      "id": "enel_was_meme",
+      "name": "Enel Reaction Image",
+      "concept": "Enel\u2019s iconic shocked face, long earlobes and square-open mouth as an expressive bust."
+    },
+    {
+      "id": "enel_overrated",
+      "name": "Enel is Overrated",
+      "concept": "A bent golden thunder drum with a small extinguished lightning spark."
+    },
+    {
+      "id": "caesar_clown_in_s",
+      "name": "SHURORORO",
+      "concept": "A grinning Caesar silhouette rising from a purple gas cloud, striped horns prominent."
+    },
+    {
+      "id": "jinbei_recognition",
+      "name": "Helmsman Recognition",
+      "concept": "Jinbei\u2019s broad blue hands gripping a ship\u2019s wheel above a curling turquoise wave."
+    },
+    {
+      "id": "corazon_tears",
+      "name": "You Cried for Corazon",
+      "concept": "Corazon\u2019s feathered hood and heart-shaped tear marking around a warm glowing heart."
+    },
+    {
+      "id": "corazon_meh",
+      "name": "Heartless About Corazon",
+      "concept": "Corazon\u2019s feather charm framing a hollow heart, colors muted rather than a gore joke."
+    },
+    {
+      "id": "fukaboshi_underrated",
+      "name": "Crown Prince Defender",
+      "concept": "Fukaboshi\u2019s trident and finned crown on a shell-backed blue shield."
+    },
+    {
+      "id": "rebecca_gladiator",
+      "name": "Gladiator Rebecca",
+      "concept": "Rebecca\u2019s crested gladiator helmet and rounded shield decorated with a small pink ribbon."
+    },
+    {
+      "id": "kyros_legacy",
+      "name": "Kyros Saved Dressrosa",
+      "concept": "Kyros\u2019s single-legged toy-soldier silhouette holding a sword over a broken chain."
+    },
+    {
+      "id": "gladius_seeing",
+      "name": "Eye See You",
+      "concept": "Gladius\u2019s goggles and gears framed by one expanding pressure ring."
+    },
+    {
+      "id": "pica_voice",
+      "name": "Pica's Voice",
+      "concept": "Pica\u2019s massive stone helmet emitting one tiny bright musical note."
+    },
+    {
+      "id": "baby5_redemption",
+      "name": "Baby 5 Got Married",
+      "concept": "Baby 5\u2019s maid headpiece and wedding veil joined by two gold rings."
+    },
+    {
+      "id": "pekoms_loyal",
+      "name": "Lion-Hearted",
+      "concept": "Pekoms\u2019s sunglasses over a warm lion-mane crest with a tiny heart-shaped shield."
+    },
+    {
+      "id": "bro_trio_low",
+      "name": "Brothers Cut Down",
+      "concept": "Three chipped sake cups linked by a slack red ribbon; melancholy, not graphic."
+    },
+    {
+      "id": "doc_trio",
+      "name": "Doctor Trio",
+      "concept": "Three medical tools bundled together: Chopper\u2019s hat, Hiriluk\u2019s flask and Kureha\u2019s glasses."
+    },
+    {
+      "id": "rookie_class",
+      "name": "Rookie Class of 1522",
+      "concept": "A constellation of eleven bright rookie stars arranged around a worn sailing chart."
+    },
+    {
+      "id": "kuja_trio",
+      "name": "The Kuja Sisters",
+      "concept": "Three serpent heads curling around a single Kuja crest, with equal-height gold caps."
+    },
+    {
+      "id": "monster_trio",
+      "name": "Monster Trio",
+      "concept": "A straw hat, green sword guard and flaming black shoe forming a bold triangular crest."
+    },
+    {
+      "id": "sea_kings_pair",
+      "name": "Lord & Sea Kings",
+      "concept": "Two curling sea-monster heads surrounding a small Noah silhouette on matching waves."
+    },
+    {
+      "id": "ship_pair",
+      "name": "Sister Ships",
+      "concept": "Merry and Sunny figureheads side by side beneath twin gold stars; premium version of the shared-tier award."
+    },
+    {
+      "id": "cooks_pair",
+      "name": "Cooks' Compact",
+      "concept": "Two chef hats over a shared frying pan, tied with a blue necktie and red ribbon."
+    },
+    {
+      "id": "sniper_pair",
+      "name": "Sniper Lineage",
+      "concept": "Usopp\u2019s slingshot crossed with Yasopp\u2019s rifle beneath matching target rings."
+    },
+    {
+      "id": "family_business",
+      "name": "Family Business",
+      "concept": "A straw hat, dog-eared Marine cap and green revolutionary cloak on one family branch."
+    },
+    {
+      "id": "roger_pirates_legacy",
+      "name": "Roger Pirates Legacy",
+      "concept": "Roger\u2019s hat, Rayleigh\u2019s glasses, Crocus\u2019s flower, Buggy\u2019s nose and Shanks\u2019s red sash on a relic ring."
+    },
+    {
+      "id": "cp9_full",
+      "name": "Five-Year-Old Lucci's Plan Worked",
+      "concept": "Seven dark agent-mask silhouettes forming a tight circular seal with one leopard eye at center."
+    },
+    {
+      "id": "pacifista_army",
+      "name": "Pacifista Army",
+      "concept": "Kuma\u2019s paw pad mirrored by a metal palm with a small yellow laser glow."
+    },
+    {
+      "id": "donquixote_family",
+      "name": "Donquixote Family Affair",
+      "concept": "Five playing-card suit tokens arranged beneath Doflamingo\u2019s pink feathered crown."
+    },
+    {
+      "id": "usopp_pirates_real",
+      "name": "Usopp Pirates Forever",
+      "concept": "Usopp\u2019s slingshot with carrot, onion and pepper charms hanging from its three cords."
+    }
+  ]
+}

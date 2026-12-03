@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, readdirSync, statSync} from 'node:fs';
+import vm from 'node:vm';
+const html=readFileSync('public/index.html','utf8');
+const manifest=JSON.parse(readFileSync('public/assets/trophies/manifest.json','utf8'));
+const ids=manifest.assets.map(x=>x.id);
+const section=html.slice(html.indexOf('const ACHIEVEMENTS'),html.indexOf('const TROPHY_SPRITE_IDS'));
+const trophyIds=[...section.matchAll(/\bid:\s*'([^']+)'/g)].map(x=>x[1]).filter(x=>ids.includes(x));
+test('279 custom sprites map to all achievement IDs',()=>{assert.equal(ids.length,279);assert.equal(new Set(ids).size,279);assert.deepEqual([...new Set(trophyIds)].sort(),ids.slice().sort());assert.equal(readdirSync('public/assets/trophies').filter(x=>x.endsWith('.webp')).length,279);});
+test('web assets are bounded and genuine WebP files',()=>{let total=0;for(const id of ids){const path=`public/assets/trophies/${id}.webp`;const file=readFileSync(path);assert.equal(file.toString('ascii',0,4),'RIFF');assert.equal(file.toString('ascii',8,12),'WEBP');assert.ok(file.length<200000);total+=statSync(path).size;}assert.ok(total<25*1024*1024);});
+test('sprite renderer lazy loads decorative art and gracefully falls back without save writes',()=>{const code=html.slice(html.indexOf('const TROPHY_SPRITE_IDS'),html.indexOf('function TrophiesScreen'));const ctx=vm.createContext({React:{createElement:(tag,props)=>({tag,props})},useState:()=>[false,()=>{}],JournalIcon:'JournalIcon'});vm.runInContext(code+';globalThis.sprite=TrophySprite;',ctx);const s=ctx.sprite({id:'true_pirate',earned:true});assert.equal(s.tag,'img');assert.equal(s.props.loading,'lazy');assert.equal(s.props.alt,'');assert.equal(s.props.src,'/assets/trophies/true_pirate.webp');assert.match(ctx.sprite({id:'true_pirate',earned:false}).props.className,/is-silhouette/);assert.equal(ctx.sprite({id:'missing',earned:true}).tag,'JournalIcon');});

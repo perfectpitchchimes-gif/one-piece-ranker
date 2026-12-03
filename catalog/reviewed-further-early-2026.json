@@ -1,0 +1,787 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-09",
+  "scope": "Targeted early-card research, cards 0001–0600, plus separately qualified vessel dimensions and profile extras from the same dated review. Review artifact only; no merge, roster edit, site edit or deployment. No database cutoff applied.",
+  "baseline": {
+    "path": "reviewed-databook-facts-merged.json",
+    "sha256": "aefd6c2c7355d846b94570d8e278027237f4fced14c11c4a38ba2fd4c7d360cf",
+    "facts": 2496
+  },
+  "sources": [
+    {
+      "id": "further-early-official-tashigi-2026",
+      "title": "ONE PIECE.com official character profile: Tashigi",
+      "url": "https://one-piece.com/character/tashigi/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current indexed official profile reviewed 2026-11-09",
+      "access": "Official profile fields recovered through indexed web search. Direct retrieval returned HTTP 403; no bypass or retry attempted. This is current official profile evidence, not inspection of a printed card.",
+      "accessedAt": "2026-11-09",
+      "identityEvidence": "たしぎ",
+      "evidenceFields": {
+        "年齢": "23歳",
+        "身長": "170cm"
+      }
+    },
+    {
+      "id": "further-early-official-apoo-2026",
+      "title": "ONE PIECE.com official character profile: Scratchmen Apoo",
+      "url": "https://one-piece.com/character/apoo/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current indexed official profile reviewed 2026-11-09",
+      "access": "Official profile fields recovered through indexed web search. Direct retrieval returned HTTP 403; no bypass or retry attempted. This is current official profile evidence, not inspection of a printed card.",
+      "accessedAt": "2026-11-09",
+      "identityEvidence": "スクラッチメン・アプー",
+      "evidenceFields": {
+        "年齢": "31歳",
+        "身長": "256cm"
+      }
+    },
+    {
+      "id": "further-early-official-drake-2026",
+      "title": "ONE PIECE.com official character profile: X Drake",
+      "url": "https://one-piece.com/character/X_Drake/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current indexed official profile reviewed 2026-11-09",
+      "access": "Official profile fields recovered through indexed web search. Direct retrieval returned HTTP 403; no bypass or retry attempted. This is current official profile evidence, not inspection of a printed card.",
+      "accessedAt": "2026-11-09",
+      "identityEvidence": "Ｘ（ディエス）・ドレーク",
+      "evidenceFields": {
+        "身長": "233cm"
+      }
+    },
+    {
+      "id": "further-early-september-2024-review",
+      "title": "Japanese review of the September 2024 New Era booster, Bepo and Wapol profiles",
+      "url": "https://nandemoichiran.com/【最新-vivle-cardビブルカード】躍進！新時代を拓く者/",
+      "kind": "secondary_card_review",
+      "edition": "BOOSTER PACK 躍進！新時代を拓く者達!! (2024-09-04); review 2024-09-15",
+      "access": "Dated article read directly, including named Bepo and Wapol profile sections and exact card-number list. Reports the new edition explicitly. No original card image was inspected for these fields; speculative narrative was excluded.",
+      "accessedAt": "2026-11-09",
+      "publishedAt": "2024-09-15",
+      "publicationDate": "2024-09-04",
+      "cardMapping": {
+        "0520": "Bepo",
+        "0154": "Wapol"
+      }
+    },
+    {
+      "id": "further-early-blood-card-citations-2022",
+      "title": "Japanese Knowledge King mock-exam explanation: four matching blood types",
+      "url": "https://onepiece-akumanomi.com/knowledgeking-answer.html",
+      "kind": "secondary_card_explanation",
+      "edition": "First Knowledge King mock-exam explanation, updated 2022-10-03",
+      "access": "Article read directly. Question 22 names Arlong, Johnny, Genzo and Monkey D. Dragon; the explanation explicitly reports F for all four and cites cards 0094, 0072, 0098 and 0125 respectively. This is a specifically sourced explanation, not an unsourced general index or official answer key. Original publication date was not displayed; update date is recorded.",
+      "accessedAt": "2026-11-09",
+      "updatedAt": "2022-10-03"
+    },
+    {
+      "id": "further-early-sbs84-summary-2017",
+      "title": "OnePiece.it: Anticipazioni Sbs volume 84",
+      "url": "https://www.opgt.it/anticipazioni-sbs-volume-84/",
+      "kind": "secondary_sbs_summary",
+      "edition": "SBS volume 84; article published 2017-02-01, updated 2018-07-26",
+      "access": "Dated Italian SBS84 summary read directly. Explicit age list supplies Kuro 35 and Wapol 29. The separate historical first-meeting ages of Law, Penguin, Shachi and Bepo were not converted to current ages.",
+      "accessedAt": "2026-11-09",
+      "publishedAt": "2017-02-01",
+      "updatedAt": "2018-07-26"
+    },
+    {
+      "id": "further-early-ship-dimensions-2019",
+      "title": "Library of Ohara: Vivre Card Databook Vol. 7, ship dimensions",
+      "url": "https://thelibraryofohara.com/2019/03/09/vivre-card-databook-vol-7-all-the-new-information/",
+      "kind": "secondary_translation",
+      "edition": "March 2019 Starter Set Vol.2; dated translation 2019-03-09",
+      "access": "Existing locally preserved translation image visually inspected in this pass. Individually labeled Going Merry and Thousand Sunny panels give length from front to back and height from bottom to flag. These are vessel measurements, not biological character heights. Original Japanese card not inspected.",
+      "accessedAt": "2026-11-09",
+      "publishedAt": "2019-03-09",
+      "sourceImage": "https://i0.wp.com/thelibraryofohara.com/wp-content/uploads/2019/03/vivre-card-databook-7-2.png"
+    }
+  ],
+  "facts": [
+    {
+      "id": "further-early-2026-59-age",
+      "characterId": 59,
+      "canonicalID": 59,
+      "name": "Tashigi",
+      "field": "age",
+      "value": 23,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-official-tashigi-2026"
+      ],
+      "locator": "Official character profile, 年齢",
+      "note": "Exact individually named official profile field recovered through indexed search. No chronological arithmetic or inference from other characters.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "Current official profile; post-timeskip G-5/Wano context"
+    },
+    {
+      "id": "further-early-2026-59-height_cm",
+      "characterId": 59,
+      "canonicalID": 59,
+      "name": "Tashigi",
+      "field": "height_cm",
+      "value": 170,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-official-tashigi-2026"
+      ],
+      "locator": "Official character profile, 身長",
+      "note": "Exact individually named official profile field recovered through indexed search. No chronological arithmetic or inference from other characters.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "Current official profile"
+    },
+    {
+      "id": "further-early-2026-249-age",
+      "characterId": 249,
+      "canonicalID": 249,
+      "name": "Scratchmen Apoo",
+      "field": "age",
+      "value": 31,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-official-apoo-2026"
+      ],
+      "locator": "Official character profile, 年齢",
+      "note": "Exact individually named official profile field recovered through indexed search. No chronological arithmetic or inference from other characters.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "Current official post-timeskip profile; Wano context"
+    },
+    {
+      "id": "further-early-2026-249-height_cm",
+      "characterId": 249,
+      "canonicalID": 249,
+      "name": "Scratchmen Apoo",
+      "field": "height_cm",
+      "value": 256,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-official-apoo-2026"
+      ],
+      "locator": "Official character profile, 身長",
+      "note": "Exact individually named official profile field recovered through indexed search. No chronological arithmetic or inference from other characters.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "Current official profile"
+    },
+    {
+      "id": "further-early-2026-250-height_cm",
+      "characterId": 250,
+      "canonicalID": 250,
+      "name": "X Drake",
+      "field": "height_cm",
+      "value": 233,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-official-drake-2026"
+      ],
+      "locator": "Official character profile, 身長",
+      "note": "Exact individually named official profile field recovered through indexed search. No chronological arithmetic or inference from other characters.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "Current official profile"
+    },
+    {
+      "id": "further-early-2026-27-age",
+      "characterId": 27,
+      "canonicalID": 27,
+      "name": "Kuro / Klahadore",
+      "field": "age",
+      "value": 35,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-sbs84-summary-2017"
+      ],
+      "locator": "SBS84 summary, explicit ages list",
+      "note": "Explicit Kuro age in the dated SBS84 summary, not computed by adding years to an earlier figure. Secondary summary, not direct original SBS inspection.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "SBS volume 84 age as reported in February 2017"
+    },
+    {
+      "id": "further-early-2026-48-blood_type",
+      "characterId": 48,
+      "canonicalID": 48,
+      "name": "Arlong",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-blood-card-citations-2022"
+      ],
+      "locator": "Question 22 explanation; Vivre Card 0094",
+      "note": "The explanation individually names this character among four F-blood-type characters and explicitly cites the corresponding card number. Reviewed secondary card attribution, not direct original-card or official quiz-key inspection.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-early-2026-45-blood_type",
+      "characterId": 45,
+      "canonicalID": 45,
+      "name": "Johnny",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-blood-card-citations-2022"
+      ],
+      "locator": "Question 22 explanation; Vivre Card 0072",
+      "note": "The explanation individually names this character among four F-blood-type characters and explicitly cites the corresponding card number. Reviewed secondary card attribution, not direct original-card or official quiz-key inspection.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-early-2026-56-blood_type",
+      "characterId": 56,
+      "canonicalID": 56,
+      "name": "Genzo",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-blood-card-citations-2022"
+      ],
+      "locator": "Question 22 explanation; Vivre Card 0098",
+      "note": "The explanation individually names this character among four F-blood-type characters and explicitly cites the corresponding card number. Reviewed secondary card attribution, not direct original-card or official quiz-key inspection.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-early-2026-60-blood_type",
+      "characterId": 60,
+      "canonicalID": 60,
+      "name": "Monkey D. Dragon",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-blood-card-citations-2022"
+      ],
+      "locator": "Question 22 explanation; Vivre Card 0125",
+      "note": "The explanation individually names this character among four F-blood-type characters and explicitly cites the corresponding card number. Reviewed secondary card attribution, not direct original-card or official quiz-key inspection.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-early-2026-458-age",
+      "characterId": 458,
+      "canonicalID": 458,
+      "name": "Bepo",
+      "field": "age",
+      "value": 22,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-september-2024-review"
+      ],
+      "locator": "Card 0520 (2024); named profile section",
+      "note": "Explicit individually named profile in the dated September 2024 booster review. Secondary transcription, not original-card certification; surrounding interpretation is excluded.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "2024 card profile"
+    },
+    {
+      "id": "further-early-2026-458-least_favorite_food",
+      "characterId": 458,
+      "canonicalID": 458,
+      "name": "Bepo",
+      "field": "least_favorite_food",
+      "value": "Bread",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-september-2024-review"
+      ],
+      "locator": "Card 0520 (2024); named profile section",
+      "note": "Explicit individually named profile in the dated September 2024 booster review. Secondary transcription, not original-card certification; surrounding interpretation is excluded.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-early-2026-458-hobby",
+      "characterId": 458,
+      "canonicalID": 458,
+      "name": "Bepo",
+      "field": "hobby",
+      "value": "Sliding; napping with Law as his pillow",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-september-2024-review"
+      ],
+      "locator": "Card 0520 (2024); named profile section",
+      "note": "Explicit individually named profile in the dated September 2024 booster review. Secondary transcription, not original-card certification; surrounding interpretation is excluded.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-early-2026-458-animal_association",
+      "characterId": 458,
+      "canonicalID": 458,
+      "name": "Bepo",
+      "field": "animal_association",
+      "value": "Polar bear",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-september-2024-review"
+      ],
+      "locator": "Card 0520 (2024); named profile section",
+      "note": "Explicit individually named profile in the dated September 2024 booster review. Secondary transcription, not original-card certification; surrounding interpretation is excluded.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-early-2026-458-affiliated_ship",
+      "characterId": 458,
+      "canonicalID": 458,
+      "name": "Bepo",
+      "field": "affiliated_ship",
+      "value": "Polar Tang",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-september-2024-review"
+      ],
+      "locator": "Card 0520 (2024); named profile section",
+      "note": "Explicit individually named profile in the dated September 2024 booster review. Secondary transcription, not original-card certification; surrounding interpretation is excluded.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "Ship listed in the 2024 profile; not a claim of present vessel survival"
+    },
+    {
+      "id": "further-early-2026-458-crew_role",
+      "characterId": 458,
+      "canonicalID": 458,
+      "name": "Bepo",
+      "field": "crew_role",
+      "value": "Navigator, Heart Pirates",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-september-2024-review"
+      ],
+      "locator": "Card 0520 (2024); named profile section",
+      "note": "Explicit individually named profile in the dated September 2024 booster review. Secondary transcription, not original-card certification; surrounding interpretation is excluded.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "Role listed in the 2024 profile"
+    },
+    {
+      "id": "further-early-2026-458-ocean_of_origin",
+      "characterId": 458,
+      "canonicalID": 458,
+      "name": "Bepo",
+      "field": "ocean_of_origin",
+      "value": "Grand Line",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-september-2024-review"
+      ],
+      "locator": "Card 0520 (2024); named profile section",
+      "note": "Explicit individually named profile in the dated September 2024 booster review. Secondary transcription, not original-card certification; surrounding interpretation is excluded.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-early-2026-458-place_of_origin",
+      "characterId": 458,
+      "canonicalID": 458,
+      "name": "Bepo",
+      "field": "place_of_origin",
+      "value": "Mokomo Dukedom, Zou",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-september-2024-review"
+      ],
+      "locator": "Card 0520 (2024); named profile section",
+      "note": "Explicit individually named profile in the dated September 2024 booster review. Secondary transcription, not original-card certification; surrounding interpretation is excluded.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "Listed origin, not independently asserted birthplace"
+    },
+    {
+      "id": "further-early-2026-84-age",
+      "characterId": 84,
+      "canonicalID": 84,
+      "name": "Wapol",
+      "field": "age",
+      "value": 29,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-september-2024-review",
+        "further-early-sbs84-summary-2017"
+      ],
+      "locator": "Card 0154 (2024); named profile section",
+      "note": "Explicit individually named profile in the dated September 2024 booster review. Secondary transcription, not original-card certification; surrounding interpretation is excluded. The separate dated SBS84 summary also explicitly reports 29; no age calculation is performed.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "2024 card profile"
+    },
+    {
+      "id": "further-early-2026-84-least_favorite_food",
+      "characterId": 84,
+      "canonicalID": 84,
+      "name": "Wapol",
+      "field": "least_favorite_food",
+      "value": "Gum",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-september-2024-review"
+      ],
+      "locator": "Card 0154 (2024); named profile section",
+      "note": "Explicit individually named profile in the dated September 2024 booster review. Secondary transcription, not original-card certification; surrounding interpretation is excluded.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-early-2026-84-hobby",
+      "characterId": 84,
+      "canonicalID": 84,
+      "name": "Wapol",
+      "field": "hobby",
+      "value": "Making toys",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-september-2024-review"
+      ],
+      "locator": "Card 0154 (2024); named profile section",
+      "note": "Explicit individually named profile in the dated September 2024 booster review. Secondary transcription, not original-card certification; surrounding interpretation is excluded.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-early-2026-84-animal_association",
+      "characterId": 84,
+      "canonicalID": 84,
+      "name": "Wapol",
+      "field": "animal_association",
+      "value": "Hairy hippopotamus (毛カバ)",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-september-2024-review"
+      ],
+      "locator": "Card 0154 (2024); named profile section",
+      "note": "Explicit individually named profile in the dated September 2024 booster review. Secondary transcription, not original-card certification; surrounding interpretation is excluded.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "further-early-2026-84-affiliated_ship",
+      "characterId": 84,
+      "canonicalID": 84,
+      "name": "Wapol",
+      "field": "affiliated_ship",
+      "value": "Bliking (ブリキング号)",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-september-2024-review"
+      ],
+      "locator": "Card 0154 (2024); named profile section",
+      "note": "Explicit individually named profile in the dated September 2024 booster review. Secondary transcription, not original-card certification; surrounding interpretation is excluded.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "Ship listed in the 2024 profile; not a claim of current vessel location"
+    },
+    {
+      "id": "further-early-2026-199-ship_height_cm",
+      "characterId": 199,
+      "canonicalID": 199,
+      "name": "Going Merry",
+      "field": "ship_height_cm",
+      "value": 1100,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-ship-dimensions-2019"
+      ],
+      "locator": "Card 0011; named vessel dimensions panel",
+      "note": "Visually reviewed dated translation explicitly labels the vessel and this measurement. Unit conversion from whole meters to centimeters only. Do not normalize this field to height_cm.",
+      "baselineAction": "add_missing_field",
+      "sourceValue": {
+        "value": 11,
+        "unit": "m"
+      },
+      "measurementContext": "Bottom to flag; vessel dimension"
+    },
+    {
+      "id": "further-early-2026-199-ship_length_cm",
+      "characterId": 199,
+      "canonicalID": 199,
+      "name": "Going Merry",
+      "field": "ship_length_cm",
+      "value": 1300,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-ship-dimensions-2019"
+      ],
+      "locator": "Card 0011; named vessel dimensions panel",
+      "note": "Visually reviewed dated translation explicitly labels the vessel and this measurement. Unit conversion from whole meters to centimeters only. Do not normalize this field to height_cm.",
+      "baselineAction": "add_missing_field",
+      "sourceValue": {
+        "value": 13,
+        "unit": "m"
+      },
+      "measurementContext": "Front to back; vessel dimension"
+    },
+    {
+      "id": "further-early-2026-201-ship_height_cm",
+      "characterId": 201,
+      "canonicalID": 201,
+      "name": "Thousand Sunny",
+      "field": "ship_height_cm",
+      "value": 5600,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-ship-dimensions-2019"
+      ],
+      "locator": "Card 0012; named vessel dimensions panel",
+      "note": "Visually reviewed dated translation explicitly labels the vessel and this measurement. Unit conversion from whole meters to centimeters only. Do not normalize this field to height_cm.",
+      "baselineAction": "add_missing_field",
+      "sourceValue": {
+        "value": 56,
+        "unit": "m"
+      },
+      "measurementContext": "Bottom to flag; vessel dimension"
+    },
+    {
+      "id": "further-early-2026-201-ship_length_cm",
+      "characterId": 201,
+      "canonicalID": 201,
+      "name": "Thousand Sunny",
+      "field": "ship_length_cm",
+      "value": 3900,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "further-early-ship-dimensions-2019"
+      ],
+      "locator": "Card 0012; named vessel dimensions panel",
+      "note": "Visually reviewed dated translation explicitly labels the vessel and this measurement. Unit conversion from whole meters to centimeters only. Do not normalize this field to height_cm.",
+      "baselineAction": "add_missing_field",
+      "sourceValue": {
+        "value": 39,
+        "unit": "m"
+      },
+      "measurementContext": "Front to back; vessel dimension"
+    }
+  ],
+  "holds": [
+    {
+      "characterId": 281,
+      "name": "Emporio Ivankov",
+      "field": "age",
+      "candidateValues": [
+        53,
+        58
+      ],
+      "status": "held",
+      "reason": "Fresh official-errata search did not recover an exact age correction. Repeated secondary 53 claims do not themselves explain the older 58 transcription. Original Japanese field still needed.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 65,
+      "name": "Koshiro",
+      "field": "height_cm",
+      "candidateValues": [
+        184,
+        185
+      ],
+      "status": "held",
+      "reason": "Fresh secondary profiles and source-index entries favor 184, but no exact primary correction or original-card field was recovered. Existing contradiction retained.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 85,
+      "name": "Chess",
+      "field": "age",
+      "candidateValues": [
+        32,
+        31
+      ],
+      "status": "held",
+      "reason": "Fresh official-errata search did not resolve inconsistent pre/post-timeskip labels. Do not repair chronology arithmetically.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 340,
+      "name": "Heracles",
+      "field": "age",
+      "candidateValues": [
+        50,
+        51
+      ],
+      "status": "held",
+      "reason": "Secondary profiles favor 51; no original field or exact correction recovered to resolve same-edition conflicting table/narrative values.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 192,
+      "name": "Zambai",
+      "field": "height_cm",
+      "candidateValues": [
+        227,
+        237
+      ],
+      "status": "held",
+      "reason": "Secondary Japanese profiles favor 227, but no original-card field or exact official height correction recovered. Older translated-panel conflict remains.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 222,
+      "name": "Hogback",
+      "field": "height_cm",
+      "candidateValues": [
+        223,
+        233
+      ],
+      "status": "held",
+      "reason": "Secondary profiles favor 223; no original field or exact correction recovered to resolve the translated-panel conflict.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 470,
+      "name": "Sicilian",
+      "field": "age",
+      "candidateValues": [
+        34,
+        35
+      ],
+      "status": "held",
+      "reason": "Fresh secondary references still disagree between 34 and 35. No exact official correction recovered.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 345,
+      "name": "Caribou",
+      "field": "height_cm",
+      "candidateValues": [
+        228,
+        250
+      ],
+      "status": "held",
+      "reason": "Independent Japanese secondary profiles favor 228, but original character labels remain unverified in this pass. Do not silently relabel the older duplicate Caribou rows.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 346,
+      "name": "Coribou",
+      "field": "height_cm",
+      "candidateValues": [
+        250,
+        228
+      ],
+      "status": "held",
+      "reason": "Secondary profiles and card-number index favor 250 for card 0692; original field still needed to conclusively resolve duplicate translated labels.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 252,
+      "name": "Urouge",
+      "field": "blood_type",
+      "candidateValues": [
+        "S",
+        "F"
+      ],
+      "status": "held",
+      "reason": "Japanese secondary sources favor S, but no primary row or later individual card was recovered to replace contradictory translated columns.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 273,
+      "name": "Bagi",
+      "field": "identity",
+      "candidateValues": [],
+      "status": "held",
+      "reason": "Immutable legacy identity hold preserved. No merge, rename, ranking or portrait change attempted.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 450,
+      "name": "Solon",
+      "field": "identity",
+      "candidateValues": [],
+      "status": "held",
+      "reason": "Immutable legacy identity hold preserved. No merge, rename, ranking or portrait change attempted.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 451,
+      "name": "Tank",
+      "field": "identity",
+      "candidateValues": [],
+      "status": "held",
+      "reason": "Immutable legacy identity hold preserved. No merge, rename, ranking or portrait change attempted.",
+      "researchLeadUrls": []
+    }
+  ],
+  "counts": {
+    "facts": 27,
+    "newFieldKeys": 27,
+    "characters": 12,
+    "corroborations": 0,
+    "replacements": 0,
+    "holds": 13,
+    "fields": {
+      "age": 5,
+      "height_cm": 3,
+      "blood_type": 4,
+      "least_favorite_food": 2,
+      "hobby": 2,
+      "animal_association": 2,
+      "affiliated_ship": 2,
+      "crew_role": 1,
+      "ocean_of_origin": 1,
+      "place_of_origin": 1,
+      "ship_height_cm": 2,
+      "ship_length_cm": 2
+    }
+  },
+  "integrationNotes": [
+    "ship_height_cm and ship_length_cm must have vessel-specific labels and retain their measurement contexts. The inspected source says bottom to flag, correcting the earlier scratch description mast-to-flag. No biological height is inferred.",
+    "Official evidence here was read through indexed search; the three direct character-page requests returned HTTP 403. No access restriction was bypassed.",
+    "The blood-type explanation is a specifically card-cited secondary source. Do not label it original Japanese verification or an official Knowledge King answer key.",
+    "Historical meeting ages in SBS84 were not used to calculate current ages for Bepo, Penguin or Shachi.",
+    "All pre-existing conflict and identity holds are preserved verbatim from reviewed-additional-corrections-2026.json. This pass does not claim to have re-resolved or exhaustively searched them.",
+    "No assertion is made that all remaining missing fields are unpublished. Negative retrieval is an evidence-access limitation."
+  ],
+  "researchNotes": [
+    {
+      "target": "Early blood-type gaps",
+      "result": "Did not repeat the exhausted official list2 retrieval recorded in sources/official-early-blood-access-audit-2026-11-09.json. Used a new card-cited explanatory article for four specific fields."
+    },
+    {
+      "target": "Remaining age/height fields",
+      "result": "General or undated character indices were used only as search leads. No majority vote, chronology repair, or newly invented age/death qualifier was used."
+    },
+    {
+      "target": "X Drake age",
+      "result": "Recovered official profile gives height, not age. No age was inferred from that page."
+    }
+  ]
+}

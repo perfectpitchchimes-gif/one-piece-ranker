@@ -1,0 +1,2387 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-11",
+  "scope": "121 single-secondary-calendar birthday leads. No database cutoff. IDs preserved. No Site edits.",
+  "method": "Explicit named official profiles or SBS online birthday announcements corroborate secondary calendar. Official web search indexed text was reviewed; live direct opens returned 403. No dates inferred from sibling relationships.",
+  "facts": [
+    {
+      "id": "official-round11-446-birthday",
+      "characterId": 446,
+      "name": "Kabu",
+      "field": "birthday",
+      "value": "July 1",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 91; Kabu entry",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "カブ",
+      "identityMapping": "Official Japanese label カブ corresponds to existing roster Kabu. Existing ID retained; no new or merged identity. カブ is Kabu, the Tontatta beetle warrior; SBS announcement names him directly."
+    },
+    {
+      "id": "official-round11-850-birthday",
+      "characterId": 850,
+      "name": "Agyo",
+      "field": "birthday",
+      "value": "November 29",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "アギョウ",
+      "identityMapping": "Official Japanese label アギョウ corresponds to existing roster Agyo. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-600-birthday",
+      "characterId": 600,
+      "name": "Farul",
+      "field": "birthday",
+      "value": "August 29",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ファルル",
+      "identityMapping": "Official Japanese label ファルル corresponds to existing roster Farul. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-95-birthday",
+      "characterId": 95,
+      "name": "Miss Doublefinger",
+      "field": "birthday",
+      "value": "July 30",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ザラ(ミス・ダブルフィンガー)",
+      "identityMapping": "Official Japanese label ザラ(ミス・ダブルフィンガー) corresponds to existing roster Miss Doublefinger. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-639-birthday",
+      "characterId": 639,
+      "name": "Charlotte Nusstorte",
+      "field": "birthday",
+      "value": "January 23",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ヌストルテ",
+      "identityMapping": "Official Japanese label シャーロット・ヌストルテ corresponds to existing roster Charlotte Nusstorte. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-603-birthday",
+      "characterId": 603,
+      "name": "Road",
+      "field": "birthday",
+      "value": "February 19",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ロード",
+      "identityMapping": "Official Japanese label ロード corresponds to existing roster Road. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-642-birthday",
+      "characterId": 642,
+      "name": "Charlotte Dolce",
+      "field": "birthday",
+      "value": "February 21",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ドルチェ",
+      "identityMapping": "Official Japanese label シャーロット・ドルチェ corresponds to existing roster Charlotte Dolce. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-643-birthday",
+      "characterId": 643,
+      "name": "Charlotte Dragée",
+      "field": "birthday",
+      "value": "February 21",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/",
+        "https://one-piece.com/character/Charlotte_Dragee/index.html"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ドラジェ",
+      "identityMapping": "Official Japanese label シャーロット・ドラジェ corresponds to existing roster Charlotte Dragée. Existing ID retained; no new or merged identity. ドラジェ is Dragée; accent/transliteration only."
+    },
+    {
+      "id": "official-round11-644-birthday",
+      "characterId": 644,
+      "name": "Charlotte Raisin",
+      "field": "birthday",
+      "value": "March 23",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・レザン",
+      "identityMapping": "Official Japanese label シャーロット・レザン corresponds to existing roster Charlotte Raisin. Existing ID retained; no new or merged identity. レザン is the French raisin-name rendered Raisin in the roster; not another Charlotte sibling."
+    },
+    {
+      "id": "official-round11-604-birthday",
+      "characterId": 604,
+      "name": "Goldberg",
+      "field": "birthday",
+      "value": "May 11",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ゴールドバーグ",
+      "identityMapping": "Official Japanese label ゴールドバーグ corresponds to existing roster Goldberg. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-454-birthday",
+      "characterId": 454,
+      "name": "Tank Lepanto",
+      "field": "birthday",
+      "value": "November 28",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "タンク・レパント",
+      "identityMapping": "Official Japanese label タンク・レパント corresponds to existing roster Tank Lepanto. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-232-birthday",
+      "characterId": 232,
+      "name": "Inuppe",
+      "field": "birthday",
+      "value": "December 16",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "犬ッペ",
+      "identityMapping": "Official Japanese label 犬ッペ corresponds to existing roster Inuppe. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-233-birthday",
+      "characterId": 233,
+      "name": "Jigoro",
+      "field": "birthday",
+      "value": "February 21",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ジゴロウ(ゾンビ)",
+      "identityMapping": "Official Japanese label ジゴロウ(ゾンビ) corresponds to existing roster Jigoro. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-767-birthday",
+      "characterId": 767,
+      "name": "Giberson",
+      "field": "birthday",
+      "value": "August 14",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ギバーソン",
+      "identityMapping": "Official Japanese label ギバーソン corresponds to existing roster Giberson. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-914-birthday",
+      "characterId": 914,
+      "name": "Raideen",
+      "field": "birthday",
+      "value": "November 14",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 90 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ライディーン",
+      "identityMapping": "Official Japanese label ライディーン corresponds to existing roster Raideen. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-766-birthday",
+      "characterId": 766,
+      "name": "Du Feld",
+      "field": "birthday",
+      "value": "December 29",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 89 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ル・フェルド",
+      "identityMapping": "Official Japanese label ル・フェルド corresponds to existing roster Du Feld. Existing ID retained; no new or merged identity. Japanese ル・フェルド (Ru/Le Feld) is the roster localization Du Feld."
+    },
+    {
+      "id": "official-round11-786-birthday",
+      "characterId": 786,
+      "name": "Ucy",
+      "field": "birthday",
+      "value": "April 21",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 89 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "闘牛（ウーシー）",
+      "identityMapping": "Official Japanese label 闘牛（ウーシー） corresponds to existing roster Ucy. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-536-birthday",
+      "characterId": 536,
+      "name": "Cosette",
+      "field": "birthday",
+      "value": "May 2",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 89 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "コゼット",
+      "identityMapping": "Official Japanese label コゼット corresponds to existing roster Cosette. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-911-birthday",
+      "characterId": 911,
+      "name": "Époni",
+      "field": "birthday",
+      "value": "August 2",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 89 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "エポニー",
+      "identityMapping": "Official Japanese label エポニー corresponds to existing roster Époni. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-731-birthday",
+      "characterId": 731,
+      "name": "Miyagi",
+      "field": "birthday",
+      "value": "December 22",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 89 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ミヤギ",
+      "identityMapping": "Official Japanese label ミヤギ corresponds to existing roster Miyagi. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-649-birthday",
+      "characterId": 649,
+      "name": "Charlotte Compote",
+      "field": "birthday",
+      "value": "October 15",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・コンポート",
+      "identityMapping": "Official Japanese label シャーロット・コンポート corresponds to existing roster Charlotte Compote. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-646-birthday",
+      "characterId": 646,
+      "name": "Charlotte Yuen",
+      "field": "birthday",
+      "value": "October 15",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ユーエン",
+      "identityMapping": "Official Japanese label シャーロット・ユーエン corresponds to existing roster Charlotte Yuen. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-655-birthday",
+      "characterId": 655,
+      "name": "Charlotte Poire",
+      "field": "birthday",
+      "value": "October 19",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ポワール",
+      "identityMapping": "Official Japanese label シャーロット・ポワール corresponds to existing roster Charlotte Poire. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-654-birthday",
+      "characterId": 654,
+      "name": "Charlotte Galette",
+      "field": "birthday",
+      "value": "October 19",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ガレット",
+      "identityMapping": "Official Japanese label シャーロット・ガレット corresponds to existing roster Charlotte Galette. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-634-birthday",
+      "characterId": 634,
+      "name": "Charlotte Snack",
+      "field": "birthday",
+      "value": "October 29",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・スナック",
+      "identityMapping": "Official Japanese label シャーロット・スナック corresponds to existing roster Charlotte Snack. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-656-birthday",
+      "characterId": 656,
+      "name": "Charlotte Myukuru",
+      "field": "birthday",
+      "value": "November 17",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ミュークル",
+      "identityMapping": "Official Japanese label シャーロット・ミュークル corresponds to existing roster Charlotte Myukuru. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-461-birthday",
+      "characterId": 461,
+      "name": "Ikkaku",
+      "field": "birthday",
+      "value": "December 7",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "イッカク",
+      "identityMapping": "Official Japanese label イッカク corresponds to existing roster Ikkaku. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-650-birthday",
+      "characterId": 650,
+      "name": "Charlotte Amande",
+      "field": "birthday",
+      "value": "December 10",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・アマンド",
+      "identityMapping": "Official Japanese label シャーロット・アマンド corresponds to existing roster Charlotte Amande. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-647-birthday",
+      "characterId": 647,
+      "name": "Charlotte Newgo",
+      "field": "birthday",
+      "value": "December 2",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ニューゴ",
+      "identityMapping": "Official Japanese label シャーロット・ニューゴ corresponds to existing roster Charlotte Newgo. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-640-birthday",
+      "characterId": 640,
+      "name": "Charlotte Noisette",
+      "field": "birthday",
+      "value": "December 15",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ノアゼット",
+      "identityMapping": "Official Japanese label シャーロット・ノアゼット corresponds to existing roster Charlotte Noisette. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-641-birthday",
+      "characterId": 641,
+      "name": "Charlotte Moscato",
+      "field": "birthday",
+      "value": "December 16",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・モスカート",
+      "identityMapping": "Official Japanese label シャーロット・モスカート corresponds to existing roster Charlotte Moscato. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-653-birthday",
+      "characterId": 653,
+      "name": "Charlotte Marnier",
+      "field": "birthday",
+      "value": "December 20",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・マルニエ",
+      "identityMapping": "Official Japanese label シャーロット・マルニエ corresponds to existing roster Charlotte Marnier. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-416-birthday",
+      "characterId": 416,
+      "name": "Maynard",
+      "field": "birthday",
+      "value": "May 7",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "メイナード",
+      "identityMapping": "Official Japanese label メイナード corresponds to existing roster Maynard. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-658-birthday",
+      "characterId": 658,
+      "name": "Charlotte Anana",
+      "field": "birthday",
+      "value": "April 17",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・アナナ",
+      "identityMapping": "Official Japanese label シャーロット・アナナ corresponds to existing roster Charlotte Anana. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-787-birthday",
+      "characterId": 787,
+      "name": "Kyuin",
+      "field": "birthday",
+      "value": "May 30",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 88 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "キュイーン",
+      "identityMapping": "Official Japanese label キュイーン corresponds to existing roster Kyuin. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-657-birthday",
+      "characterId": 657,
+      "name": "Charlotte Joscarpone",
+      "field": "birthday",
+      "value": "February 27",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 88 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・ジョスカルポーネ",
+      "identityMapping": "Official Japanese label シャーロット・ジョスカルポーネ corresponds to existing roster Charlotte Joscarpone. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-645-birthday",
+      "characterId": 645,
+      "name": "Charlotte Mascarpone",
+      "field": "birthday",
+      "value": "February 27",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, volume 88 announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・マスカルポーネ",
+      "identityMapping": "Official Japanese label シャーロット・マスカルポーネ corresponds to existing roster Charlotte Mascarpone. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-437-birthday",
+      "characterId": 437,
+      "name": "Jean Ango",
+      "field": "birthday",
+      "value": "August 14",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ジャン・アンゴ",
+      "identityMapping": "Official Japanese label ジャン・アンゴ corresponds to existing roster Jean Ango. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-484-birthday",
+      "characterId": 484,
+      "name": "Ginrummy",
+      "field": "birthday",
+      "value": "January 23",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ジンラミー",
+      "identityMapping": "Official Japanese label ジンラミー corresponds to existing roster Ginrummy. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-448-birthday",
+      "characterId": 448,
+      "name": "Bomba",
+      "field": "birthday",
+      "value": "August 14",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ボンバ",
+      "identityMapping": "Official Japanese label ボンバ corresponds to existing roster Bomba. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-715-birthday",
+      "characterId": 715,
+      "name": "Drug Peclo",
+      "field": "birthday",
+      "value": "September 29",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ドラッグ・ピエクロ",
+      "identityMapping": "Official Japanese label ドラッグ・ピエクロ corresponds to existing roster Drug Peclo. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-648-birthday",
+      "characterId": 648,
+      "name": "Charlotte Anglais",
+      "field": "birthday",
+      "value": "October 19",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "シャーロット・アングレ",
+      "identityMapping": "Official Japanese label シャーロット・アングレ corresponds to existing roster Charlotte Anglais. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-480-birthday",
+      "characterId": 480,
+      "name": "Zunisha",
+      "field": "birthday",
+      "value": "December 18",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "象主（ズニーシャ）",
+      "identityMapping": "Official Japanese label 象主（ズニーシャ） corresponds to existing roster Zunisha. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-716-birthday",
+      "characterId": 716,
+      "name": "Umit",
+      "field": "birthday",
+      "value": "September 23",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "ウミット",
+      "identityMapping": "Official Japanese label ウミット corresponds to existing roster Umit. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-913-birthday",
+      "characterId": 913,
+      "name": "Noble Croc",
+      "field": "birthday",
+      "value": "October 17",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "SBS online extension, named birthday announcement entries",
+      "context": "Official SBS online extension explicitly announces the named character birthday; independent primary corroboration of the secondary calendar. This is not a claim to have inspected the printed SBS page.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "primary_sbs_announcement",
+      "sourceLabel": "貴族ワニ",
+      "identityMapping": "Official Japanese label 貴族ワニ corresponds to existing roster Noble Croc. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-94-birthday",
+      "characterId": 94,
+      "name": "Mr. 1 / Daz Bones",
+      "field": "birthday",
+      "value": "January 1",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Daz_Bonez/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ダズ・ボーネス(Mr.1)",
+      "identityMapping": "Official Japanese label ダズ・ボーネス(Mr.1) corresponds to existing roster Mr. 1 / Daz Bones. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-318-birthday",
+      "characterId": 318,
+      "name": "Strawberry",
+      "field": "birthday",
+      "value": "January 5",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Strawberry/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ストロベリー",
+      "identityMapping": "Official Japanese label ストロベリー corresponds to existing roster Strawberry. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-74-birthday",
+      "characterId": 74,
+      "name": "Nefertari Vivi",
+      "field": "birthday",
+      "value": "February 2",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Nefeltari_Vivi/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ネフェルタリ・ビビ",
+      "identityMapping": "Official Japanese label ネフェルタリ・ビビ corresponds to existing roster Nefertari Vivi. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-659-birthday",
+      "characterId": 659,
+      "name": "Napoleon",
+      "field": "birthday",
+      "value": "December 2",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Napoleon/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ナポレオン",
+      "identityMapping": "Official Japanese label ナポレオン corresponds to existing roster Napoleon. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-316-birthday",
+      "characterId": 316,
+      "name": "Onigumo",
+      "field": "birthday",
+      "value": "February 8",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Onigumo/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "オニグモ",
+      "identityMapping": "Official Japanese label オニグモ corresponds to existing roster Onigumo. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-175-birthday",
+      "characterId": 175,
+      "name": "Mikazuki",
+      "field": "birthday",
+      "value": "February 10",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Mikazuki/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ミカヅキ",
+      "identityMapping": "Official Japanese label ミカヅキ corresponds to existing roster Mikazuki. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-76-birthday",
+      "characterId": 76,
+      "name": "Miss Valentine",
+      "field": "birthday",
+      "value": "February 14",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Ms_Valentine/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ミキータ(ミス・バレンタイン)",
+      "identityMapping": "Official Japanese label ミキータ(ミス・バレンタイン) corresponds to existing roster Miss Valentine. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-388-birthday",
+      "characterId": 388,
+      "name": "Brownbeard",
+      "field": "birthday",
+      "value": "February 3",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/brownbeard/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "チャドロス・ヒゲリゲス(茶ひげ)",
+      "identityMapping": "Official Japanese label チャドロス・ヒゲリゲス(茶ひげ) corresponds to existing roster Brownbeard. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-102-birthday",
+      "characterId": 102,
+      "name": "Nefertari Cobra",
+      "field": "birthday",
+      "value": "February 13",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Nefeltari_Cobra/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ネフェルタリ・コブラ",
+      "identityMapping": "Official Japanese label ネフェルタリ・コブラ corresponds to existing roster Nefertari Cobra. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-421-birthday",
+      "characterId": 421,
+      "name": "Gambia",
+      "field": "birthday",
+      "value": "February 18",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/gambia/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ガンビア",
+      "identityMapping": "Official Japanese label ガンビア corresponds to existing roster Gambia. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-613-birthday",
+      "characterId": 613,
+      "name": "Hyogoro",
+      "field": "birthday",
+      "value": "February 14",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Hyougoro/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ヒョウ五郎(ヒョウじい)",
+      "identityMapping": "Official Japanese label ヒョウ五郎(ヒョウじい) corresponds to existing roster Hyogoro. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-719-birthday",
+      "characterId": 719,
+      "name": "Clione",
+      "field": "birthday",
+      "value": "February 17",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Clione/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "クリオネ",
+      "identityMapping": "Official Japanese label クリオネ corresponds to existing roster Clione. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-136-birthday",
+      "characterId": 136,
+      "name": "Lafitte",
+      "field": "birthday",
+      "value": "March 13",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Lafitte/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ラフィット",
+      "identityMapping": "Official Japanese label ラフィット corresponds to existing roster Lafitte. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-104-birthday",
+      "characterId": 104,
+      "name": "Kohza",
+      "field": "birthday",
+      "value": "May 26",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Koza/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "コーザ",
+      "identityMapping": "Official Japanese label コーザ corresponds to existing roster Kohza. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-208-birthday",
+      "characterId": 208,
+      "name": "Fukuro",
+      "field": "birthday",
+      "value": "June 29",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Fukuro/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "フクロウ",
+      "identityMapping": "Official Japanese label フクロウ corresponds to existing roster Fukuro. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-338-birthday",
+      "characterId": 338,
+      "name": "Stelly",
+      "field": "birthday",
+      "value": "March 12",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Stelly/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ステリー",
+      "identityMapping": "Official Japanese label ステリー corresponds to existing roster Stelly. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-751-birthday",
+      "characterId": 751,
+      "name": "Hammond",
+      "field": "birthday",
+      "value": "July 17",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Hammond/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ハモンド",
+      "identityMapping": "Official Japanese label ハモンド corresponds to existing roster Hammond. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-157-birthday",
+      "characterId": 157,
+      "name": "Laki",
+      "field": "birthday",
+      "value": "July 7",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Raki/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ラキ",
+      "identityMapping": "Official Japanese label ラキ corresponds to existing roster Laki. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-465-birthday",
+      "characterId": 465,
+      "name": "Kanjuro",
+      "field": "birthday",
+      "value": "July 21",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/kurozumi_kanjuro/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "黒炭カン十郎",
+      "identityMapping": "Official Japanese label 黒炭カン十郎 corresponds to existing roster Kanjuro. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-535-birthday",
+      "characterId": 535,
+      "name": "Vinsmoke Sora",
+      "field": "birthday",
+      "value": "July 9",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/sora/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ヴィンスモーク・ソラ",
+      "identityMapping": "Official Japanese label ヴィンスモーク・ソラ corresponds to existing roster Vinsmoke Sora. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-419-birthday",
+      "characterId": 419,
+      "name": "Hack",
+      "field": "birthday",
+      "value": "August 9",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/hack/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ハック",
+      "identityMapping": "Official Japanese label ハック corresponds to existing roster Hack. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-712-birthday",
+      "characterId": 712,
+      "name": "Corgi",
+      "field": "birthday",
+      "value": "August 25",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Corgy/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "コーギー",
+      "identityMapping": "Official Japanese label コーギー corresponds to existing roster Corgi. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-96-birthday",
+      "characterId": 96,
+      "name": "Mr. 2 Bon Clay",
+      "field": "birthday",
+      "value": "August 15",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Bon_Clay_Mr2/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ベンサム(Mr.2・ボン・クレー)",
+      "identityMapping": "Official Japanese label ベンサム(Mr.2・ボン・クレー) corresponds to existing roster Mr. 2 Bon Clay. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-195-birthday",
+      "characterId": 195,
+      "name": "Sodom",
+      "field": "birthday",
+      "value": "August 6",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Sodomu_Gomora/index.html"
+      ],
+      "locator": "Sodom & Gomorrah combined profile > Birthday",
+      "context": "Official combined profile explicitly labels Sodom & Gomorrah with August 6. Applied to both existing individual roster IDs without merging them.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ソドム＆ゴモラ",
+      "identityMapping": "Official Japanese label ソドム＆ゴモラ corresponds to existing roster Sodom. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-196-birthday",
+      "characterId": 196,
+      "name": "Gomorrah",
+      "field": "birthday",
+      "value": "August 6",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Sodomu_Gomora/index.html"
+      ],
+      "locator": "Sodom & Gomorrah combined profile > Birthday",
+      "context": "Official combined profile explicitly labels Sodom & Gomorrah with August 6. Applied to both existing individual roster IDs without merging them.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ソドム＆ゴモラ",
+      "identityMapping": "Official Japanese label ソドム＆ゴモラ corresponds to existing roster Gomorrah. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-319-birthday",
+      "characterId": 319,
+      "name": "Yamakaji",
+      "field": "birthday",
+      "value": "April 5",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Brandnew/index.html"
+      ],
+      "locator": "Marine Headquarters related-character list; each named row gives birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ヤマカジ",
+      "identityMapping": "Official Japanese label ヤマカジ corresponds to existing roster Yamakaji. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-317-birthday",
+      "characterId": 317,
+      "name": "Doberman",
+      "field": "birthday",
+      "value": "October 8",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Brandnew/index.html"
+      ],
+      "locator": "Marine Headquarters related-character list; each named row gives birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ドーベルマン",
+      "identityMapping": "Official Japanese label ドーベルマン corresponds to existing roster Doberman. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-325-birthday",
+      "characterId": 325,
+      "name": "Ronse",
+      "field": "birthday",
+      "value": "June 2",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Brandnew/index.html"
+      ],
+      "locator": "Marine Headquarters related-character list; each named row gives birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ロンズ",
+      "identityMapping": "Official Japanese label ロンズ corresponds to existing roster Ronse. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-635-birthday",
+      "characterId": 635,
+      "name": "Charlotte Opera",
+      "field": "birthday",
+      "value": "September 29",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/CharlotteLinlin/index.html",
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "Big Mom Pirates related-character list; each named row gives birthday",
+      "context": "Named official related-character entry and explicit SBS online extension announcement each give September 29.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "シャーロット・オペラ",
+      "identityMapping": "Official Japanese label シャーロット・オペラ corresponds to existing roster Charlotte Opera. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-636-birthday",
+      "characterId": 636,
+      "name": "Charlotte Counter",
+      "field": "birthday",
+      "value": "September 29",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/CharlotteLinlin/index.html",
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "Big Mom Pirates related-character list; each named row gives birthday",
+      "context": "Named official related-character entry and explicit SBS online extension announcement each give September 29.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "シャーロット・カウンター",
+      "identityMapping": "Official Japanese label シャーロット・カウンター corresponds to existing roster Charlotte Counter. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-637-birthday",
+      "characterId": 637,
+      "name": "Charlotte Cadenza",
+      "field": "birthday",
+      "value": "September 29",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/CharlotteLinlin/index.html",
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "Big Mom Pirates related-character list; each named row gives birthday",
+      "context": "Named official related-character entry and explicit SBS online extension announcement each give September 29.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "シャーロット・カデンツァ",
+      "identityMapping": "Official Japanese label シャーロット・カデンツァ corresponds to existing roster Charlotte Cadenza. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-638-birthday",
+      "characterId": 638,
+      "name": "Charlotte Cabaletta",
+      "field": "birthday",
+      "value": "September 29",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/CharlotteLinlin/index.html",
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "Big Mom Pirates related-character list; each named row gives birthday",
+      "context": "Named official related-character entry and explicit SBS online extension announcement each give September 29.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "シャーロット・カバレッタ",
+      "identityMapping": "Official Japanese label シャーロット・カバレッタ corresponds to existing roster Charlotte Cabaletta. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-82-birthday",
+      "characterId": 82,
+      "name": "Miss Goldenweek",
+      "field": "birthday",
+      "value": "April 29",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Ms_Goldenweek/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "マリアンヌ(ミス・ゴールデンウィーク)",
+      "identityMapping": "Official Japanese label マリアンヌ(ミス・ゴールデンウィーク) corresponds to existing roster Miss Goldenweek. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-963-birthday",
+      "characterId": 963,
+      "name": "Gyro",
+      "field": "birthday",
+      "value": "June 22",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Gyro/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ジャイロ",
+      "identityMapping": "Official Japanese label ジャイロ corresponds to existing roster Gyro. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-426-birthday",
+      "characterId": 426,
+      "name": "Boo",
+      "field": "birthday",
+      "value": "August 20",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/boo/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ブー",
+      "identityMapping": "Official Japanese label ブー corresponds to existing roster Boo. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-373-birthday",
+      "characterId": 373,
+      "name": "Macro",
+      "field": "birthday",
+      "value": "September 6",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Makuro/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "マクロ",
+      "identityMapping": "Official Japanese label マクロ corresponds to existing roster Macro. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-40-birthday",
+      "characterId": 40,
+      "name": "Don Krieg",
+      "field": "birthday",
+      "value": "September 19",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Don_Krieg/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "クリーク",
+      "identityMapping": "Official Japanese label クリーク corresponds to existing roster Don Krieg. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-128-birthday",
+      "characterId": 128,
+      "name": "Calgara",
+      "field": "birthday",
+      "value": "October 4",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Kalgara/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "カルガラ",
+      "identityMapping": "Official Japanese label カルガラ corresponds to existing roster Calgara. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-427-birthday",
+      "characterId": 427,
+      "name": "Dagama",
+      "field": "birthday",
+      "value": "September 26",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Dagama/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ダガマ",
+      "identityMapping": "Official Japanese label ダガマ corresponds to existing roster Dagama. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-678-birthday",
+      "characterId": 678,
+      "name": "Spoil",
+      "field": "birthday",
+      "value": "September 15",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Spoil/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "スポイル",
+      "identityMapping": "Official Japanese label スポイル corresponds to existing roster Spoil. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-761-birthday",
+      "characterId": 761,
+      "name": "Albion",
+      "field": "birthday",
+      "value": "November 9",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Albion/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "アルビオン",
+      "identityMapping": "Official Japanese label アルビオン corresponds to existing roster Albion. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-762-birthday",
+      "characterId": 762,
+      "name": "Ankoro",
+      "field": "birthday",
+      "value": "November 23",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Ankoro/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "アンコロ",
+      "identityMapping": "Official Japanese label アンコロ corresponds to existing roster Ankoro. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-601-birthday",
+      "characterId": 601,
+      "name": "Flapper",
+      "field": "birthday",
+      "value": "July 28",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/flapper/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "フラッパー",
+      "identityMapping": "Official Japanese label フラッパー corresponds to existing roster Flapper. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-1214-birthday",
+      "characterId": 1214,
+      "name": "Shiki",
+      "field": "birthday",
+      "value": "March 20",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Shiki/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "シキ",
+      "identityMapping": "Official Japanese label シキ corresponds to existing roster Shiki. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-1215-birthday",
+      "characterId": 1215,
+      "name": "Indigo",
+      "field": "birthday",
+      "value": "December 5",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Indigo/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "インディゴ",
+      "identityMapping": "Official Japanese label インディゴ corresponds to existing roster Indigo. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-815-birthday",
+      "characterId": 815,
+      "name": "Shandia Chief",
+      "field": "birthday",
+      "value": "October 4",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Chieftain/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "酋長",
+      "identityMapping": "Official Japanese label 酋長 corresponds to existing roster Shandia Chief. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-308-birthday",
+      "characterId": 308,
+      "name": "Decalvan Brothers",
+      "field": "birthday",
+      "value": "May 22",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/DiCarvan_Brothers/index.html"
+      ],
+      "locator": "Character overview > Birthday",
+      "context": "Official named character profile explicitly states this birthday; independent corroboration of the prior secondary calendar lead.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ディカルバン兄弟",
+      "identityMapping": "Official Japanese label ディカルバン兄弟 corresponds to existing roster Decalvan Brothers. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-1081-birthday",
+      "characterId": 1081,
+      "name": "Splash",
+      "field": "birthday",
+      "value": "January 18",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Splash_Splatter/index.html"
+      ],
+      "locator": "Splash & Splatter combined profile > Birthday",
+      "context": "Official combined profile explicitly labels Splash & Splatter with January 18. Applied to both existing individual roster IDs without merging them.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "スプラッシュ＆スプラッタ",
+      "identityMapping": "Official Japanese label スプラッシュ＆スプラッタ corresponds to existing roster Splash. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-1082-birthday",
+      "characterId": 1082,
+      "name": "Splatter",
+      "field": "birthday",
+      "value": "January 18",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Splash_Splatter/index.html"
+      ],
+      "locator": "Splash & Splatter combined profile > Birthday",
+      "context": "Official combined profile explicitly labels Splash & Splatter with January 18. Applied to both existing individual roster IDs without merging them.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "スプラッシュ＆スプラッタ",
+      "identityMapping": "Official Japanese label スプラッシュ＆スプラッタ corresponds to existing roster Splatter. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-395-birthday",
+      "characterId": 395,
+      "name": "Yeti Cool Brothers",
+      "field": "birthday",
+      "value": "December 11",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/rock/index.html",
+        "https://one-piece.com/character/Scotch/index.html",
+        "https://one-piece.com/sbs/"
+      ],
+      "locator": "Rock profile > Birthday and named Scotch related entry",
+      "context": "Both Rock and Scotch are explicitly individually listed with December 11; shared date represented on the existing Yeti Cool Brothers group ID. SBS online announcement also explicitly lists both men separately on December 11.",
+      "evidenceAccess": "Official page text returned in web search index; direct page open returned HTTP 403 in this research session.",
+      "sourceKind": "official_profile",
+      "sourceLabel": "ロック / スコッチ",
+      "identityMapping": "Official Japanese label ロック / スコッチ corresponds to existing roster Yeti Cool Brothers. Existing ID retained; no new or merged identity."
+    },
+    {
+      "id": "official-round11-1233-birthday",
+      "characterId": 1233,
+      "name": "Vegapunk",
+      "field": "birthday",
+      "value": "August 9",
+      "status": "reviewed",
+      "sources": [
+        "https://one-piece.com/character/Vegapunk/index.html"
+      ],
+      "sourceKind": "official_profile",
+      "locator": "Character overview > Birthday",
+      "context": "Official named Vegapunk profile explicitly states August 9. Extra beyond the 121 original birthday candidates.",
+      "sourceLabel": "ベガパンク",
+      "identityMapping": "Official Vegapunk profile identifies the scientist and Nomi Nomi no Mi user, matching existing roster id1233.",
+      "evidenceAccess": "Official page text returned in web search index, reviewed 2026-11-11.",
+      "outsideOriginal121": true
+    }
+  ],
+  "remaining": [
+    {
+      "characterId": 854,
+      "name": "Charlotte Basskarte",
+      "calendarValue": [
+        1,
+        23
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 857,
+      "name": "Charlotte Dosmarche",
+      "calendarValue": [
+        1,
+        23
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 651,
+      "name": "Charlotte Custard",
+      "calendarValue": [
+        2,
+        28
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "official_profile_has_no_birthday",
+      "researchPerformed": "Official indexed profile identifies sixth daughter but supplies no birthday; related-character list likewise has no birthday. Candidate February 28 remains unadmitted.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling.",
+      "checkedSource": "https://one-piece.com/character/Charlotte_Custard/index.html"
+    },
+    {
+      "characterId": 966,
+      "name": "Charlotte Angel",
+      "calendarValue": [
+        2,
+        28
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 971,
+      "name": "Charlotte Prim",
+      "calendarValue": [
+        7,
+        22
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 856,
+      "name": "Charlotte Citron",
+      "calendarValue": [
+        10,
+        12
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 855,
+      "name": "Charlotte Cinnamon",
+      "calendarValue": [
+        10,
+        12
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 865,
+      "name": "Charlotte Bavarois",
+      "calendarValue": [
+        10,
+        29
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 860,
+      "name": "Charlotte Mobile",
+      "calendarValue": [
+        11,
+        17
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 972,
+      "name": "Charlotte Marble",
+      "calendarValue": [
+        11,
+        17
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 973,
+      "name": "Charlotte Maple",
+      "calendarValue": [
+        11,
+        17
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 985,
+      "name": "Charlotte Newichi",
+      "calendarValue": [
+        12,
+        2
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 986,
+      "name": "Charlotte Newji",
+      "calendarValue": [
+        12,
+        2
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 987,
+      "name": "Charlotte Newsan",
+      "calendarValue": [
+        12,
+        2
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 988,
+      "name": "Charlotte Newshi",
+      "calendarValue": [
+        12,
+        2
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 975,
+      "name": "Charlotte Nutmeg",
+      "calendarValue": [
+        12,
+        2
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 976,
+      "name": "Charlotte Akimeg",
+      "calendarValue": [
+        12,
+        2
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 977,
+      "name": "Charlotte Allmeg",
+      "calendarValue": [
+        12,
+        2
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 978,
+      "name": "Charlotte Harumeg",
+      "calendarValue": [
+        12,
+        2
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 979,
+      "name": "Charlotte Fuyumeg",
+      "calendarValue": [
+        12,
+        2
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 905,
+      "name": "Charlotte Mondée",
+      "calendarValue": [
+        12,
+        10
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 965,
+      "name": "Charlotte Hachée",
+      "calendarValue": [
+        12,
+        10
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 906,
+      "name": "Charlotte Effilée",
+      "calendarValue": [
+        12,
+        10
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 967,
+      "name": "Charlotte Mash",
+      "calendarValue": [
+        12,
+        16
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 968,
+      "name": "Charlotte Cornstarch",
+      "calendarValue": [
+        12,
+        16
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    },
+    {
+      "characterId": 969,
+      "name": "Charlotte Mozart",
+      "calendarValue": [
+        12,
+        20
+      ],
+      "indexValue": null,
+      "originalClassification": "absent_index_evidence",
+      "currentBirthday": null,
+      "status": "explicit_primary_birthday_not_found",
+      "classification": "charlotte_family_date_requires_explicit_source",
+      "researchPerformed": "Targeted Japanese-name ONE PIECE.com searches and official SBS online announcement review; no explicit birthday found for this exact named sibling. Search absence is not proof no canon source exists.",
+      "nextStep": "Inspect exact named official profile or original SBS/Vivre Card; do not infer birthdays of siblings from another sibling."
+    }
+  ],
+  "counts": {
+    "input": 121,
+    "additions": 96,
+    "remaining": 26,
+    "remainingClassification": {
+      "official_profile_has_no_birthday": 1,
+      "charlotte_family_date_requires_explicit_source": 25
+    },
+    "original121Resolved": 95,
+    "extraOutside121": 1
+  },
+  "cautions": [
+    "SBS online extension announcements are primary official publication; entries explicitly not printed in SBS must not be represented as inspected original manga pages.",
+    "A combined named profile may supply a birthday to both named subjects; no broad family inference is used."
+  ],
+  "sources": [
+    {
+      "id": "https://one-piece.com/character/Albion/index.html",
+      "url": "https://one-piece.com/character/Albion/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Ankoro/index.html",
+      "url": "https://one-piece.com/character/Ankoro/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Bon_Clay_Mr2/index.html",
+      "url": "https://one-piece.com/character/Bon_Clay_Mr2/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Brandnew/index.html",
+      "url": "https://one-piece.com/character/Brandnew/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/CharlotteLinlin/index.html",
+      "url": "https://one-piece.com/character/CharlotteLinlin/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Chieftain/index.html",
+      "url": "https://one-piece.com/character/Chieftain/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Clione/index.html",
+      "url": "https://one-piece.com/character/Clione/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Corgy/index.html",
+      "url": "https://one-piece.com/character/Corgy/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Dagama/index.html",
+      "url": "https://one-piece.com/character/Dagama/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Daz_Bonez/index.html",
+      "url": "https://one-piece.com/character/Daz_Bonez/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/DiCarvan_Brothers/index.html",
+      "url": "https://one-piece.com/character/DiCarvan_Brothers/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Don_Krieg/index.html",
+      "url": "https://one-piece.com/character/Don_Krieg/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Fukuro/index.html",
+      "url": "https://one-piece.com/character/Fukuro/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Gyro/index.html",
+      "url": "https://one-piece.com/character/Gyro/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Hammond/index.html",
+      "url": "https://one-piece.com/character/Hammond/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Hyougoro/index.html",
+      "url": "https://one-piece.com/character/Hyougoro/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Indigo/index.html",
+      "url": "https://one-piece.com/character/Indigo/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Kalgara/index.html",
+      "url": "https://one-piece.com/character/Kalgara/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Koza/index.html",
+      "url": "https://one-piece.com/character/Koza/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Lafitte/index.html",
+      "url": "https://one-piece.com/character/Lafitte/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Makuro/index.html",
+      "url": "https://one-piece.com/character/Makuro/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Mikazuki/index.html",
+      "url": "https://one-piece.com/character/Mikazuki/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Ms_Goldenweek/index.html",
+      "url": "https://one-piece.com/character/Ms_Goldenweek/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Ms_Valentine/index.html",
+      "url": "https://one-piece.com/character/Ms_Valentine/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Napoleon/index.html",
+      "url": "https://one-piece.com/character/Napoleon/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Nefeltari_Cobra/index.html",
+      "url": "https://one-piece.com/character/Nefeltari_Cobra/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Nefeltari_Vivi/index.html",
+      "url": "https://one-piece.com/character/Nefeltari_Vivi/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Onigumo/index.html",
+      "url": "https://one-piece.com/character/Onigumo/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Raki/index.html",
+      "url": "https://one-piece.com/character/Raki/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Scotch/index.html",
+      "url": "https://one-piece.com/character/Scotch/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Shiki/index.html",
+      "url": "https://one-piece.com/character/Shiki/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Sodomu_Gomora/index.html",
+      "url": "https://one-piece.com/character/Sodomu_Gomora/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Splash_Splatter/index.html",
+      "url": "https://one-piece.com/character/Splash_Splatter/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Spoil/index.html",
+      "url": "https://one-piece.com/character/Spoil/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Stelly/index.html",
+      "url": "https://one-piece.com/character/Stelly/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Strawberry/index.html",
+      "url": "https://one-piece.com/character/Strawberry/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/boo/index.html",
+      "url": "https://one-piece.com/character/boo/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/brownbeard/index.html",
+      "url": "https://one-piece.com/character/brownbeard/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/flapper/index.html",
+      "url": "https://one-piece.com/character/flapper/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/gambia/index.html",
+      "url": "https://one-piece.com/character/gambia/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/hack/index.html",
+      "url": "https://one-piece.com/character/hack/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/kurozumi_kanjuro/index.html",
+      "url": "https://one-piece.com/character/kurozumi_kanjuro/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/rock/index.html",
+      "url": "https://one-piece.com/character/rock/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/sora/index.html",
+      "url": "https://one-piece.com/character/sora/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/sbs/",
+      "url": "https://one-piece.com/sbs/",
+      "title": "ONE PIECE.com official SBS birthday announcements",
+      "kind": "primary_official",
+      "access": "Official search-indexed text reviewed on 2026-11-11; live opens returned 403, so direct live page inspection is not claimed."
+    },
+    {
+      "id": "https://one-piece.com/character/Vegapunk/index.html",
+      "url": "https://one-piece.com/character/Vegapunk/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed page text reviewed 2026-11-11."
+    },
+    {
+      "id": "https://one-piece.com/character/Charlotte_Dragee/index.html",
+      "url": "https://one-piece.com/character/Charlotte_Dragee/index.html",
+      "title": "ONE PIECE.com official named character profile",
+      "kind": "primary_official",
+      "access": "Official search-indexed page text reviewed 2026-11-11."
+    }
+  ]
+}

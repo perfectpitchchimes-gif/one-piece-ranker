@@ -1,0 +1,31 @@
+services:
+  one-piece-ranker:
+    build: .
+    container_name: one-piece-ranker
+    restart: unless-stopped
+    environment:
+      PORT: "4173"
+      HOST: "0.0.0.0"
+      PUBLIC_MODE: "1"
+      DATA_DIR: "/data"
+      GEMINI_API_KEY: "${GEMINI_API_KEY}"
+      GEMINI_TEXT_MODEL: "${GEMINI_TEXT_MODEL:-gemini-4-hydrogen}"
+      GEMINI_IMAGE_MODEL: "${GEMINI_IMAGE_MODEL:-gemini-nano-banana-2.1}"
+    volumes:
+      - one_piece_ranker_data:/data
+    networks:
+      - n8n_default
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.onepiece.rule=Host(`onepiece.srv1317283.hstgr.cloud`)
+      - traefik.http.routers.onepiece.tls=true
+      - traefik.http.routers.onepiece.entrypoints=web,websecure
+      - traefik.http.routers.onepiece.tls.certresolver=mytlschallenge
+      - traefik.http.services.onepiece.loadbalancer.server.port=4173
+
+volumes:
+  one_piece_ranker_data:
+
+networks:
+  n8n_default:
+    external: true

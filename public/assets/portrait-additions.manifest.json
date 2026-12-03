@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-11",
+  "scope": "User authorized later manga/anime portraits for held characters; additions only. No accepted portrait, identity, roster ID, rank or save changed.",
+  "portraits": [
+    {
+      "id": 1231,
+      "name": "Ochoku",
+      "width": 640,
+      "height": 680,
+      "rawUrl": "https://static.animecorner.me/2025/08/1755242122-7a7414961f4fb6fede09d59256086cb6.jpg",
+      "sourceUrl": "https://animecorner.me/one-pieces-shares-early-look-at-first-manga-page-of-chapter-1157-featuring-rocks-pirates/",
+      "medium": "manga",
+      "chapter": 1157,
+      "attribution": "Eiichiro Oda / Shueisha; official ONE PIECE.com chapter preview reproduced by Anime Corner",
+      "identityEvidence": "Article identifies Ochoku and translates dialogue calling him by name; visually inspected isolated middle-right panel.",
+      "sha256": "ba4d713a8a882f8521e8a8082db5248a4b61e9ff9a1875cfdbccb4d94b598292",
+      "visuallyInspected": true,
+      "sourcePixelsTransformed": false,
+      "cropFormat": "normalized x,y,width,height; apply CSS only",
+      "sourceCrop": [
+        0.809375,
+        0.3588235294117647,
+        0.1875,
+        0.3014705882352941
+      ],
+      "src": "assets/portraits/ba4d713a8a882f8521e8a8082db5248a4b61e9ff9a1875cfdbccb4d94b598292.jpg"
+    },
+    {
+      "id": 1232,
+      "name": "Silver Axe",
+      "alias": "Kyo",
+      "width": 2048,
+      "height": 1152,
+      "rawUrl": "https://comicbook.com/wp-content/uploads/sites/4/2025/08/One-Piece-Silver-Axe.jpg",
+      "sourceUrl": "https://comicbook.com/anime/news/one-piece-first-look-rocks-pirates-new-members/",
+      "medium": "manga",
+      "chapter": 1156,
+      "attribution": "Shueisha; reproduced and credited by ComicBook.com",
+      "identityEvidence": "Caption names Silver Axe; article identifies him as Kyo the Wicked. Visually inspected cross-mark sunglasses, short hair, tattoos.",
+      "caveat": "Editorial composition of two manga views; crop left close-up only.",
+      "sha256": "7f7055647aa9456198491696af7d31cb5c4e0a42c1dc13cb8f6df278697677ac",
+      "visuallyInspected": true,
+      "sourcePixelsTransformed": false,
+      "cropFormat": "normalized x,y,width,height; apply CSS only",
+      "sourceCrop": [
+        0.1953125,
+        0,
+        0.302734375,
+        0.5772569444444444
+      ],
+      "src": "assets/portraits/7f7055647aa9456198491696af7d31cb5c4e0a42c1dc13cb8f6df278697677ac.jpg"
+    },
+    {
+      "id": 1233,
+      "name": "Dr. Vegapunk",
+      "width": 2048,
+      "height": 1152,
+      "rawUrl": "https://comicbook.com/wp-content/uploads/sites/4/2025/08/One-Piece-Vegapunk.jpg",
+      "sourceUrl": "https://comicbook.com/anime/news/one-piece-dr-vegapunk-birthday/",
+      "medium": "official anime-style promotional illustration",
+      "chapter": null,
+      "attribution": "Official ONE PIECE.com / @OPcom_info birthday illustration reproduced by ComicBook.com",
+      "officialPosts": [
+        "https://twitter.com/OPcom_info/status/1953833664238039356",
+        "https://twitter.com/OPcom_info/status/1953834877453054412"
+      ],
+      "identityEvidence": "Article identifies Dr. Vegapunk; visually inspected apple head, goggles, moustache, long tongue of prime Stella body.",
+      "caveat": "Birthday promotional illustration, not an episode still. No exact episode or chapter applies.",
+      "sha256": "e22b7998b87687e51c2a5c81af798234f991f95751864568562790eb7b68300a",
+      "visuallyInspected": true,
+      "sourcePixelsTransformed": false,
+      "cropFormat": "normalized x,y,width,height; apply CSS only",
+      "sourceCrop": [
+        0.28,
+        0,
+        0.6,
+        1
+      ],
+      "src": "assets/portraits/e22b7998b87687e51c2a5c81af798234f991f95751864568562790eb7b68300a.jpg"
+    }
+  ],
+  "previousPortraitCount": 1238,
+  "portraitCount": 1241,
+  "remainingHeldIds": [
+    273,
+    450,
+    451,
+    1224,
+    1229,
+    1230,
+    1239,
+    1242,
+    1244,
+    1245,
+    1246,
+    1248,
+    1249,
+    1250,
+    1252,
+    1254,
+    1255
+  ],
+  "acceptedPortraitsPreserved": 139,
+  "sourcePixelsTransformed": false
+}

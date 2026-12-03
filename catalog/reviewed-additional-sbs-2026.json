@@ -1,0 +1,592 @@
+{
+  "sources": [
+    {
+      "id": "sbs82-wiki-review2026",
+      "title": "SBS Volume 82, English fan translation (One Piece Wiki)",
+      "url": "https://onepiece.fandom.com/wiki/SBS_Volume_82",
+      "kind": "secondary_translation",
+      "edition": "One Piece Volume 82 SBS (2016), Chapters 818/819/821, pp.46/64/102",
+      "access": "Indexed English translation directly read; page credits JapaneseOPfan. Original Japanese not certified.",
+      "accessedAt": "2026-11-09"
+    },
+    {
+      "id": "sbs82-oppower-review2026",
+      "title": "SBS Volume 82, Italian fan translation (One Piece Power)",
+      "url": "https://onepiecepower.com/manga8/onepiece/sbs/pagine/082",
+      "kind": "secondary_translation",
+      "edition": "One Piece Volume 82 SBS (2016), Chapters 818/819/821, pp.46/64/102",
+      "access": "Italian translation directly read; corroborates hobby and age table. Original Japanese not certified.",
+      "accessedAt": "2026-11-09"
+    },
+    {
+      "id": "sbs88-wiki-review2026",
+      "title": "SBS Volume 88, English fan translation (One Piece Wiki)",
+      "url": "https://onepiece.fandom.com/wiki/SBS_Volume_88",
+      "kind": "secondary_translation",
+      "edition": "One Piece Volume 88 SBS (2018), Chapter 883, p.78",
+      "access": "Indexed English translation directly read, including both hypothetical questions and table. Original Japanese not certified.",
+      "accessedAt": "2026-11-09"
+    },
+    {
+      "id": "sbs82-geekdama-review2026",
+      "title": "Volume 82 SBS information (Geekdama)",
+      "url": "https://geekdama.com.br/news/one-piece-volume-82-sbs-informacoes/",
+      "kind": "secondary_translation",
+      "edition": "2016-07-02 report on One Piece Volume 82 SBS",
+      "access": "Indexed Portuguese secondary report read; used to document unresolved Urouge translation difference.",
+      "accessedAt": "2026-11-09"
+    },
+    {
+      "id": "sbs82-opgt-review2026",
+      "title": "SBS Volume 82 (OnePiece.it)",
+      "url": "https://www.opgt.it/sbs-volume-82/",
+      "kind": "secondary_translation",
+      "edition": "One Piece Volume 82 SBS; article published 2016-07-11, updated 2018-07-26",
+      "access": "Dated Italian secondary translation directly read; original Japanese not certified.",
+      "accessedAt": "2026-11-09"
+    },
+    {
+      "id": "sbs88-opgt-review2026",
+      "title": "SBS Volume 88 information (OnePiece.it)",
+      "url": "https://www.opgt.it/one-piece-sbs-volume-88-informazioni-su-doflamingo/",
+      "kind": "secondary_translation",
+      "edition": "One Piece Volume 88 SBS; article published 2018-03-01, updated 2018-07-26",
+      "access": "Dated Italian secondary translation directly read; original Japanese not certified.",
+      "accessedAt": "2026-11-09"
+    }
+  ],
+  "facts": [
+    {
+      "id": "sbs-extra2026-244-hobby",
+      "characterId": 244,
+      "name": "Trafalgar D. Water Law",
+      "field": "hobby",
+      "value": "Roaming; collecting commemorative coins",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 818, p.46: Worst Generation hobbies",
+      "note": "Author-provided hobbies, not occupations or demonstrated story feats. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-245-hobby",
+      "characterId": 245,
+      "name": "Eustass Kid",
+      "field": "hobby",
+      "value": "Listening to music; collecting weapons",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 818, p.46: Worst Generation hobbies",
+      "note": "Author-provided hobbies, not occupations or demonstrated story feats. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-249-hobby",
+      "characterId": 249,
+      "name": "Scratchmen Apoo",
+      "field": "hobby",
+      "value": "DJing; surfing",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 818, p.46: Worst Generation hobbies",
+      "note": "Author-provided hobbies, not occupations or demonstrated story feats. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-247-hobby",
+      "characterId": 247,
+      "name": "Capone Bege",
+      "field": "hobby",
+      "value": "Looking at paintings; playing board games",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 818, p.46: Worst Generation hobbies",
+      "note": "Author-provided hobbies, not occupations or demonstrated story feats. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-248-hobby",
+      "characterId": 248,
+      "name": "Basil Hawkins",
+      "field": "hobby",
+      "value": "Interior decorating; taking baths",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 818, p.46: Worst Generation hobbies",
+      "note": "Author-provided hobbies, not occupations or demonstrated story feats. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-250-hobby",
+      "characterId": 250,
+      "name": "X Drake",
+      "field": "hobby",
+      "value": "Reptile enthusiasm; studying astrophysics",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 818, p.46: Worst Generation hobbies",
+      "note": "Author-provided hobbies, not occupations or demonstrated story feats. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-251-hobby",
+      "characterId": 251,
+      "name": "Jewelry Bonney",
+      "field": "hobby",
+      "value": "Eating; playing Jenga",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 818, p.46: Worst Generation hobbies",
+      "note": "Author-provided hobbies, not occupations or demonstrated story feats. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-246-hobby",
+      "characterId": 246,
+      "name": "Killer",
+      "field": "hobby",
+      "value": "Playing drums; cooking",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 818, p.46: Worst Generation hobbies",
+      "note": "Author-provided hobbies, not occupations or demonstrated story feats. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-131-hobby",
+      "characterId": 131,
+      "name": "Marshall D. Teach / Blackbeard",
+      "field": "hobby",
+      "value": "Gambling; researching history",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 818, p.46: Worst Generation hobbies",
+      "note": "Author-provided hobbies, not occupations or demonstrated story feats. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-131-hypothetical_real_world_origin",
+      "characterId": 131,
+      "name": "Marshall D. Teach / Blackbeard",
+      "field": "hypothetical_real_world_origin",
+      "value": "Somalia",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world country imagined by Oda, not an in-universe nationality, birthplace, or ethnicity. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-245-hypothetical_real_world_origin",
+      "characterId": 245,
+      "name": "Eustass Kid",
+      "field": "hypothetical_real_world_origin",
+      "value": "Scotland",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world country imagined by Oda, not an in-universe nationality, birthplace, or ethnicity. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-244-hypothetical_real_world_origin",
+      "characterId": 244,
+      "name": "Trafalgar D. Water Law",
+      "field": "hypothetical_real_world_origin",
+      "value": "Germany",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world country imagined by Oda, not an in-universe nationality, birthplace, or ethnicity. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-247-hypothetical_real_world_origin",
+      "characterId": 247,
+      "name": "Capone Bege",
+      "field": "hypothetical_real_world_origin",
+      "value": "Italy",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world country imagined by Oda, not an in-universe nationality, birthplace, or ethnicity. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-249-hypothetical_real_world_origin",
+      "characterId": 249,
+      "name": "Scratchmen Apoo",
+      "field": "hypothetical_real_world_origin",
+      "value": "China",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world country imagined by Oda, not an in-universe nationality, birthplace, or ethnicity. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-248-hypothetical_real_world_origin",
+      "characterId": 248,
+      "name": "Basil Hawkins",
+      "field": "hypothetical_real_world_origin",
+      "value": "Egypt",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world country imagined by Oda, not an in-universe nationality, birthplace, or ethnicity. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-250-hypothetical_real_world_origin",
+      "characterId": 250,
+      "name": "X Drake",
+      "field": "hypothetical_real_world_origin",
+      "value": "Turkey",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world country imagined by Oda, not an in-universe nationality, birthplace, or ethnicity. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-251-hypothetical_real_world_origin",
+      "characterId": 251,
+      "name": "Jewelry Bonney",
+      "field": "hypothetical_real_world_origin",
+      "value": "Australia",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world country imagined by Oda, not an in-universe nationality, birthplace, or ethnicity. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-252-hypothetical_real_world_origin",
+      "characterId": 252,
+      "name": "Urouge",
+      "field": "hypothetical_real_world_origin",
+      "value": "India",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world country imagined by Oda, not an in-universe nationality, birthplace, or ethnicity. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-246-hypothetical_non_pirate_career",
+      "characterId": 246,
+      "name": "Killer",
+      "field": "hypothetical_non_pirate_career",
+      "value": "Pasta shop",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world work, not a childhood job or an actual in-story occupation. Shop entries preserve the source business type without assuming ownership. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-247-hypothetical_non_pirate_career",
+      "characterId": 247,
+      "name": "Capone Bege",
+      "field": "hypothetical_non_pirate_career",
+      "value": "Shoe shop",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world work, not a childhood job or an actual in-story occupation. Shop entries preserve the source business type without assuming ownership. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-249-hypothetical_non_pirate_career",
+      "characterId": 249,
+      "name": "Scratchmen Apoo",
+      "field": "hypothetical_non_pirate_career",
+      "value": "DJ",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world work, not a childhood job or an actual in-story occupation. Shop entries preserve the source business type without assuming ownership. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-248-hypothetical_non_pirate_career",
+      "characterId": 248,
+      "name": "Basil Hawkins",
+      "field": "hypothetical_non_pirate_career",
+      "value": "Interior designer",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world work, not a childhood job or an actual in-story occupation. Shop entries preserve the source business type without assuming ownership. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-250-hypothetical_non_pirate_career",
+      "characterId": 250,
+      "name": "X Drake",
+      "field": "hypothetical_non_pirate_career",
+      "value": "Zookeeper",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world work, not a childhood job or an actual in-story occupation. Shop entries preserve the source business type without assuming ownership. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-251-hypothetical_non_pirate_career",
+      "characterId": 251,
+      "name": "Jewelry Bonney",
+      "field": "hypothetical_non_pirate_career",
+      "value": "Pizza shop",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world work, not a childhood job or an actual in-story occupation. Shop entries preserve the source business type without assuming ownership. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-252-hypothetical_non_pirate_career",
+      "characterId": 252,
+      "name": "Urouge",
+      "field": "hypothetical_non_pirate_career",
+      "value": "Cabaret club manager",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs88-wiki-review2026",
+        "sbs88-opgt-review2026"
+      ],
+      "locator": "SBS Volume 88, Chapter 883, p.78: combined real-world country/job table",
+      "note": "Hypothetical real-world work, not a childhood job or an actual in-story occupation. Shop entries preserve the source business type without assuming ownership. Reviewed secondary translation; original Japanese not certified."
+    },
+    {
+      "id": "sbs-extra2026-162-age",
+      "characterId": 162,
+      "name": "Silvers Rayleigh",
+      "field": "age",
+      "value": 78,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 819, p.64: older characters ages",
+      "note": "Post-timeskip age at this source edition; not elapsed real-world age. Reviewed secondary translation; original Japanese not certified.",
+      "measurementContext": "post-timeskip (SBS Volume 82)"
+    },
+    {
+      "id": "sbs-extra2026-202-age",
+      "characterId": 202,
+      "name": "Monkey D. Garp",
+      "field": "age",
+      "value": 78,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 819, p.64: older characters ages",
+      "note": "Post-timeskip age at this source edition; not elapsed real-world age. Reviewed secondary translation; original Japanese not certified.",
+      "measurementContext": "post-timeskip (SBS Volume 82)"
+    },
+    {
+      "id": "sbs-extra2026-314-age",
+      "characterId": 314,
+      "name": "Sengoku",
+      "field": "age",
+      "value": 79,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 819, p.64: older characters ages",
+      "note": "Post-timeskip age at this source edition; not elapsed real-world age. Reviewed secondary translation; original Japanese not certified.",
+      "measurementContext": "post-timeskip (SBS Volume 82)"
+    },
+    {
+      "id": "sbs-extra2026-417-age",
+      "characterId": 417,
+      "name": "Tsuru",
+      "field": "age",
+      "value": 76,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 819, p.64: older characters ages",
+      "note": "Post-timeskip age at this source edition; not elapsed real-world age. Reviewed secondary translation; original Japanese not certified.",
+      "measurementContext": "post-timeskip (SBS Volume 82)"
+    },
+    {
+      "id": "sbs-extra2026-220-age",
+      "characterId": 220,
+      "name": "Perona",
+      "field": "age",
+      "value": 25,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ],
+      "locator": "SBS Volume 82, Chapter 821, p.102: Perona age/height",
+      "note": "Post-timeskip age at this source edition; not elapsed real-world age. Reviewed secondary translation; original Japanese not certified.",
+      "measurementContext": "post-timeskip (SBS Volume 82)"
+    }
+  ],
+  "holds": [
+    {
+      "characterId": 246,
+      "name": "Killer",
+      "field": "hypothetical_real_world_origin",
+      "reason": "No separate country stated for Killer in retrieved table. His pasta-shop entry is grouped with Kid, but that is insufficient to infer Scotland.",
+      "sources": [
+        "sbs88-wiki-review2026"
+      ]
+    },
+    {
+      "characterId": 252,
+      "name": "Urouge",
+      "field": "hobby",
+      "reason": "English/Italian table says drinking, lovemaking, traveling; contemporaneous Portuguese report says drinking, love affairs, mountain climbing. Hold complete field pending original-text resolution. Dated OnePiece.it translation also renders the third activity as trekking.",
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-geekdama-review2026",
+        "sbs82-opgt-review2026"
+      ]
+    },
+    {
+      "characterId": 161,
+      "name": "Gol D. Roger",
+      "field": "age",
+      "reason": "SBS82 gives 77 for Roger; translation explicitly suggests hypothetical current age if alive. Do not replace existing age_at_death 53 or admit as ordinary age.",
+      "sources": [
+        "sbs82-wiki-review2026",
+        "sbs82-oppower-review2026",
+        "sbs82-opgt-review2026"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+import { build } from 'esbuild';
+import { cp, mkdir, rm, readFile, writeFile } from 'node:fs/promises';
+const hosting = JSON.parse(await readFile('.openai/hosting.json', 'utf8'));
+if (hosting.project_id !== 'appgprj_6aeea288d8b08191b42fad531145b2f5' || hosting.static || hosting.d1 !== 'DB' || hosting.r2 !== 'BUCKET') throw new Error('Invalid hosted Battle manifest');
+await rm('dist', { recursive:true, force:true });
+await mkdir('dist/server', { recursive:true });
+await mkdir('dist/.openai', { recursive:true });
+await cp('public', 'dist/client', { recursive:true });
+await cp('.openai/hosting.json', 'dist/.openai/hosting.json');
+await cp('drizzle', 'dist/.openai/drizzle', { recursive:true });
+await build({ entryPoints:['worker/index.mjs'], bundle:true, format:'esm', platform:'browser', target:'es2022', outfile:'dist/server/index.js', minify:true });
+await writeFile('dist/server/wrangler.json', JSON.stringify({ name:'one-piece-ranker', main:'index.js', compatibility_date:'2026-05-15', assets:{ directory:'../client', binding:'ASSETS', run_worker_first:true }, d1_databases:[{ binding:'DB', database_name:'site-creator-d1', database_id:'00000000-0000-4000-8000-000000000000' }], r2_buckets:[{ binding:'BUCKET', bucket_name:'site-creator-r2' }] }, null, 2)+'\n');
+console.log('Built authenticated Worker, assets, and schema-only migrations. No credentials or history were included.');

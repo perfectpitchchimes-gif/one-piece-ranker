@@ -1,0 +1,472 @@
+/* Captain's Journal. Load after the journal styles; the theme attribute is resolved
+   by the preference controller. No attribute deliberately defaults to light. */
+:root,html[data-theme='light']{
+  color-scheme:light;--journal-outer:#EAF2EE;--journal-ink:#234247;
+  --journal-paper:#FFFBF2;--journal-paper-light:#FFFEF9;--journal-muted:#5E706B;
+  --journal-accent:#356C6A;--journal-rule:#BECFC5;--journal-inset:#F0F3EA;
+  --journal-brass:#82652D;--journal-red:#A13D35;--journal-on-accent:#FFFBF2;
+  --journal-shadow:0 12px 36px #23424712;--journal-wave:#356C6A12;
+}
+html[data-theme='dark']{
+  color-scheme:dark;--journal-outer:#142A30;--journal-ink:#E8E4D6;
+  --journal-paper:#203B40;--journal-paper-light:#29474B;--journal-muted:#ADC1B9;
+  --journal-accent:#9AC7BC;--journal-rule:#496264;--journal-inset:#193238;
+  --journal-brass:#DFC07C;--journal-red:#F0A194;--journal-on-accent:#173337;
+  --journal-shadow:0 12px 36px #06191E38;--journal-wave:#9AC7BC0B;
+}
+html,body,#boot,.voyage-app.journal-shell{background:var(--journal-outer)!important;background-image:none!important;color:var(--journal-ink)!important}
+#boot .sub{color:var(--journal-muted)!important}
+.journal-header{background:var(--journal-paper)!important;color:var(--journal-ink);border-color:var(--journal-rule);box-shadow:0 2px 16px #142A3008}
+.journal-masthead{border-color:var(--journal-rule)}
+.journal-brand h1{color:var(--journal-ink)}
+.journal-navigation button{color:var(--journal-muted)}
+.journal-navigation button:hover:not(:disabled){color:var(--journal-ink);background:var(--journal-inset)}
+.journal-navigation button[aria-current='page']{color:var(--journal-ink)}
+.journal-navigation button[aria-current='page']::after{background:var(--journal-accent)}
+.journal-utility,.journal-tools>summary{color:var(--journal-muted)}
+.journal-bounty{color:var(--journal-brass)}
+.journal-progress-track,.duel-progress-track{background:var(--journal-rule)}
+.journal-progress-track>div,.duel-progress-track>span{background:var(--journal-accent)}
+:is(.judging-workspace,.roster-workspace,.board-workspace,.duel-workspace,.battle-page,.ledger-page,.trophies-page,.report-page){background:var(--journal-paper)!important;background-image:none!important;color:var(--journal-ink)!important;border-color:var(--journal-rule)!important;box-shadow:var(--journal-shadow)!important}
+/* Quiet contour waves at the page edge; never behind the reading column. */
+:is(.roster-workspace,.board-workspace,.duel-workspace,.battle-page,.ledger-page,.trophies-page,.report-page)::after{background:repeating-radial-gradient(ellipse at 0 140%,transparent 0 16px,var(--journal-wave) 17px 18px,transparent 19px 28px)!important;height:38px;opacity:.8}
+.judging-workspace{background-image:repeating-radial-gradient(ellipse at 0 140%,transparent 0 16px,var(--journal-wave) 17px 18px,transparent 19px 28px)!important;background-size:100% 38px!important;background-position:bottom!important;background-repeat:no-repeat!important}
+:is(.journal-tools-panel,.judge-filter-panel,.journal-bounty-panel,.board-card-actions,.battle-rules-content,.character-dossier,.dossier-bar){background:var(--journal-paper-light)!important;color:var(--journal-ink)!important;border-color:var(--journal-rule)!important;box-shadow:var(--journal-shadow)}
+.dossier-body{background:var(--journal-paper)!important}
+.character-dossier::backdrop{background:#071B22B8}
+:is(.journal-shell,.character-dossier) :is(input:not([type='checkbox']),select,textarea){background:var(--journal-paper-light)!important;color:var(--journal-ink)!important;border-color:var(--journal-rule)!important}
+:is(.journal-shell,.character-dossier) :is(input,textarea)::placeholder{color:var(--journal-muted)!important;opacity:1}
+:is(.journal-shell,.character-dossier) option{background:var(--journal-paper-light);color:var(--journal-ink)}
+:is(.journal-shell,.character-dossier) :is(button,a,input,select,textarea,summary):focus-visible,.journal-header :is(button,a,input,select,summary):focus-visible,.voyage-notes summary:focus-visible{outline:3px solid var(--journal-accent)!important;outline-offset:4px}
+:is(.board-tier,.duel-tier-option,.duel-boundary-option,.captain-log,.duel-feedback,.journal-skip-status,.trophy-entry.is-earned,.trophy-entry.is-locked){background:var(--journal-inset)!important;border-color:var(--journal-rule)!important;color:var(--journal-ink)}
+:is(.judge-filter-menu[open]>summary,.board-card-menu[open]>summary,.board-card-actions :is(a,button):hover,.duel-standings li.is-current,.battle-search-toggle:hover,.battle-search-toggle[aria-expanded='true']){background:var(--journal-inset)!important;color:var(--journal-ink)!important}
+:is(.verdict-secondary button,.roster-more,.board-export,.board-card-menu>summary,.duel-action,.duel-tie,.duel-strategies,.duel-strategies button,.battle-live-button,.battle-cancel,.ledger-page button,.report-toolbar button,.dossier-actions button,.dossier-actions a){background:transparent;border-color:var(--journal-rule)!important;color:var(--journal-ink)}
+.journal-notice,.journal-alert{background:var(--journal-inset)!important;color:var(--journal-ink)!important;border-color:var(--journal-brass)!important}
+.journal-alert{border-color:var(--journal-red)!important}
+.voyage-notes,.voyage-notes summary{color:var(--journal-muted)!important}
+.voyage-notes details[open]{background:var(--journal-paper)!important}
+
+/* Ink across all journal chapters and dossier panels. */
+.skip-link,
+.journal-header,
+.journal-save-status,
+.journal-alert,.journal-notice,
+.journal-alert,
+.judge-character-links,
+.character-notes p,
+.voyage-notes,
+.voyage-notes summary,
+.roster-workspace,
+.roster-heading h2,
+.roster-search input,.roster-filters select,
+.roster-open,
+.roster-card-copy h3,
+.roster-more,
+.board-workspace,
+.board-heading h2,
+.board-export,
+.board-empty-state p,
+.board-empty-state button,
+.board-character-name,
+.board-card-menu[open]>summary,
+.board-card-actions :is(a,button),
+.duel-workspace,
+.duel-title h2,
+.duel-action,.duel-tie,
+.duel-choice,
+.duel-choice h3,
+.duel-prerequisite p,
+.duel-option-requirement,
+.duel-tier-option,
+.duel-complete h3,.duel-result-heading h3,
+.battle-toolbar h2,
+.battle-swap,
+.battle-rules summary,
+.battle-rules-content,
+.battle-fighter-label,
+.battle-selection input,.battle-selection select,
+.battle-selection input,
+.battle-selection input::placeholder,
+.battle-selection .battle-search-toggle,
+.battle-fighter h3,
+.battle-affiliation,
+.battle-evidence-button,
+.battle-live-button,
+.battle-result h3,
+.battle-disclosure summary,
+.battle-disclosure a,
+.battle-generate,
+.ledger-page,
+.ledger-toolbar h2,
+.ledger-page button,
+.ledger-page summary,
+.ledger-progress-heading,
+.ledger-progress-heading strong,
+.ledger-page progress,
+.ledger-counts dd,
+.ledger-summary-options select,
+.ledger-summary textarea,
+.ledger-filter input,.ledger-filter select,
+.ledger-character strong,
+.ledger-distribution h3,
+.ledger-set-aside p,
+.trophies-heading h2,
+.trophies-total,
+.trophies-total strong,
+.trophies-total progress,
+.trophies-category,
+.trophies-select-wrap select,
+.trophies-select-wrap .journal-icon,
+.trophies-select-wrap option,
+.trophies-group-heading h3,
+.trophies-group-heading > span,
+.trophy-mark,
+.trophy-copy h4,
+.trophy-copy p,
+.trophies-empty,
+.trophies-empty button,
+.report-page,
+.report-page h3,
+.report-toolbar h2,
+.report-toolbar button,
+.report-metrics dd,
+.report-editorial p,
+.report-rank-name strong,
+.report-preferences dd,
+.report-takes p,
+.battle-live-status button,
+.battle-live-settings p,
+.battle-pipeline-error button,
+.battle-script h3,
+.battle-script li strong,
+.battle-script p,
+.battle-generated-image a,
+.battle-manga-toolbar button,.battle-manga-toolbar a,
+.battle-matchup-summary,
+.voyage-strip p,
+.voyage-rest p,
+.voyage-rest-counts span,
+.captain-log-sample,
+.captain-log-insights span,
+.captain-log-caveat,.captain-grand-report,
+.captain-keepsake-actions span,
+.duel-feedback,
+.duel-guidance,
+.duel-guidance span,
+.judge-description,
+.dossier-close,
+.dossier-summary,
+.dossier-tier,
+.dossier-ranking small,
+.dossier-actions button,.dossier-actions a,
+.dossier-fact-source small,
+.dossier-unknown-fields p,
+.duel-dossier-open,
+.trophies-intro,
+.ledger-snapshots>summary,
+.snapshot-count,
+.snapshot-intro,.snapshot-caveat,.snapshot-state,.snapshot-baseline,
+.snapshot-create input,.snapshot-compare-controls select,
+.snapshot-compare-controls>label>span,
+.snapshot-content h4,
+.snapshot-content li>strong,
+.snapshot-content li>span,
+.snapshot-no-changes,
+.snapshot-detail>p,
+.voyage-topic-description,.voyage-topic-footnote,
+.dossier-note-label,
+.dossier-journal textarea,
+.dossier-note-footer,
+.dossier-history-explainer,
+.dossier-history time,.dossier-history small{color:var(--journal-ink)!important}
+
+/* Muted across all journal chapters and dossier panels. */
+.judge-affiliation,
+.journal-character-facts,
+.judge-character-links a,
+.keyboard-help,
+.judge-current-tier,
+.roster-count,
+.roster-search input::placeholder,
+.roster-clear,
+.roster-crew,
+.roster-rank.rank-none,
+.roster-skipped,
+.roster-empty,
+.roster-pagination,
+.board-count,
+.board-empty,
+.board-card-menu>summary,
+.board-card-actions button,
+.board-status,
+.duel-kind,
+.duel-progress,
+.duel-versus,
+.duel-choice-position,
+.duel-choice-affiliation,
+.duel-standings>summary,
+.duel-standings>summary>span,
+.duel-standing-position,
+.duel-rating,
+.duel-remaining,
+.duel-strategies button,
+.duel-option-count,
+.duel-option-order,
+.duel-boundary-option,
+.duel-boundary-versus,
+.duel-result-heading>span,
+.duel-movement-name>span,
+.duel-movement-tiers,
+.duel-error,
+.battle-versus,
+.battle-no-match,
+.battle-cancel,
+.battle-alert,.battle-error,
+.battle-result-kind,
+.battle-evidence-grid h4,
+.battle-chapters,
+.ledger-total,
+.ledger-counts dt,
+.ledger-rank,
+.ledger-character-meta,
+.ledger-unordered,
+.ledger-entries a,
+.ledger-denominator,
+.ledger-distribution li>span:last-child,
+.ledger-facts dt,
+.ledger-sagas li>span:last-of-type,
+.trophy-entry.is-locked,
+.trophy-entry.is-locked .trophy-mark,
+.report-title p,
+.report-bounty>span,
+.report-bounty strong,
+.report-metrics dt,
+.report-metrics dd span,
+.report-distribution li>span:last-child,
+.report-position,
+.report-rank-name>span,
+.report-notable-label,
+.report-notable-person>div>span,
+.report-affinity-average,
+.report-affinity-count,
+.report-preferences dt,
+.report-preferences dd span,
+.report-takes h4,
+.battle-live-status,
+.battle-live-settings summary,
+.battle-pipeline-error,
+.battle-script li,
+.battle-script .battle-dialogue,
+.battle-generated-image figcaption,
+.battle-story-beat .battle-dialogue,
+.dossier-bar>span,
+.dossier-eyebrow,
+.dossier-affiliation,
+.dossier-profile-grid dt,
+.dossier-unknown,
+.dossier-review-state,
+.character-dossier .roster-fact-list dt,
+.trophy-pin,
+.snapshot-content h4>span,
+.snapshot-none,.snapshot-more,
+.snapshot-detail>summary>span,
+.dossier-history>summary>span,
+.dossier-history>summary:after{color:var(--journal-muted)!important}
+
+/* Shared hairline color, without changing existing widths or geometry. */
+.spin,
+.journal-header,
+.journal-masthead,
+.journal-tools-panel button,
+.journal-alert,.journal-notice,
+.journal-alert,
+.judging-workspace,
+.judge-toolbar-actions select,
+.judge-filter-menu>summary,.judge-undo,
+.journal-reset,
+.judge-empty button,
+.roster-workspace,
+.roster-toolbar,
+.roster-search input,.roster-filters select,
+.roster-rank,
+.roster-rank.rank-none,
+.roster-more,
+.board-workspace,
+.board-heading,
+.board-export,
+.board-empty-state,
+.board-empty-state button,
+.board-tier,
+.board-card-menu>summary,
+.board-card-menu[open]>summary,
+.board-card-actions,
+.duel-workspace,
+.duel-toolbar,
+.duel-action,.duel-tie,
+.duel-standings,
+.duel-standings li,
+.duel-strategies,
+.duel-strategies button,
+.duel-tier-option,
+.duel-tier-option:hover:not(:disabled),
+.duel-boundary-option,
+.duel-movements li,
+.duel-movements li.is-boundary,
+.battle-toolbar,
+.battle-swap,
+.battle-rules-content,
+.battle-selection input,.battle-selection select,
+.battle-selection .battle-search-toggle,
+.battle-evidence-button,
+.battle-live-button,
+.battle-cancel,
+.battle-result:not(:empty),
+.battle-disclosure,
+.ledger-page,
+.ledger-toolbar,
+.ledger-page button,
+.ledger-counts>div,
+.ledger-summary,
+.ledger-summary-options select,
+.ledger-summary textarea,
+.ledger-filter input,.ledger-filter select,
+.ledger-entries,
+.ledger-entries li,
+.ledger-tier,
+.ledger-sidebar,
+.ledger-detail,
+.ledger-set-aside,
+.trophies-heading,
+.trophies-select-wrap select,
+.trophies-status-filter,
+.trophy-entry,
+.trophy-entry.is-earned,
+.report-page,
+.report-toolbar,
+.report-toolbar button,
+.report-bounty,
+.report-metrics,
+.report-metrics>div,
+.report-distribution,
+.report-distribution-bar>span,
+.report-tier,
+.report-ranking+section,
+.report-ranking ol,
+.report-ranking li,
+.report-notables,
+.report-preferences,
+.report-takes article,
+.battle-pipeline-error button,
+.battle-script,
+.battle-ending,
+.battle-generated-image,
+.battle-generated-image img,
+.battle-manga-frame,
+.battle-story-beat,
+.battle-header,
+.voyage-strip button,.voyage-rest button,.captain-log button,
+.voyage-recap-list li,
+.captain-log,
+.captain-log-heading select,
+.captain-log-insights,
+.captain-keepsake,
+.voyage-recap,
+.duel-feedback,
+.roster-databook,
+.dossier-bar,
+.dossier-ranking,
+.dossier-tier,
+.dossier-actions button,.dossier-actions a,
+.dossier-sections,
+.dossier-reference,
+.dossier-fact-source,
+.dossier-unknown-fields,
+.private-save-conflict,
+.trophies-pinned,
+.snapshot-create input,.snapshot-compare-controls select,
+.snapshot-changes,
+.snapshot-changes>section+section,
+.snapshot-no-changes,
+.snapshot-detail,
+.voyage-topic-body select,
+.voyage-topic-body button,
+.voyage-suggestion,
+.dossier-journal textarea,
+.dossier-history,
+.dossier-history li{border-color:var(--journal-rule)!important}
+/* Primary actions use the same accessible accent in both palettes. */
+:is(.voyage-strip button.voyage-primary,.voyage-rest button.voyage-primary,.board-empty-state button,.duel-action.is-primary,.duel-strategies button[aria-selected='true'],.battle-evidence-button,.snapshot-create>button,.trophies-status-filter button[aria-pressed='true']){background:var(--journal-accent)!important;color:var(--journal-on-accent)!important;border-color:var(--journal-accent)!important;box-shadow:none}
+:is(.trophies-status-filter button:not([aria-pressed='true']):hover,.duel-tier-option:hover:not(:disabled),.roster-more:hover,.board-export:hover,.duel-action:hover:not(:disabled),.duel-tie:hover){background:var(--journal-inset)!important;color:var(--journal-ink)!important}
+:is(.journal-reset,.journal-skip-status button,.board-card-actions button,.battle-cancel,.duel-error,.battle-alert,.battle-error,.battle-no-match,.battle-pipeline-error,.dossier-catalog-error,.trophy-pin,.voyage-topics>summary,.journal-eyebrow){color:var(--journal-red)!important}
+.journal-reset.is-armed{background:#A13D35!important;color:#FFFBF2!important}
+:is(.battle-disclosure a,.battle-generated-image a,.judge-character-links a,.duel-dossier-open,.voyage-log-link button){color:var(--journal-accent)!important}
+:is(.ledger-page progress,.trophies-total progress){background:var(--journal-rule)!important;color:var(--journal-accent)!important;accent-color:var(--journal-accent)}
+:is(.ledger-page progress,.trophies-total progress)::-webkit-progress-bar{background:var(--journal-rule)}
+:is(.ledger-page progress,.trophies-total progress)::-webkit-progress-value{background:var(--journal-accent)}
+:is(.ledger-page progress,.trophies-total progress)::-moz-progress-bar{background:var(--journal-accent)}
+:is(.ledger-tier-track,.report-affinity-track,.report-distribution-bar){background:var(--journal-rule)}
+/* Tier colors are semantic and remain colorful, independent of the page theme. */
+html[data-theme='dark'] .tier-label-S{color:#F0A194}
+html[data-theme='dark'] .tier-label-A{color:#E5B58C}
+html[data-theme='dark'] .tier-label-B{color:#D9C47A}
+html[data-theme='dark'] .tier-label-C{color:#B8C99B}
+html[data-theme='dark'] .tier-label-D{color:#A0C9D4}
+html[data-theme='dark'] .tier-label-F{color:#CEB4D5}
+.tier-label-none{color:var(--journal-muted)}
+/* F retains its gray identity with enough contrast for its letter. */
+.judge-stage .verdict-F{--tier-color:#62655D}
+.roster-rank.rank-F{--rank:#62655D}
+.board-tier-F,.duel-workspace .tier-F{--tier:#62655D}
+.dossier-tier:not([style]){background:var(--journal-inset);color:var(--journal-ink);border-color:var(--journal-rule)}
+/* Native details keeps the picker keyboard-accessible without a custom menu role. */
+.journal-theme{position:relative;flex:none;align-self:stretch;color:var(--journal-muted)}
+.journal-theme>summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;min-width:44px;padding:0 3px;list-style:none;cursor:pointer;font:11px var(--journal-font);color:var(--journal-muted)}
+.journal-theme>summary::-webkit-details-marker{display:none}
+.journal-theme>summary::marker{content:''}
+.journal-theme>summary .journal-icon{width:16px;height:16px}
+.journal-theme[open]>summary{color:var(--journal-ink)}
+.journal-theme-options{position:absolute;z-index:40;top:calc(100% + 8px);right:0;display:grid;gap:3px;width:174px;padding:7px;background:var(--journal-paper-light);border:1px solid var(--journal-rule);border-radius:5px;box-shadow:var(--journal-shadow)}
+.journal-theme-options button{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:10px 12px;border:1px solid transparent;border-radius:3px;background:transparent;color:var(--journal-muted);font:12px var(--journal-font);text-align:left;cursor:pointer}
+.journal-theme-options button:hover{background:var(--journal-inset);color:var(--journal-ink)}
+.journal-theme-options button[aria-pressed='true']{background:var(--journal-inset);color:var(--journal-ink);border-color:var(--journal-rule);font-weight:600}
+.journal-theme-options button[aria-pressed='true']::after{content:'✓';margin-left:auto;color:var(--journal-accent)}
+@media(max-width:650px){.journal-utility{gap:10px}.journal-theme>summary{font-size:10px;min-height:38px;gap:4px}.journal-theme-options{right:0}.journal-progress{min-width:0}}
+@media(prefers-reduced-motion:reduce){.journal-theme *{transition:none!important}}
+@media(forced-colors:active){.journal-theme-options button[aria-pressed='true']{border:2px solid Highlight}.journal-navigation button[aria-current='page']{text-decoration:underline}}
+.roster-rank.rank-none{background:var(--journal-paper-light)!important;color:var(--journal-muted)!important}
+.journal-save-status,.journal-progress,.judge-affiliation,.judge-character-links,.keyboard-help,.judge-current-tier,.roster-count,.board-count,.duel-kind,.dossier-affiliation,.dossier-ranking small,.dossier-note-footer,.dossier-history-explainer,.snapshot-intro,.snapshot-caveat,.snapshot-state,.snapshot-baseline,.snapshot-content li>span,.voyage-topic-description,.voyage-topic-footnote,.voyage-strip p,.voyage-rest p,.captain-log-sample,.captain-log-caveat,.captain-grand-report{color:var(--journal-muted)!important}
+/* Keep small gold favorite controls legible on their intentionally warm surface. */
+.dossier-actions button[aria-pressed='true']{background:#E7CC86!important;color:#57401F!important}
+.skip-link{background:var(--journal-paper-light);color:var(--journal-ink)}
+/* Roster favorite filter must be readable on the midnight page as well. */
+.roster-favorites-filter{color:var(--journal-muted)!important;border-color:var(--journal-rule)!important}
+.roster-favorites-filter input{accent-color:var(--journal-accent)}
+.roster-favorites-filter:has(input:checked){background:var(--journal-inset)!important;color:var(--journal-ink)!important;border-color:var(--journal-accent)!important}
+.roster-favorites-filter:has(input:checked) svg{fill:var(--journal-brass);color:var(--journal-brass)}
+.battle-selection .battle-search-toggle,.battle-pipeline-error button{background:var(--journal-inset)!important}
+.judge-stage .verdict-A,.board-tier-A,.duel-workspace .tier-A{--tier-text:#33271C}
+.roster-rank.rank-A{--rank-text:#33271C}
+/* Allow classic scrollbars inside narrow embedded previews without overflow. */
+html,body{min-width:0}
+
+/* User-approved trophy-style straw hat; the surrounding brand footprint stays fixed. */
+.journal-brand-mark{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.journal-brand-mark img{display:block;width:100%;height:auto;object-fit:contain;filter:none}
+
+/* Always-visible, equally weighted local preferences, including on narrow phones. */
+.journal-preferences{display:flex;align-self:stretch;align-items:center;gap:14px;flex:none}
+.journal-sound{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 3px;border:0;background:transparent;color:var(--journal-muted);font:11px var(--journal-font);white-space:nowrap;cursor:pointer}
+.journal-sound[aria-pressed='true']{color:var(--journal-accent)}
+.journal-sound:hover{color:var(--journal-ink)}
+.journal-sound .journal-icon{flex:none;width:15px;height:15px}
+.journal-preferences .journal-theme>summary{min-height:44px}
+@media(max-width:650px){
+  .journal-utility{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;padding:2px 0}
+  .journal-bounty{grid-column:1;grid-row:1}
+  .journal-progress{grid-column:2;grid-row:1;justify-self:end;white-space:nowrap}
+  .journal-preferences{grid-column:1;grid-row:2;gap:16px}
+  .journal-sound{font-size:10px;gap:5px}
+  .journal-tools{grid-column:2;grid-row:2;justify-self:end;margin-left:0}
+  .journal-tools>summary{min-height:44px}
+  .journal-preferences .journal-theme-options{left:0;right:auto}
+}

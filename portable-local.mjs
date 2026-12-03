@@ -1,0 +1,720 @@
+import { createReadStream } from 'node:fs';
+import { readFile, realpath, stat } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { dirname, extname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
+import vm from 'node:vm';
+import { loadEnvFiles } from './server/env.mjs';
+import { createRateLimiter } from './server/rate-limit.mjs';
+import { createCommunityStore, CommunityError } from './server/community.mjs';
+import { createGeminiBattleEngine, GeminiBattleError } from './server/gemini-battle.mjs';
+import { ARC_IDS } from './server/arcs.mjs';
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.webp': 'image/webp',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.ico': 'image/x-icon',
+  '.svg': 'image/svg+xml',
+  '.avif': 'image/avif',
+  '.gif': 'image/gif',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
+  '.mp4': 'video/mp4',
+  '.wasm': 'application/wasm',
+};
+
+const BASE_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'X-Frame-Options': 'DENY',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+};
+
+const contained = (base, target) => {
+  const rel = relative(base, target);
+  return Boolean(rel) && rel !== '..' && !rel.startsWith('..' + sep) && !isAbsolute(rel);
+};
+
+async function buildPortraitLoader(publicRoot) {
+  const idToRelPath = new Map();
+  try {
+    const idxSrc = await readFile(resolve(publicRoot, 'assets', 'portrait-index.js'), 'utf8');
+    const ctx = vm.createContext({});
+    vm.runInContext(
+      idxSrc + '\n;this.__OUT__ = { assets: LOCAL_PORTRAIT_ASSETS, records: LOCAL_PORTRAITS };',
+      ctx
+    );
+    const assets = ctx.__OUT__?.assets || {};
+    const records = ctx.__OUT__?.records || {};
+    for (const [id, rec] of Object.entries(records)) {
+      if (rec?.asset && assets[rec.asset]) {
+        idToRelPath.set(Number(id), assets[rec.asset]);
+      }
+    }
+    // Prefer upgraded high-res portraits when available in portrait-upgrades.manifest.json
+    try {
+      const upg = JSON.parse(
+        await readFile(resolve(publicRoot, 'assets', 'portrait-upgrades.manifest.json'), 'utf8')
+      );
+      for (const item of upg.sourceUpgrades || []) {
+        if (Number.isInteger(item.id) && item.displayAsset) {
+          const candidate = `assets/portraits/${item.displayAsset}.webp`;
+          idToRelPath.set(item.id, assets[item.displayAsset] || candidate);
+        }
+      }
+    } catch {
+      // Optional upgrade manifest
+    }
+    // Also load portrait-additions-data.js (Dr. Vegapunk #1233, Ochoku #1231, Silver Axe #1232)
+    try {
+      const addSrc = await readFile(resolve(publicRoot, 'assets', 'portrait-additions-data.js'), 'utf8');
+      const addCtx = vm.createContext({});
+      vm.runInContext(addSrc + '\n;this.__ADD__ = PORTRAIT_ADDITIONS;', addCtx);
+      for (const [id, rec] of Object.entries(addCtx.__ADD__ || {})) {
+        if (rec?.src) idToRelPath.set(Number(id), rec.src);
+      }
+    } catch {
+      // Optional additions
+    }
+    // Also load Egghead expansion portraits (IDs 1258..1320)
+    try {
+      const eggSrc = await readFile(resolve(publicRoot, 'assets', 'egghead-expansion.js'), 'utf8');
+      const eggCtx = vm.createContext({});
+      vm.runInContext(eggSrc, eggCtx);
+      for (const [id, rec] of Object.entries(eggCtx.EGGHEAD_PORTRAITS || {})) {
+        if (rec?.src) idToRelPath.set(Number(id), rec.src);
+      }
+    } catch {
+      // Optional Egghead expansion
+    }
+  } catch {
+    // Portrait index optional in minimal test harnesses
+  }
+
+  return async function loadPortraitBytes(charId) {
+    const rel = idToRelPath.get(Number(charId));
+    if (!rel) return null;
+    const fullPath = resolve(publicRoot, rel);
+    if (!contained(publicRoot, fullPath)) return null;
+    try {
+      const buffer = await readFile(fullPath);
+      const ext = extname(fullPath).toLowerCase();
+      const mimeType = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.png' ? 'image/png' : 'image/webp';
+      return { buffer, mimeType };
+    } catch {
+      return null;
+    }
+  };
+}
+
+async function buildFighterLookup(rootDir, catalog) {
+  const roster = new Map();
+  let curatedEvidence = [];
+  try {
+    const baseData = JSON.parse(await readFile(resolve(rootDir, 'worker', 'data', 'data.json'), 'utf8'));
+    for (const entry of baseData.roster || []) {
+      roster.set(entry.id, { id: entry.id, name: entry.name });
+    }
+    curatedEvidence = baseData.evidence || [];
+  } catch {
+    // Fallback below
+  }
+
+  let summaries = {};
+  try {
+    const rawSummaries = JSON.parse(
+      await readFile(resolve(rootDir, 'public', 'assets', 'character-summaries.json'), 'utf8')
+    );
+    if (Array.isArray(rawSummaries?.entries)) {
+      for (const e of rawSummaries.entries) summaries[e.id] = e;
+    } else if (rawSummaries && typeof rawSummaries === 'object') {
+      summaries = rawSummaries;
+    }
+  } catch {
+    // Optional
+  }
+
+  // Merge Egghead expansion roster (IDs 1258..1320) & Egghead-era profile summaries
+  try {
+    const eggSrc = await readFile(resolve(rootDir, 'public', 'assets', 'egghead-expansion.js'), 'utf8');
+    const eggCtx = vm.createContext({});
+    vm.runInContext(eggSrc, eggCtx);
+    for (const row of eggCtx.EGGHEAD_ROSTER_ADDITIONS || []) {
+      const [name, aff, race, saga, notes, id] = row;
+      if (Number.isInteger(id)) {
+        roster.set(id, { id, name, aff, race, saga, notes });
+      }
+    }
+    for (const [id, text] of Object.entries(eggCtx.EGGHEAD_PROFILE_UPDATES || {})) {
+      if (typeof text === 'string' && text.trim()) summaries[id] = text;
+    }
+  } catch {
+    // Optional Egghead expansion
+  }
+
+  function getFighterProfile(id) {
+    const base = roster.get(id);
+    if (!base) return null;
+    const catChar = catalog?.characters?.[String(id)];
+    const facts = Array.isArray(catChar?.facts)
+      ? catChar.facts
+          .filter(f => f.status === 'reviewed' && ['in_scope', 'not_applied'].includes(f.cutoffStatus))
+          .slice(0, 12)
+          .map(f => ({ field: f.field, value: f.displayValue || f.value }))
+      : [];
+    const summaryEntry = summaries[id] || summaries[String(id)];
+    const summaryText = typeof summaryEntry === 'string'
+      ? summaryEntry
+      : summaryEntry?.summary || summaryEntry?.text || '';
+    return {
+      id: base.id,
+      name: catChar?.name || base.name,
+      summary: summaryText || undefined,
+      reviewedFacts: facts.length ? facts : undefined
+    };
+  }
+
+  return { roster, validCharacterIds: new Set(roster.keys()), curatedEvidence, getFighterProfile };
+}
+
+async function readJsonBody(req, maxBytes) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > maxBytes) {
+      const err = new Error('Request too large.');
+      err.status = 413;
+      err.code = 'PAYLOAD_TOO_LARGE';
+      throw err;
+    }
+    chunks.push(chunk);
+  }
+  const text = Buffer.concat(chunks).toString('utf8');
+  try {
+    return JSON.parse(text);
+  } catch {
+    const err = new Error('Invalid JSON body.');
+    err.status = 400;
+    err.code = 'INVALID_JSON';
+    throw err;
+  }
+}
+
+export function createPortableHandler({
+  publicRoot,
+  catalog = null,
+  fighterLookup,
+  gemini = null,
+  community = null,
+  rateLimiter = null,
+  host = '127.0.0.1',
+  port = 4173,
+  allowPublicHost = false
+}) {
+  const localAddress = `http://${host}:${port}`;
+  const isAllowedHost = raw => {
+    if (!raw) return false;
+    if (allowPublicHost) return true;
+    return raw === `${host}:${port}` || raw === `localhost:${port}` || raw === `127.0.0.1:${port}`;
+  };
+
+  const isOriginAllowed = (req, expectedHost) => {
+    const origin = req.headers.origin;
+    if (!origin) return false;
+    if (origin === `http://${expectedHost}` || origin === `https://${expectedHost}`) return true;
+    if (!allowPublicHost) return false;
+    const forwardedProto = req.headers['x-forwarded-proto']?.split(',')[0].trim();
+    const forwardedHost = req.headers['x-forwarded-host']?.split(',')[0].trim() || expectedHost;
+    if (forwardedProto && origin === `${forwardedProto}://${forwardedHost}`) return true;
+    return false;
+  };
+
+  const getClientIp = req => {
+    const fwd = req.headers['x-forwarded-for'];
+    if (typeof fwd === 'string' && fwd.trim()) return fwd.split(',')[0].trim();
+    return req.socket?.remoteAddress || 'local';
+  };
+
+  const sendJson = (res, status, body, extraHeaders = {}) => {
+    res.writeHead(status, {
+      ...BASE_HEADERS,
+      'Cache-Control': 'no-store',
+      'Content-Type': 'application/json; charset=utf-8',
+      ...extraHeaders
+    });
+    res.end(JSON.stringify(body));
+  };
+
+  const sendError = (res, status, code, message, extraHeaders = {}) =>
+    sendJson(res, status, { code, error: message, accepted: false }, extraHeaders);
+
+  return async (req, res) => {
+    try {
+      const reqHost = req.headers.host;
+      if (!isAllowedHost(reqHost)) {
+        return sendError(res, 403, 'ORIGIN_REJECTED', 'Open the Ranker from its valid host address.');
+      }
+      if (req.headers['sec-fetch-site'] === 'cross-site') {
+        return sendError(res, 403, 'ORIGIN_REJECTED', 'Cross-site requests are not allowed.');
+      }
+      if (req.headers.origin && !isOriginAllowed(req, reqHost)) {
+        return sendError(res, 403, 'ORIGIN_REJECTED', 'Request origin rejected.');
+      }
+      if (!req.url?.startsWith('/') || req.url.startsWith('//')) {
+        return sendError(res, 400, 'INVALID_REQUEST', 'Invalid URL.');
+      }
+
+      let url, path;
+      try {
+        url = new URL(req.url, `http://${reqHost}`);
+        path = decodeURIComponent(url.pathname);
+      } catch {
+        return sendError(res, 400, 'INVALID_REQUEST', 'Invalid URL.');
+      }
+      if (path.includes('\\') || path.includes('\0')) {
+        return sendError(res, 400, 'INVALID_REQUEST', 'Invalid URL.');
+      }
+
+      // Health check for hosting platforms
+      if (path === '/api/health' && req.method === 'GET') {
+        return sendJson(res, 200, {
+          ok: true,
+          hostMode: allowPublicHost ? 'public' : 'local',
+          geminiEnabled: Boolean(gemini),
+          communityEnabled: Boolean(community)
+        });
+      }
+
+      // Existing v28 private cloud sync route (remains local-only)
+      if (path === '/api/save' || path.startsWith('/api/save/')) {
+        return sendError(res, 503, 'LOCAL_ONLY', 'Saved in this browser. Use Export JSON backup or publish to Community.');
+      }
+
+      // Existing v28 legacy hosted battle status (kept intact so v28 Battle UI never breaks)
+      if (path === '/api/battle/status' && req.method === 'GET') {
+        return sendJson(res, 200, {
+          state: 'blocked',
+          mode: 'blocked',
+          enabled: false,
+          activeRunId: null,
+          latestRunId: null,
+          disabledReason: gemini ? 'use-gemini-arena' : 'local-only',
+          historyEnabled: false,
+          hosted: false,
+          model: null,
+          imageModel: null
+        });
+      }
+      if (path.startsWith('/api/battle/')) {
+        return sendError(res, 503, 'LOCAL_ONLY', 'Legacy hosted OpenAI battle route is disabled. Use the Gemini Battle Arena.');
+      }
+
+      // ---- NEW: Gemini Battle Arena routes ----
+      if (path === '/api/gemini-battle/status' && req.method === 'GET') {
+        return sendJson(res, 200, {
+          enabled: Boolean(gemini),
+          provider: gemini ? 'gemini' : null,
+          textModel: gemini?.textModel || null,
+          imageModel: gemini?.imageModel || null,
+          panelSupported: Boolean(gemini)
+        });
+      }
+
+      if (path === '/api/gemini-battle/analyze' && req.method === 'POST') {
+        if (!isOriginAllowed(req, reqHost)) {
+          return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
+        }
+        if (!gemini) {
+          return sendError(res, 503, 'GEMINI_UNCONFIGURED', 'Set GEMINI_API_KEY in .env.local (or host env vars) to enable Gemini Battle Arena.');
+        }
+        if (rateLimiter) {
+          const lim = rateLimiter.check('gemini-battle', getClientIp(req), { limit: 20, windowMs: 10 * 60 * 1000 });
+          if (!lim.allowed) {
+            return sendError(res, 429, 'RATE_LIMITED', `Too many battle requests. Try again in ${lim.retryAfterSec}s.`, {
+              'Retry-After': String(lim.retryAfterSec)
+            });
+          }
+        }
+        try {
+          const body = await readJsonBody(req, 1024);
+          const leftId = body?.left;
+          const rightId = body?.right;
+          if (!Number.isInteger(leftId) || !Number.isInteger(rightId) || leftId === rightId) {
+            return sendError(res, 400, 'INVALID_MATCH', 'Choose two different roster characters.');
+          }
+          const leftFighter = fighterLookup.getFighterProfile(leftId);
+          const rightFighter = fighterLookup.getFighterProfile(rightId);
+          if (!leftFighter || !rightFighter) {
+            return sendError(res, 400, 'INVALID_MATCH', 'Unknown character ID.');
+          }
+          const evidence = fighterLookup.curatedEvidence.filter(
+            e => Array.isArray(e.ids) && e.ids.includes(leftId) && e.ids.includes(rightId)
+          );
+          const ac = new AbortController();
+          res.on('close', () => { if (!res.writableEnded) ac.abort(); });
+          const analysis = await gemini.analyzeBattle({
+            leftFighter,
+            rightFighter,
+            curatedEvidence: evidence,
+            stage: typeof body?.stage === 'string' ? body.stage : 'neutral',
+            mode: typeof body?.mode === 'string' ? body.mode : 'canon',
+            signal: ac.signal
+          });
+          let battleId = null;
+          if (community) {
+            try {
+              const saved = community.saveBattle({
+                leftId,
+                rightId,
+                leftName: leftFighter.name,
+                rightName: rightFighter.name,
+                stage: analysis.stage || 'neutral',
+                mode: analysis.mode || 'canon',
+                verdict: analysis.verdict,
+                confidence: analysis.confidence,
+                headline: analysis.headline,
+                summary: analysis.summary,
+                playByPlay: analysis.playByPlay,
+                reasoning: analysis.reasoning,
+                uncertainty: analysis.uncertainty,
+                scenePrompt: analysis.scenePrompt
+              });
+              battleId = saved.id;
+            } catch {
+              // Archive persistence is non-fatal
+            }
+          }
+          return sendJson(res, 200, { ...analysis, battleId });
+        } catch (err) {
+          const status = err instanceof GeminiBattleError ? err.status : err?.status || 500;
+          const code = err instanceof GeminiBattleError ? err.code : err?.code || 'INTERNAL_ERROR';
+          const msg = err instanceof GeminiBattleError || err?.status ? err.message : 'Battle narration failed.';
+          return sendError(res, status, code, msg);
+        }
+      }
+
+      if (path === '/api/gemini-battle/panel' && req.method === 'POST') {
+        if (!isOriginAllowed(req, reqHost)) {
+          return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
+        }
+        if (!gemini) {
+          return sendError(res, 503, 'GEMINI_UNCONFIGURED', 'Set GEMINI_API_KEY in .env.local (or host env vars) to enable Battle Panel generation.');
+        }
+        if (rateLimiter) {
+          const lim = rateLimiter.check('gemini-panel', getClientIp(req), { limit: 10, windowMs: 10 * 60 * 1000 });
+          if (!lim.allowed) {
+            return sendError(res, 429, 'RATE_LIMITED', `Too many panel requests. Try again in ${lim.retryAfterSec}s.`, {
+              'Retry-After': String(lim.retryAfterSec)
+            });
+          }
+        }
+        try {
+          const body = await readJsonBody(req, 4096);
+          const leftId = body?.left;
+          const rightId = body?.right;
+          if (!Number.isInteger(leftId) || !Number.isInteger(rightId) || leftId === rightId) {
+            return sendError(res, 400, 'INVALID_MATCH', 'Choose two different roster characters.');
+          }
+          const leftFighter = fighterLookup.getFighterProfile(leftId);
+          const rightFighter = fighterLookup.getFighterProfile(rightId);
+          if (!leftFighter || !rightFighter) {
+            return sendError(res, 400, 'INVALID_MATCH', 'Unknown character ID.');
+          }
+          const ac = new AbortController();
+          res.on('close', () => { if (!res.writableEnded) ac.abort(); });
+          const panel = await gemini.generateBattlePanel({
+            leftFighter,
+            rightFighter,
+            scenePrompt: typeof body?.scenePrompt === 'string' ? body.scenePrompt : '',
+            style: typeof body?.style === 'string' ? body.style : 'manga',
+            stage: typeof body?.stage === 'string' ? body.stage : 'neutral',
+            signal: ac.signal
+          });
+          if (community && typeof body?.battleId === 'string') {
+            try {
+              community.attachBattlePanel(body.battleId, { style: panel.style, dataUrl: panel.dataUrl });
+            } catch {
+              // Non-fatal
+            }
+          }
+          return sendJson(res, 200, panel);
+        } catch (err) {
+          const status = err instanceof GeminiBattleError ? err.status : err?.status || 500;
+          const code = err instanceof GeminiBattleError ? err.code : err?.code || 'INTERNAL_ERROR';
+          const msg = err instanceof GeminiBattleError || err?.status ? err.message : 'Battle panel generation failed.';
+          return sendError(res, status, code, msg);
+        }
+      }
+
+      // ---- NEW: Hall of Clashes Battle Archive routes ----
+      if (path === '/api/gemini-battle/archive' && req.method === 'GET') {
+        if (!community) return sendJson(res, 200, { battles: [] });
+        return sendJson(res, 200, { battles: community.listBattles(24) });
+      }
+
+      if (path === '/api/gemini-battle/archive/cheer' && req.method === 'POST') {
+        if (!isOriginAllowed(req, reqHost)) {
+          return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
+        }
+        if (!community) return sendError(res, 503, 'COMMUNITY_DISABLED', 'Archive unavailable.');
+        try {
+          const body = await readJsonBody(req, 512);
+          return sendJson(res, 200, community.cheerBattle(body?.id));
+        } catch (err) {
+          const status = err instanceof CommunityError ? err.status : err?.status || 500;
+          const code = err instanceof CommunityError ? err.code : err?.code || 'INTERNAL_ERROR';
+          const msg = err instanceof CommunityError || err?.status ? err.message : 'Could not cheer battle.';
+          return sendError(res, status, code, msg);
+        }
+      }
+
+      // ---- NEW: Community Aggregate Leaderboard routes ----
+      if (path === '/api/community/summary' && req.method === 'GET') {
+        if (!community) return sendError(res, 503, 'COMMUNITY_DISABLED', 'Community leaderboard is disabled.');
+        return sendJson(res, 200, community.getAggregate());
+      }
+
+      if (path === '/api/community/ranker' && req.method === 'GET') {
+        if (!community) return sendError(res, 503, 'COMMUNITY_DISABLED', 'Community leaderboard is disabled.');
+        try {
+          const id = url.searchParams.get('id') || '';
+          return sendJson(res, 200, community.getSubmission(id));
+        } catch (err) {
+          const status = err instanceof CommunityError ? err.status : 500;
+          const code = err instanceof CommunityError ? err.code : 'INTERNAL_ERROR';
+          const msg = err instanceof CommunityError ? err.message : 'Could not load ranker.';
+          return sendError(res, status, code, msg);
+        }
+      }
+
+      if (path === '/api/community/submit' && req.method === 'POST') {
+        if (!isOriginAllowed(req, reqHost)) {
+          return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
+        }
+        if (!community) return sendError(res, 503, 'COMMUNITY_DISABLED', 'Community leaderboard is disabled.');
+        if (rateLimiter) {
+          const lim = rateLimiter.check('community', getClientIp(req), { limit: 25, windowMs: 10 * 60 * 1000 });
+          if (!lim.allowed) {
+            return sendError(res, 429, 'RATE_LIMITED', `Too many community submissions. Try again in ${lim.retryAfterSec}s.`, {
+              'Retry-After': String(lim.retryAfterSec)
+            });
+          }
+        }
+        try {
+          const body = await readJsonBody(req, 131072);
+          const saved = community.submitRanking(body);
+          return sendJson(res, 200, saved);
+        } catch (err) {
+          const status = err instanceof CommunityError ? err.status : err?.status || 500;
+          const code = err instanceof CommunityError ? err.code : err?.code || 'INTERNAL_ERROR';
+          const msg = err instanceof CommunityError || err?.status ? err.message : 'Could not save ranking.';
+          return sendError(res, status, code, msg);
+        }
+      }
+
+      if (path === '/api/community/submission' && req.method === 'DELETE') {
+        if (!isOriginAllowed(req, reqHost)) {
+          return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
+        }
+        if (!community) return sendError(res, 503, 'COMMUNITY_DISABLED', 'Community leaderboard is disabled.');
+        try {
+          const body = await readJsonBody(req, 1024);
+          return sendJson(res, 200, community.deleteSubmission(body?.editToken));
+        } catch (err) {
+          const status = err instanceof CommunityError ? err.status : err?.status || 500;
+          const code = err instanceof CommunityError ? err.code : err?.code || 'INTERNAL_ERROR';
+          const msg = err instanceof CommunityError || err?.status ? err.message : 'Could not remove submission.';
+          return sendError(res, status, code, msg);
+        }
+      }
+
+      if (!['GET', 'HEAD'].includes(req.method)) {
+        return sendError(res, 405, 'METHOD_NOT_ALLOWED', 'Method not allowed.');
+      }
+
+      // Existing v28 Dossier Reference Catalog routes
+      if (path === '/api/catalog/status' || path === '/api/catalog/character') {
+        if (!catalog) return sendError(res, 503, 'CATALOG_UNAVAILABLE', 'Reference catalog is missing from the local copy.');
+        if (path.endsWith('/status') && !url.search) {
+          return sendJson(res, 200, { version: catalog.version, ...catalog.metadata });
+        }
+        const raw = url.searchParams.get('id');
+        if (
+          !path.endsWith('/character') ||
+          !/^(0|[1-9]\d{0,3})$/.test(raw || '') ||
+          [...url.searchParams.keys()].length !== 1 ||
+          !Object.hasOwn(catalog.characters, raw)
+        ) {
+          return sendError(res, 400, 'BAD_CHARACTER', 'Unknown character.');
+        }
+        const { id, name, identityStatus, facts: references } = catalog.characters[raw];
+        const facts = references.filter(
+          f =>
+            f.status === 'reviewed' &&
+            ['in_scope', 'not_applied'].includes(f.cutoffStatus) &&
+            (catalog.cutoffChapter == null || f.cutoffChapter == null || f.cutoffChapter <= catalog.cutoffChapter)
+        );
+        const sources = [...new Set(facts.flatMap(f => f.sources))]
+          .filter(sid => Object.hasOwn(catalog.sources, sid))
+          .map(sid => ({ id: sid, ...catalog.sources[sid] }));
+        facts.sort((a, b) => (a.field < b.field ? -1 : a.field > b.field ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+        return sendJson(res, 200, {
+          version: catalog.version,
+          cutoffChapter: catalog.cutoffChapter,
+          id,
+          name,
+          identityStatus,
+          facts,
+          sources
+        });
+      }
+
+      if (
+        path.startsWith('/api/') ||
+        path.startsWith('/key-') ||
+        ['/manga.html', '/manga-client.js'].includes(path) ||
+        path.split('/').some(x => x.startsWith('.'))
+      ) {
+        return sendError(res, 404, 'NOT_FOUND', 'Not found.');
+      }
+
+      const asked = resolve(publicRoot, '.' + (path === '/' ? '/index.html' : path));
+      if (!contained(publicRoot, asked)) return sendError(res, 404, 'NOT_FOUND', 'Not found.');
+      let file, info;
+      try {
+        file = await realpath(asked);
+        if (!contained(publicRoot, file)) throw new Error();
+        info = await stat(file);
+        if (!info.isFile()) throw new Error();
+      } catch {
+        return sendError(res, 404, 'NOT_FOUND', 'Not found.');
+      }
+      const type = TYPES[extname(file).toLowerCase()];
+      if (!type) return sendError(res, 404, 'NOT_FOUND', 'Not found.');
+      const isImmutableImage = /^\/assets\/(portraits|trophies|brand|journal)\//.test(path);
+      const cacheControl = isImmutableImage ? 'public, max-age=31536000, immutable' : 'no-store';
+      res.writeHead(200, {
+        ...BASE_HEADERS,
+        'Cache-Control': cacheControl,
+        'Content-Type': type,
+        'Content-Length': info.size
+      });
+      if (req.method === 'HEAD') return res.end();
+      const stream = createReadStream(file);
+      stream.on('error', () => res.destroy());
+      res.on('close', () => stream.destroy());
+      stream.pipe(res);
+    } catch {
+      if (res.headersSent) res.destroy();
+      else sendError(res, 500, 'LOCAL_ERROR', 'The Ranker server could not process this request.');
+    }
+  };
+}
+
+// Explicit start only when run directly
+if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
+  loadEnvFiles(ROOT);
+  const PORT = Number(process.env.PORT || process.env.RANKER_PORT || 4173);
+  if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+    console.error('PORT / RANKER_PORT must be a valid port number.');
+    process.exit(1);
+  }
+
+  const isCloudOrPublic = Boolean(
+    process.env.RENDER ||
+    process.env.RAILWAY_ENVIRONMENT ||
+    process.env.FLY_APP_NAME ||
+    process.env.PUBLIC_MODE === '1' ||
+    process.argv.includes('--public')
+  );
+  const HOST = process.env.HOST || (isCloudOrPublic ? '0.0.0.0' : '127.0.0.1');
+  const allowPublicHost = isCloudOrPublic || HOST === '0.0.0.0';
+  const ADDRESS = `http://${HOST === '0.0.0.0' ? '127.0.0.1' : HOST}:${PORT}`;
+
+  let publicRoot;
+  try {
+    publicRoot = await realpath(resolve(ROOT, 'public'));
+    if (!(await stat(resolve(publicRoot, 'index.html'))).isFile()) throw new Error();
+  } catch {
+    console.error('Could not find public/index.html next to portable-local.mjs.');
+    process.exit(1);
+  }
+
+  let catalog = null;
+  try {
+    catalog = JSON.parse(await readFile(resolve(ROOT, 'worker', 'data', 'catalog.json'), 'utf8'));
+    if (!catalog.version || !catalog.characters || !catalog.sources) catalog = null;
+  } catch {
+    console.warn('Dossier reference catalog missing or invalid; ranking still runs.');
+  }
+
+  const fighterLookup = await buildFighterLookup(ROOT, catalog);
+  const loadPortraitBytes = await buildPortraitLoader(publicRoot);
+  const rateLimiter = createRateLimiter();
+
+  const dbPath = resolve(process.env.DATA_DIR || resolve(ROOT, 'data'), 'community.sqlite');
+  const community = createCommunityStore({
+    dbPath,
+    validCharacterIds: fighterLookup.validCharacterIds,
+    validArcIds: ARC_IDS
+  });
+
+  const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
+  const gemini = geminiKey
+    ? createGeminiBattleEngine({ apiKey: geminiKey, loadPortraitBytes })
+    : null;
+
+  const handler = createPortableHandler({
+    publicRoot,
+    catalog,
+    fighterLookup,
+    gemini,
+    community,
+    rateLimiter,
+    host: HOST,
+    port: PORT,
+    allowPublicHost
+  });
+
+  const server = createServer(handler);
+  server.on('error', e => {
+    if (e.code === 'EADDRINUSE') {
+      console.error(`Port ${PORT} is already in use. Close the existing Ranker window or change PORT.`);
+    } else {
+      console.error('The web server could not start:', e.message);
+    }
+    process.exitCode = 1;
+  });
+
+  server.listen(PORT, HOST, () => {
+    console.log(`One Piece Ranker v28+: ${ADDRESS}`);
+    console.log(`Host mode: ${allowPublicHost ? 'shareable/public (0.0.0.0)' : 'local-only (127.0.0.1)'}`);
+    console.log(`Gemini Battle Arena: ${gemini ? `LIVE (${gemini.textModel} + ${gemini.imageModel})` : 'offline (set GEMINI_API_KEY in .env.local to enable)'}`);
+    console.log(`Community SQLite DB: ${dbPath}`);
+    if (process.platform === 'win32' && process.argv.includes('--open')) {
+      const child = spawn('cmd.exe', ['/d', '/c', 'start', '', ADDRESS], {
+        stdio: 'ignore',
+        detached: true,
+        windowsHide: true
+      });
+      child.on('error', () => console.log(`Open ${ADDRESS} in your browser.`));
+      child.unref();
+    }
+  });
+}

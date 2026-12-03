@@ -1,0 +1,471 @@
+import { DatabaseSync } from 'node:sqlite';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+
+export const TIER_SCORE = Object.freeze({ S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 });
+export const VALID_TIERS = new Set(['S', 'A', 'B', 'C', 'D', 'F', '?']);
+
+export function scoreToTier(score) {
+  if (score >= 5.5) return 'S';
+  if (score >= 4.5) return 'A';
+  if (score >= 3.5) return 'B';
+  if (score >= 2.5) return 'C';
+  if (score >= 1.5) return 'D';
+  return 'F';
+}
+
+function hashToken(token) {
+  return createHash('sha256').update(token).digest('hex');
+}
+
+function sanitizeDisplayName(raw) {
+  if (typeof raw !== 'string') return 'Anonymous Pirate';
+  const cleaned = raw.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32);
+  return cleaned || 'Anonymous Pirate';
+}
+
+export class CommunityError extends Error {
+  constructor(code, message, status = 400) {
+    super(message);
+    this.code = code;
+    this.status = status;
+  }
+}
+
+export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, validArcIds } = {}) {
+  if (dbPath !== ':memory:') {
+    mkdirSync(dirname(dbPath), { recursive: true });
+  }
+  const db = new DatabaseSync(dbPath);
+  db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS submissions (
+      id TEXT PRIMARY KEY,
+      edit_token_hash TEXT UNIQUE NOT NULL,
+      display_name TEXT NOT NULL,
+      character_count INTEGER NOT NULL DEFAULT 0,
+      arc_count INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS character_votes (
+      submission_id TEXT NOT NULL,
+      character_id INTEGER NOT NULL,
+      tier TEXT NOT NULL,
+      rank_in_tier INTEGER,
+      PRIMARY KEY (submission_id, character_id),
+      FOREIGN KEY (submission_id) REFERENCES submissions(id) ON DELETE CASCADE
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_char_votes_char ON character_votes(character_id);
+
+    CREATE TABLE IF NOT EXISTS arc_votes (
+      submission_id TEXT NOT NULL,
+      arc_id TEXT NOT NULL,
+      tier TEXT NOT NULL,
+      rank_in_tier INTEGER,
+      PRIMARY KEY (submission_id, arc_id),
+      FOREIGN KEY (submission_id) REFERENCES submissions(id) ON DELETE CASCADE
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_arc_votes_arc ON arc_votes(arc_id);
+
+    CREATE TABLE IF NOT EXISTS battle_archive (
+      id TEXT PRIMARY KEY,
+      left_id INTEGER NOT NULL,
+      right_id INTEGER NOT NULL,
+      left_name TEXT NOT NULL,
+      right_name TEXT NOT NULL,
+      stage TEXT NOT NULL DEFAULT 'neutral',
+      mode TEXT NOT NULL DEFAULT 'canon',
+      verdict TEXT NOT NULL,
+      confidence TEXT NOT NULL,
+      headline TEXT NOT NULL,
+      summary TEXT NOT NULL,
+      play_by_play_json TEXT NOT NULL,
+      reasoning_json TEXT NOT NULL,
+      uncertainty_json TEXT NOT NULL,
+      scene_prompt TEXT NOT NULL,
+      panel_style TEXT,
+      panel_data_url TEXT,
+      cheers INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_battle_archive_created ON battle_archive(created_at DESC);
+  `);
+
+  function validatePayload(input) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) {
+      throw new CommunityError('INVALID_PAYLOAD', 'Submission must be a JSON object.');
+    }
+    const displayName = sanitizeDisplayName(input.displayName);
+    const editToken = typeof input.editToken === 'string' && /^[a-f0-9]{64}$/.test(input.editToken)
+      ? input.editToken
+      : null;
+
+    const charRows = [];
+    if (input.assignments !== undefined) {
+      if (!input.assignments || typeof input.assignments !== 'object' || Array.isArray(input.assignments)) {
+        throw new CommunityError('INVALID_ASSIGNMENTS', 'Character assignments must be an object.');
+      }
+      const tierOrders = input.tierOrders && typeof input.tierOrders === 'object' ? input.tierOrders : {};
+      for (const [rawId, tier] of Object.entries(input.assignments)) {
+        if (!/^(0|[1-9]\d*)$/.test(rawId)) continue;
+        const id = Number(rawId);
+        if (validCharacterIds && !validCharacterIds.has(id)) {
+          throw new CommunityError('INVALID_CHARACTER', `Unknown character ID: ${rawId}`);
+        }
+        if (!VALID_TIERS.has(tier)) {
+          throw new CommunityError('INVALID_TIER', `Invalid tier value: ${tier}`);
+        }
+        const orderArr = Array.isArray(tierOrders[tier]) ? tierOrders[tier] : [];
+        const idx = orderArr.indexOf(id);
+        charRows.push({ id, tier, rankInTier: idx >= 0 ? idx : null });
+      }
+    }
+
+    const arcRows = [];
+    if (input.arcAssignments !== undefined) {
+      if (!input.arcAssignments || typeof input.arcAssignments !== 'object' || Array.isArray(input.arcAssignments)) {
+        throw new CommunityError('INVALID_ARC_ASSIGNMENTS', 'Arc assignments must be an object.');
+      }
+      const arcOrders = input.arcTierOrders && typeof input.arcTierOrders === 'object' ? input.arcTierOrders : {};
+      for (const [arcId, tier] of Object.entries(input.arcAssignments)) {
+        if (validArcIds && !validArcIds.has(arcId)) {
+          throw new CommunityError('INVALID_ARC', `Unknown arc ID: ${arcId}`);
+        }
+        if (!VALID_TIERS.has(tier)) {
+          throw new CommunityError('INVALID_TIER', `Invalid arc tier value: ${tier}`);
+        }
+        const orderArr = Array.isArray(arcOrders[tier]) ? arcOrders[tier] : [];
+        const idx = orderArr.indexOf(arcId);
+        arcRows.push({ id: arcId, tier, rankInTier: idx >= 0 ? idx : null });
+      }
+    }
+
+    if (charRows.length === 0 && arcRows.length === 0) {
+      throw new CommunityError('EMPTY_SUBMISSION', 'Rank at least one character or story arc before publishing.');
+    }
+
+    return { displayName, editToken, charRows, arcRows };
+  }
+
+  function submitRanking(input) {
+    const { displayName, editToken, charRows, arcRows } = validatePayload(input);
+    const now = new Date().toISOString();
+
+    let submissionId = null;
+    let finalToken = editToken;
+    let updated = false;
+
+    if (editToken) {
+      const existing = db
+        .prepare('SELECT id FROM submissions WHERE edit_token_hash = ?')
+        .get(hashToken(editToken));
+      if (existing) {
+        submissionId = existing.id;
+        updated = true;
+      }
+    }
+
+    if (!submissionId) {
+      submissionId = randomUUID();
+      finalToken = randomBytes(32).toString('hex');
+    }
+
+    const tokenHash = hashToken(finalToken);
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      if (updated) {
+        db.prepare(
+          'UPDATE submissions SET display_name = ?, character_count = ?, arc_count = ?, updated_at = ? WHERE id = ?'
+        ).run(displayName, charRows.length, arcRows.length, now, submissionId);
+        db.prepare('DELETE FROM character_votes WHERE submission_id = ?').run(submissionId);
+        db.prepare('DELETE FROM arc_votes WHERE submission_id = ?').run(submissionId);
+      } else {
+        db.prepare(
+          'INSERT INTO submissions (id, edit_token_hash, display_name, character_count, arc_count, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+        ).run(submissionId, tokenHash, displayName, charRows.length, arcRows.length, now, now);
+      }
+
+      const insChar = db.prepare(
+        'INSERT INTO character_votes (submission_id, character_id, tier, rank_in_tier) VALUES (?, ?, ?, ?)'
+      );
+      for (const row of charRows) insChar.run(submissionId, row.id, row.tier, row.rankInTier);
+
+      const insArc = db.prepare(
+        'INSERT INTO arc_votes (submission_id, arc_id, tier, rank_in_tier) VALUES (?, ?, ?, ?)'
+      );
+      for (const row of arcRows) insArc.run(submissionId, row.id, row.tier, row.rankInTier);
+
+      db.exec('COMMIT');
+    } catch (err) {
+      db.exec('ROLLBACK');
+      throw err;
+    }
+
+    return {
+      submissionId,
+      editToken: finalToken,
+      displayName,
+      characterCount: charRows.length,
+      arcCount: arcRows.length,
+      updated,
+      updatedAt: now
+    };
+  }
+
+  function deleteSubmission(editToken) {
+    if (typeof editToken !== 'string' || !/^[a-f0-9]{64}$/.test(editToken)) {
+      throw new CommunityError('INVALID_TOKEN', 'A valid submission token is required.', 400);
+    }
+    const res = db.prepare('DELETE FROM submissions WHERE edit_token_hash = ?').run(hashToken(editToken));
+    return { deleted: res.changes > 0 };
+  }
+
+  function aggregateVotes(rows, idKey) {
+    const byItem = new Map();
+    for (const row of rows) {
+      const id = row[idKey];
+      let acc = byItem.get(id);
+      if (!acc) {
+        acc = {
+          id,
+          voteCount: 0,
+          dontCareCount: 0,
+          sum: 0,
+          sumSq: 0,
+          tierCounts: { S: 0, A: 0, B: 0, C: 0, D: 0, F: 0, '?': 0 }
+        };
+        byItem.set(id, acc);
+      }
+      acc.tierCounts[row.tier] = (acc.tierCounts[row.tier] || 0) + 1;
+      const sc = TIER_SCORE[row.tier];
+      if (sc !== undefined) {
+        acc.voteCount++;
+        acc.sum += sc;
+        acc.sumSq += sc * sc;
+      } else if (row.tier === '?') {
+        acc.dontCareCount++;
+      }
+    }
+
+    const totalRankedVotes = [...byItem.values()].reduce((s, a) => s + a.voteCount, 0);
+    const totalScoreSum = [...byItem.values()].reduce((s, a) => s + a.sum, 0);
+    const globalMean = totalRankedVotes > 0 ? totalScoreSum / totalRankedVotes : 3.5;
+    const smoothingM = 2;
+
+    const list = [];
+    for (const acc of byItem.values()) {
+      if (acc.voteCount === 0 && acc.dontCareCount === 0) continue;
+      const avgScore = acc.voteCount > 0 ? acc.sum / acc.voteCount : 0;
+      const variance = acc.voteCount > 1 ? Math.max(0, acc.sumSq / acc.voteCount - avgScore * avgScore) : 0;
+      const stdDev = Math.sqrt(variance);
+      const bayesianScore = acc.voteCount > 0
+        ? (acc.voteCount * avgScore + smoothingM * globalMean) / (acc.voteCount + smoothingM)
+        : 0;
+      list.push({
+        id: acc.id,
+        voteCount: acc.voteCount,
+        dontCareCount: acc.dontCareCount,
+        avgScore: Number(avgScore.toFixed(3)),
+        bayesianScore: Number(bayesianScore.toFixed(3)),
+        stdDev: Number(stdDev.toFixed(3)),
+        consensusTier: acc.voteCount > 0 ? scoreToTier(avgScore) : '?',
+        sTierRate: acc.voteCount > 0 ? Number((acc.tierCounts.S / acc.voteCount).toFixed(3)) : 0,
+        tierCounts: acc.tierCounts
+      });
+    }
+
+    list.sort((a, b) =>
+      b.bayesianScore - a.bayesianScore ||
+      b.avgScore - a.avgScore ||
+      b.voteCount - a.voteCount ||
+      String(a.id).localeCompare(String(b.id))
+    );
+    return list;
+  }
+
+  function getAggregate() {
+    const submissions = db
+      .prepare('SELECT id, display_name, character_count, arc_count, updated_at FROM submissions ORDER BY updated_at DESC')
+      .all();
+    const charVotes = db.prepare('SELECT character_id, tier FROM character_votes').all();
+    const arcVotes = db.prepare('SELECT arc_id, tier FROM arc_votes').all();
+
+    const characters = aggregateVotes(charVotes, 'character_id');
+    const arcs = aggregateVotes(arcVotes, 'arc_id');
+
+    return {
+      stats: {
+        totalSubmissions: submissions.length,
+        totalCharacterVotes: charVotes.length,
+        totalArcVotes: arcVotes.length,
+        uniqueCharactersRanked: characters.length,
+        uniqueArcsRanked: arcs.length
+      },
+      contributors: submissions.slice(0, 50).map(s => ({
+        id: s.id,
+        displayName: s.display_name,
+        characterCount: s.character_count,
+        arcCount: s.arc_count,
+        updatedAt: s.updated_at
+      })),
+      characters,
+      arcs
+    };
+  }
+
+  function getSubmission(submissionId) {
+    if (typeof submissionId !== 'string' || !/^[a-f0-9-]{36}$/i.test(submissionId)) {
+      throw new CommunityError('INVALID_ID', 'Invalid ranker ID.', 400);
+    }
+    const row = db
+      .prepare('SELECT id, display_name, character_count, arc_count, updated_at FROM submissions WHERE id = ?')
+      .get(submissionId);
+    if (!row) {
+      throw new CommunityError('NOT_FOUND', 'Ranker submission not found.', 404);
+    }
+    const charVotes = db
+      .prepare('SELECT character_id, tier, rank_in_tier FROM character_votes WHERE submission_id = ?')
+      .all(submissionId);
+    const arcVotes = db
+      .prepare('SELECT arc_id, tier, rank_in_tier FROM arc_votes WHERE submission_id = ?')
+      .all(submissionId);
+
+    const assignments = {};
+    for (const v of charVotes) assignments[v.character_id] = v.tier;
+    const arcAssignments = {};
+    for (const v of arcVotes) arcAssignments[v.arc_id] = v.tier;
+
+    return {
+      id: row.id,
+      displayName: row.display_name,
+      characterCount: row.character_count,
+      arcCount: row.arc_count,
+      updatedAt: row.updated_at,
+      assignments,
+      arcAssignments
+    };
+  }
+
+  function saveBattle(record) {
+    if (!record || typeof record !== 'object') {
+      throw new CommunityError('INVALID_BATTLE', 'Invalid battle payload.', 400);
+    }
+    const id = randomUUID();
+    const now = new Date().toISOString();
+    const cleanStr = (v, max = 500) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+    const cleanList = v => JSON.stringify(Array.isArray(v) ? v.slice(0, 10).map(s => String(s).slice(0, 1200)) : []);
+    const panelUrl = typeof record.panelDataUrl === 'string' && /^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(record.panelDataUrl) && record.panelDataUrl.length <= 4_500_000
+      ? record.panelDataUrl
+      : null;
+
+    db.prepare(`
+      INSERT INTO battle_archive (
+        id, left_id, right_id, left_name, right_name, stage, mode,
+        verdict, confidence, headline, summary,
+        play_by_play_json, reasoning_json, uncertainty_json, scene_prompt,
+        panel_style, panel_data_url, cheers, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)
+    `).run(
+      id,
+      Number(record.leftId) || 0,
+      Number(record.rightId) || 0,
+      cleanStr(record.leftName, 80) || 'Fighter 1',
+      cleanStr(record.rightName, 80) || 'Fighter 2',
+      cleanStr(record.stage, 40) || 'neutral',
+      cleanStr(record.mode, 40) || 'canon',
+      cleanStr(record.verdict, 24) || 'uncertain',
+      cleanStr(record.confidence, 24) || 'medium',
+      cleanStr(record.headline, 200) || 'Grand Line Clash',
+      cleanStr(record.summary, 2000) || '',
+      cleanList(record.playByPlay),
+      cleanList(record.reasoning),
+      cleanList(record.uncertainty),
+      cleanStr(record.scenePrompt, 1000) || '',
+      cleanStr(record.panelStyle, 40) || null,
+      panelUrl,
+      now
+    );
+
+    // Keep the archive bounded to the 40 most recent clashes
+    db.prepare(`
+      DELETE FROM battle_archive
+      WHERE id NOT IN (SELECT id FROM battle_archive ORDER BY created_at DESC LIMIT 40)
+    `).run();
+
+    return { id, createdAt: now };
+  }
+
+  function attachBattlePanel(battleId, { style = 'manga', dataUrl = null } = {}) {
+    if (typeof battleId !== 'string' || !/^[a-f0-9-]{36}$/i.test(battleId)) return { updated: false };
+    if (typeof dataUrl !== 'string' || !/^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(dataUrl) || dataUrl.length > 4_500_000) {
+      return { updated: false };
+    }
+    const res = db
+      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ? WHERE id = ?')
+      .run(String(style).slice(0, 40), dataUrl, battleId);
+    return { updated: res.changes > 0 };
+  }
+
+  function listBattles(limit = 20) {
+    const cap = Math.max(1, Math.min(40, Number(limit) || 20));
+    const rows = db
+      .prepare('SELECT * FROM battle_archive ORDER BY created_at DESC LIMIT ?')
+      .all(cap);
+    const parseArr = s => {
+      try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch { return []; }
+    };
+    return rows.map(r => ({
+      id: r.id,
+      leftId: r.left_id,
+      rightId: r.right_id,
+      leftName: r.left_name,
+      rightName: r.right_name,
+      stage: r.stage,
+      mode: r.mode,
+      verdict: r.verdict,
+      confidence: r.confidence,
+      headline: r.headline,
+      summary: r.summary,
+      playByPlay: parseArr(r.play_by_play_json),
+      reasoning: parseArr(r.reasoning_json),
+      uncertainty: parseArr(r.uncertainty_json),
+      scenePrompt: r.scene_prompt,
+      panelStyle: r.panel_style,
+      panelDataUrl: r.panel_data_url,
+      cheers: r.cheers,
+      createdAt: r.created_at
+    }));
+  }
+
+  function cheerBattle(battleId) {
+    if (typeof battleId !== 'string' || !/^[a-f0-9-]{36}$/i.test(battleId)) {
+      throw new CommunityError('INVALID_ID', 'Invalid battle ID.', 400);
+    }
+    const res = db.prepare('UPDATE battle_archive SET cheers = cheers + 1 WHERE id = ?').run(battleId);
+    if (res.changes === 0) throw new CommunityError('NOT_FOUND', 'Battle not found.', 404);
+    const row = db.prepare('SELECT id, cheers FROM battle_archive WHERE id = ?').get(battleId);
+    return { id: row.id, cheers: row.cheers };
+  }
+
+  function close() {
+    db.close();
+  }
+
+  return {
+    submitRanking,
+    deleteSubmission,
+    getAggregate,
+    getSubmission,
+    saveBattle,
+    attachBattlePanel,
+    listBattles,
+    cheerBattle,
+    close
+  };
+}

@@ -1,0 +1,12 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE catalog_meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+CREATE TABLE characters(id INTEGER PRIMARY KEY,canonical_name TEXT NOT NULL,identity_status TEXT NOT NULL DEFAULT 'established');
+CREATE TABLE character_aliases(character_id INTEGER NOT NULL REFERENCES characters(id),alias TEXT NOT NULL,source_id TEXT,PRIMARY KEY(character_id,alias));
+CREATE TABLE sources(id TEXT PRIMARY KEY,title TEXT NOT NULL,url TEXT,kind TEXT NOT NULL,edition TEXT,locator TEXT,access_method TEXT NOT NULL,retrieved_at TEXT NOT NULL,notes TEXT);
+CREATE TABLE field_definitions(key TEXT PRIMARY KEY,label TEXT NOT NULL,value_type TEXT NOT NULL,unit TEXT,temporal BOOLEAN NOT NULL DEFAULT 0);
+CREATE TABLE facts(id TEXT PRIMARY KEY,character_id INTEGER NOT NULL REFERENCES characters(id),field_key TEXT NOT NULL REFERENCES field_definitions(key),value_json TEXT NOT NULL,source_id TEXT NOT NULL REFERENCES sources(id),source_locator TEXT,review_status TEXT NOT NULL CHECK(review_status IN ('candidate','reviewed','disputed','superseded')),earliest_chapter INTEGER,valid_from_chapter INTEGER,valid_to_chapter INTEGER,cutoff_status TEXT NOT NULL CHECK(cutoff_status IN ('unknown','in_scope','out_of_scope')),notes TEXT);
+CREATE INDEX facts_character_field ON facts(character_id,field_key);
+CREATE TABLE assets(id TEXT PRIMARY KEY,character_id INTEGER REFERENCES characters(id),kind TEXT NOT NULL,uri TEXT NOT NULL,source_id TEXT REFERENCES sources(id),sha256 TEXT,review_status TEXT NOT NULL);
+CREATE TABLE relationships(id TEXT PRIMARY KEY,subject_id INTEGER NOT NULL REFERENCES characters(id),predicate TEXT NOT NULL,object_id INTEGER REFERENCES characters(id),object_label TEXT,source_id TEXT NOT NULL REFERENCES sources(id),valid_from_chapter INTEGER,valid_to_chapter INTEGER,review_status TEXT NOT NULL);
+CREATE TABLE unmatched_source_records(id TEXT PRIMARY KEY,source_id TEXT NOT NULL REFERENCES sources(id),source_name TEXT NOT NULL,record_json TEXT NOT NULL,reason TEXT NOT NULL);
+CREATE VIEW publishable_facts AS SELECT * FROM facts WHERE review_status='reviewed' AND cutoff_status='in_scope' AND (earliest_chapter IS NULL OR earliest_chapter<=1057) AND (valid_from_chapter IS NULL OR valid_from_chapter<=1057) AND (valid_to_chapter IS NULL OR valid_to_chapter>=1057);

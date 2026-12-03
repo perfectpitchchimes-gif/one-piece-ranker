@@ -1,0 +1,36 @@
+{
+  "baseCommit": "dbff88b7e0678f52f2257566870ce87f53ea47ba",
+  "catalogVersion": "catalog-2026-11-11-v11",
+  "newFacts": 154,
+  "metadata": {
+    "characters": 1258,
+    "referenceFacts": 9385,
+    "newDatabookFacts": 2849,
+    "databookCharacters": 674,
+    "heldIdentities": [
+      273,
+      450,
+      451
+    ],
+    "originalCandidateImportFacts": 1510,
+    "scope": "all_published",
+    "sourcePolicy": "Includes reviewed secondary references and translations. Original cards have not all been directly inspected."
+  },
+  "originalCandidateFieldsRemaining": 41,
+  "remainingFieldCounts": {
+    "height_cm": 14,
+    "blood_type": 15,
+    "age": 12
+  },
+  "remainingBirthdayLeads": 26,
+  "previousFactsPreserved": 2695,
+  "previousSourcesPreserved": 301,
+  "newSourceRecords": 100,
+  "newFactsByField": {
+    "birthday": 96,
+    "blood_type": 16,
+    "age": 32,
+    "height_cm": 8,
+    "historical_age": 2
+  }
+}

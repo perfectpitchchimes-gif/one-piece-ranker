@@ -1,0 +1,21 @@
+{
+  "name": "one-piece-ranker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node portable-local.mjs",
+    "start:public": "node portable-local.mjs --public",
+    "test": "node --test hosted-test/*.test.mjs && node scripts/test-regression.mjs",
+    "build": "node scripts/build.mjs",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "buffer": "6.0.3"
+  },
+  "devDependencies": {
+    "drizzle-kit": "0.31.4",
+    "drizzle-orm": "0.44.7",
+    "esbuild": "0.25.12"
+  }
+}

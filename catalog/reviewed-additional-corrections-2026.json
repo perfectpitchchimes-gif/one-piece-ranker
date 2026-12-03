@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-09",
+  "scope": "Targeted correction research and explicitly labeled later profile additions. Review artifact only; no merge or site edits. Database chapter cutoff not applied.",
+  "sources": [
+    {
+      "id": "additional-official-errata-2026",
+      "title": "Official Vivre Card revision list",
+      "url": "https://one-piece.com/vivre/revision/index.html",
+      "kind": "official_errata",
+      "edition": "Current revisions to cards 0389 and 1568; correction issue dates not displayed",
+      "access": "Fresh indexed official excerpts read for card numbers, names, old/new wording and fields. Direct page returned 403; no bypass attempted.",
+      "accessedAt": "2026-11-09"
+    },
+    {
+      "id": "additional-hatcha-review-20210905",
+      "title": "Japanese contemporaneous review: Hatcha age and government research",
+      "url": "https://onepiece-latestlab.com/【vivrecard考察】八茶の年齢と世界政府の研究/",
+      "kind": "secondary_card_review",
+      "edition": "2021-09-03 Beasts Pirates booster; article 2021-09-05",
+      "access": "Full Japanese article read. Only explicit profile transcription and explanation of which character has the profile are used; speculative chronology and research theories are excluded.",
+      "accessedAt": "2026-11-09",
+      "publishedAt": "2021-09-05"
+    },
+    {
+      "id": "additional-numbers-card-mapping",
+      "title": "One Piece Saikyo Taizen: Beasts Pirates booster contents",
+      "url": "https://optaizen.com/comics/vivre_card/n27",
+      "kind": "secondary_catalogue",
+      "edition": "2021-09-03 booster; page updated 2024-05-28",
+      "access": "Card table read directly: 1568 Numbers maps to Hatcha; other Numbers have distinct listed numbers.",
+      "accessedAt": "2026-11-09",
+      "updatedAt": "2024-05-28"
+    },
+    {
+      "id": "additional-lucci-2024-japanese-review",
+      "title": "Japanese review of Egghead geniuses booster, Lucci and Hattori sections",
+      "url": "https://nandemoichiran.com/new-vivrecard-miraijima/",
+      "kind": "secondary_card_review",
+      "edition": "2024-11-01 Egghead geniuses booster; article 2024-11-04",
+      "access": "Direct Japanese article read, specifically Lucci profile and Hattori inset. Not an inspection of the original printed cards. Article identifies Lucci card 0377 and calls this his third card.",
+      "accessedAt": "2026-11-09",
+      "publishedAt": "2024-11-04"
+    }
+  ],
+  "facts": [
+    {
+      "id": "additional-corrections-2026-188-historical_age",
+      "characterId": 188,
+      "name": "Tom",
+      "field": "historical_age",
+      "value": 67,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-official-errata-2026"
+      ],
+      "locator": "Card 0389 Tom, Profile, age wording correction",
+      "note": "Official correction removes execution-at-age wording and retains age 67 ten years earlier. This is neither a present-day age nor an age at death. Do not derive age 77 or infer life/death status.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "10 years before the card’s present; not an age at death"
+    },
+    {
+      "id": "additional-corrections-2026-775-age",
+      "characterId": 775,
+      "name": "Hatcha",
+      "field": "age",
+      "value": 188,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-hatcha-review-20210905",
+        "additional-numbers-card-mapping"
+      ],
+      "locator": "Numbers card 1568 / article section ナンバーズ八茶のデータ",
+      "note": "The dated Japanese review explicitly says only Hatcha has detailed profile data on the Numbers card; the other four depicted Numbers do not. The separate card catalogue maps 1568 to Hatcha. This is reviewed secondary attribution, not direct original-card inspection. 188 is the printed profile age as reported; no claim is made that his creation occurred exactly 188 years ago.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "2021 profile age"
+    },
+    {
+      "id": "additional-corrections-2026-775-blood_type",
+      "characterId": 775,
+      "name": "Hatcha",
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-hatcha-review-20210905",
+        "additional-numbers-card-mapping"
+      ],
+      "locator": "Numbers card 1568 / article section ナンバーズ八茶のデータ",
+      "note": "The dated Japanese review explicitly says only Hatcha has detailed profile data on the Numbers card; the other four depicted Numbers do not. The separate card catalogue maps 1568 to Hatcha. This is reviewed secondary attribution, not direct original-card inspection. No group-wide value is inferred.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "additional-corrections-2026-775-place_of_origin",
+      "characterId": 775,
+      "name": "Hatcha",
+      "field": "place_of_origin",
+      "value": "Punk Hazard",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-hatcha-review-20210905",
+        "additional-numbers-card-mapping"
+      ],
+      "locator": "Numbers card 1568 / article section ナンバーズ八茶のデータ",
+      "note": "The dated Japanese review explicitly says only Hatcha has detailed profile data on the Numbers card; the other four depicted Numbers do not. The separate card catalogue maps 1568 to Hatcha. This is reviewed secondary attribution, not direct original-card inspection. No group-wide value is inferred.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "additional-corrections-2026-775-favorite_food",
+      "characterId": 775,
+      "name": "Hatcha",
+      "field": "favorite_food",
+      "value": "Oolong-hai (oolong tea and shochu)",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-hatcha-review-20210905",
+        "additional-numbers-card-mapping"
+      ],
+      "locator": "Numbers card 1568 / article section ナンバーズ八茶のデータ",
+      "note": "The dated Japanese review explicitly says only Hatcha has detailed profile data on the Numbers card; the other four depicted Numbers do not. The separate card catalogue maps 1568 to Hatcha. This is reviewed secondary attribution, not direct original-card inspection. No group-wide value is inferred.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "additional-corrections-2026-775-birthday",
+      "characterId": 775,
+      "name": "Hatcha",
+      "field": "birthday",
+      "value": "October 8",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-hatcha-review-20210905",
+        "additional-numbers-card-mapping"
+      ],
+      "locator": "Numbers card 1568 / article section ナンバーズ八茶のデータ",
+      "note": "The dated Japanese review explicitly says only Hatcha has detailed profile data on the Numbers card; the other four depicted Numbers do not. The separate card catalogue maps 1568 to Hatcha. This is reviewed secondary attribution, not direct original-card inspection. No group-wide value is inferred.",
+      "baselineAction": "corroborate_existing"
+    },
+    {
+      "id": "additional-corrections-2026-775-height_cm",
+      "characterId": 775,
+      "name": "Hatcha",
+      "field": "height_cm",
+      "value": 3675,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-official-errata-2026",
+        "additional-hatcha-review-20210905",
+        "additional-numbers-card-mapping"
+      ],
+      "locator": "Card 1568 Numbers, Profile: 6680 cm corrected to 3675 cm",
+      "note": "The dated Japanese review explicitly says only Hatcha has detailed profile data on the Numbers card; the other four depicted Numbers do not. The separate card catalogue maps 1568 to Hatcha. This is reviewed secondary attribution, not direct original-card inspection. The official erratum supplies the corrected height; the review establishes that the original 6680 cm profile was specifically Hatcha. The obsolete 6680 cm is rejected. Do not assign 3675 cm to every Number.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "Hatcha individually; corrected card 1568"
+    },
+    {
+      "id": "additional-corrections-2026-181-age",
+      "characterId": 181,
+      "name": "Rob Lucci",
+      "field": "age",
+      "value": 30,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-lucci-2024-japanese-review"
+      ],
+      "locator": "Card 0377 (2024), section ロブ・ルッチ / profile",
+      "note": "Explicit Lucci field from the dated Japanese review of the 2024 third card. Secondary transcription, not primary-card certification; the article’s interpretive explanations are not imported.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "2024 card profile"
+    },
+    {
+      "id": "additional-corrections-2026-181-blood_type",
+      "characterId": 181,
+      "name": "Rob Lucci",
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-lucci-2024-japanese-review"
+      ],
+      "locator": "Card 0377 (2024), section ロブ・ルッチ / profile",
+      "note": "Explicit Lucci field from the dated Japanese review of the 2024 third card. Resolves the older translated-table F/XF hold using a later, individually named profile reporting XF; not claimed as an official erratum.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "additional-corrections-2026-181-least_favorite_food",
+      "characterId": 181,
+      "name": "Rob Lucci",
+      "field": "least_favorite_food",
+      "value": "Spam",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-lucci-2024-japanese-review"
+      ],
+      "locator": "Card 0377 (2024), section ロブ・ルッチ / profile",
+      "note": "Explicit Lucci field from the dated Japanese review of the 2024 third card. Secondary transcription, not primary-card certification; the article’s interpretive explanations are not imported.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "additional-corrections-2026-181-flower_association",
+      "characterId": 181,
+      "name": "Rob Lucci",
+      "field": "flower_association",
+      "value": "Rudbeckia",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-lucci-2024-japanese-review"
+      ],
+      "locator": "Card 0377 (2024), section ロブ・ルッチ / profile",
+      "note": "Explicit Lucci field from the dated Japanese review of the 2024 third card. Secondary transcription, not primary-card certification; the article’s interpretive explanations are not imported.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "additional-corrections-2026-181-hypothetical_non_pirate_career",
+      "characterId": 181,
+      "name": "Rob Lucci",
+      "field": "hypothetical_non_pirate_career",
+      "value": "Pigeon breeder",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-lucci-2024-japanese-review"
+      ],
+      "locator": "Card 0377 (2024), section ロブ・ルッチ / profile",
+      "note": "Explicit Lucci field from the dated Japanese review of the 2024 third card. Exact condition is if he were not an intelligence agent, not if he were not a pirate; preserve this condition in display.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "if he were not an intelligence agent"
+    },
+    {
+      "id": "additional-corrections-2026-181-preferred_island_season",
+      "characterId": 181,
+      "name": "Rob Lucci",
+      "field": "preferred_island_season",
+      "value": "Winter on a winter island",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-lucci-2024-japanese-review"
+      ],
+      "locator": "Card 0377 (2024), section ロブ・ルッチ / profile",
+      "note": "Explicit Lucci field from the dated Japanese review of the 2024 third card. Secondary transcription, not primary-card certification; the article’s interpretive explanations are not imported.",
+      "baselineAction": "add_missing_field"
+    },
+    {
+      "id": "additional-corrections-2026-182-age",
+      "characterId": 182,
+      "name": "Hattori",
+      "field": "age",
+      "value": 20,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-lucci-2024-japanese-review"
+      ],
+      "locator": "Lucci card 0377 (2024), Hattori inset; section 判明 ハットリの年齢 20歳",
+      "note": "Explicit individually named Hattori inset reported by the dated Japanese card review. Secondary transcription, not original-card inspection.",
+      "baselineAction": "add_missing_field",
+      "measurementContext": "2024 card profile"
+    },
+    {
+      "id": "additional-corrections-2026-182-height_cm",
+      "characterId": 182,
+      "name": "Hattori",
+      "field": "height_cm",
+      "value": 25,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "additional-lucci-2024-japanese-review"
+      ],
+      "locator": "Lucci card 0377 (2024), Hattori inset; section 判明 ハットリの年齢 20歳",
+      "note": "Explicit individually named Hattori inset reported by the dated Japanese card review. Secondary transcription, not original-card inspection.",
+      "baselineAction": "add_missing_field"
+    }
+  ],
+  "holds": [
+    {
+      "characterId": 281,
+      "name": "Emporio Ivankov",
+      "field": "age",
+      "candidateValues": [
+        53,
+        58
+      ],
+      "status": "held",
+      "reason": "Fresh official-errata search did not recover an exact age correction. Repeated secondary 53 claims do not themselves explain the older 58 transcription. Original Japanese field still needed.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 65,
+      "name": "Koshiro",
+      "field": "height_cm",
+      "candidateValues": [
+        184,
+        185
+      ],
+      "status": "held",
+      "reason": "Fresh secondary profiles and source-index entries favor 184, but no exact primary correction or original-card field was recovered. Existing contradiction retained.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 85,
+      "name": "Chess",
+      "field": "age",
+      "candidateValues": [
+        32,
+        31
+      ],
+      "status": "held",
+      "reason": "Fresh official-errata search did not resolve inconsistent pre/post-timeskip labels. Do not repair chronology arithmetically.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 340,
+      "name": "Heracles",
+      "field": "age",
+      "candidateValues": [
+        50,
+        51
+      ],
+      "status": "held",
+      "reason": "Secondary profiles favor 51; no original field or exact correction recovered to resolve same-edition conflicting table/narrative values.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 192,
+      "name": "Zambai",
+      "field": "height_cm",
+      "candidateValues": [
+        227,
+        237
+      ],
+      "status": "held",
+      "reason": "Secondary Japanese profiles favor 227, but no original-card field or exact official height correction recovered. Older translated-panel conflict remains.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 222,
+      "name": "Hogback",
+      "field": "height_cm",
+      "candidateValues": [
+        223,
+        233
+      ],
+      "status": "held",
+      "reason": "Secondary profiles favor 223; no original field or exact correction recovered to resolve the translated-panel conflict.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 470,
+      "name": "Sicilian",
+      "field": "age",
+      "candidateValues": [
+        34,
+        35
+      ],
+      "status": "held",
+      "reason": "Fresh secondary references still disagree between 34 and 35. No exact official correction recovered.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 345,
+      "name": "Caribou",
+      "field": "height_cm",
+      "candidateValues": [
+        228,
+        250
+      ],
+      "status": "held",
+      "reason": "Independent Japanese secondary profiles favor 228, but original character labels remain unverified in this pass. Do not silently relabel the older duplicate Caribou rows.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 346,
+      "name": "Coribou",
+      "field": "height_cm",
+      "candidateValues": [
+        250,
+        228
+      ],
+      "status": "held",
+      "reason": "Secondary profiles and card-number index favor 250 for card 0692; original field still needed to conclusively resolve duplicate translated labels.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 252,
+      "name": "Urouge",
+      "field": "blood_type",
+      "candidateValues": [
+        "S",
+        "F"
+      ],
+      "status": "held",
+      "reason": "Japanese secondary sources favor S, but no primary row or later individual card was recovered to replace contradictory translated columns.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 273,
+      "name": "Bagi",
+      "field": "identity",
+      "candidateValues": [],
+      "status": "held",
+      "reason": "Immutable legacy identity hold preserved. No merge, rename, ranking or portrait change attempted.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 450,
+      "name": "Solon",
+      "field": "identity",
+      "candidateValues": [],
+      "status": "held",
+      "reason": "Immutable legacy identity hold preserved. No merge, rename, ranking or portrait change attempted.",
+      "researchLeadUrls": []
+    },
+    {
+      "characterId": 451,
+      "name": "Tank",
+      "field": "identity",
+      "candidateValues": [],
+      "status": "held",
+      "reason": "Immutable legacy identity hold preserved. No merge, rename, ranking or portrait change attempted.",
+      "researchLeadUrls": []
+    }
+  ],
+  "counts": {
+    "facts": 15,
+    "newFieldKeys": 14,
+    "corroborations": 1,
+    "replacements": 0,
+    "characters": 4,
+    "holds": 13
+  },
+  "integrationNotes": [
+    "historical_age is an explicitly qualified field and must not be normalized to age or age_at_death. Display the ten-years-earlier qualifier.",
+    "Hatcha mapping is grounded in explicit contemporary secondary testimony plus a separate card catalogue, and the corrected numeric value is official indexed errata.",
+    "Lucci alternate occupation means if not an intelligence agent; preserve that condition even if the shared field key is hypothetical_non_pirate_career.",
+    "No claim is made that all other holds lack a published resolution. Negative search results are bounded retrieval outcomes."
+  ]
+}

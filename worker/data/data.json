@@ -1,0 +1,5068 @@
+{
+  "roster": [
+    {
+      "id": 0,
+      "name": "Monkey D. Luffy"
+    },
+    {
+      "id": 1,
+      "name": "Shanks"
+    },
+    {
+      "id": 2,
+      "name": "Benn Beckman"
+    },
+    {
+      "id": 3,
+      "name": "Lucky Roo"
+    },
+    {
+      "id": 4,
+      "name": "Yasopp"
+    },
+    {
+      "id": 5,
+      "name": "Higuma"
+    },
+    {
+      "id": 6,
+      "name": "Makino"
+    },
+    {
+      "id": 7,
+      "name": "Woop Slap"
+    },
+    {
+      "id": 8,
+      "name": "Lord of the Coast"
+    },
+    {
+      "id": 9,
+      "name": "Roronoa Zoro"
+    },
+    {
+      "id": 10,
+      "name": "Coby"
+    },
+    {
+      "id": 11,
+      "name": "Helmeppo"
+    },
+    {
+      "id": 12,
+      "name": "Captain Morgan"
+    },
+    {
+      "id": 13,
+      "name": "Rika"
+    },
+    {
+      "id": 14,
+      "name": "Ririka"
+    },
+    {
+      "id": 15,
+      "name": "Buggy"
+    },
+    {
+      "id": 16,
+      "name": "Mohji"
+    },
+    {
+      "id": 17,
+      "name": "Richie"
+    },
+    {
+      "id": 18,
+      "name": "Cabaji"
+    },
+    {
+      "id": 19,
+      "name": "Boodle"
+    },
+    {
+      "id": 20,
+      "name": "Chouchou"
+    },
+    {
+      "id": 21,
+      "name": "Gaimon"
+    },
+    {
+      "id": 22,
+      "name": "Sarfunkel"
+    },
+    {
+      "id": 23,
+      "name": "Hocker"
+    },
+    {
+      "id": 24,
+      "name": "Nami"
+    },
+    {
+      "id": 25,
+      "name": "Usopp"
+    },
+    {
+      "id": 26,
+      "name": "Kaya"
+    },
+    {
+      "id": 27,
+      "name": "Kuro / Klahadore"
+    },
+    {
+      "id": 28,
+      "name": "Jango"
+    },
+    {
+      "id": 29,
+      "name": "Sham"
+    },
+    {
+      "id": 30,
+      "name": "Buchi"
+    },
+    {
+      "id": 31,
+      "name": "Merry"
+    },
+    {
+      "id": 32,
+      "name": "Carrot (Usopp Pirates)"
+    },
+    {
+      "id": 33,
+      "name": "Onion"
+    },
+    {
+      "id": 34,
+      "name": "Pepper"
+    },
+    {
+      "id": 35,
+      "name": "Banchina"
+    },
+    {
+      "id": 36,
+      "name": "Sanji"
+    },
+    {
+      "id": 37,
+      "name": "Zeff"
+    },
+    {
+      "id": 38,
+      "name": "Patty"
+    },
+    {
+      "id": 39,
+      "name": "Carne"
+    },
+    {
+      "id": 40,
+      "name": "Don Krieg"
+    },
+    {
+      "id": 41,
+      "name": "Batchee"
+    },
+    {
+      "id": 42,
+      "name": "Gin"
+    },
+    {
+      "id": 43,
+      "name": "Pearl"
+    },
+    {
+      "id": 44,
+      "name": "Yosaku"
+    },
+    {
+      "id": 45,
+      "name": "Johnny"
+    },
+    {
+      "id": 46,
+      "name": "Fullbody"
+    },
+    {
+      "id": 47,
+      "name": "Dracule Mihawk"
+    },
+    {
+      "id": 48,
+      "name": "Arlong"
+    },
+    {
+      "id": 49,
+      "name": "Hatchan / Hachi"
+    },
+    {
+      "id": 50,
+      "name": "Kuroobi"
+    },
+    {
+      "id": 51,
+      "name": "Chew"
+    },
+    {
+      "id": 52,
+      "name": "Kaneshiro"
+    },
+    {
+      "id": 53,
+      "name": "Pisaro"
+    },
+    {
+      "id": 54,
+      "name": "Bell-mère"
+    },
+    {
+      "id": 55,
+      "name": "Nojiko"
+    },
+    {
+      "id": 56,
+      "name": "Genzo"
+    },
+    {
+      "id": 57,
+      "name": "Nezumi"
+    },
+    {
+      "id": 58,
+      "name": "Smoker"
+    },
+    {
+      "id": 59,
+      "name": "Tashigi"
+    },
+    {
+      "id": 60,
+      "name": "Monkey D. Dragon"
+    },
+    {
+      "id": 61,
+      "name": "Daddy Masterson"
+    },
+    {
+      "id": 62,
+      "name": "Carol"
+    },
+    {
+      "id": 63,
+      "name": "Alvida"
+    },
+    {
+      "id": 64,
+      "name": "Ipponmatsu"
+    },
+    {
+      "id": 65,
+      "name": "Koshiro"
+    },
+    {
+      "id": 66,
+      "name": "Kuina"
+    },
+    {
+      "id": 67,
+      "name": "Crocus"
+    },
+    {
+      "id": 68,
+      "name": "Laboon"
+    },
+    {
+      "id": 69,
+      "name": "Igaram / Mr. 8"
+    },
+    {
+      "id": 70,
+      "name": "Mr. 9"
+    },
+    {
+      "id": 71,
+      "name": "Miss Monday"
+    },
+    {
+      "id": 72,
+      "name": "Mr. 7"
+    },
+    {
+      "id": 73,
+      "name": "Miss Father's Day"
+    },
+    {
+      "id": 74,
+      "name": "Nefertari Vivi"
+    },
+    {
+      "id": 75,
+      "name": "Mr. 5 / Gem"
+    },
+    {
+      "id": 76,
+      "name": "Miss Valentine"
+    },
+    {
+      "id": 77,
+      "name": "Mr. 13"
+    },
+    {
+      "id": 78,
+      "name": "Miss Friday"
+    },
+    {
+      "id": 79,
+      "name": "Dorry"
+    },
+    {
+      "id": 80,
+      "name": "Brogy"
+    },
+    {
+      "id": 81,
+      "name": "Mr. 3 / Galdino"
+    },
+    {
+      "id": 82,
+      "name": "Miss Goldenweek"
+    },
+    {
+      "id": 83,
+      "name": "Karoo"
+    },
+    {
+      "id": 84,
+      "name": "Wapol"
+    },
+    {
+      "id": 85,
+      "name": "Chess"
+    },
+    {
+      "id": 86,
+      "name": "Kuromarimo"
+    },
+    {
+      "id": 87,
+      "name": "Tony Tony Chopper"
+    },
+    {
+      "id": 88,
+      "name": "Dr. Kureha"
+    },
+    {
+      "id": 89,
+      "name": "Dr. Hiriluk"
+    },
+    {
+      "id": 90,
+      "name": "Dalton"
+    },
+    {
+      "id": 91,
+      "name": "Robson"
+    },
+    {
+      "id": 92,
+      "name": "Sir Crocodile"
+    },
+    {
+      "id": 93,
+      "name": "Nico Robin"
+    },
+    {
+      "id": 94,
+      "name": "Mr. 1 / Daz Bones"
+    },
+    {
+      "id": 95,
+      "name": "Miss Doublefinger"
+    },
+    {
+      "id": 96,
+      "name": "Mr. 2 Bon Clay"
+    },
+    {
+      "id": 97,
+      "name": "Mr. 4"
+    },
+    {
+      "id": 98,
+      "name": "Miss Merry Christmas"
+    },
+    {
+      "id": 99,
+      "name": "Lassoo"
+    },
+    {
+      "id": 100,
+      "name": "Pell"
+    },
+    {
+      "id": 101,
+      "name": "Chaka"
+    },
+    {
+      "id": 102,
+      "name": "Nefertari Cobra"
+    },
+    {
+      "id": 103,
+      "name": "Nefertari Titi"
+    },
+    {
+      "id": 104,
+      "name": "Kohza"
+    },
+    {
+      "id": 105,
+      "name": "Toto"
+    },
+    {
+      "id": 106,
+      "name": "Eric (Whirlwind)"
+    },
+    {
+      "id": 107,
+      "name": "Eyelashes / Matsuge"
+    },
+    {
+      "id": 108,
+      "name": "Hasami"
+    },
+    {
+      "id": 109,
+      "name": "Stomp"
+    },
+    {
+      "id": 110,
+      "name": "Ivan X"
+    },
+    {
+      "id": 111,
+      "name": "Cowboy"
+    },
+    {
+      "id": 112,
+      "name": "Bourbon Jr."
+    },
+    {
+      "id": 113,
+      "name": "Kentauros"
+    },
+    {
+      "id": 114,
+      "name": "Hikoichi"
+    },
+    {
+      "id": 115,
+      "name": "Kung-Fu Dugongs"
+    },
+    {
+      "id": 116,
+      "name": "Bananawani"
+    },
+    {
+      "id": 117,
+      "name": "F-Wani"
+    },
+    {
+      "id": 118,
+      "name": "Sandora Lizard"
+    },
+    {
+      "id": 119,
+      "name": "Sandora Catfish"
+    },
+    {
+      "id": 120,
+      "name": "Warusagi Birds"
+    },
+    {
+      "id": 121,
+      "name": "Hina"
+    },
+    {
+      "id": 122,
+      "name": "Aokiji / Kuzan"
+    },
+    {
+      "id": 123,
+      "name": "Bellamy"
+    },
+    {
+      "id": 124,
+      "name": "Sarquiss"
+    },
+    {
+      "id": 125,
+      "name": "Mont Blanc Cricket"
+    },
+    {
+      "id": 126,
+      "name": "South Bird"
+    },
+    {
+      "id": 127,
+      "name": "Mont Blanc Noland"
+    },
+    {
+      "id": 128,
+      "name": "Calgara"
+    },
+    {
+      "id": 129,
+      "name": "Masira"
+    },
+    {
+      "id": 130,
+      "name": "Shoujou"
+    },
+    {
+      "id": 131,
+      "name": "Marshall D. Teach / Blackbeard"
+    },
+    {
+      "id": 132,
+      "name": "Doc Q"
+    },
+    {
+      "id": 133,
+      "name": "Stronger"
+    },
+    {
+      "id": 134,
+      "name": "Van Augur"
+    },
+    {
+      "id": 135,
+      "name": "Jesus Burgess"
+    },
+    {
+      "id": 136,
+      "name": "Lafitte"
+    },
+    {
+      "id": 137,
+      "name": "Wyper"
+    },
+    {
+      "id": 138,
+      "name": "Aisa"
+    },
+    {
+      "id": 139,
+      "name": "Conis"
+    },
+    {
+      "id": 140,
+      "name": "Pagaya"
+    },
+    {
+      "id": 141,
+      "name": "Su"
+    },
+    {
+      "id": 142,
+      "name": "Gan Fall"
+    },
+    {
+      "id": 143,
+      "name": "Pierre"
+    },
+    {
+      "id": 144,
+      "name": "Enel / Eneru"
+    },
+    {
+      "id": 145,
+      "name": "Yama"
+    },
+    {
+      "id": 146,
+      "name": "Ohm"
+    },
+    {
+      "id": 147,
+      "name": "Holy"
+    },
+    {
+      "id": 148,
+      "name": "Satori"
+    },
+    {
+      "id": 149,
+      "name": "Gedatsu"
+    },
+    {
+      "id": 150,
+      "name": "Shura"
+    },
+    {
+      "id": 151,
+      "name": "Fuza"
+    },
+    {
+      "id": 152,
+      "name": "Hotori"
+    },
+    {
+      "id": 153,
+      "name": "Kotori"
+    },
+    {
+      "id": 154,
+      "name": "Genbo"
+    },
+    {
+      "id": 155,
+      "name": "Kamakiri"
+    },
+    {
+      "id": 156,
+      "name": "Braham"
+    },
+    {
+      "id": 157,
+      "name": "Laki"
+    },
+    {
+      "id": 158,
+      "name": "McKinley"
+    },
+    {
+      "id": 159,
+      "name": "Amazon (priestess)"
+    },
+    {
+      "id": 160,
+      "name": "Nola"
+    },
+    {
+      "id": 161,
+      "name": "Gol D. Roger"
+    },
+    {
+      "id": 162,
+      "name": "Silvers Rayleigh"
+    },
+    {
+      "id": 163,
+      "name": "Foxy"
+    },
+    {
+      "id": 164,
+      "name": "Porche"
+    },
+    {
+      "id": 165,
+      "name": "Hamburg"
+    },
+    {
+      "id": 166,
+      "name": "Capote"
+    },
+    {
+      "id": 167,
+      "name": "Big Pan"
+    },
+    {
+      "id": 168,
+      "name": "Itomimizu"
+    },
+    {
+      "id": 169,
+      "name": "Pickles"
+    },
+    {
+      "id": 170,
+      "name": "Chuchun"
+    },
+    {
+      "id": 171,
+      "name": "Tonjit"
+    },
+    {
+      "id": 172,
+      "name": "Sherry"
+    },
+    {
+      "id": 173,
+      "name": "Iceburg"
+    },
+    {
+      "id": 174,
+      "name": "Tyrannosaurus"
+    },
+    {
+      "id": 175,
+      "name": "Mikazuki"
+    },
+    {
+      "id": 176,
+      "name": "Paulie"
+    },
+    {
+      "id": 177,
+      "name": "Tilestone"
+    },
+    {
+      "id": 178,
+      "name": "Peeply Lulu"
+    },
+    {
+      "id": 179,
+      "name": "Kaku"
+    },
+    {
+      "id": 180,
+      "name": "Kalifa"
+    },
+    {
+      "id": 181,
+      "name": "Rob Lucci"
+    },
+    {
+      "id": 182,
+      "name": "Hattori"
+    },
+    {
+      "id": 183,
+      "name": "Blueno"
+    },
+    {
+      "id": 184,
+      "name": "Kokoro"
+    },
+    {
+      "id": 185,
+      "name": "Chimney"
+    },
+    {
+      "id": 186,
+      "name": "Gonbe"
+    },
+    {
+      "id": 187,
+      "name": "Yokozuna"
+    },
+    {
+      "id": 188,
+      "name": "Tom"
+    },
+    {
+      "id": 189,
+      "name": "Franky / Cutty Flam"
+    },
+    {
+      "id": 190,
+      "name": "Kiwi"
+    },
+    {
+      "id": 191,
+      "name": "Mozu"
+    },
+    {
+      "id": 192,
+      "name": "Zambai"
+    },
+    {
+      "id": 193,
+      "name": "Kop"
+    },
+    {
+      "id": 194,
+      "name": "Tamagon"
+    },
+    {
+      "id": 195,
+      "name": "Sodom"
+    },
+    {
+      "id": 196,
+      "name": "Gomorrah"
+    },
+    {
+      "id": 197,
+      "name": "Puffing Tom"
+    },
+    {
+      "id": 198,
+      "name": "Rocketman"
+    },
+    {
+      "id": 199,
+      "name": "Going Merry"
+    },
+    {
+      "id": 200,
+      "name": "Klabautermann"
+    },
+    {
+      "id": 201,
+      "name": "Thousand Sunny"
+    },
+    {
+      "id": 202,
+      "name": "Monkey D. Garp"
+    },
+    {
+      "id": 203,
+      "name": "T-Bone"
+    },
+    {
+      "id": 204,
+      "name": "Spandam"
+    },
+    {
+      "id": 205,
+      "name": "Funkfreed"
+    },
+    {
+      "id": 206,
+      "name": "Jabra"
+    },
+    {
+      "id": 207,
+      "name": "Kumadori"
+    },
+    {
+      "id": 208,
+      "name": "Fukuro"
+    },
+    {
+      "id": 209,
+      "name": "Nero"
+    },
+    {
+      "id": 210,
+      "name": "Baskerville"
+    },
+    {
+      "id": 211,
+      "name": "Oimo"
+    },
+    {
+      "id": 212,
+      "name": "Kashii"
+    },
+    {
+      "id": 213,
+      "name": "Nico Olvia"
+    },
+    {
+      "id": 214,
+      "name": "Professor Clover"
+    },
+    {
+      "id": 215,
+      "name": "Jaguar D. Saul"
+    },
+    {
+      "id": 216,
+      "name": "Spandine"
+    },
+    {
+      "id": 217,
+      "name": "Bartholomew Kuma"
+    },
+    {
+      "id": 218,
+      "name": "Kong"
+    },
+    {
+      "id": 219,
+      "name": "Gecko Moria"
+    },
+    {
+      "id": 220,
+      "name": "Perona"
+    },
+    {
+      "id": 221,
+      "name": "Kumashi"
+    },
+    {
+      "id": 222,
+      "name": "Hogback"
+    },
+    {
+      "id": 223,
+      "name": "Victoria Cindry"
+    },
+    {
+      "id": 224,
+      "name": "Absalom"
+    },
+    {
+      "id": 225,
+      "name": "Tararan"
+    },
+    {
+      "id": 226,
+      "name": "Lola the Zombie"
+    },
+    {
+      "id": 227,
+      "name": "Risky Brothers"
+    },
+    {
+      "id": 228,
+      "name": "Brook"
+    },
+    {
+      "id": 229,
+      "name": "Calico Yorki"
+    },
+    {
+      "id": 230,
+      "name": "Oars"
+    },
+    {
+      "id": 231,
+      "name": "Ryuma"
+    },
+    {
+      "id": 232,
+      "name": "Inuppe"
+    },
+    {
+      "id": 233,
+      "name": "Jigoro"
+    },
+    {
+      "id": 234,
+      "name": "Hippo Gentleman"
+    },
+    {
+      "id": 235,
+      "name": "Shakuyaku / Shakky"
+    },
+    {
+      "id": 236,
+      "name": "Camie"
+    },
+    {
+      "id": 237,
+      "name": "Pappag"
+    },
+    {
+      "id": 238,
+      "name": "Duval"
+    },
+    {
+      "id": 239,
+      "name": "Disco"
+    },
+    {
+      "id": 240,
+      "name": "Saint Charloss"
+    },
+    {
+      "id": 241,
+      "name": "Saint Roswald"
+    },
+    {
+      "id": 242,
+      "name": "Saint Shalulia"
+    },
+    {
+      "id": 243,
+      "name": "Peterman"
+    },
+    {
+      "id": 244,
+      "name": "Trafalgar D. Water Law"
+    },
+    {
+      "id": 245,
+      "name": "Eustass Kid"
+    },
+    {
+      "id": 246,
+      "name": "Killer"
+    },
+    {
+      "id": 247,
+      "name": "Capone Bege"
+    },
+    {
+      "id": 248,
+      "name": "Basil Hawkins"
+    },
+    {
+      "id": 249,
+      "name": "Scratchmen Apoo"
+    },
+    {
+      "id": 250,
+      "name": "X Drake"
+    },
+    {
+      "id": 251,
+      "name": "Jewelry Bonney"
+    },
+    {
+      "id": 252,
+      "name": "Urouge"
+    },
+    {
+      "id": 253,
+      "name": "Sentomaru"
+    },
+    {
+      "id": 254,
+      "name": "Borsalino / Kizaru"
+    },
+    {
+      "id": 255,
+      "name": "Pacifista"
+    },
+    {
+      "id": 256,
+      "name": "Boa Hancock"
+    },
+    {
+      "id": 257,
+      "name": "Boa Sandersonia"
+    },
+    {
+      "id": 258,
+      "name": "Boa Marigold"
+    },
+    {
+      "id": 259,
+      "name": "Gloriosa / Elder Nyon"
+    },
+    {
+      "id": 260,
+      "name": "Salome"
+    },
+    {
+      "id": 261,
+      "name": "Margaret"
+    },
+    {
+      "id": 262,
+      "name": "Ran"
+    },
+    {
+      "id": 263,
+      "name": "Sweet Pea"
+    },
+    {
+      "id": 264,
+      "name": "Aphelandra"
+    },
+    {
+      "id": 265,
+      "name": "Bacura"
+    },
+    {
+      "id": 266,
+      "name": "Kikyo"
+    },
+    {
+      "id": 267,
+      "name": "Magellan"
+    },
+    {
+      "id": 268,
+      "name": "Hannyabal"
+    },
+    {
+      "id": 269,
+      "name": "Domino"
+    },
+    {
+      "id": 270,
+      "name": "Sadi-chan"
+    },
+    {
+      "id": 271,
+      "name": "Saldeath"
+    },
+    {
+      "id": 272,
+      "name": "Shiryu / Shiliew"
+    },
+    {
+      "id": 273,
+      "name": "Bagi"
+    },
+    {
+      "id": 274,
+      "name": "Captain Minotaurus"
+    },
+    {
+      "id": 275,
+      "name": "Minorhinoceros"
+    },
+    {
+      "id": 276,
+      "name": "Minokoala"
+    },
+    {
+      "id": 277,
+      "name": "Minozebra"
+    },
+    {
+      "id": 278,
+      "name": "Minochihuahua"
+    },
+    {
+      "id": 279,
+      "name": "Portgas D. Ace"
+    },
+    {
+      "id": 280,
+      "name": "Jinbei"
+    },
+    {
+      "id": 281,
+      "name": "Emporio Ivankov"
+    },
+    {
+      "id": 282,
+      "name": "Inazuma"
+    },
+    {
+      "id": 283,
+      "name": "Catarina Devon"
+    },
+    {
+      "id": 284,
+      "name": "Sanjuan Wolf"
+    },
+    {
+      "id": 285,
+      "name": "Vasco Shot"
+    },
+    {
+      "id": 286,
+      "name": "Avalo Pizarro"
+    },
+    {
+      "id": 287,
+      "name": "Edward Newgate / Whitebeard"
+    },
+    {
+      "id": 288,
+      "name": "Marco"
+    },
+    {
+      "id": 289,
+      "name": "Jozu"
+    },
+    {
+      "id": 290,
+      "name": "Thatch"
+    },
+    {
+      "id": 291,
+      "name": "Vista"
+    },
+    {
+      "id": 292,
+      "name": "Blamenco"
+    },
+    {
+      "id": 293,
+      "name": "Rakuyo"
+    },
+    {
+      "id": 294,
+      "name": "Namur"
+    },
+    {
+      "id": 295,
+      "name": "Blenheim"
+    },
+    {
+      "id": 296,
+      "name": "Curiel"
+    },
+    {
+      "id": 297,
+      "name": "Kingdew"
+    },
+    {
+      "id": 298,
+      "name": "Haruta"
+    },
+    {
+      "id": 299,
+      "name": "Atmos"
+    },
+    {
+      "id": 300,
+      "name": "Speed Jiru"
+    },
+    {
+      "id": 301,
+      "name": "Fossa"
+    },
+    {
+      "id": 302,
+      "name": "Izo"
+    },
+    {
+      "id": 303,
+      "name": "Squard / Squardo"
+    },
+    {
+      "id": 304,
+      "name": "Little Oars Jr."
+    },
+    {
+      "id": 305,
+      "name": "Whitey Bay"
+    },
+    {
+      "id": 306,
+      "name": "Doma"
+    },
+    {
+      "id": 307,
+      "name": "A O"
+    },
+    {
+      "id": 308,
+      "name": "Decalvan Brothers"
+    },
+    {
+      "id": 309,
+      "name": "McGuy"
+    },
+    {
+      "id": 310,
+      "name": "Masked Deuce"
+    },
+    {
+      "id": 311,
+      "name": "Mihar"
+    },
+    {
+      "id": 312,
+      "name": "Skull"
+    },
+    {
+      "id": 313,
+      "name": "Kotatsu"
+    },
+    {
+      "id": 314,
+      "name": "Sengoku"
+    },
+    {
+      "id": 315,
+      "name": "Sakazuki / Akainu"
+    },
+    {
+      "id": 316,
+      "name": "Onigumo"
+    },
+    {
+      "id": 317,
+      "name": "Doberman"
+    },
+    {
+      "id": 318,
+      "name": "Strawberry"
+    },
+    {
+      "id": 319,
+      "name": "Yamakaji"
+    },
+    {
+      "id": 320,
+      "name": "Stainless"
+    },
+    {
+      "id": 321,
+      "name": "Lacroix"
+    },
+    {
+      "id": 322,
+      "name": "Momonga"
+    },
+    {
+      "id": 323,
+      "name": "Mozambia"
+    },
+    {
+      "id": 324,
+      "name": "Comil"
+    },
+    {
+      "id": 325,
+      "name": "Ronse"
+    },
+    {
+      "id": 326,
+      "name": "John Giant"
+    },
+    {
+      "id": 327,
+      "name": "Donquixote Doflamingo"
+    },
+    {
+      "id": 328,
+      "name": "Brannew"
+    },
+    {
+      "id": 329,
+      "name": "Rockstar"
+    },
+    {
+      "id": 330,
+      "name": "Curly Dadan"
+    },
+    {
+      "id": 331,
+      "name": "Dogra"
+    },
+    {
+      "id": 332,
+      "name": "Magra"
+    },
+    {
+      "id": 333,
+      "name": "Sabo"
+    },
+    {
+      "id": 334,
+      "name": "Bluejam"
+    },
+    {
+      "id": 335,
+      "name": "Porchemy"
+    },
+    {
+      "id": 336,
+      "name": "Naguri"
+    },
+    {
+      "id": 337,
+      "name": "Outlook III"
+    },
+    {
+      "id": 338,
+      "name": "Stelly"
+    },
+    {
+      "id": 339,
+      "name": "Portgas D. Rouge"
+    },
+    {
+      "id": 340,
+      "name": "Heracles"
+    },
+    {
+      "id": 341,
+      "name": "Caroline"
+    },
+    {
+      "id": 342,
+      "name": "Elizabeth"
+    },
+    {
+      "id": 343,
+      "name": "Haredas"
+    },
+    {
+      "id": 344,
+      "name": "Demaro Black"
+    },
+    {
+      "id": 345,
+      "name": "Caribou"
+    },
+    {
+      "id": 346,
+      "name": "Coribou"
+    },
+    {
+      "id": 347,
+      "name": "Shirahoshi"
+    },
+    {
+      "id": 348,
+      "name": "King Neptune"
+    },
+    {
+      "id": 349,
+      "name": "Fukaboshi"
+    },
+    {
+      "id": 350,
+      "name": "Ryuboshi"
+    },
+    {
+      "id": 351,
+      "name": "Manboshi"
+    },
+    {
+      "id": 352,
+      "name": "Otohime"
+    },
+    {
+      "id": 353,
+      "name": "Megalo"
+    },
+    {
+      "id": 354,
+      "name": "Hoe"
+    },
+    {
+      "id": 355,
+      "name": "Madame Sharley"
+    },
+    {
+      "id": 356,
+      "name": "Maria Napole"
+    },
+    {
+      "id": 357,
+      "name": "Ichika"
+    },
+    {
+      "id": 358,
+      "name": "Nika"
+    },
+    {
+      "id": 359,
+      "name": "Sanka"
+    },
+    {
+      "id": 360,
+      "name": "Yonka"
+    },
+    {
+      "id": 361,
+      "name": "Yonka Two"
+    },
+    {
+      "id": 362,
+      "name": "Hody Jones"
+    },
+    {
+      "id": 363,
+      "name": "Dosun"
+    },
+    {
+      "id": 364,
+      "name": "Zeo"
+    },
+    {
+      "id": 365,
+      "name": "Daruma"
+    },
+    {
+      "id": 366,
+      "name": "Hyouzou"
+    },
+    {
+      "id": 367,
+      "name": "Ikaros Much"
+    },
+    {
+      "id": 368,
+      "name": "Wadatsumi"
+    },
+    {
+      "id": 369,
+      "name": "Vander Decken IX"
+    },
+    {
+      "id": 370,
+      "name": "Fisher Tiger"
+    },
+    {
+      "id": 371,
+      "name": "Aladine / Aladdin"
+    },
+    {
+      "id": 372,
+      "name": "Charlotte Praline"
+    },
+    {
+      "id": 373,
+      "name": "Macro"
+    },
+    {
+      "id": 374,
+      "name": "Gyaro"
+    },
+    {
+      "id": 375,
+      "name": "Tansui"
+    },
+    {
+      "id": 376,
+      "name": "Surume"
+    },
+    {
+      "id": 377,
+      "name": "Sea Kings of Noah"
+    },
+    {
+      "id": 378,
+      "name": "Den"
+    },
+    {
+      "id": 379,
+      "name": "Mjosgard"
+    },
+    {
+      "id": 380,
+      "name": "Charlotte Linlin / Big Mom"
+    },
+    {
+      "id": 381,
+      "name": "Charlotte Lola"
+    },
+    {
+      "id": 382,
+      "name": "Pekoms"
+    },
+    {
+      "id": 383,
+      "name": "Tamago"
+    },
+    {
+      "id": 384,
+      "name": "Caesar Clown"
+    },
+    {
+      "id": 385,
+      "name": "Vergo"
+    },
+    {
+      "id": 386,
+      "name": "Monet"
+    },
+    {
+      "id": 387,
+      "name": "Smiley"
+    },
+    {
+      "id": 388,
+      "name": "Brownbeard"
+    },
+    {
+      "id": 389,
+      "name": "Mocha"
+    },
+    {
+      "id": 390,
+      "name": "Sind"
+    },
+    {
+      "id": 391,
+      "name": "Konbu"
+    },
+    {
+      "id": 392,
+      "name": "Doran"
+    },
+    {
+      "id": 393,
+      "name": "Ally"
+    },
+    {
+      "id": 394,
+      "name": "Biyo"
+    },
+    {
+      "id": 395,
+      "name": "Yeti Cool Brothers"
+    },
+    {
+      "id": 396,
+      "name": "Kin'emon"
+    },
+    {
+      "id": 397,
+      "name": "Kozuki Momonosuke"
+    },
+    {
+      "id": 398,
+      "name": "Yarisugi"
+    },
+    {
+      "id": 399,
+      "name": "Trebol"
+    },
+    {
+      "id": 400,
+      "name": "Diamante"
+    },
+    {
+      "id": 401,
+      "name": "Pica"
+    },
+    {
+      "id": 402,
+      "name": "Sugar"
+    },
+    {
+      "id": 403,
+      "name": "Lao G"
+    },
+    {
+      "id": 404,
+      "name": "Senor Pink"
+    },
+    {
+      "id": 405,
+      "name": "Dellinger"
+    },
+    {
+      "id": 406,
+      "name": "Machvise"
+    },
+    {
+      "id": 407,
+      "name": "Gladius"
+    },
+    {
+      "id": 408,
+      "name": "Buffalo"
+    },
+    {
+      "id": 409,
+      "name": "Baby 5"
+    },
+    {
+      "id": 410,
+      "name": "Jora / Giolla"
+    },
+    {
+      "id": 411,
+      "name": "Donquixote Rosinante / Corazon"
+    },
+    {
+      "id": 412,
+      "name": "Donquixote Homing"
+    },
+    {
+      "id": 413,
+      "name": "Lami / Trafalgar Lammy"
+    },
+    {
+      "id": 414,
+      "name": "Issho / Fujitora"
+    },
+    {
+      "id": 415,
+      "name": "Bastille"
+    },
+    {
+      "id": 416,
+      "name": "Maynard"
+    },
+    {
+      "id": 417,
+      "name": "Tsuru"
+    },
+    {
+      "id": 418,
+      "name": "Koala"
+    },
+    {
+      "id": 419,
+      "name": "Hack"
+    },
+    {
+      "id": 420,
+      "name": "Bartolomeo"
+    },
+    {
+      "id": 421,
+      "name": "Gambia"
+    },
+    {
+      "id": 422,
+      "name": "Cavendish"
+    },
+    {
+      "id": 423,
+      "name": "Hakuba"
+    },
+    {
+      "id": 424,
+      "name": "Don Chinjao"
+    },
+    {
+      "id": 425,
+      "name": "Sai"
+    },
+    {
+      "id": 426,
+      "name": "Boo"
+    },
+    {
+      "id": 427,
+      "name": "Dagama"
+    },
+    {
+      "id": 428,
+      "name": "Elizabello II"
+    },
+    {
+      "id": 429,
+      "name": "Hajrudin"
+    },
+    {
+      "id": 430,
+      "name": "Ideo"
+    },
+    {
+      "id": 431,
+      "name": "Blue Gilly"
+    },
+    {
+      "id": 432,
+      "name": "Abdullah"
+    },
+    {
+      "id": 433,
+      "name": "Jeet"
+    },
+    {
+      "id": 434,
+      "name": "Suleiman"
+    },
+    {
+      "id": 435,
+      "name": "Kelly Funk"
+    },
+    {
+      "id": 436,
+      "name": "Bobby Funk"
+    },
+    {
+      "id": 437,
+      "name": "Jean Ango"
+    },
+    {
+      "id": 438,
+      "name": "Orlumbus"
+    },
+    {
+      "id": 439,
+      "name": "Columbus"
+    },
+    {
+      "id": 440,
+      "name": "Mansherry"
+    },
+    {
+      "id": 441,
+      "name": "Gancho"
+    },
+    {
+      "id": 442,
+      "name": "Leo"
+    },
+    {
+      "id": 443,
+      "name": "Wicca"
+    },
+    {
+      "id": 444,
+      "name": "Bian"
+    },
+    {
+      "id": 445,
+      "name": "Inhel"
+    },
+    {
+      "id": 446,
+      "name": "Kabu"
+    },
+    {
+      "id": 447,
+      "name": "Rampo"
+    },
+    {
+      "id": 448,
+      "name": "Bomba"
+    },
+    {
+      "id": 449,
+      "name": "Daikon"
+    },
+    {
+      "id": 450,
+      "name": "Solon"
+    },
+    {
+      "id": 451,
+      "name": "Tank"
+    },
+    {
+      "id": 452,
+      "name": "Riku Doldo III"
+    },
+    {
+      "id": 453,
+      "name": "Viola / Violet"
+    },
+    {
+      "id": 454,
+      "name": "Tank Lepanto"
+    },
+    {
+      "id": 455,
+      "name": "Rebecca"
+    },
+    {
+      "id": 456,
+      "name": "Kyros"
+    },
+    {
+      "id": 457,
+      "name": "Scarlett"
+    },
+    {
+      "id": 458,
+      "name": "Bepo"
+    },
+    {
+      "id": 459,
+      "name": "Shachi"
+    },
+    {
+      "id": 460,
+      "name": "Penguin"
+    },
+    {
+      "id": 461,
+      "name": "Ikkaku"
+    },
+    {
+      "id": 462,
+      "name": "Jean Bart"
+    },
+    {
+      "id": 463,
+      "name": "Russian"
+    },
+    {
+      "id": 464,
+      "name": "Gimlet"
+    },
+    {
+      "id": 465,
+      "name": "Kanjuro"
+    },
+    {
+      "id": 466,
+      "name": "Inuarashi"
+    },
+    {
+      "id": 467,
+      "name": "Nekomamushi"
+    },
+    {
+      "id": 468,
+      "name": "Wanda"
+    },
+    {
+      "id": 469,
+      "name": "Carrot (Mink)"
+    },
+    {
+      "id": 470,
+      "name": "Sicilian"
+    },
+    {
+      "id": 471,
+      "name": "Roddy"
+    },
+    {
+      "id": 472,
+      "name": "Blackback"
+    },
+    {
+      "id": 473,
+      "name": "Bariete"
+    },
+    {
+      "id": 474,
+      "name": "Concelot"
+    },
+    {
+      "id": 475,
+      "name": "Yomo"
+    },
+    {
+      "id": 476,
+      "name": "Tristan"
+    },
+    {
+      "id": 477,
+      "name": "Pedro"
+    },
+    {
+      "id": 478,
+      "name": "Milky"
+    },
+    {
+      "id": 479,
+      "name": "Monjii"
+    },
+    {
+      "id": 480,
+      "name": "Zunisha"
+    },
+    {
+      "id": 481,
+      "name": "Raizo"
+    },
+    {
+      "id": 482,
+      "name": "Jack the Drought"
+    },
+    {
+      "id": 483,
+      "name": "Sheepshead"
+    },
+    {
+      "id": 484,
+      "name": "Ginrummy"
+    },
+    {
+      "id": 485,
+      "name": "Vito"
+    },
+    {
+      "id": 486,
+      "name": "Gotti"
+    },
+    {
+      "id": 487,
+      "name": "Zepo"
+    },
+    {
+      "id": 488,
+      "name": "Buckin"
+    },
+    {
+      "id": 489,
+      "name": "Pandaman"
+    },
+    {
+      "id": 490,
+      "name": "Pandawoman"
+    },
+    {
+      "id": 491,
+      "name": "Tomato Gang"
+    },
+    {
+      "id": 492,
+      "name": "Unforgivable Mask"
+    },
+    {
+      "id": 493,
+      "name": "Sam-san"
+    },
+    {
+      "id": 494,
+      "name": "Mikio Itoo"
+    },
+    {
+      "id": 495,
+      "name": "Kaidou"
+    },
+    {
+      "id": 496,
+      "name": "King"
+    },
+    {
+      "id": 497,
+      "name": "Queen"
+    },
+    {
+      "id": 498,
+      "name": "Babanuki"
+    },
+    {
+      "id": 499,
+      "name": "Speed"
+    },
+    {
+      "id": 500,
+      "name": "Solitaire"
+    },
+    {
+      "id": 501,
+      "name": "Daifugo"
+    },
+    {
+      "id": 502,
+      "name": "Poker"
+    },
+    {
+      "id": 503,
+      "name": "Bao Huang"
+    },
+    {
+      "id": 504,
+      "name": "Briscola"
+    },
+    {
+      "id": 505,
+      "name": "Mizerka"
+    },
+    {
+      "id": 506,
+      "name": "Dobon"
+    },
+    {
+      "id": 507,
+      "name": "Batman"
+    },
+    {
+      "id": 508,
+      "name": "Gazelleman"
+    },
+    {
+      "id": 509,
+      "name": "Mouseman"
+    },
+    {
+      "id": 510,
+      "name": "Alpacaman"
+    },
+    {
+      "id": 511,
+      "name": "Sarahebi"
+    },
+    {
+      "id": 512,
+      "name": "Fuga"
+    },
+    {
+      "id": 513,
+      "name": "Who's-Who"
+    },
+    {
+      "id": 514,
+      "name": "Holed'em"
+    },
+    {
+      "id": 515,
+      "name": "Komachiyo"
+    },
+    {
+      "id": 516,
+      "name": "Yamato"
+    },
+    {
+      "id": 517,
+      "name": "Kozuki Oden"
+    },
+    {
+      "id": 518,
+      "name": "Kozuki Toki"
+    },
+    {
+      "id": 519,
+      "name": "Kozuki Hiyori"
+    },
+    {
+      "id": 520,
+      "name": "Kozuki Sukiyaki"
+    },
+    {
+      "id": 521,
+      "name": "Kurozumi Orochi"
+    },
+    {
+      "id": 522,
+      "name": "Shimotsuki Ushimaru"
+    },
+    {
+      "id": 523,
+      "name": "Uzuki Tempura"
+    },
+    {
+      "id": 524,
+      "name": "Fugetsu Omusubi"
+    },
+    {
+      "id": 525,
+      "name": "Kikunojo"
+    },
+    {
+      "id": 526,
+      "name": "Ashura Doji"
+    },
+    {
+      "id": 527,
+      "name": "Kawamatsu"
+    },
+    {
+      "id": 528,
+      "name": "Denjiro"
+    },
+    {
+      "id": 529,
+      "name": "Shinobu"
+    },
+    {
+      "id": 530,
+      "name": "Vinsmoke Judge"
+    },
+    {
+      "id": 531,
+      "name": "Vinsmoke Reiju"
+    },
+    {
+      "id": 532,
+      "name": "Vinsmoke Ichiji"
+    },
+    {
+      "id": 533,
+      "name": "Vinsmoke Niji"
+    },
+    {
+      "id": 534,
+      "name": "Vinsmoke Yonji"
+    },
+    {
+      "id": 535,
+      "name": "Vinsmoke Sora"
+    },
+    {
+      "id": 536,
+      "name": "Cosette"
+    },
+    {
+      "id": 537,
+      "name": "Pound"
+    },
+    {
+      "id": 538,
+      "name": "Charlotte Chiffon"
+    },
+    {
+      "id": 539,
+      "name": "Kingbaum"
+    },
+    {
+      "id": 540,
+      "name": "Morgans"
+    },
+    {
+      "id": 541,
+      "name": "Gerd"
+    },
+    {
+      "id": 542,
+      "name": "Jorul"
+    },
+    {
+      "id": 543,
+      "name": "Jarul"
+    },
+    {
+      "id": 544,
+      "name": "Charlotte Pudding"
+    },
+    {
+      "id": 545,
+      "name": "Charlotte Brûlée"
+    },
+    {
+      "id": 546,
+      "name": "Charlotte Perospero"
+    },
+    {
+      "id": 547,
+      "name": "Charlotte Cracker"
+    },
+    {
+      "id": 548,
+      "name": "Charlotte Mont-d'Or"
+    },
+    {
+      "id": 549,
+      "name": "Charlotte Smoothie"
+    },
+    {
+      "id": 550,
+      "name": "Prometheus"
+    },
+    {
+      "id": 551,
+      "name": "Zeus"
+    },
+    {
+      "id": 552,
+      "name": "Streusen"
+    },
+    {
+      "id": 553,
+      "name": "Charlotte Katakuri"
+    },
+    {
+      "id": 554,
+      "name": "Charlotte Daifuku"
+    },
+    {
+      "id": 555,
+      "name": "Charlotte Oven"
+    },
+    {
+      "id": 556,
+      "name": "Carmel"
+    },
+    {
+      "id": 557,
+      "name": "Charlotte Flampe"
+    },
+    {
+      "id": 558,
+      "name": "Heppoko"
+    },
+    {
+      "id": 559,
+      "name": "Peppoko"
+    },
+    {
+      "id": 560,
+      "name": "Poppoko"
+    },
+    {
+      "id": 561,
+      "name": "Gyoru"
+    },
+    {
+      "id": 562,
+      "name": "Chicken"
+    },
+    {
+      "id": 563,
+      "name": "Ripper"
+    },
+    {
+      "id": 564,
+      "name": "Rokkaku"
+    },
+    {
+      "id": 565,
+      "name": "Ukkari"
+    },
+    {
+      "id": 566,
+      "name": "Arthur"
+    },
+    {
+      "id": 567,
+      "name": "Islewan"
+    },
+    {
+      "id": 568,
+      "name": "Agsilly"
+    },
+    {
+      "id": 569,
+      "name": "Amadob"
+    },
+    {
+      "id": 570,
+      "name": "Andre"
+    },
+    {
+      "id": 571,
+      "name": "Vitan"
+    },
+    {
+      "id": 572,
+      "name": "Wallem"
+    },
+    {
+      "id": 573,
+      "name": "Epoida"
+    },
+    {
+      "id": 574,
+      "name": "Elmy"
+    },
+    {
+      "id": 575,
+      "name": "Karma"
+    },
+    {
+      "id": 576,
+      "name": "Cands"
+    },
+    {
+      "id": 577,
+      "name": "Kinga"
+    },
+    {
+      "id": 578,
+      "name": "Great Michael"
+    },
+    {
+      "id": 579,
+      "name": "Kechatch"
+    },
+    {
+      "id": 580,
+      "name": "Colscon"
+    },
+    {
+      "id": 581,
+      "name": "Zucca"
+    },
+    {
+      "id": 582,
+      "name": "Zodia"
+    },
+    {
+      "id": 583,
+      "name": "Choi"
+    },
+    {
+      "id": 584,
+      "name": "Delacuaji"
+    },
+    {
+      "id": 585,
+      "name": "Ninth"
+    },
+    {
+      "id": 586,
+      "name": "Palms"
+    },
+    {
+      "id": 587,
+      "name": "Baggaley"
+    },
+    {
+      "id": 588,
+      "name": "Pavlik"
+    },
+    {
+      "id": 589,
+      "name": "Bizarre"
+    },
+    {
+      "id": 590,
+      "name": "Brew"
+    },
+    {
+      "id": 591,
+      "name": "Brocca"
+    },
+    {
+      "id": 592,
+      "name": "Blondie"
+    },
+    {
+      "id": 593,
+      "name": "Julius"
+    },
+    {
+      "id": 594,
+      "name": "Rush"
+    },
+    {
+      "id": 595,
+      "name": "Ramba"
+    },
+    {
+      "id": 596,
+      "name": "Reforte"
+    },
+    {
+      "id": 597,
+      "name": "Kuni"
+    },
+    {
+      "id": 598,
+      "name": "Suke"
+    },
+    {
+      "id": 599,
+      "name": "Toko"
+    },
+    {
+      "id": 600,
+      "name": "Farul"
+    },
+    {
+      "id": 601,
+      "name": "Flapper"
+    },
+    {
+      "id": 602,
+      "name": "Stansen"
+    },
+    {
+      "id": 603,
+      "name": "Road"
+    },
+    {
+      "id": 604,
+      "name": "Goldberg"
+    },
+    {
+      "id": 605,
+      "name": "Belo Betty"
+    },
+    {
+      "id": 606,
+      "name": "Karasu"
+    },
+    {
+      "id": 607,
+      "name": "Lindbergh"
+    },
+    {
+      "id": 608,
+      "name": "Morley"
+    },
+    {
+      "id": 609,
+      "name": "Ahiru"
+    },
+    {
+      "id": 610,
+      "name": "Jerry"
+    },
+    {
+      "id": 611,
+      "name": "Wanze"
+    },
+    {
+      "id": 612,
+      "name": "Tsurujo"
+    },
+    {
+      "id": 613,
+      "name": "Hyogoro"
+    },
+    {
+      "id": 614,
+      "name": "Ulti"
+    },
+    {
+      "id": 615,
+      "name": "Page One"
+    },
+    {
+      "id": 616,
+      "name": "Black Maria"
+    },
+    {
+      "id": 617,
+      "name": "Sasaki"
+    },
+    {
+      "id": 618,
+      "name": "Onimaru"
+    },
+    {
+      "id": 619,
+      "name": "Kurozumi Higurashi"
+    },
+    {
+      "id": 620,
+      "name": "Kurozumi Semimaru"
+    },
+    {
+      "id": 621,
+      "name": "Aramaki"
+    },
+    {
+      "id": 622,
+      "name": "Belladonna"
+    },
+    {
+      "id": 623,
+      "name": "Nerine"
+    },
+    {
+      "id": 624,
+      "name": "Enishida"
+    },
+    {
+      "id": 625,
+      "name": "Poppy"
+    },
+    {
+      "id": 626,
+      "name": "Pansy"
+    },
+    {
+      "id": 627,
+      "name": "Rindo"
+    },
+    {
+      "id": 628,
+      "name": "Daisy"
+    },
+    {
+      "id": 629,
+      "name": "Cosmos"
+    },
+    {
+      "id": 630,
+      "name": "Blue Fan"
+    },
+    {
+      "id": 631,
+      "name": "Nako"
+    },
+    {
+      "id": 632,
+      "name": "Mummy Mee"
+    },
+    {
+      "id": 633,
+      "name": "Capone Pez"
+    },
+    {
+      "id": 634,
+      "name": "Charlotte Snack"
+    },
+    {
+      "id": 635,
+      "name": "Charlotte Opera"
+    },
+    {
+      "id": 636,
+      "name": "Charlotte Counter"
+    },
+    {
+      "id": 637,
+      "name": "Charlotte Cadenza"
+    },
+    {
+      "id": 638,
+      "name": "Charlotte Cabaletta"
+    },
+    {
+      "id": 639,
+      "name": "Charlotte Nusstorte"
+    },
+    {
+      "id": 640,
+      "name": "Charlotte Noisette"
+    },
+    {
+      "id": 641,
+      "name": "Charlotte Moscato"
+    },
+    {
+      "id": 642,
+      "name": "Charlotte Dolce"
+    },
+    {
+      "id": 643,
+      "name": "Charlotte Dragée"
+    },
+    {
+      "id": 644,
+      "name": "Charlotte Raisin"
+    },
+    {
+      "id": 645,
+      "name": "Charlotte Mascarpone"
+    },
+    {
+      "id": 646,
+      "name": "Charlotte Yuen"
+    },
+    {
+      "id": 647,
+      "name": "Charlotte Newgo"
+    },
+    {
+      "id": 648,
+      "name": "Charlotte Anglais"
+    },
+    {
+      "id": 649,
+      "name": "Charlotte Compote"
+    },
+    {
+      "id": 650,
+      "name": "Charlotte Amande"
+    },
+    {
+      "id": 651,
+      "name": "Charlotte Custard"
+    },
+    {
+      "id": 652,
+      "name": "Charlotte Broyé"
+    },
+    {
+      "id": 653,
+      "name": "Charlotte Marnier"
+    },
+    {
+      "id": 654,
+      "name": "Charlotte Galette"
+    },
+    {
+      "id": 655,
+      "name": "Charlotte Poire"
+    },
+    {
+      "id": 656,
+      "name": "Charlotte Myukuru"
+    },
+    {
+      "id": 657,
+      "name": "Charlotte Joscarpone"
+    },
+    {
+      "id": 658,
+      "name": "Charlotte Anana"
+    },
+    {
+      "id": 659,
+      "name": "Napoleon"
+    },
+    {
+      "id": 660,
+      "name": "Fukurokuju"
+    },
+    {
+      "id": 661,
+      "name": "Daikoku"
+    },
+    {
+      "id": 662,
+      "name": "Fujin"
+    },
+    {
+      "id": 663,
+      "name": "Raijin"
+    },
+    {
+      "id": 664,
+      "name": "Hanzo"
+    },
+    {
+      "id": 665,
+      "name": "Chome"
+    },
+    {
+      "id": 666,
+      "name": "Jigoku Benten"
+    },
+    {
+      "id": 667,
+      "name": "Bishamon"
+    },
+    {
+      "id": 668,
+      "name": "Kazekage"
+    },
+    {
+      "id": 669,
+      "name": "Sarutobi"
+    },
+    {
+      "id": 670,
+      "name": "Yazaemon"
+    },
+    {
+      "id": 671,
+      "name": "Edward Weevil"
+    },
+    {
+      "id": 672,
+      "name": "Stussy"
+    },
+    {
+      "id": 673,
+      "name": "Seto"
+    },
+    {
+      "id": 674,
+      "name": "Mousse"
+    },
+    {
+      "id": 675,
+      "name": "Kappa"
+    },
+    {
+      "id": 676,
+      "name": "Farafra"
+    },
+    {
+      "id": 677,
+      "name": "Kebi"
+    },
+    {
+      "id": 678,
+      "name": "Spoil"
+    },
+    {
+      "id": 679,
+      "name": "Hildon"
+    },
+    {
+      "id": 680,
+      "name": "Terracotta"
+    },
+    {
+      "id": 681,
+      "name": "Roshio"
+    },
+    {
+      "id": 682,
+      "name": "Very Good"
+    },
+    {
+      "id": 683,
+      "name": "Moda"
+    },
+    {
+      "id": 684,
+      "name": "Banchi"
+    },
+    {
+      "id": 685,
+      "name": "Mr. 11"
+    },
+    {
+      "id": 686,
+      "name": "Mr. Mellow"
+    },
+    {
+      "id": 687,
+      "name": "Mr. Love"
+    },
+    {
+      "id": 688,
+      "name": "Akumai"
+    },
+    {
+      "id": 689,
+      "name": "Mr. Shimizu"
+    },
+    {
+      "id": 690,
+      "name": "Mr. Beans"
+    },
+    {
+      "id": 691,
+      "name": "Miss Catherina"
+    },
+    {
+      "id": 692,
+      "name": "Bogard"
+    },
+    {
+      "id": 693,
+      "name": "Makko"
+    },
+    {
+      "id": 694,
+      "name": "Shine"
+    },
+    {
+      "id": 695,
+      "name": "Mashikaku"
+    },
+    {
+      "id": 696,
+      "name": "Lines"
+    },
+    {
+      "id": 697,
+      "name": "Daigin"
+    },
+    {
+      "id": 698,
+      "name": "Gorilla"
+    },
+    {
+      "id": 699,
+      "name": "Stalker"
+    },
+    {
+      "id": 700,
+      "name": "Zotto"
+    },
+    {
+      "id": 701,
+      "name": "Sicily"
+    },
+    {
+      "id": 702,
+      "name": "Akehende"
+    },
+    {
+      "id": 703,
+      "name": "Tsukimi"
+    },
+    {
+      "id": 704,
+      "name": "Spacey"
+    },
+    {
+      "id": 705,
+      "name": "Eddy"
+    },
+    {
+      "id": 706,
+      "name": "Muret"
+    },
+    {
+      "id": 707,
+      "name": "Lily"
+    },
+    {
+      "id": 708,
+      "name": "Rivers"
+    },
+    {
+      "id": 709,
+      "name": "Ross"
+    },
+    {
+      "id": 710,
+      "name": "Mani"
+    },
+    {
+      "id": 711,
+      "name": "Hewitt"
+    },
+    {
+      "id": 712,
+      "name": "Corgi"
+    },
+    {
+      "id": 713,
+      "name": "Thalassa Lucas"
+    },
+    {
+      "id": 714,
+      "name": "Kinderella"
+    },
+    {
+      "id": 715,
+      "name": "Drug Peclo"
+    },
+    {
+      "id": 716,
+      "name": "Umit"
+    },
+    {
+      "id": 717,
+      "name": "Peachbeard"
+    },
+    {
+      "id": 718,
+      "name": "Tacos"
+    },
+    {
+      "id": 719,
+      "name": "Clione"
+    },
+    {
+      "id": 720,
+      "name": "Tama (O-Tama)"
+    },
+    {
+      "id": 721,
+      "name": "Kaku (Wano; Kaku-san)"
+    },
+    {
+      "id": 722,
+      "name": "Michael"
+    },
+    {
+      "id": 723,
+      "name": "Hoichael"
+    },
+    {
+      "id": 724,
+      "name": "Gion"
+    },
+    {
+      "id": 725,
+      "name": "Tokikake"
+    },
+    {
+      "id": 726,
+      "name": "Chabo"
+    },
+    {
+      "id": 727,
+      "name": "Mornin"
+    },
+    {
+      "id": 728,
+      "name": "Nugire Yainu"
+    },
+    {
+      "id": 729,
+      "name": "Moodie"
+    },
+    {
+      "id": 730,
+      "name": "Poro"
+    },
+    {
+      "id": 731,
+      "name": "Miyagi"
+    },
+    {
+      "id": 732,
+      "name": "Hitsugisukan"
+    },
+    {
+      "id": 733,
+      "name": "Giovanni"
+    },
+    {
+      "id": 734,
+      "name": "Scopper Gaban"
+    },
+    {
+      "id": 735,
+      "name": "Captain John"
+    },
+    {
+      "id": 736,
+      "name": "Rocks D. Xebec"
+    },
+    {
+      "id": 737,
+      "name": "Soro"
+    },
+    {
+      "id": 738,
+      "name": "Motzel"
+    },
+    {
+      "id": 739,
+      "name": "Ideaman"
+    },
+    {
+      "id": 740,
+      "name": "Kagikko"
+    },
+    {
+      "id": 741,
+      "name": "Hustle"
+    },
+    {
+      "id": 742,
+      "name": "Arrow"
+    },
+    {
+      "id": 743,
+      "name": "Hyota"
+    },
+    {
+      "id": 744,
+      "name": "Barrel"
+    },
+    {
+      "id": 745,
+      "name": "Brahm"
+    },
+    {
+      "id": 746,
+      "name": "Imu"
+    },
+    {
+      "id": 747,
+      "name": "Cho"
+    },
+    {
+      "id": 748,
+      "name": "Omasa"
+    },
+    {
+      "id": 749,
+      "name": "Tsunagoro"
+    },
+    {
+      "id": 750,
+      "name": "Yatappe"
+    },
+    {
+      "id": 751,
+      "name": "Hammond"
+    },
+    {
+      "id": 752,
+      "name": "Kadar"
+    },
+    {
+      "id": 753,
+      "name": "Chocolat"
+    },
+    {
+      "id": 754,
+      "name": "Cocoa"
+    },
+    {
+      "id": 755,
+      "name": "Drip"
+    },
+    {
+      "id": 756,
+      "name": "Manjaro"
+    },
+    {
+      "id": 757,
+      "name": "Mounblutain"
+    },
+    {
+      "id": 758,
+      "name": "Nora Gitsune"
+    },
+    {
+      "id": 759,
+      "name": "Turco"
+    },
+    {
+      "id": 760,
+      "name": "Ishilly"
+    },
+    {
+      "id": 761,
+      "name": "Albion"
+    },
+    {
+      "id": 762,
+      "name": "Ankoro"
+    },
+    {
+      "id": 763,
+      "name": "Jalmack"
+    },
+    {
+      "id": 764,
+      "name": "Didit"
+    },
+    {
+      "id": 765,
+      "name": "Bobbin"
+    },
+    {
+      "id": 766,
+      "name": "Du Feld"
+    },
+    {
+      "id": 767,
+      "name": "Giberson"
+    },
+    {
+      "id": 768,
+      "name": "Diesel"
+    },
+    {
+      "id": 769,
+      "name": "Randolph"
+    },
+    {
+      "id": 770,
+      "name": "Chuji"
+    },
+    {
+      "id": 771,
+      "name": "Inbi"
+    },
+    {
+      "id": 772,
+      "name": "Jaki"
+    },
+    {
+      "id": 773,
+      "name": "Goki"
+    },
+    {
+      "id": 774,
+      "name": "Nangi"
+    },
+    {
+      "id": 775,
+      "name": "Hatcha"
+    },
+    {
+      "id": 776,
+      "name": "Kunyun"
+    },
+    {
+      "id": 777,
+      "name": "Juki"
+    },
+    {
+      "id": 778,
+      "name": "Zanki"
+    },
+    {
+      "id": 779,
+      "name": "Rokki"
+    },
+    {
+      "id": 780,
+      "name": "Some"
+    },
+    {
+      "id": 781,
+      "name": "Hihimaru"
+    },
+    {
+      "id": 782,
+      "name": "Mountain God"
+    },
+    {
+      "id": 783,
+      "name": "Koyama"
+    },
+    {
+      "id": 784,
+      "name": "Urashima"
+    },
+    {
+      "id": 785,
+      "name": "Acilia"
+    },
+    {
+      "id": 786,
+      "name": "Ucy"
+    },
+    {
+      "id": 787,
+      "name": "Kyuin"
+    },
+    {
+      "id": 788,
+      "name": "Spartan"
+    },
+    {
+      "id": 789,
+      "name": "Hamlet"
+    },
+    {
+      "id": 790,
+      "name": "Diez Barrels"
+    },
+    {
+      "id": 791,
+      "name": "Hongo"
+    },
+    {
+      "id": 792,
+      "name": "Limejuice"
+    },
+    {
+      "id": 793,
+      "name": "Bonk Punch"
+    },
+    {
+      "id": 794,
+      "name": "Building Snake"
+    },
+    {
+      "id": 795,
+      "name": "Monster"
+    },
+    {
+      "id": 796,
+      "name": "Pudding Pudding"
+    },
+    {
+      "id": 797,
+      "name": "Hanger"
+    },
+    {
+      "id": 798,
+      "name": "Ipponume"
+    },
+    {
+      "id": 799,
+      "name": "Yu"
+    },
+    {
+      "id": 800,
+      "name": "Sapi"
+    },
+    {
+      "id": 801,
+      "name": "Momoo"
+    },
+    {
+      "id": 802,
+      "name": "Negikuma Maria"
+    },
+    {
+      "id": 803,
+      "name": "Tamachibi"
+    },
+    {
+      "id": 804,
+      "name": "Take"
+    },
+    {
+      "id": 805,
+      "name": "Shioyaki"
+    },
+    {
+      "id": 806,
+      "name": "Yoshimoto"
+    },
+    {
+      "id": 807,
+      "name": "Yurikah"
+    },
+    {
+      "id": 808,
+      "name": "Packy"
+    },
+    {
+      "id": 809,
+      "name": "Koze"
+    },
+    {
+      "id": 810,
+      "name": "Island Eater"
+    },
+    {
+      "id": 811,
+      "name": "Pinky"
+    },
+    {
+      "id": 812,
+      "name": "Samurai Batts"
+    },
+    {
+      "id": 813,
+      "name": "Ultraking"
+    },
+    {
+      "id": 814,
+      "name": "Octopako"
+    },
+    {
+      "id": 815,
+      "name": "Shandia Chief"
+    },
+    {
+      "id": 816,
+      "name": "Kashigami"
+    },
+    {
+      "id": 817,
+      "name": "Monda"
+    },
+    {
+      "id": 818,
+      "name": "George Mach"
+    },
+    {
+      "id": 819,
+      "name": "Mountain Ricky"
+    },
+    {
+      "id": 820,
+      "name": "Goro"
+    },
+    {
+      "id": 821,
+      "name": "Motobaro"
+    },
+    {
+      "id": 822,
+      "name": "Kairiken"
+    },
+    {
+      "id": 823,
+      "name": "Minoruba"
+    },
+    {
+      "id": 824,
+      "name": "Judy"
+    },
+    {
+      "id": 825,
+      "name": "Marie"
+    },
+    {
+      "id": 826,
+      "name": "Heat"
+    },
+    {
+      "id": 827,
+      "name": "Wire"
+    },
+    {
+      "id": 828,
+      "name": "Pascia"
+    },
+    {
+      "id": 829,
+      "name": "Lacuba"
+    },
+    {
+      "id": 830,
+      "name": "Kitton"
+    },
+    {
+      "id": 831,
+      "name": "Taroimo"
+    },
+    {
+      "id": 832,
+      "name": "Shanba"
+    },
+    {
+      "id": 833,
+      "name": "Jean Goen"
+    },
+    {
+      "id": 834,
+      "name": "An Zengaiina"
+    },
+    {
+      "id": 835,
+      "name": "Basilisk"
+    },
+    {
+      "id": 836,
+      "name": "Doha Ittanka II"
+    },
+    {
+      "id": 837,
+      "name": "Sphinx"
+    },
+    {
+      "id": 838,
+      "name": "Dobby Ibadonbo"
+    },
+    {
+      "id": 839,
+      "name": "Kairo Kureyo"
+    },
+    {
+      "id": 840,
+      "name": "Bellett"
+    },
+    {
+      "id": 841,
+      "name": "Usakkov"
+    },
+    {
+      "id": 842,
+      "name": "Bunny Joe"
+    },
+    {
+      "id": 843,
+      "name": "Dalmatian"
+    },
+    {
+      "id": 844,
+      "name": "Candre"
+    },
+    {
+      "id": 845,
+      "name": "Fishbonen"
+    },
+    {
+      "id": 846,
+      "name": "Minister of the Left"
+    },
+    {
+      "id": 847,
+      "name": "Minister of the Right"
+    },
+    {
+      "id": 848,
+      "name": "Camel"
+    },
+    {
+      "id": 849,
+      "name": "Gatz"
+    },
+    {
+      "id": 850,
+      "name": "Agyo"
+    },
+    {
+      "id": 851,
+      "name": "Ryunosuke"
+    },
+    {
+      "id": 852,
+      "name": "Charlotte Dacquoise"
+    },
+    {
+      "id": 853,
+      "name": "Loki"
+    },
+    {
+      "id": 854,
+      "name": "Charlotte Basskarte"
+    },
+    {
+      "id": 855,
+      "name": "Charlotte Cinnamon"
+    },
+    {
+      "id": 856,
+      "name": "Charlotte Citron"
+    },
+    {
+      "id": 857,
+      "name": "Charlotte Dosmarche"
+    },
+    {
+      "id": 858,
+      "name": "Charlotte High-Fat"
+    },
+    {
+      "id": 859,
+      "name": "Charlotte Kanten"
+    },
+    {
+      "id": 860,
+      "name": "Charlotte Mobile"
+    },
+    {
+      "id": 861,
+      "name": "Charlotte Saint-Marc"
+    },
+    {
+      "id": 862,
+      "name": "Charlotte Tablet"
+    },
+    {
+      "id": 863,
+      "name": "Charlotte Zuccotto"
+    },
+    {
+      "id": 864,
+      "name": "Charlotte Laurin"
+    },
+    {
+      "id": 865,
+      "name": "Charlotte Bavarois"
+    },
+    {
+      "id": 866,
+      "name": "Charlotte Brownie"
+    },
+    {
+      "id": 867,
+      "name": "Charlotte Joconde"
+    },
+    {
+      "id": 868,
+      "name": "Minatomo (Wano)"
+    },
+    {
+      "id": 869,
+      "name": "Tsugaru Umi"
+    },
+    {
+      "id": 870,
+      "name": "Jibuemon"
+    },
+    {
+      "id": 871,
+      "name": "Bingo"
+    },
+    {
+      "id": 872,
+      "name": "Bongo"
+    },
+    {
+      "id": 873,
+      "name": "Bungo"
+    },
+    {
+      "id": 874,
+      "name": "Shimotsuki Yasuie"
+    },
+    {
+      "id": 875,
+      "name": "Madilloman"
+    },
+    {
+      "id": 876,
+      "name": "Hera"
+    },
+    {
+      "id": 877,
+      "name": "Shimotsuki Kozaburo"
+    },
+    {
+      "id": 878,
+      "name": "Yuki"
+    },
+    {
+      "id": 879,
+      "name": "Agotogi"
+    },
+    {
+      "id": 880,
+      "name": "Aswa"
+    },
+    {
+      "id": 881,
+      "name": "Okame"
+    },
+    {
+      "id": 882,
+      "name": "Natto"
+    },
+    {
+      "id": 883,
+      "name": "Maidy"
+    },
+    {
+      "id": 884,
+      "name": "Potsun"
+    },
+    {
+      "id": 885,
+      "name": "Terry"
+    },
+    {
+      "id": 886,
+      "name": "Jobo"
+    },
+    {
+      "id": 887,
+      "name": "Dirt Boss"
+    },
+    {
+      "id": 888,
+      "name": "Forest Boss"
+    },
+    {
+      "id": 889,
+      "name": "Antonio"
+    },
+    {
+      "id": 890,
+      "name": "Devil Dias"
+    },
+    {
+      "id": 891,
+      "name": "Faust"
+    },
+    {
+      "id": 892,
+      "name": "Candy"
+    },
+    {
+      "id": 893,
+      "name": "Pankuta Dakeyan"
+    },
+    {
+      "id": 894,
+      "name": "Muchana"
+    },
+    {
+      "id": 895,
+      "name": "Sukoshiba Kanishitoru"
+    },
+    {
+      "id": 896,
+      "name": "Francois"
+    },
+    {
+      "id": 897,
+      "name": "Tsunokkov"
+    },
+    {
+      "id": 898,
+      "name": "Ahho Desunen IX"
+    },
+    {
+      "id": 899,
+      "name": "Ahho Zurako"
+    },
+    {
+      "id": 900,
+      "name": "Kasa"
+    },
+    {
+      "id": 901,
+      "name": "Damask"
+    },
+    {
+      "id": 902,
+      "name": "Meadows"
+    },
+    {
+      "id": 903,
+      "name": "Mummy"
+    },
+    {
+      "id": 904,
+      "name": "Rolling Logan"
+    },
+    {
+      "id": 905,
+      "name": "Charlotte Mondée"
+    },
+    {
+      "id": 906,
+      "name": "Charlotte Effilée"
+    },
+    {
+      "id": 907,
+      "name": "Charlotte Kato"
+    },
+    {
+      "id": 908,
+      "name": "Charlotte Compo"
+    },
+    {
+      "id": 909,
+      "name": "Ham Burger"
+    },
+    {
+      "id": 910,
+      "name": "Sarie Nantokanette"
+    },
+    {
+      "id": 911,
+      "name": "Époni"
+    },
+    {
+      "id": 912,
+      "name": "Nyasha (Catcar)"
+    },
+    {
+      "id": 913,
+      "name": "Noble Croc"
+    },
+    {
+      "id": 914,
+      "name": "Raideen"
+    },
+    {
+      "id": 915,
+      "name": "Pandora"
+    },
+    {
+      "id": 916,
+      "name": "Lady Tree"
+    },
+    {
+      "id": 917,
+      "name": "Jigra"
+    },
+    {
+      "id": 918,
+      "name": "Komane"
+    },
+    {
+      "id": 919,
+      "name": "Milo"
+    },
+    {
+      "id": 920,
+      "name": "Cotton"
+    },
+    {
+      "id": 921,
+      "name": "Wellington"
+    },
+    {
+      "id": 922,
+      "name": "Bankuro"
+    },
+    {
+      "id": 923,
+      "name": "CB Gallant"
+    },
+    {
+      "id": 924,
+      "name": "Donquino"
+    },
+    {
+      "id": 925,
+      "name": "Ganryu (Roger Pirates)"
+    },
+    {
+      "id": 926,
+      "name": "MAX Marx"
+    },
+    {
+      "id": 927,
+      "name": "Millet Pine"
+    },
+    {
+      "id": 928,
+      "name": "Moon Isaac Jr."
+    },
+    {
+      "id": 929,
+      "name": "Mr. Momora"
+    },
+    {
+      "id": 930,
+      "name": "Mugren"
+    },
+    {
+      "id": 931,
+      "name": "Petermoo"
+    },
+    {
+      "id": 932,
+      "name": "Rangram"
+    },
+    {
+      "id": 933,
+      "name": "Spencer"
+    },
+    {
+      "id": 934,
+      "name": "Yui"
+    },
+    {
+      "id": 935,
+      "name": "Erio"
+    },
+    {
+      "id": 936,
+      "name": "Jacksonbanner"
+    },
+    {
+      "id": 937,
+      "name": "Rowing"
+    },
+    {
+      "id": 938,
+      "name": "Dive"
+    },
+    {
+      "id": 939,
+      "name": "Gig"
+    },
+    {
+      "id": 940,
+      "name": "Bubblegum"
+    },
+    {
+      "id": 941,
+      "name": "Pomp"
+    },
+    {
+      "id": 942,
+      "name": "UK"
+    },
+    {
+      "id": 943,
+      "name": "Boogie"
+    },
+    {
+      "id": 944,
+      "name": "Hip"
+    },
+    {
+      "id": 945,
+      "name": "House"
+    },
+    {
+      "id": 946,
+      "name": "Mosh"
+    },
+    {
+      "id": 947,
+      "name": "Reck"
+    },
+    {
+      "id": 948,
+      "name": "Jaguar"
+    },
+    {
+      "id": 949,
+      "name": "Papas"
+    },
+    {
+      "id": 950,
+      "name": "Quincy"
+    },
+    {
+      "id": 951,
+      "name": "Compo (Kid Pirates)"
+    },
+    {
+      "id": 952,
+      "name": "Disc J"
+    },
+    {
+      "id": 953,
+      "name": "Hop"
+    },
+    {
+      "id": 954,
+      "name": "Moai"
+    },
+    {
+      "id": 955,
+      "name": "Ho"
+    },
+    {
+      "id": 956,
+      "name": "Okome"
+    },
+    {
+      "id": 957,
+      "name": "Hakowan"
+    },
+    {
+      "id": 958,
+      "name": "Saru"
+    },
+    {
+      "id": 959,
+      "name": "Byron"
+    },
+    {
+      "id": 960,
+      "name": "Kinoko"
+    },
+    {
+      "id": 961,
+      "name": "Reuder"
+    },
+    {
+      "id": 962,
+      "name": "Howling Gab"
+    },
+    {
+      "id": 963,
+      "name": "Gyro"
+    },
+    {
+      "id": 964,
+      "name": "Dragon Number Thirteen"
+    },
+    {
+      "id": 965,
+      "name": "Charlotte Hachée"
+    },
+    {
+      "id": 966,
+      "name": "Charlotte Angel"
+    },
+    {
+      "id": 967,
+      "name": "Charlotte Mash"
+    },
+    {
+      "id": 968,
+      "name": "Charlotte Cornstarch"
+    },
+    {
+      "id": 969,
+      "name": "Charlotte Mozart"
+    },
+    {
+      "id": 970,
+      "name": "Charlotte Melise"
+    },
+    {
+      "id": 971,
+      "name": "Charlotte Prim"
+    },
+    {
+      "id": 972,
+      "name": "Charlotte Marble"
+    },
+    {
+      "id": 973,
+      "name": "Charlotte Maple"
+    },
+    {
+      "id": 974,
+      "name": "Charlotte Panna"
+    },
+    {
+      "id": 975,
+      "name": "Charlotte Nutmeg"
+    },
+    {
+      "id": 976,
+      "name": "Charlotte Akimeg"
+    },
+    {
+      "id": 977,
+      "name": "Charlotte Allmeg"
+    },
+    {
+      "id": 978,
+      "name": "Charlotte Harumeg"
+    },
+    {
+      "id": 979,
+      "name": "Charlotte Fuyumeg"
+    },
+    {
+      "id": 980,
+      "name": "Charlotte Wafers"
+    },
+    {
+      "id": 981,
+      "name": "Charlotte Normande"
+    },
+    {
+      "id": 982,
+      "name": "Charlotte Basans"
+    },
+    {
+      "id": 983,
+      "name": "Charlotte Montb"
+    },
+    {
+      "id": 984,
+      "name": "Charlotte Chiboust"
+    },
+    {
+      "id": 985,
+      "name": "Charlotte Newichi"
+    },
+    {
+      "id": 986,
+      "name": "Charlotte Newji"
+    },
+    {
+      "id": 987,
+      "name": "Charlotte Newsan"
+    },
+    {
+      "id": 988,
+      "name": "Charlotte Newshi"
+    },
+    {
+      "id": 989,
+      "name": "Charlotte Nougat"
+    },
+    {
+      "id": 990,
+      "name": "Charlotte Wiro"
+    },
+    {
+      "id": 991,
+      "name": "Charlotte De-Chat"
+    },
+    {
+      "id": 992,
+      "name": "Mororon"
+    },
+    {
+      "id": 993,
+      "name": "Gally"
+    },
+    {
+      "id": 994,
+      "name": "Aremo Ganmi"
+    },
+    {
+      "id": 995,
+      "name": "Mukkashimi Tower"
+    },
+    {
+      "id": 996,
+      "name": "Esta"
+    },
+    {
+      "id": 997,
+      "name": "Maujii"
+    },
+    {
+      "id": 998,
+      "name": "Fourtricks"
+    },
+    {
+      "id": 999,
+      "name": "Puppu"
+    },
+    {
+      "id": 1000,
+      "name": "Moyle"
+    },
+    {
+      "id": 1001,
+      "name": "Mochi"
+    },
+    {
+      "id": 1002,
+      "name": "Koda"
+    },
+    {
+      "id": 1003,
+      "name": "Marilyn"
+    },
+    {
+      "id": 1004,
+      "name": "Kyuji"
+    },
+    {
+      "id": 1005,
+      "name": "Gina"
+    },
+    {
+      "id": 1006,
+      "name": "Shu"
+    },
+    {
+      "id": 1007,
+      "name": "Seamars"
+    },
+    {
+      "id": 1008,
+      "name": "Terry Gilteo"
+    },
+    {
+      "id": 1009,
+      "name": "Margarita"
+    },
+    {
+      "id": 1010,
+      "name": "Nitro"
+    },
+    {
+      "id": 1011,
+      "name": "Rabiyan"
+    },
+    {
+      "id": 1012,
+      "name": "Wany"
+    },
+    {
+      "id": 1013,
+      "name": "Tama (Sphinx)"
+    },
+    {
+      "id": 1014,
+      "name": "Maha"
+    },
+    {
+      "id": 1015,
+      "name": "Bobomba"
+    },
+    {
+      "id": 1016,
+      "name": "Nubon"
+    },
+    {
+      "id": 1017,
+      "name": "Pellini"
+    },
+    {
+      "id": 1018,
+      "name": "Grabar"
+    },
+    {
+      "id": 1019,
+      "name": "Baxcon"
+    },
+    {
+      "id": 1020,
+      "name": "Uhho"
+    },
+    {
+      "id": 1021,
+      "name": "Shin Detamaruka"
+    },
+    {
+      "id": 1022,
+      "name": "Shin Jaiya"
+    },
+    {
+      "id": 1023,
+      "name": "Tegata Ringana"
+    },
+    {
+      "id": 1024,
+      "name": "Banzaburo"
+    },
+    {
+      "id": 1025,
+      "name": "Tenjo-Sagari"
+    },
+    {
+      "id": 1026,
+      "name": "Nure-Onna"
+    },
+    {
+      "id": 1027,
+      "name": "Caimanlady"
+    },
+    {
+      "id": 1028,
+      "name": "Wanyudo"
+    },
+    {
+      "id": 1029,
+      "name": "Tensei"
+    },
+    {
+      "id": 1030,
+      "name": "Blumarine"
+    },
+    {
+      "id": 1031,
+      "name": "Bushon"
+    },
+    {
+      "id": 1032,
+      "name": "Cancer"
+    },
+    {
+      "id": 1033,
+      "name": "Catacombo"
+    },
+    {
+      "id": 1034,
+      "name": "Happa Yamao"
+    },
+    {
+      "id": 1035,
+      "name": "Herb"
+    },
+    {
+      "id": 1036,
+      "name": "Isa"
+    },
+    {
+      "id": 1037,
+      "name": "Junan"
+    },
+    {
+      "id": 1038,
+      "name": "Kairen"
+    },
+    {
+      "id": 1039,
+      "name": "Kasagoba"
+    },
+    {
+      "id": 1040,
+      "name": "Kibagaeru"
+    },
+    {
+      "id": 1041,
+      "name": "Kiev"
+    },
+    {
+      "id": 1042,
+      "name": "Lulis"
+    },
+    {
+      "id": 1043,
+      "name": "Papaneel"
+    },
+    {
+      "id": 1044,
+      "name": "Schollzo"
+    },
+    {
+      "id": 1045,
+      "name": "Seira"
+    },
+    {
+      "id": 1046,
+      "name": "Spector"
+    },
+    {
+      "id": 1047,
+      "name": "Warashi"
+    },
+    {
+      "id": 1048,
+      "name": "Yotsubane"
+    },
+    {
+      "id": 1049,
+      "name": "Beer VI"
+    },
+    {
+      "id": 1050,
+      "name": "Buche"
+    },
+    {
+      "id": 1051,
+      "name": "Chao"
+    },
+    {
+      "id": 1052,
+      "name": "Chichilisia"
+    },
+    {
+      "id": 1053,
+      "name": "Eggplant Soldier"
+    },
+    {
+      "id": 1054,
+      "name": "Gorobe"
+    },
+    {
+      "id": 1055,
+      "name": "Hotei"
+    },
+    {
+      "id": 1056,
+      "name": "Uholisia"
+    },
+    {
+      "id": 1057,
+      "name": "Seki"
+    },
+    {
+      "id": 1058,
+      "name": "Shinosuke"
+    },
+    {
+      "id": 1059,
+      "name": "Uni"
+    },
+    {
+      "id": 1060,
+      "name": "Ibusu"
+    },
+    {
+      "id": 1061,
+      "name": "Bunbuku"
+    },
+    {
+      "id": 1062,
+      "name": "Gama Pyonnosuke"
+    },
+    {
+      "id": 1063,
+      "name": "Kumagoro"
+    },
+    {
+      "id": 1064,
+      "name": "Kobe"
+    },
+    {
+      "id": 1065,
+      "name": "Kisegawa"
+    },
+    {
+      "id": 1066,
+      "name": "Tokijiro"
+    },
+    {
+      "id": 1067,
+      "name": "Rakuda"
+    },
+    {
+      "id": 1068,
+      "name": "Donovan"
+    },
+    {
+      "id": 1069,
+      "name": "Busshiri"
+    },
+    {
+      "id": 1070,
+      "name": "Gram"
+    },
+    {
+      "id": 1071,
+      "name": "Hocha"
+    },
+    {
+      "id": 1072,
+      "name": "Mizuira"
+    },
+    {
+      "id": 1073,
+      "name": "Oran"
+    },
+    {
+      "id": 1074,
+      "name": "Rint"
+    },
+    {
+      "id": 1075,
+      "name": "Roche"
+    },
+    {
+      "id": 1076,
+      "name": "Zadie"
+    },
+    {
+      "id": 1077,
+      "name": "Marumieta"
+    },
+    {
+      "id": 1078,
+      "name": "Yamenahare"
+    },
+    {
+      "id": 1079,
+      "name": "Marin"
+    },
+    {
+      "id": 1080,
+      "name": "Humphrey"
+    },
+    {
+      "id": 1081,
+      "name": "Splash"
+    },
+    {
+      "id": 1082,
+      "name": "Splatter"
+    },
+    {
+      "id": 1083,
+      "name": "Bimine"
+    },
+    {
+      "id": 1084,
+      "name": "Uzu"
+    },
+    {
+      "id": 1085,
+      "name": "Mario"
+    },
+    {
+      "id": 1086,
+      "name": "Ban Dedessinée"
+    },
+    {
+      "id": 1087,
+      "name": "Cezar"
+    },
+    {
+      "id": 1088,
+      "name": "Chap"
+    },
+    {
+      "id": 1089,
+      "name": "Iwatobi"
+    },
+    {
+      "id": 1090,
+      "name": "Ramen"
+    },
+    {
+      "id": 1091,
+      "name": "Tea IV"
+    },
+    {
+      "id": 1092,
+      "name": "Matryosaka"
+    },
+    {
+      "id": 1093,
+      "name": "Matryoseka"
+    },
+    {
+      "id": 1094,
+      "name": "Matryosoka"
+    },
+    {
+      "id": 1095,
+      "name": "Matryosuka"
+    },
+    {
+      "id": 1096,
+      "name": "Couran"
+    },
+    {
+      "id": 1097,
+      "name": "Furrari"
+    },
+    {
+      "id": 1098,
+      "name": "Jeep"
+    },
+    {
+      "id": 1099,
+      "name": "Lemoncheese"
+    },
+    {
+      "id": 1100,
+      "name": "Mari"
+    },
+    {
+      "id": 1101,
+      "name": "Moqueca"
+    },
+    {
+      "id": 1102,
+      "name": "Nashi"
+    },
+    {
+      "id": 1103,
+      "name": "Neggy"
+    },
+    {
+      "id": 1104,
+      "name": "Sauce"
+    },
+    {
+      "id": 1105,
+      "name": "Tritobu"
+    },
+    {
+      "id": 1106,
+      "name": "Wheel"
+    },
+    {
+      "id": 1107,
+      "name": "Stroganoff"
+    },
+    {
+      "id": 1108,
+      "name": "Takao"
+    },
+    {
+      "id": 1109,
+      "name": "Sandayu"
+    },
+    {
+      "id": 1110,
+      "name": "Asashichi"
+    },
+    {
+      "id": 1111,
+      "name": "Koito"
+    },
+    {
+      "id": 1112,
+      "name": "Sugamichi"
+    },
+    {
+      "id": 1113,
+      "name": "Warazane"
+    },
+    {
+      "id": 1114,
+      "name": "Inukai"
+    },
+    {
+      "id": 1115,
+      "name": "Tsurue Monnosuke"
+    },
+    {
+      "id": 1116,
+      "name": "Nokotti"
+    },
+    {
+      "id": 1117,
+      "name": "Uwattsura"
+    },
+    {
+      "id": 1118,
+      "name": "Genrin"
+    },
+    {
+      "id": 1119,
+      "name": "Noriko"
+    },
+    {
+      "id": 1120,
+      "name": "Giro Chintaro"
+    },
+    {
+      "id": 1121,
+      "name": "Oide"
+    },
+    {
+      "id": 1122,
+      "name": "Toyama Tsujigiro"
+    },
+    {
+      "id": 1123,
+      "name": "Massui"
+    },
+    {
+      "id": 1124,
+      "name": "Atagoyama"
+    },
+    {
+      "id": 1125,
+      "name": "Hiroshi"
+    },
+    {
+      "id": 1126,
+      "name": "Saikoro"
+    },
+    {
+      "id": 1127,
+      "name": "Serizawa"
+    },
+    {
+      "id": 1128,
+      "name": "Wakasa"
+    },
+    {
+      "id": 1129,
+      "name": "Yokan"
+    },
+    {
+      "id": 1130,
+      "name": "Inoichibannosuke"
+    },
+    {
+      "id": 1131,
+      "name": "Kinbo"
+    },
+    {
+      "id": 1132,
+      "name": "Yame"
+    },
+    {
+      "id": 1133,
+      "name": "Chihaya"
+    },
+    {
+      "id": 1134,
+      "name": "Ginnosuke"
+    },
+    {
+      "id": 1135,
+      "name": "Hara"
+    },
+    {
+      "id": 1136,
+      "name": "Kagero"
+    },
+    {
+      "id": 1137,
+      "name": "Kurosawa"
+    },
+    {
+      "id": 1138,
+      "name": "Tabuhachiro"
+    },
+    {
+      "id": 1139,
+      "name": "Chocho"
+    },
+    {
+      "id": 1140,
+      "name": "Home"
+    },
+    {
+      "id": 1141,
+      "name": "Pudos"
+    },
+    {
+      "id": 1142,
+      "name": "Kikipatsu"
+    },
+    {
+      "id": 1143,
+      "name": "Maki"
+    },
+    {
+      "id": 1144,
+      "name": "Tori"
+    },
+    {
+      "id": 1145,
+      "name": "Akudai Kanzaburo"
+    },
+    {
+      "id": 1146,
+      "name": "Donannoyo"
+    },
+    {
+      "id": 1147,
+      "name": "Dotaku"
+    },
+    {
+      "id": 1148,
+      "name": "Hidayu"
+    },
+    {
+      "id": 1149,
+      "name": "Ibiributsu"
+    },
+    {
+      "id": 1150,
+      "name": "Jujiro"
+    },
+    {
+      "id": 1151,
+      "name": "Kakunoshin"
+    },
+    {
+      "id": 1152,
+      "name": "Kamekichi"
+    },
+    {
+      "id": 1153,
+      "name": "Kojuro"
+    },
+    {
+      "id": 1154,
+      "name": "Monjiro"
+    },
+    {
+      "id": 1155,
+      "name": "Ukon"
+    },
+    {
+      "id": 1156,
+      "name": "Waruno Furishiro"
+    },
+    {
+      "id": 1157,
+      "name": "Doringo"
+    },
+    {
+      "id": 1158,
+      "name": "Sunbell"
+    },
+    {
+      "id": 1159,
+      "name": "Taro"
+    },
+    {
+      "id": 1160,
+      "name": "Seagull Guns Nozdon"
+    },
+    {
+      "id": 1161,
+      "name": "Adele"
+    },
+    {
+      "id": 1162,
+      "name": "Chappe"
+    },
+    {
+      "id": 1163,
+      "name": "Chesskippa"
+    },
+    {
+      "id": 1164,
+      "name": "Cosmo"
+    },
+    {
+      "id": 1165,
+      "name": "Daddy Dee"
+    },
+    {
+      "id": 1166,
+      "name": "Daidalos"
+    },
+    {
+      "id": 1167,
+      "name": "Egana"
+    },
+    {
+      "id": 1168,
+      "name": "Fillonce"
+    },
+    {
+      "id": 1169,
+      "name": "Hiramera"
+    },
+    {
+      "id": 1170,
+      "name": "Laskey"
+    },
+    {
+      "id": 1171,
+      "name": "Mayushika"
+    },
+    {
+      "id": 1172,
+      "name": "Mero"
+    },
+    {
+      "id": 1173,
+      "name": "Sonieh"
+    },
+    {
+      "id": 1174,
+      "name": "Queen Mama Chanter"
+    },
+    {
+      "id": 1175,
+      "name": "Kamijiro"
+    },
+    {
+      "id": 1176,
+      "name": "Azuki"
+    },
+    {
+      "id": 1177,
+      "name": "Galaxy"
+    },
+    {
+      "id": 1178,
+      "name": "Gode"
+    },
+    {
+      "id": 1179,
+      "name": "Goo"
+    },
+    {
+      "id": 1180,
+      "name": "Lip Doughty"
+    },
+    {
+      "id": 1181,
+      "name": "Mizuta Madaisuki"
+    },
+    {
+      "id": 1182,
+      "name": "Mizuta Mawaritosuki"
+    },
+    {
+      "id": 1183,
+      "name": "Run"
+    },
+    {
+      "id": 1184,
+      "name": "Sancrin"
+    },
+    {
+      "id": 1185,
+      "name": "Sharinguru"
+    },
+    {
+      "id": 1186,
+      "name": "Smooge"
+    },
+    {
+      "id": 1187,
+      "name": "Stevie"
+    },
+    {
+      "id": 1188,
+      "name": "Gorishiro"
+    },
+    {
+      "id": 1189,
+      "name": "Kazenbo"
+    },
+    {
+      "id": 1190,
+      "name": "Aruyutayan V"
+    },
+    {
+      "id": 1191,
+      "name": "Chiya"
+    },
+    {
+      "id": 1192,
+      "name": "Coburn"
+    },
+    {
+      "id": 1193,
+      "name": "Fen Bock"
+    },
+    {
+      "id": 1194,
+      "name": "Hangan"
+    },
+    {
+      "id": 1195,
+      "name": "Roji"
+    },
+    {
+      "id": 1196,
+      "name": "Tate"
+    },
+    {
+      "id": 1197,
+      "name": "Ubau"
+    },
+    {
+      "id": 1198,
+      "name": "Asahija"
+    },
+    {
+      "id": 1199,
+      "name": "Haritsu Kendiyo"
+    },
+    {
+      "id": 1200,
+      "name": "Honner"
+    },
+    {
+      "id": 1201,
+      "name": "Ishigo Shitemanna"
+    },
+    {
+      "id": 1202,
+      "name": "Kanezenny"
+    },
+    {
+      "id": 1203,
+      "name": "Kurotsuru"
+    },
+    {
+      "id": 1204,
+      "name": "Nigeratta"
+    },
+    {
+      "id": 1205,
+      "name": "Erik (Alabasta Rebel)"
+    },
+    {
+      "id": 1206,
+      "name": "Aggie 68"
+    },
+    {
+      "id": 1207,
+      "name": "Barry"
+    },
+    {
+      "id": 1208,
+      "name": "Ducky Bree"
+    },
+    {
+      "id": 1209,
+      "name": "Ganryu (Spade Pirates)"
+    },
+    {
+      "id": 1210,
+      "name": "Jorge"
+    },
+    {
+      "id": 1211,
+      "name": "Kakukaku"
+    },
+    {
+      "id": 1212,
+      "name": "Kukai"
+    },
+    {
+      "id": 1213,
+      "name": "Kyukyu"
+    },
+    {
+      "id": 1214,
+      "name": "Shiki"
+    },
+    {
+      "id": 1215,
+      "name": "Indigo"
+    },
+    {
+      "id": 1216,
+      "name": "Cornelia"
+    },
+    {
+      "id": 1217,
+      "name": "Dogya"
+    },
+    {
+      "id": 1218,
+      "name": "Finamore"
+    },
+    {
+      "id": 1219,
+      "name": "Hublot"
+    },
+    {
+      "id": 1220,
+      "name": "Kimel"
+    },
+    {
+      "id": 1221,
+      "name": "Leonero"
+    },
+    {
+      "id": 1222,
+      "name": "Saber"
+    },
+    {
+      "id": 1223,
+      "name": "Scotch (Iron Boy)"
+    },
+    {
+      "id": 1224,
+      "name": "Kotetsu"
+    },
+    {
+      "id": 1225,
+      "name": "Master (Tunnel Foreman)"
+    },
+    {
+      "id": 1226,
+      "name": "MocDonald (Tree Zombie)"
+    },
+    {
+      "id": 1227,
+      "name": "Village Mayor (Harahettania)"
+    },
+    {
+      "id": 1228,
+      "name": "Unigaro (Unicorn Zombie)"
+    },
+    {
+      "id": 1229,
+      "name": "Louis Arnot"
+    },
+    {
+      "id": 1230,
+      "name": "Joy Boy"
+    },
+    {
+      "id": 1231,
+      "name": "Ochoku"
+    },
+    {
+      "id": 1232,
+      "name": "Silver Axe"
+    },
+    {
+      "id": 1233,
+      "name": "Dr. Vegapunk"
+    },
+    {
+      "id": 1234,
+      "name": "Bao (Zombie)"
+    },
+    {
+      "id": 1235,
+      "name": "Buhichuck (Pig Zombie)"
+    },
+    {
+      "id": 1236,
+      "name": "Cerberus (Zombie)"
+    },
+    {
+      "id": 1237,
+      "name": "Gyoro (Zombie)"
+    },
+    {
+      "id": 1238,
+      "name": "Nin (Zombie)"
+    },
+    {
+      "id": 1239,
+      "name": "Kurokoma"
+    },
+    {
+      "id": 1240,
+      "name": "Kumadori Yamanbako"
+    },
+    {
+      "id": 1241,
+      "name": "Gaburu"
+    },
+    {
+      "id": 1242,
+      "name": "Katsuzo"
+    },
+    {
+      "id": 1243,
+      "name": "Choco-Police"
+    },
+    {
+      "id": 1244,
+      "name": "Willie Gallon"
+    },
+    {
+      "id": 1245,
+      "name": "Vander Decken (First)"
+    },
+    {
+      "id": 1246,
+      "name": "Jew Wall"
+    },
+    {
+      "id": 1247,
+      "name": "Gatherine"
+    },
+    {
+      "id": 1248,
+      "name": "Miss Mother's Day"
+    },
+    {
+      "id": 1249,
+      "name": "Miss Saturday"
+    },
+    {
+      "id": 1250,
+      "name": "Miss Thursday"
+    },
+    {
+      "id": 1251,
+      "name": "Miss Tuesday"
+    },
+    {
+      "id": 1252,
+      "name": "Mr. 6"
+    },
+    {
+      "id": 1253,
+      "name": "Mr. 10"
+    },
+    {
+      "id": 1254,
+      "name": "Mr. 12"
+    },
+    {
+      "id": 1255,
+      "name": "Roche Tomson"
+    },
+    {
+      "id": 1256,
+      "name": "Captain Harisenbon"
+    },
+    {
+      "id": 1257,
+      "name": "Minatomo (East Blue)"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "curated-0",
+      "ids": [
+        9,
+        496
+      ],
+      "favored": 9,
+      "chapters": [
+        1035,
+        1036
+      ],
+      "fact": "Zoro defeats King at Onigashima.",
+      "feat": "Zoro lands the decisive sword attack; King falls unconscious.",
+      "caveat": "This was a raid battle, not a fresh-start controlled duel. A healthy rematch is an inference, not a canon result."
+    },
+    {
+      "id": "curated-1",
+      "ids": [
+        36,
+        497
+      ],
+      "favored": 36,
+      "chapters": [
+        1034,
+        1035
+      ],
+      "fact": "Sanji defeats Queen at Onigashima.",
+      "feat": "Sanji uses Ifrit Jambe; Queen is sent off the island.",
+      "caveat": "Both fighters had already fought during the raid, and Queen was distracted by O-Some. A healthy rematch is an inference, not a canon result."
+    }
+  ]
+}

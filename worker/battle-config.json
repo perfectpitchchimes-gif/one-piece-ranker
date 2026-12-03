@@ -1,0 +1,42 @@
+{
+  "approval": {
+    "approved": true,
+    "currency": "USD",
+    "maxTotalUSD": 1,
+    "textModel": "gpt-6.1-terra",
+    "reasoningEffort": "low",
+    "imageModel": "gpt-image-2.6-sunburst",
+    "imageQuality": "high",
+    "imageComplexity": "high",
+    "rosterIds": [
+      9,
+      496
+    ],
+    "scope": "Explicit user-click battles, including the user-requested three random tests. One run at a time, at most two Terra text and one image request per run, no automatic retries. Conservative per-run estimate gate of USD 1, not a provider-enforced cap.",
+    "textOutputTokens": [
+      20000,
+      20000
+    ],
+    "layout": "dynamic-spread",
+    "imageSize": "1536x1024",
+    "textTimeoutMs": 60000,
+    "imageTimeoutMs": 180000,
+    "runTimeoutMs": 310000
+  },
+  "reviewedPrices": {
+    "currency": "USD",
+    "textModel": "gpt-6.1-terra",
+    "imageModel": "gpt-image-2.6-sunburst",
+    "reviewedAt": "2026-11-06",
+    "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra ; https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst ; https://developers.openai.com/api/reference/resources/images/methods/generate",
+    "textInputPerMillionUSD": 1.25,
+    "textOutputPerMillionUSD": 5,
+    "imageTextInputPerMillionUSD": 5,
+    "imageOutputPerMillionUSD": 30,
+    "imageOutputTokenAllowance": 20000,
+    "note": "Text input gate uses the higher $1.25/M cache-write price, above standard $1/M. 20,000 image output tokens is a planning reservation, not a documented maximum or provider-enforced cap. Landscape 1536x1024 high quality/high complexity.",
+    "textStandardInputPerMillionUSD": 1,
+    "textCachedInputPerMillionUSD": 0.05,
+    "imageInputPerMillionUSD": 8
+  }
+}

@@ -1,0 +1,1984 @@
+{
+  "reviewedAt": "2026-11-09T22:16:49.826587+00:00",
+  "scope": "Further Wano/Beasts (cards 1266–1578) and Revolutionary (1186–1189) profile verification, with explicit missing food/origin facts from the same reviewed profiles. Database cutoff removed. Research artifact only; no shared merge, roster, site, or Battle file changed.",
+  "sources": [
+    {
+      "id": "opgt-revolutionaries-july2021-further",
+      "title": "OnePiece.it: One Piece Vivre Card: info su Roger, Shanks, Teach!",
+      "url": "https://www.opgt.it/one-piece-vivre-card-info-su-roger-shanks-teach/",
+      "kind": "secondary_translation",
+      "edition": "July 2021 Vivre Card report",
+      "access": "Italian named Revolutionary commander profiles read directly. The article has unrelated errors (Kawamatsu/Kanjuro ages and Lindbergh bounty); none of those values is imported. No claim of independent original-card review.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2021-07-04",
+      "updatedAt": "2021-07-26"
+    },
+    {
+      "id": "mangasfr-beasts-sept2021-further",
+      "title": "Mangas France: September 2021 Vivre Card profiles, post by Ⓙⓞⓚⓔⓡ①③",
+      "url": "https://forums.mangas-fr.com/topic/43626-one-piece-databook-vc-discussions-m%C3%A0j-remarques/?comment=1721336&do=findComment",
+      "kind": "secondary_translation",
+      "edition": "September 2021 Wano/Beasts Vivre Cards; post dated 2021-09-01, edited 2021-09-04",
+      "access": "Explicit named profile fields read directly. The poster warns that the English translation contains mistakes. Only clear scalar fields and unambiguous named food/origin fields admitted; erroneous Ulti April birthday, unknown origin, and garbled food strings are excluded.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2021-09-01",
+      "updatedAt": "2021-09-04"
+    },
+    {
+      "id": "ibtimes-beasts-sept2021-further",
+      "title": "Nica Osorio / International Business Times: New One Piece Vivre Card Pack Reveals Interesting Details About Kaido, Yamato And More",
+      "url": "https://www.ibtimes.com/new-one-piece-vivre-card-pack-reveals-interesting-details-about-kaido-yamato-more-3287099",
+      "kind": "secondary_report",
+      "edition": "Article published September 2 2021 at 9:43 PM EDT",
+      "access": "Explicit secondary report and embedded OROJAPAN profile text read. Used as supporting attribution for ages, Sasaki height/blood, and Yamato blood; not counted as independent of shared social-media translations. Unrelated mistranslated food/gender text not imported.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2021-09-02T21:43:00-04:00"
+    },
+    {
+      "id": "senju-663-profile-further",
+      "title": "ワンピース大全 (senju): Raijin detailed profile",
+      "url": "https://senju88.com/post-1993/",
+      "kind": "secondary_profile",
+      "edition": "Japanese character profile; visible update 2022-07-22",
+      "access": "Japanese 詳細プロフィール fields read directly. No inline primary citation is supplied; this is dated secondary evidence, not an original-card certification.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2020-01-04",
+      "updatedAt": "2022-07-22"
+    },
+    {
+      "id": "senju-661-profile-further",
+      "title": "ワンピース大全 (senju): Daikoku detailed profile",
+      "url": "https://senju88.com/post-2036/",
+      "kind": "secondary_profile",
+      "edition": "Japanese character profile; visible update 2022-07-22",
+      "access": "Japanese 詳細プロフィール fields read directly. No inline primary citation is supplied; this is dated secondary evidence, not an original-card certification.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2020-01-04",
+      "updatedAt": "2022-07-22"
+    },
+    {
+      "id": "senju-668-profile-further",
+      "title": "ワンピース大全 (senju): Kazekage detailed profile",
+      "url": "https://senju88.com/post-2033/",
+      "kind": "secondary_profile",
+      "edition": "Japanese character profile; visible update 2022-07-22",
+      "access": "Japanese 詳細プロフィール fields read directly. No inline primary citation is supplied; this is dated secondary evidence, not an original-card certification.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2020-01-04",
+      "updatedAt": "2022-07-22"
+    },
+    {
+      "id": "senju-662-profile-further",
+      "title": "ワンピース大全 (senju): Fujin detailed profile",
+      "url": "https://senju88.com/post-1996/",
+      "kind": "secondary_profile",
+      "edition": "Japanese character profile; visible update 2022-07-22",
+      "access": "Japanese 詳細プロフィール fields read directly. No inline primary citation is supplied; this is dated secondary evidence, not an original-card certification.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2020-01-04",
+      "updatedAt": "2022-07-22"
+    },
+    {
+      "id": "senju-664-profile-further",
+      "title": "ワンピース大全 (senju): Hanzo detailed profile",
+      "url": "https://senju88.com/post-1991/",
+      "kind": "secondary_profile",
+      "edition": "Japanese character profile; visible update 2022-07-22",
+      "access": "Japanese 詳細プロフィール fields read directly. No inline primary citation is supplied; this is dated secondary evidence, not an original-card certification. Hanzo’s age cell erroneously contains a height (544 cm); it is rejected as unusable age evidence.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2020-01-04",
+      "updatedAt": "2022-07-22"
+    },
+    {
+      "id": "senju-665-profile-further",
+      "title": "ワンピース大全 (senju): Chome detailed profile",
+      "url": "https://senju88.com/post-2031/",
+      "kind": "secondary_profile",
+      "edition": "Japanese character profile; visible update 2022-07-22",
+      "access": "Japanese 詳細プロフィール fields read directly. No inline primary citation is supplied; this is dated secondary evidence, not an original-card certification.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2020-01-04",
+      "updatedAt": "2022-07-22"
+    },
+    {
+      "id": "senju-670-profile-further",
+      "title": "ワンピース大全 (senju): Yazaemon detailed profile",
+      "url": "https://senju88.com/post-2030/",
+      "kind": "secondary_profile",
+      "edition": "Japanese character profile; visible update 2022-07-22",
+      "access": "Japanese 詳細プロフィール fields read directly. No inline primary citation is supplied; this is dated secondary evidence, not an original-card certification.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2020-01-04",
+      "updatedAt": "2022-07-22"
+    },
+    {
+      "id": "senju-666-profile-further",
+      "title": "ワンピース大全 (senju): Jigoku Benten detailed profile",
+      "url": "https://senju88.com/post-2034/",
+      "kind": "secondary_profile",
+      "edition": "Japanese character profile; visible update 2022-07-22",
+      "access": "Japanese 詳細プロフィール fields read directly. No inline primary citation is supplied; this is dated secondary evidence, not an original-card certification.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2020-01-04",
+      "updatedAt": "2022-07-22"
+    },
+    {
+      "id": "senju-669-profile-further",
+      "title": "ワンピース大全 (senju): Sarutobi detailed profile",
+      "url": "https://senju88.com/post-2354/",
+      "kind": "secondary_profile",
+      "edition": "Japanese character profile; visible update 2022-07-22",
+      "access": "Japanese 詳細プロフィール fields read directly. No inline primary citation is supplied; this is dated secondary evidence, not an original-card certification.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2020-01-12",
+      "updatedAt": "2022-07-22"
+    },
+    {
+      "id": "senju-667-profile-further",
+      "title": "ワンピース大全 (senju): Bishamon detailed profile",
+      "url": "https://senju88.com/post-2035/",
+      "kind": "secondary_profile",
+      "edition": "Japanese character profile; visible update 2022-07-22",
+      "access": "Japanese 詳細プロフィール fields read directly. No inline primary citation is supplied; this is dated secondary evidence, not an original-card certification.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2020-01-04",
+      "updatedAt": "2022-07-22"
+    },
+    {
+      "id": "renote-hanzo-age-2024-further",
+      "title": "RENOTE: One Piece birthdays and ages, Hanzo profile",
+      "url": "https://renote.net/articles/328553/page/46",
+      "kind": "secondary_profile",
+      "edition": "Dated secondary article, 2024-11-26",
+      "access": "Hanzo’s named body profile explicitly reports 42 years. The malformed 544 cm age cell in the separate senju profile is not treated as a competing numerical age and is not repaired by guesswork.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2024-11-26"
+    },
+    {
+      "id": "senju-529-profile-further",
+      "title": "ワンピース大全 (senju): Shinobu detailed profile",
+      "url": "https://senju88.com/post-1908/",
+      "kind": "secondary_profile",
+      "edition": "Japanese character profile; visible update 2022-07-22",
+      "access": "Japanese 詳細プロフィール fields read directly. No inline primary citation is supplied; this is dated secondary evidence, not an original-card certification.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2020-01-04",
+      "updatedAt": "2022-07-22"
+    },
+    {
+      "id": "senju-618-profile-further",
+      "title": "ワンピース大全 (senju): Onimaru detailed profile",
+      "url": "https://senju88.com/post-2017/",
+      "kind": "secondary_profile",
+      "edition": "Japanese character profile; visible update 2022-07-22",
+      "access": "Japanese 詳細プロフィール fields read directly. No inline primary citation is supplied; this is dated secondary evidence, not an original-card certification.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2020-01-04",
+      "updatedAt": "2022-07-22"
+    },
+    {
+      "id": "vc-1290-japanese-scan-further",
+      "title": "Vivre Card #1290: Denjiro, original Japanese profile scan",
+      "url": "https://i.postimg.cc/659x1fzZ/1290-Denjiro-A.jpg",
+      "kind": "primary_card_scan",
+      "edition": "July 2021 Wano Vivre Card #1290; public mirror linked 2021-10-10",
+      "access": "Original Japanese card front visually inspected, including card number, name and Profile box. This is a primary-text scan hosted by a third party, not an official-hosted image.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2021-10-10",
+      "publicationDateKind": "mirror post date",
+      "attribution": "Eiichiro Oda / Shueisha; public scan linked by NegaCat on Worstgen",
+      "discoveryURL": "https://worstgen.alwaysdata.net/forum/threads/one-piece-vivre-card-data-book-discussion-thread.61/post-2000948",
+      "sha256": "43a86261a69d922d6bba115bdf894a008eb1af580e27d1ef77ed0671ba7b731e"
+    },
+    {
+      "id": "vc-1297-japanese-scan-further",
+      "title": "Vivre Card #1297: Ashura Doji, original Japanese profile scan",
+      "url": "https://i.postimg.cc/15J1xVYj/1297-Asyuradouji-A.jpg",
+      "kind": "primary_card_scan",
+      "edition": "July 2021 Wano Vivre Card #1297; public mirror linked 2021-10-10",
+      "access": "Original Japanese card front visually inspected, including card number, name and Profile box. This is a primary-text scan hosted by a third party, not an official-hosted image.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2021-10-10",
+      "publicationDateKind": "mirror post date",
+      "attribution": "Eiichiro Oda / Shueisha; public scan linked by NegaCat on Worstgen",
+      "discoveryURL": "https://worstgen.alwaysdata.net/forum/threads/one-piece-vivre-card-data-book-discussion-thread.61/post-2000948",
+      "sha256": "cb23642061cdaaa2486c2d6ee5d3a796729d7774e066ed8f260122046297279b"
+    },
+    {
+      "id": "vc-1385-japanese-scan-further",
+      "title": "Vivre Card #1385: Kawamatsu, original Japanese profile scan",
+      "url": "https://i.postimg.cc/HntDkrWj/1385-Kawamatsu-A.jpg",
+      "kind": "primary_card_scan",
+      "edition": "July 2021 Wano Vivre Card #1385; public mirror linked 2021-10-10",
+      "access": "Original Japanese card front visually inspected, including card number, name and Profile box. This is a primary-text scan hosted by a third party, not an official-hosted image.",
+      "accessedAt": "2026-11-09T22:16:49.826587+00:00",
+      "publishedAt": "2021-10-10",
+      "publicationDateKind": "mirror post date",
+      "attribution": "Eiichiro Oda / Shueisha; public scan linked by NegaCat on Worstgen",
+      "discoveryURL": "https://worstgen.alwaysdata.net/forum/threads/one-piece-vivre-card-data-book-discussion-thread.61/post-2000948",
+      "sha256": "bd5bb0a159176b23936282abc3b3f06adfec023726a897955f0960002dd97f31"
+    }
+  ],
+  "facts": [
+    {
+      "id": "further-wano-2026-608-blood_type",
+      "characterId": 608,
+      "name": "Morley",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opgt-revolutionaries-july2021-further"
+      ],
+      "locator": "NUOVE INFO SUI COMANDATI DELL’ARMATA RIVOLUZIONARIA: named profile / gruppo sanguigno",
+      "note": "Explicit dated secondary profile. Fictional-world blood type retained without ABO substitution."
+    },
+    {
+      "id": "further-wano-2026-605-blood_type",
+      "characterId": 605,
+      "name": "Belo Betty",
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opgt-revolutionaries-july2021-further"
+      ],
+      "locator": "NUOVE INFO SUI COMANDATI DELL’ARMATA RIVOLUZIONARIA: named profile / gruppo sanguigno",
+      "note": "Explicit dated secondary profile. Fictional-world blood type retained without ABO substitution."
+    },
+    {
+      "id": "further-wano-2026-607-blood_type",
+      "characterId": 607,
+      "name": "Lindbergh",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opgt-revolutionaries-july2021-further"
+      ],
+      "locator": "NUOVE INFO SUI COMANDATI DELL’ARMATA RIVOLUZIONARIA: named profile / gruppo sanguigno",
+      "note": "Explicit dated secondary profile. Fictional-world blood type retained without ABO substitution."
+    },
+    {
+      "id": "further-wano-2026-606-blood_type",
+      "characterId": 606,
+      "name": "Karasu",
+      "field": "blood_type",
+      "value": "S",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "opgt-revolutionaries-july2021-further"
+      ],
+      "locator": "NUOVE INFO SUI COMANDATI DELL’ARMATA RIVOLUZIONARIA: named profile / gruppo sanguigno",
+      "note": "Explicit dated secondary profile. Fictional-world blood type retained without ABO substitution."
+    },
+    {
+      "id": "further-wano-2026-614-age",
+      "characterId": 614,
+      "name": "Ulti",
+      "field": "age",
+      "value": 22,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further",
+        "ibtimes-beasts-sept2021-further"
+      ],
+      "locator": "Ulti Vivre Card profile",
+      "note": "Explicit dated secondary Vivre Card profile; not an original Japanese card certification. The age belongs to the 2021 Wano-era profile, not elapsed real-world age or a new alive/dead-status claim.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "further-wano-2026-614-height_cm",
+      "characterId": 614,
+      "name": "Ulti",
+      "field": "height_cm",
+      "value": 173,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further"
+      ],
+      "locator": "Ulti Vivre Card profile",
+      "note": "Explicit dated secondary Vivre Card profile; not an original Japanese card certification."
+    },
+    {
+      "id": "further-wano-2026-614-blood_type",
+      "characterId": 614,
+      "name": "Ulti",
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further"
+      ],
+      "locator": "Ulti Vivre Card profile",
+      "note": "Explicit dated secondary Vivre Card profile; not an original Japanese card certification."
+    },
+    {
+      "id": "further-wano-2026-513-age",
+      "characterId": 513,
+      "name": "Who's-Who",
+      "field": "age",
+      "value": 38,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further",
+        "ibtimes-beasts-sept2021-further"
+      ],
+      "locator": "Who's-Who Vivre Card profile",
+      "note": "Explicit dated secondary Vivre Card profile; not an original Japanese card certification. The age belongs to the 2021 Wano-era profile, not elapsed real-world age or a new alive/dead-status claim.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "further-wano-2026-513-height_cm",
+      "characterId": 513,
+      "name": "Who's-Who",
+      "field": "height_cm",
+      "value": 336,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further"
+      ],
+      "locator": "Who's-Who Vivre Card profile",
+      "note": "Explicit dated secondary Vivre Card profile; not an original Japanese card certification."
+    },
+    {
+      "id": "further-wano-2026-513-blood_type",
+      "characterId": 513,
+      "name": "Who's-Who",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further"
+      ],
+      "locator": "Who's-Who Vivre Card profile",
+      "note": "Explicit dated secondary Vivre Card profile; not an original Japanese card certification."
+    },
+    {
+      "id": "further-wano-2026-616-age",
+      "characterId": 616,
+      "name": "Black Maria",
+      "field": "age",
+      "value": 29,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further",
+        "ibtimes-beasts-sept2021-further"
+      ],
+      "locator": "Black Maria Vivre Card profile",
+      "note": "Explicit dated secondary Vivre Card profile; not an original Japanese card certification. The age belongs to the 2021 Wano-era profile, not elapsed real-world age or a new alive/dead-status claim.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "further-wano-2026-616-height_cm",
+      "characterId": 616,
+      "name": "Black Maria",
+      "field": "height_cm",
+      "value": 820,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further"
+      ],
+      "locator": "Black Maria Vivre Card profile",
+      "note": "Explicit dated secondary Vivre Card profile; not an original Japanese card certification."
+    },
+    {
+      "id": "further-wano-2026-616-blood_type",
+      "characterId": 616,
+      "name": "Black Maria",
+      "field": "blood_type",
+      "value": "S",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further"
+      ],
+      "locator": "Black Maria Vivre Card profile",
+      "note": "Explicit dated secondary Vivre Card profile; not an original Japanese card certification."
+    },
+    {
+      "id": "further-wano-2026-617-age",
+      "characterId": 617,
+      "name": "Sasaki",
+      "field": "age",
+      "value": 34,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further",
+        "ibtimes-beasts-sept2021-further"
+      ],
+      "locator": "Sasaki Vivre Card profile",
+      "note": "Explicit dated secondary Vivre Card profile; not an original Japanese card certification. The age belongs to the 2021 Wano-era profile, not elapsed real-world age or a new alive/dead-status claim.",
+      "measurementContext": "2021 Wano-era profile"
+    },
+    {
+      "id": "further-wano-2026-617-height_cm",
+      "characterId": 617,
+      "name": "Sasaki",
+      "field": "height_cm",
+      "value": 318,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further",
+        "ibtimes-beasts-sept2021-further"
+      ],
+      "locator": "Sasaki Vivre Card profile",
+      "note": "Explicit dated secondary Vivre Card profile; not an original Japanese card certification."
+    },
+    {
+      "id": "further-wano-2026-617-blood_type",
+      "characterId": 617,
+      "name": "Sasaki",
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further",
+        "ibtimes-beasts-sept2021-further"
+      ],
+      "locator": "Sasaki Vivre Card profile",
+      "note": "Explicit dated secondary Vivre Card profile; not an original Japanese card certification."
+    },
+    {
+      "id": "further-wano-2026-516-blood_type",
+      "characterId": 516,
+      "name": "Yamato",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further",
+        "ibtimes-beasts-sept2021-further"
+      ],
+      "locator": "Yamato Vivre Card profile",
+      "note": "Explicit dated secondary profile; unrelated gender/origin wording is not imported."
+    },
+    {
+      "id": "further-wano-2026-614-favorite_food",
+      "characterId": 614,
+      "name": "Ulti",
+      "field": "favorite_food",
+      "value": "Twisted potatoes",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further"
+      ],
+      "locator": "Ulti Vivre Card profile",
+      "note": "Explicit dated secondary profile. Origin remains the reported 2021 profile origin, not an inferred residence."
+    },
+    {
+      "id": "further-wano-2026-614-ocean_of_origin",
+      "characterId": 614,
+      "name": "Ulti",
+      "field": "ocean_of_origin",
+      "value": "Grand Line",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further"
+      ],
+      "locator": "Ulti Vivre Card profile",
+      "note": "Explicit dated secondary profile. Origin remains the reported 2021 profile origin, not an inferred residence."
+    },
+    {
+      "id": "further-wano-2026-513-ocean_of_origin",
+      "characterId": 513,
+      "name": "Who's-Who",
+      "field": "ocean_of_origin",
+      "value": "North Blue",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further"
+      ],
+      "locator": "Who's-Who Vivre Card profile",
+      "note": "Explicit dated secondary profile. Origin remains the reported 2021 profile origin, not an inferred residence."
+    },
+    {
+      "id": "further-wano-2026-616-favorite_food",
+      "characterId": 616,
+      "name": "Black Maria",
+      "field": "favorite_food",
+      "value": "Mitarashi dango",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further"
+      ],
+      "locator": "Black Maria Vivre Card profile",
+      "note": "Explicit dated secondary profile. Origin remains the reported 2021 profile origin, not an inferred residence."
+    },
+    {
+      "id": "further-wano-2026-616-place_of_origin",
+      "characterId": 616,
+      "name": "Black Maria",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "mangasfr-beasts-sept2021-further"
+      ],
+      "locator": "Black Maria Vivre Card profile",
+      "note": "Explicit dated secondary profile. Origin remains the reported 2021 profile origin, not an inferred residence."
+    },
+    {
+      "id": "further-wano-2026-663-age",
+      "characterId": 663,
+      "name": "Raijin",
+      "field": "age",
+      "value": 45,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-663-profile-further"
+      ],
+      "locator": "詳細プロフィール: 年齢",
+      "note": "Dated Japanese secondary profile, not original-card certification. Story age shown in the Wano-era profile updated July 2022; not elapsed real-world age or an alive-status assertion.",
+      "measurementContext": "Wano-era profile updated 2022-07-22"
+    },
+    {
+      "id": "further-wano-2026-663-height_cm",
+      "characterId": 663,
+      "name": "Raijin",
+      "field": "height_cm",
+      "value": 200,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-663-profile-further"
+      ],
+      "locator": "詳細プロフィール: 身長",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-663-blood_type",
+      "characterId": 663,
+      "name": "Raijin",
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-663-profile-further"
+      ],
+      "locator": "詳細プロフィール: 血液型",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-663-favorite_food",
+      "characterId": 663,
+      "name": "Raijin",
+      "field": "favorite_food",
+      "value": "Yamaimo (Japanese yam)",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-663-profile-further"
+      ],
+      "locator": "詳細プロフィール: 好物",
+      "note": "Dated Japanese secondary profile, not original-card certification. Source food text: 山芋."
+    },
+    {
+      "id": "further-wano-2026-663-place_of_origin",
+      "characterId": 663,
+      "name": "Raijin",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-663-profile-further"
+      ],
+      "locator": "詳細プロフィール: 出身",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-661-age",
+      "characterId": 661,
+      "name": "Daikoku",
+      "field": "age",
+      "value": 42,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-661-profile-further"
+      ],
+      "locator": "詳細プロフィール: 年齢",
+      "note": "Dated Japanese secondary profile, not original-card certification. Story age shown in the Wano-era profile updated July 2022; not elapsed real-world age or an alive-status assertion.",
+      "measurementContext": "Wano-era profile updated 2022-07-22"
+    },
+    {
+      "id": "further-wano-2026-661-height_cm",
+      "characterId": 661,
+      "name": "Daikoku",
+      "field": "height_cm",
+      "value": 436,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-661-profile-further"
+      ],
+      "locator": "詳細プロフィール: 身長",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-661-blood_type",
+      "characterId": 661,
+      "name": "Daikoku",
+      "field": "blood_type",
+      "value": "S",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-661-profile-further"
+      ],
+      "locator": "詳細プロフィール: 血液型",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-661-favorite_food",
+      "characterId": 661,
+      "name": "Daikoku",
+      "field": "favorite_food",
+      "value": "Ohagi",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-661-profile-further"
+      ],
+      "locator": "詳細プロフィール: 好物",
+      "note": "Dated Japanese secondary profile, not original-card certification. Source food text: おはぎ."
+    },
+    {
+      "id": "further-wano-2026-661-place_of_origin",
+      "characterId": 661,
+      "name": "Daikoku",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-661-profile-further"
+      ],
+      "locator": "詳細プロフィール: 出身",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-668-age",
+      "characterId": 668,
+      "name": "Kazekage",
+      "field": "age",
+      "value": 43,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-668-profile-further"
+      ],
+      "locator": "詳細プロフィール: 年齢",
+      "note": "Dated Japanese secondary profile, not original-card certification. Story age shown in the Wano-era profile updated July 2022; not elapsed real-world age or an alive-status assertion.",
+      "measurementContext": "Wano-era profile updated 2022-07-22"
+    },
+    {
+      "id": "further-wano-2026-668-height_cm",
+      "characterId": 668,
+      "name": "Kazekage",
+      "field": "height_cm",
+      "value": 192,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-668-profile-further"
+      ],
+      "locator": "詳細プロフィール: 身長",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-668-blood_type",
+      "characterId": 668,
+      "name": "Kazekage",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-668-profile-further"
+      ],
+      "locator": "詳細プロフィール: 血液型",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-668-favorite_food",
+      "characterId": 668,
+      "name": "Kazekage",
+      "field": "favorite_food",
+      "value": "Makimono",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-668-profile-further"
+      ],
+      "locator": "詳細プロフィール: 好物",
+      "note": "Dated Japanese secondary profile, not original-card certification. Source food text: 巻物."
+    },
+    {
+      "id": "further-wano-2026-668-place_of_origin",
+      "characterId": 668,
+      "name": "Kazekage",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-668-profile-further"
+      ],
+      "locator": "詳細プロフィール: 出身",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-662-age",
+      "characterId": 662,
+      "name": "Fujin",
+      "field": "age",
+      "value": 45,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-662-profile-further"
+      ],
+      "locator": "詳細プロフィール: 年齢",
+      "note": "Dated Japanese secondary profile, not original-card certification. Story age shown in the Wano-era profile updated July 2022; not elapsed real-world age or an alive-status assertion.",
+      "measurementContext": "Wano-era profile updated 2022-07-22"
+    },
+    {
+      "id": "further-wano-2026-662-height_cm",
+      "characterId": 662,
+      "name": "Fujin",
+      "field": "height_cm",
+      "value": 200,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-662-profile-further"
+      ],
+      "locator": "詳細プロフィール: 身長",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-662-blood_type",
+      "characterId": 662,
+      "name": "Fujin",
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-662-profile-further"
+      ],
+      "locator": "詳細プロフィール: 血液型",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-662-favorite_food",
+      "characterId": 662,
+      "name": "Fujin",
+      "field": "favorite_food",
+      "value": "Natto",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-662-profile-further"
+      ],
+      "locator": "詳細プロフィール: 好物",
+      "note": "Dated Japanese secondary profile, not original-card certification. Source food text: 納豆."
+    },
+    {
+      "id": "further-wano-2026-662-place_of_origin",
+      "characterId": 662,
+      "name": "Fujin",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-662-profile-further"
+      ],
+      "locator": "詳細プロフィール: 出身",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-664-height_cm",
+      "characterId": 664,
+      "name": "Hanzo",
+      "field": "height_cm",
+      "value": 544,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-664-profile-further"
+      ],
+      "locator": "詳細プロフィール: 身長",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-664-blood_type",
+      "characterId": 664,
+      "name": "Hanzo",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-664-profile-further"
+      ],
+      "locator": "詳細プロフィール: 血液型",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-664-favorite_food",
+      "characterId": 664,
+      "name": "Hanzo",
+      "field": "favorite_food",
+      "value": "Fugashi",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-664-profile-further"
+      ],
+      "locator": "詳細プロフィール: 好物",
+      "note": "Dated Japanese secondary profile, not original-card certification. Source food text: ふ菓子."
+    },
+    {
+      "id": "further-wano-2026-664-place_of_origin",
+      "characterId": 664,
+      "name": "Hanzo",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-664-profile-further"
+      ],
+      "locator": "詳細プロフィール: 出身",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-665-age",
+      "characterId": 665,
+      "name": "Chome",
+      "field": "age",
+      "value": 14,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-665-profile-further"
+      ],
+      "locator": "詳細プロフィール: 年齢",
+      "note": "Dated Japanese secondary profile, not original-card certification. Story age shown in the Wano-era profile updated July 2022; not elapsed real-world age or an alive-status assertion.",
+      "measurementContext": "Wano-era profile updated 2022-07-22"
+    },
+    {
+      "id": "further-wano-2026-665-height_cm",
+      "characterId": 665,
+      "name": "Chome",
+      "field": "height_cm",
+      "value": 150,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-665-profile-further"
+      ],
+      "locator": "詳細プロフィール: 身長",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-665-blood_type",
+      "characterId": 665,
+      "name": "Chome",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-665-profile-further"
+      ],
+      "locator": "詳細プロフィール: 血液型",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-665-favorite_food",
+      "characterId": 665,
+      "name": "Chome",
+      "field": "favorite_food",
+      "value": "Chocolate",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-665-profile-further"
+      ],
+      "locator": "詳細プロフィール: 好物",
+      "note": "Dated Japanese secondary profile, not original-card certification. Source food text: ちょこれいと."
+    },
+    {
+      "id": "further-wano-2026-665-place_of_origin",
+      "characterId": 665,
+      "name": "Chome",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-665-profile-further"
+      ],
+      "locator": "詳細プロフィール: 出身",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-670-age",
+      "characterId": 670,
+      "name": "Yazaemon",
+      "field": "age",
+      "value": 24,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-670-profile-further"
+      ],
+      "locator": "詳細プロフィール: 年齢",
+      "note": "Dated Japanese secondary profile, not original-card certification. Story age shown in the Wano-era profile updated July 2022; not elapsed real-world age or an alive-status assertion.",
+      "measurementContext": "Wano-era profile updated 2022-07-22"
+    },
+    {
+      "id": "further-wano-2026-670-height_cm",
+      "characterId": 670,
+      "name": "Yazaemon",
+      "field": "height_cm",
+      "value": 180,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-670-profile-further"
+      ],
+      "locator": "詳細プロフィール: 身長",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-670-blood_type",
+      "characterId": 670,
+      "name": "Yazaemon",
+      "field": "blood_type",
+      "value": "S",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-670-profile-further"
+      ],
+      "locator": "詳細プロフィール: 血液型",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-670-favorite_food",
+      "characterId": 670,
+      "name": "Yazaemon",
+      "field": "favorite_food",
+      "value": "Kushiage",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-670-profile-further"
+      ],
+      "locator": "詳細プロフィール: 好物",
+      "note": "Dated Japanese secondary profile, not original-card certification. Source food text: 串揚げ."
+    },
+    {
+      "id": "further-wano-2026-670-place_of_origin",
+      "characterId": 670,
+      "name": "Yazaemon",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-670-profile-further"
+      ],
+      "locator": "詳細プロフィール: 出身",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-666-age",
+      "characterId": 666,
+      "name": "Jigoku Benten",
+      "field": "age",
+      "value": 21,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-666-profile-further"
+      ],
+      "locator": "詳細プロフィール: 年齢",
+      "note": "Dated Japanese secondary profile, not original-card certification. Story age shown in the Wano-era profile updated July 2022; not elapsed real-world age or an alive-status assertion.",
+      "measurementContext": "Wano-era profile updated 2022-07-22"
+    },
+    {
+      "id": "further-wano-2026-666-height_cm",
+      "characterId": 666,
+      "name": "Jigoku Benten",
+      "field": "height_cm",
+      "value": 225,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-666-profile-further"
+      ],
+      "locator": "詳細プロフィール: 身長",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-666-blood_type",
+      "characterId": 666,
+      "name": "Jigoku Benten",
+      "field": "blood_type",
+      "value": "X",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-666-profile-further"
+      ],
+      "locator": "詳細プロフィール: 血液型",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-666-favorite_food",
+      "characterId": 666,
+      "name": "Jigoku Benten",
+      "field": "favorite_food",
+      "value": "Loquat yokan",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-666-profile-further"
+      ],
+      "locator": "詳細プロフィール: 好物",
+      "note": "Dated Japanese secondary profile, not original-card certification. Source food text: びわようかん."
+    },
+    {
+      "id": "further-wano-2026-666-place_of_origin",
+      "characterId": 666,
+      "name": "Jigoku Benten",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-666-profile-further"
+      ],
+      "locator": "詳細プロフィール: 出身",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-669-age",
+      "characterId": 669,
+      "name": "Sarutobi",
+      "field": "age",
+      "value": 45,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-669-profile-further"
+      ],
+      "locator": "詳細プロフィール: 年齢",
+      "note": "Dated Japanese secondary profile, not original-card certification. Story age shown in the Wano-era profile updated July 2022; not elapsed real-world age or an alive-status assertion.",
+      "measurementContext": "Wano-era profile updated 2022-07-22"
+    },
+    {
+      "id": "further-wano-2026-669-height_cm",
+      "characterId": 669,
+      "name": "Sarutobi",
+      "field": "height_cm",
+      "value": 378,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-669-profile-further"
+      ],
+      "locator": "詳細プロフィール: 身長",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-669-blood_type",
+      "characterId": 669,
+      "name": "Sarutobi",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-669-profile-further"
+      ],
+      "locator": "詳細プロフィール: 血液型",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-669-favorite_food",
+      "characterId": 669,
+      "name": "Sarutobi",
+      "field": "favorite_food",
+      "value": "Sarunashi (hardy kiwi)",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-669-profile-further"
+      ],
+      "locator": "詳細プロフィール: 好物",
+      "note": "Dated Japanese secondary profile, not original-card certification. Source food text: サルナシ."
+    },
+    {
+      "id": "further-wano-2026-669-place_of_origin",
+      "characterId": 669,
+      "name": "Sarutobi",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-669-profile-further"
+      ],
+      "locator": "詳細プロフィール: 出身",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-667-age",
+      "characterId": 667,
+      "name": "Bishamon",
+      "field": "age",
+      "value": 28,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-667-profile-further"
+      ],
+      "locator": "詳細プロフィール: 年齢",
+      "note": "Dated Japanese secondary profile, not original-card certification. Story age shown in the Wano-era profile updated July 2022; not elapsed real-world age or an alive-status assertion.",
+      "measurementContext": "Wano-era profile updated 2022-07-22"
+    },
+    {
+      "id": "further-wano-2026-667-height_cm",
+      "characterId": 667,
+      "name": "Bishamon",
+      "field": "height_cm",
+      "value": 182,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-667-profile-further"
+      ],
+      "locator": "詳細プロフィール: 身長",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-667-blood_type",
+      "characterId": 667,
+      "name": "Bishamon",
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-667-profile-further"
+      ],
+      "locator": "詳細プロフィール: 血液型",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-667-favorite_food",
+      "characterId": 667,
+      "name": "Bishamon",
+      "field": "favorite_food",
+      "value": "Suiton dumplings",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-667-profile-further"
+      ],
+      "locator": "詳細プロフィール: 好物",
+      "note": "Dated Japanese secondary profile, not original-card certification. Source food text: すいとん."
+    },
+    {
+      "id": "further-wano-2026-667-place_of_origin",
+      "characterId": 667,
+      "name": "Bishamon",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-667-profile-further"
+      ],
+      "locator": "詳細プロフィール: 出身",
+      "note": "Dated Japanese secondary profile, not original-card certification."
+    },
+    {
+      "id": "further-wano-2026-664-age",
+      "characterId": 664,
+      "name": "Hanzo",
+      "field": "age",
+      "value": 42,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "renote-hanzo-age-2024-further"
+      ],
+      "locator": "半ぞう（8月3日／42歳） body profile, 年齢：42歳",
+      "note": "Dated secondary profile explicitly reports age 42. Not elapsed real-world age; no original-card certification.",
+      "measurementContext": "Post-timeskip profile reported 2024-11-26"
+    },
+    {
+      "id": "further-wano-2026-529-height_cm",
+      "characterId": 529,
+      "name": "Shinobu",
+      "field": "height_cm",
+      "value": 180,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-529-profile-further"
+      ],
+      "locator": "詳細プロフィール: 身長",
+      "note": "Explicit dated Japanese secondary profile; profile was updated July 2022. No transformed-body inference is made."
+    },
+    {
+      "id": "further-wano-2026-529-blood_type",
+      "characterId": 529,
+      "name": "Shinobu",
+      "field": "blood_type",
+      "value": "F",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-529-profile-further"
+      ],
+      "locator": "詳細プロフィール: 血液型",
+      "note": "Explicit dated Japanese secondary profile; profile was updated July 2022. No transformed-body inference is made."
+    },
+    {
+      "id": "further-wano-2026-529-favorite_food",
+      "characterId": 529,
+      "name": "Shinobu",
+      "field": "favorite_food",
+      "value": "Hanpen",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-529-profile-further"
+      ],
+      "locator": "詳細プロフィール: 好物",
+      "note": "Explicit dated Japanese secondary profile; profile was updated July 2022. No transformed-body inference is made."
+    },
+    {
+      "id": "further-wano-2026-529-place_of_origin",
+      "characterId": 529,
+      "name": "Shinobu",
+      "field": "place_of_origin",
+      "value": "Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-529-profile-further"
+      ],
+      "locator": "詳細プロフィール: 出身",
+      "note": "Explicit dated Japanese secondary profile; profile was updated July 2022. No transformed-body inference is made."
+    },
+    {
+      "id": "further-wano-2026-618-height_cm",
+      "characterId": 618,
+      "name": "Onimaru",
+      "field": "height_cm",
+      "value": 428,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-618-profile-further"
+      ],
+      "locator": "詳細プロフィール: 身長 428㎝ (人型); transformed appearance identified as 牛鬼丸",
+      "note": "The explicit 人型 qualifier means human form. Admit only with this qualifier, not as fox-form height. Resolves the earlier missing-form hold through explicit new evidence, not source voting.",
+      "measurementContext": "human form (Gyukimaru)"
+    },
+    {
+      "id": "further-wano-2026-618-favorite_food",
+      "characterId": 618,
+      "name": "Onimaru",
+      "field": "favorite_food",
+      "value": "Aburaage (fried tofu)",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "senju-618-profile-further"
+      ],
+      "locator": "詳細プロフィール: 好物 油揚げ",
+      "note": "Explicit dated Japanese secondary profile."
+    },
+    {
+      "id": "further-wano-2026-528-blood_type",
+      "characterId": 528,
+      "name": "Denjiro",
+      "field": "blood_type",
+      "value": "XF",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "vc-1290-japanese-scan-further"
+      ],
+      "locator": "Vivre Card 1290, Profile: 血液型 XF型",
+      "note": "Original Japanese card visually confirms XF. This resolves the July-XF versus September-X secondary conflict by direct source reading, not majority consensus.",
+      "sourceImage": "https://i.postimg.cc/659x1fzZ/1290-Denjiro-A.jpg"
+    },
+    {
+      "id": "further-wano-2026-528-favorite_food",
+      "characterId": 528,
+      "name": "Denjiro",
+      "field": "favorite_food",
+      "value": "Beef tendon",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "vc-1290-japanese-scan-further"
+      ],
+      "locator": "Vivre Card 1290, Profile: 好物 牛すじ",
+      "note": "Original Japanese profile visually read.",
+      "sourceImage": "https://i.postimg.cc/659x1fzZ/1290-Denjiro-A.jpg"
+    },
+    {
+      "id": "further-wano-2026-526-height_cm",
+      "characterId": 526,
+      "name": "Ashura Doji",
+      "field": "height_cm",
+      "value": 544,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "vc-1297-japanese-scan-further"
+      ],
+      "locator": "Vivre Card 1297, Profile: 身長",
+      "note": "Original Japanese profile visually read. Height reported in the 2021 Wano-era profile; not a current alive-status claim.",
+      "sourceImage": "https://i.postimg.cc/15J1xVYj/1297-Asyuradouji-A.jpg"
+    },
+    {
+      "id": "further-wano-2026-526-favorite_food",
+      "characterId": 526,
+      "name": "Ashura Doji",
+      "field": "favorite_food",
+      "value": "Kinchaku mochi",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "vc-1297-japanese-scan-further"
+      ],
+      "locator": "Vivre Card 1297, Profile: 好物 きんちゃくもち",
+      "note": "Original Japanese profile visually read. ",
+      "sourceImage": "https://i.postimg.cc/15J1xVYj/1297-Asyuradouji-A.jpg"
+    },
+    {
+      "id": "further-wano-2026-526-place_of_origin",
+      "characterId": 526,
+      "name": "Ashura Doji",
+      "field": "place_of_origin",
+      "value": "Kuri, Wano Country",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "vc-1297-japanese-scan-further"
+      ],
+      "locator": "Vivre Card 1297, Profile: 出身 ワノ国 九里",
+      "note": "Original Japanese profile visually read. ",
+      "sourceImage": "https://i.postimg.cc/15J1xVYj/1297-Asyuradouji-A.jpg"
+    },
+    {
+      "id": "further-wano-2026-527-height_cm",
+      "characterId": 527,
+      "name": "Kawamatsu",
+      "field": "height_cm",
+      "value": 271,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "vc-1385-japanese-scan-further"
+      ],
+      "locator": "Vivre Card 1385, Profile: 身長",
+      "note": "Original Japanese profile visually read. ",
+      "sourceImage": "https://i.postimg.cc/HntDkrWj/1385-Kawamatsu-A.jpg"
+    },
+    {
+      "id": "further-wano-2026-527-favorite_food",
+      "characterId": 527,
+      "name": "Kawamatsu",
+      "field": "favorite_food",
+      "value": "Eggs",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "vc-1385-japanese-scan-further"
+      ],
+      "locator": "Vivre Card 1385, Profile: 好物 たまご",
+      "note": "Original Japanese profile visually read. ",
+      "sourceImage": "https://i.postimg.cc/HntDkrWj/1385-Kawamatsu-A.jpg"
+    },
+    {
+      "id": "further-wano-2026-527-place_of_origin",
+      "characterId": 527,
+      "name": "Kawamatsu",
+      "field": "place_of_origin",
+      "value": "Fish-Man Island",
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "vc-1385-japanese-scan-further"
+      ],
+      "locator": "Vivre Card 1385, Profile: 出身 魚人島",
+      "note": "Original Japanese profile visually read. ",
+      "sourceImage": "https://i.postimg.cc/HntDkrWj/1385-Kawamatsu-A.jpg"
+    }
+  ],
+  "holds": [
+    {
+      "characterId": 1175,
+      "name": "Kamijiro",
+      "field": "blood_type",
+      "candidateValue": "F",
+      "status": "held",
+      "reason": "Index lists F, but Kamijiro is part of Holed’em’s card. No independently read text explicitly assigns this blood type to the lion entity. Do not inherit Holed’em’s blood type merely because they share a card/body.",
+      "sources": []
+    },
+    {
+      "characterId": 518,
+      "name": "Kozuki Toki",
+      "field": "favorite_food",
+      "status": "held",
+      "reason": "Existing combo-roll / kombu-roll translation hold retained. No original Japanese food line was visually inspected in this pass.",
+      "sources": []
+    },
+    {
+      "characterId": 273,
+      "name": "Bagi",
+      "status": "held",
+      "reason": "Existing canonical-identity hold unchanged; no facts added or identity merged."
+    },
+    {
+      "characterId": 450,
+      "name": "Solon",
+      "status": "held",
+      "reason": "Existing canonical-identity hold unchanged; no facts added or identity merged."
+    },
+    {
+      "characterId": 451,
+      "name": "Tank",
+      "status": "held",
+      "reason": "Existing canonical-identity hold unchanged; no facts added or identity merged."
+    }
+  ],
+  "limitations": [
+    "Only Denjiro 1290, Ashura Doji 1297, and Kawamatsu 1385 original Japanese cards were visually inspected. All other admitted facts are honestly labeled dated secondary reports/profiles.",
+    "The Japanese senju profiles provide publication/update dates but no inline source citations. Dates are webpage dates, not claims that all fields existed at first publication.",
+    "Hanzo’s senju age cell contains the malformed value 544 cm and is not admitted. Age 42 comes from the explicitly dated RENOTE body profile.",
+    "Mangas France has an erroneous Ulti April 1 birthday and warns of translation mistakes; existing January 4 is untouched. Ambiguous Who’s-Who paella wording, unknown origins, and other garbled text were not imported.",
+    "Official pages and the correction index returned HTTP 403 on direct open during this pass. Search excerpts were useful corroboration but are not used to claim a completed official-errata audit.",
+    "Source counts are not independent-corroboration counts; reports may share upstream translations.",
+    "Kamijiro blood type and Kozuki Toki favorite food remain unresolved. No Bagi, Solon, or Tank identity changes were made."
+  ],
+  "candidateCorroboration": {
+    "checked": 53,
+    "disagreements": 0,
+    "checks": [
+      {
+        "characterId": 608,
+        "field": "blood_type",
+        "reviewedValue": "F",
+        "candidateValue": "F",
+        "agrees": true
+      },
+      {
+        "characterId": 605,
+        "field": "blood_type",
+        "reviewedValue": "XF",
+        "candidateValue": "XF",
+        "agrees": true
+      },
+      {
+        "characterId": 607,
+        "field": "blood_type",
+        "reviewedValue": "F",
+        "candidateValue": "F",
+        "agrees": true
+      },
+      {
+        "characterId": 606,
+        "field": "blood_type",
+        "reviewedValue": "S",
+        "candidateValue": "S",
+        "agrees": true
+      },
+      {
+        "characterId": 614,
+        "field": "age",
+        "reviewedValue": 22,
+        "candidateValue": 22,
+        "agrees": true
+      },
+      {
+        "characterId": 614,
+        "field": "height_cm",
+        "reviewedValue": 173,
+        "candidateValue": 173.0,
+        "agrees": true
+      },
+      {
+        "characterId": 614,
+        "field": "blood_type",
+        "reviewedValue": "XF",
+        "candidateValue": "XF",
+        "agrees": true
+      },
+      {
+        "characterId": 513,
+        "field": "age",
+        "reviewedValue": 38,
+        "candidateValue": 38,
+        "agrees": true
+      },
+      {
+        "characterId": 513,
+        "field": "height_cm",
+        "reviewedValue": 336,
+        "candidateValue": 336.0,
+        "agrees": true
+      },
+      {
+        "characterId": 513,
+        "field": "blood_type",
+        "reviewedValue": "F",
+        "candidateValue": "F",
+        "agrees": true
+      },
+      {
+        "characterId": 616,
+        "field": "age",
+        "reviewedValue": 29,
+        "candidateValue": 29,
+        "agrees": true
+      },
+      {
+        "characterId": 616,
+        "field": "height_cm",
+        "reviewedValue": 820,
+        "candidateValue": 820.0,
+        "agrees": true
+      },
+      {
+        "characterId": 616,
+        "field": "blood_type",
+        "reviewedValue": "S",
+        "candidateValue": "S",
+        "agrees": true
+      },
+      {
+        "characterId": 617,
+        "field": "age",
+        "reviewedValue": 34,
+        "candidateValue": 34,
+        "agrees": true
+      },
+      {
+        "characterId": 617,
+        "field": "height_cm",
+        "reviewedValue": 318,
+        "candidateValue": 318.0,
+        "agrees": true
+      },
+      {
+        "characterId": 617,
+        "field": "blood_type",
+        "reviewedValue": "XF",
+        "candidateValue": "XF",
+        "agrees": true
+      },
+      {
+        "characterId": 516,
+        "field": "blood_type",
+        "reviewedValue": "F",
+        "candidateValue": "F",
+        "agrees": true
+      },
+      {
+        "characterId": 663,
+        "field": "age",
+        "reviewedValue": 45,
+        "candidateValue": 45,
+        "agrees": true
+      },
+      {
+        "characterId": 663,
+        "field": "height_cm",
+        "reviewedValue": 200,
+        "candidateValue": 200.0,
+        "agrees": true
+      },
+      {
+        "characterId": 663,
+        "field": "blood_type",
+        "reviewedValue": "X",
+        "candidateValue": "X",
+        "agrees": true
+      },
+      {
+        "characterId": 661,
+        "field": "age",
+        "reviewedValue": 42,
+        "candidateValue": 42,
+        "agrees": true
+      },
+      {
+        "characterId": 661,
+        "field": "height_cm",
+        "reviewedValue": 436,
+        "candidateValue": 436.0,
+        "agrees": true
+      },
+      {
+        "characterId": 661,
+        "field": "blood_type",
+        "reviewedValue": "S",
+        "candidateValue": "S",
+        "agrees": true
+      },
+      {
+        "characterId": 668,
+        "field": "age",
+        "reviewedValue": 43,
+        "candidateValue": 43,
+        "agrees": true
+      },
+      {
+        "characterId": 668,
+        "field": "height_cm",
+        "reviewedValue": 192,
+        "candidateValue": 192.0,
+        "agrees": true
+      },
+      {
+        "characterId": 668,
+        "field": "blood_type",
+        "reviewedValue": "F",
+        "candidateValue": "F",
+        "agrees": true
+      },
+      {
+        "characterId": 662,
+        "field": "age",
+        "reviewedValue": 45,
+        "candidateValue": 45,
+        "agrees": true
+      },
+      {
+        "characterId": 662,
+        "field": "height_cm",
+        "reviewedValue": 200,
+        "candidateValue": 200.0,
+        "agrees": true
+      },
+      {
+        "characterId": 662,
+        "field": "blood_type",
+        "reviewedValue": "X",
+        "candidateValue": "X",
+        "agrees": true
+      },
+      {
+        "characterId": 664,
+        "field": "height_cm",
+        "reviewedValue": 544,
+        "candidateValue": 544.0,
+        "agrees": true
+      },
+      {
+        "characterId": 664,
+        "field": "blood_type",
+        "reviewedValue": "F",
+        "candidateValue": "F",
+        "agrees": true
+      },
+      {
+        "characterId": 665,
+        "field": "age",
+        "reviewedValue": 14,
+        "candidateValue": 14,
+        "agrees": true
+      },
+      {
+        "characterId": 665,
+        "field": "height_cm",
+        "reviewedValue": 150,
+        "candidateValue": 150.0,
+        "agrees": true
+      },
+      {
+        "characterId": 665,
+        "field": "blood_type",
+        "reviewedValue": "F",
+        "candidateValue": "F",
+        "agrees": true
+      },
+      {
+        "characterId": 670,
+        "field": "age",
+        "reviewedValue": 24,
+        "candidateValue": 24,
+        "agrees": true
+      },
+      {
+        "characterId": 670,
+        "field": "height_cm",
+        "reviewedValue": 180,
+        "candidateValue": 180.0,
+        "agrees": true
+      },
+      {
+        "characterId": 670,
+        "field": "blood_type",
+        "reviewedValue": "S",
+        "candidateValue": "S",
+        "agrees": true
+      },
+      {
+        "characterId": 666,
+        "field": "age",
+        "reviewedValue": 21,
+        "candidateValue": 21,
+        "agrees": true
+      },
+      {
+        "characterId": 666,
+        "field": "height_cm",
+        "reviewedValue": 225,
+        "candidateValue": 225.0,
+        "agrees": true
+      },
+      {
+        "characterId": 666,
+        "field": "blood_type",
+        "reviewedValue": "X",
+        "candidateValue": "X",
+        "agrees": true
+      },
+      {
+        "characterId": 669,
+        "field": "age",
+        "reviewedValue": 45,
+        "candidateValue": 45,
+        "agrees": true
+      },
+      {
+        "characterId": 669,
+        "field": "height_cm",
+        "reviewedValue": 378,
+        "candidateValue": 378.0,
+        "agrees": true
+      },
+      {
+        "characterId": 669,
+        "field": "blood_type",
+        "reviewedValue": "F",
+        "candidateValue": "F",
+        "agrees": true
+      },
+      {
+        "characterId": 667,
+        "field": "age",
+        "reviewedValue": 28,
+        "candidateValue": 28,
+        "agrees": true
+      },
+      {
+        "characterId": 667,
+        "field": "height_cm",
+        "reviewedValue": 182,
+        "candidateValue": 182.0,
+        "agrees": true
+      },
+      {
+        "characterId": 667,
+        "field": "blood_type",
+        "reviewedValue": "XF",
+        "candidateValue": "XF",
+        "agrees": true
+      },
+      {
+        "characterId": 664,
+        "field": "age",
+        "reviewedValue": 42,
+        "candidateValue": 42,
+        "agrees": true
+      },
+      {
+        "characterId": 529,
+        "field": "height_cm",
+        "reviewedValue": 180,
+        "candidateValue": 180.0,
+        "agrees": true
+      },
+      {
+        "characterId": 529,
+        "field": "blood_type",
+        "reviewedValue": "F",
+        "candidateValue": "F",
+        "agrees": true
+      },
+      {
+        "characterId": 618,
+        "field": "height_cm",
+        "reviewedValue": 428,
+        "candidateValue": 428.0,
+        "agrees": true
+      },
+      {
+        "characterId": 528,
+        "field": "blood_type",
+        "reviewedValue": "XF",
+        "candidateValue": "XF",
+        "agrees": true
+      },
+      {
+        "characterId": 526,
+        "field": "height_cm",
+        "reviewedValue": 544,
+        "candidateValue": 544.0,
+        "agrees": true
+      },
+      {
+        "characterId": 527,
+        "field": "height_cm",
+        "reviewedValue": 271,
+        "candidateValue": 271.0,
+        "agrees": true
+      }
+    ],
+    "note": "Original staging values are compared only after reading external evidence; they are not the admission source. Onimaru requires the explicit human-form qualifier."
+  },
+  "resolvedHolds": [
+    {
+      "characterId": 528,
+      "name": "Denjiro",
+      "field": "blood_type",
+      "resolution": "XF directly legible on original Japanese card 1290.",
+      "source": "vc-1290-japanese-scan-further"
+    },
+    {
+      "characterId": 618,
+      "name": "Onimaru",
+      "field": "height_cm",
+      "resolution": "428 cm explicitly labeled 人型 (human form) on dated Japanese profile. Keep Gyukimaru form qualifier.",
+      "source": "senju-618-profile-further"
+    }
+  ]
+}

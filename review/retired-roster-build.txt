@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> build
+> node scripts/build.mjs
+
+Built authenticated Worker, assets, and schema-only migrations. No credentials or history were included.

@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-06",
+  "scope": "Additive recovery of seventeen held portraits. This is not recertification of the 1221 existing portrait bindings. Eight low-resolution anime thumbnails, six supplementary sketch crops, two explicitly labeled 48px concept depictions and one matched manga-cover crop are source art, not generated faces.",
+  "portraits": [
+    {
+      "id": 976,
+      "name": "Charlotte Akimeg",
+      "file": "Charlotte_Akimeg.jpg",
+      "crop": null,
+      "source": "https://www.pirate-king.es/eng_personajes_t79.html",
+      "image": "https://www.pirate-king.es/personajes/Charlotte_Akimeg.jpg",
+      "evidence": "Named source binding, visually reviewed brown hair with top knot and pink bow. Cross-checked with the character article and Chapter 894; anime color treatment only.",
+      "cutoff": "Chapter 894; One Piece Magazine Vol.4 (2018).",
+      "sha256": "4b383f667915e175efac42dab278cb4c65b9974ed71c3a916206bdbdf519e4a6"
+    },
+    {
+      "id": 979,
+      "name": "Charlotte Fuyumeg",
+      "file": "Charlotte_Fuyumeg.jpg",
+      "crop": null,
+      "source": "https://www.pirate-king.es/eng_personajes_t79.html",
+      "image": "https://www.pirate-king.es/personajes/Charlotte_Fuyumeg.jpg",
+      "evidence": "Named source binding and visually reviewed face. The cropped portrait does not show the full braid, so attribution relies on the exact named source, corroborated by the pre-cutoff character identity. Anime color treatment only.",
+      "cutoff": "Chapter 894; One Piece Magazine Vol.4 (2018).",
+      "sha256": "fd7d7efcbb7f60fef2c4e91913590562cef3a3bc03cffd8e04d32fee17c02396"
+    },
+    {
+      "id": 985,
+      "name": "Charlotte Newichi",
+      "file": "Charlotte_Newichi.jpg",
+      "crop": null,
+      "source": "https://www.pirate-king.es/eng_personajes_t79.html",
+      "image": "https://www.pirate-king.es/personajes/Charlotte_Newichi.jpg",
+      "evidence": "Named source binding, visually reviewed purple hair, visible eyes and red hat. The anime red-hat assignment is explicitly corroborated; manga colors differ and are not asserted by this portrait.",
+      "cutoff": "Chapter 845/894; One Piece Magazine Vol.5 (2019).",
+      "sha256": "7b61d83699a3bf665638f4f516a8b2fa2ff69384e66e74fc014ebfe360e33f04"
+    },
+    {
+      "id": 952,
+      "name": "Disc J",
+      "file": "sbs102-kid.jpg",
+      "crop": [
+        0.3076923076923077,
+        0.7531380753138075,
+        0.22377622377622378,
+        0.16736401673640167
+      ],
+      "source": "https://opexcast.com.br/aquecimento-sbs-102/",
+      "image": "https://opexcast.com.br/wp-content/uploads/2022/04/One-Piece-SBS-102_004.jpg",
+      "evidence": "Visually inspected the SBS 102 concept lineup with original Japanese labels. Disc J is the second figure in the bottom row, stocky with barbed accessories. Browser/canvas cropping selects that figure without altering source pixels.",
+      "cutoff": "SBS Volume 102, page 134 (2022-04-04).",
+      "sha256": "8d28a62ae7ef18016ec7b61c50fb9d738ac8981636278e293fbdeb4443157181"
+    },
+    {
+      "id": 953,
+      "name": "Hop",
+      "file": "sbs102-kid.jpg",
+      "crop": [
+        0.8335664335664336,
+        0.4811715481171548,
+        0.1034965034965035,
+        0.07740585774058577
+      ],
+      "source": "https://opexcast.com.br/aquecimento-sbs-102/",
+      "image": "https://opexcast.com.br/wp-content/uploads/2022/04/One-Piece-SBS-102_004.jpg",
+      "evidence": "Visually inspected SBS 102 concept lineup with original Japanese labels. Hop is the rightmost figure in row three, with high narrow hair, bow detail and hand at her hip. Browser/canvas cropping selects her head and upper torso without altering source pixels.",
+      "cutoff": "SBS Volume 102, page 134 (2022-04-04).",
+      "sha256": "8d28a62ae7ef18016ec7b61c50fb9d738ac8981636278e293fbdeb4443157181"
+    },
+    {
+      "id": 965,
+      "name": "Charlotte Hach\u00e9e",
+      "file": "magazine4-first.jpg",
+      "crop": [
+        0.6823899371069182,
+        0.4107142857142857,
+        0.12054507337526206,
+        0.08214285714285714
+      ],
+      "source": "https://www.opgt.it/one-piece-magazine-vol-4-le-figlie-femmine-di-big-mom/",
+      "image": "https://www.opgt.it/wp-content/uploads/2019/01/1-8.jpg",
+      "evidence": "Visually inspected the numbered Japanese character design sheet: the fourth daughter Hach\u00e9e is the long-necked figure on the right; the adjacent enlarged head sketch supplies the portrait. Named article list corroborates the number.",
+      "cutoff": "One Piece Magazine Vol.4 (2018), printed page123.",
+      "sha256": "e521965d95dfec0c3e2d50f811f3d087d96b8302939927791f838682e336661c"
+    },
+    {
+      "id": 973,
+      "name": "Charlotte Maple",
+      "file": "magazine4-later.jpg",
+      "crop": [
+        0.47423764458464773,
+        0.035,
+        0.1661409043112513,
+        0.11285714285714285
+      ],
+      "source": "https://www.opgt.it/one-piece-magazine-vol-4-le-figlie-femmine-di-big-mom/",
+      "image": "https://www.opgt.it/wp-content/uploads/2019/01/25-32.jpg",
+      "evidence": "Visually inspected numbered design sheet: the top-center stocky longarm is labeled 26th daughter Maple in Japanese. Named article list corroborates the identity. Source drawing has very small facial detail.",
+      "cutoff": "One Piece Magazine Vol.4 (2018), printed page126.",
+      "sha256": "0c99de3bb347b0e257694b9c1c0856698baa0c04c2f4cc4bef96ef4192fd18d1"
+    },
+    {
+      "id": 1257,
+      "name": "Minatomo (East Blue)",
+      "file": "minatomo-sbs7.jpg",
+      "crop": [
+        0.25,
+        0.034722222222222224,
+        0.4791666666666667,
+        0.3993055555555556
+      ],
+      "source": "https://eingenesonepieceanimeblog.wordpress.com/2018/03/14/one-piece-sbs-volume-7/",
+      "image": "https://eingenesonepieceanimeblog.wordpress.com/wp-content/uploads/2018/03/29102179_624573407885088_5902500098067136512_n.jpg?w=1100",
+      "evidence": "Visually inspected the SBS7 named carpenter sketch beside the Partys Bar door-repair question. This is the East Blue gag carpenter, not the similarly named Wano carpenter.",
+      "cutoff": "SBS Volume7, page26 (1999); source reproduction posted2018.",
+      "sha256": "34ae8a169795c1e18aca7d013d07256f5436f6c12b696c9f7aa756d05222f6c0"
+    },
+    {
+      "id": 687,
+      "name": "Mr. Love",
+      "file": "Mr_Love.jpg",
+      "crop": null,
+      "source": "https://www.pirate-king.es/eng_personajes_lM.html",
+      "image": "https://www.pirate-king.es/personajes/Mr._Love.jpg",
+      "evidence": "Visually inspected the exact named-source image: mostly back-facing figure in a hooded jacket with the Miss Valentine love message. This faithful source view does not provide a clear frontal face.",
+      "cutoff": "Cover serial around chapters206\u2013207; identity is pre-cutoff.",
+      "sha256": "49d2d14ec0d627fcb532f13b4ef358a397c859c4941fbd4f1928194b1028fa7d"
+    },
+    {
+      "id": 1030,
+      "name": "Blumarine",
+      "file": "Blumarine.jpg",
+      "crop": null,
+      "source": "https://www.pirate-king.es/eng_personajes_lB.html",
+      "image": "https://www.pirate-king.es/personajes/Blumarine.jpg",
+      "evidence": "Visually inspected the named-source image: older man with prominent chin, broad moustache, side hair and spotted head covering. Corroborated with the Roger crew figure in Chapter967 and SBS96 naming. No post-cutoff occupation is imported.",
+      "cutoff": "Chapter967 and SBS Volume96, page116.",
+      "sha256": "7ccb12936ce71ac94af7f046f8d94c753f58a86ff49852c158efc19eda925d9e"
+    },
+    {
+      "id": 1207,
+      "name": "Barry",
+      "file": "barry.jpg",
+      "crop": null,
+      "source": "https://mugiwara-shop.de/pages/charakter-one-piece",
+      "image": "https://cdn.shopify.com/s/files/1/0609/7122/1152/files/barry.jpg?v=1675713429",
+      "evidence": "Visually inspected exact named-source thumbnail: pointed nose, light-colored wide hat and high collar. Cross-checked against the indexed character appearance and Magazine2 naming. Low-resolution anime-colored portrait; no new combat facts implied.",
+      "cutoff": "Chapter552; One Piece Magazine Vol.2 (2017).",
+      "sha256": "2ed17d46fe646a99bab0190e9e87680f3a7c7f56a32e502e3a85945166fdc70d"
+    },
+    {
+      "id": 1208,
+      "name": "Ducky Bree",
+      "file": "ducky_bree.jpg",
+      "crop": null,
+      "source": "https://mugiwara-shop.de/pages/charakter-one-piece",
+      "image": "https://cdn.shopify.com/s/files/1/0609/7122/1152/files/ducky_bree.jpg?v=1675713429",
+      "evidence": "Visually inspected exact named-source thumbnail showing a dark-haired man with a striped headband. Source uses Ducky Buri spelling but image filename and pre-cutoff crew naming identify Ducky Bree. Chapter912 discussion independently identifies his close-up manga appearance. Low-resolution anime-colored portrait.",
+      "cutoff": "Chapter552/912; One Piece Magazine Vol.2 (2017).",
+      "sha256": "64cd0fc56fd60c41fb875b993c1b694a4d763be6e02e7fee4b723d7966b6ed55"
+    },
+    {
+      "id": 1212,
+      "name": "Kukai",
+      "file": "kukai.jpg",
+      "crop": null,
+      "source": "https://mugiwara-shop.de/pages/charakter-one-piece",
+      "image": "https://cdn.shopify.com/s/files/1/0609/7122/1152/files/kukai.jpg?v=1675714211",
+      "evidence": "Visually inspected exact named-source thumbnail showing profile, wide-brimmed hat and kimono collar. Corroborated by the pre-cutoff character description. Low-resolution anime-colored portrait; no novel-only feats imported.",
+      "cutoff": "Chapter552; One Piece Magazine Vol.2 (2017).",
+      "sha256": "067c74d3bbf22941facb1fb984b43199f58092780c8dc0c2dce4eba24307f792"
+    },
+    {
+      "id": 1217,
+      "name": "Dogya",
+      "file": "dogya.jpg",
+      "crop": null,
+      "source": "https://mugiwara-shop.de/pages/charakter-one-piece",
+      "image": "https://cdn.shopify.com/s/files/1/0609/7122/1152/files/dogya.jpg?v=1675714211",
+      "evidence": "Visually inspected exact named-source monochrome sketch crop showing short spiky hair and a broad grinning face. Indexed Magazine2 image category corroborates the pre-cutoff sketch source. Very small sketch, not a newly drawn or generated portrait.",
+      "cutoff": "Chapter552; One Piece Magazine Vol.2 (2017).",
+      "sha256": "edd8750cfd4c33b79a983ef7810f1ccf13c88a842ed2eca72b105b811cd382d5"
+    },
+    {
+      "id": 1251,
+      "name": "Miss Tuesday",
+      "file": "miss-tuesday-listfist-concept.webp",
+      "crop": null,
+      "source": "https://listfist.com/list-of-one-piece-characters",
+      "image": "https://listfist.com/list-of-one-piece-characters",
+      "imageLocator": "HTML img alt=\"Miss Tuesday\" embedded data:image/webp;base64 source; decoded bytes unchanged",
+      "evidence": "Oda concept art exists in Color Walk 2, published November 4, 2003. Named chapter 155 mention remains the only story appearance. The supplied 48\u00d748 crop shows the actual rough sketch\u2019s antenna-like animal hood and small visible face.",
+      "cutoff": "Color Walk2 page58, published2003-11-04.",
+      "conceptOnly": true,
+      "sourceNote": "Oda concept art from Color Walk 2 (2003), not a finalized manga-story design. The source thumbnail is 48\u00d748 pixels.",
+      "sha256": "bf3d628f181c2a366148981ab7cbd59df97985a93daec9501dffebe4137b4e71"
+    },
+    {
+      "id": 1253,
+      "name": "Mr. 10",
+      "file": "mr10-listfist-concept.webp",
+      "crop": null,
+      "source": "https://listfist.com/list-of-one-piece-characters",
+      "image": "https://listfist.com/list-of-one-piece-characters",
+      "imageLocator": "HTML img alt=\"Mr. 10\" embedded data:image/webp;base64 source; decoded bytes unchanged",
+      "evidence": "Oda concept art exists in Color Walk 2, published November 4, 2003. Named chapter 155 mention remains the only story appearance. The supplied 48\u00d748 crop shows the actual rough sketch\u2019s headband, long hair and face.",
+      "cutoff": "Color Walk2 page58, published2003-11-04.",
+      "conceptOnly": true,
+      "sourceNote": "Oda concept art from Color Walk 2 (2003), not a finalized manga-story design. The source thumbnail is 48\u00d748 pixels.",
+      "sha256": "11d668ffd0d5384f9c0410767b4aa053f72980e919005a7f949d70f90cd52262"
+    },
+    {
+      "id": 830,
+      "name": "Kitton",
+      "file": "kitton-nandemo-manga-candidate.jpg",
+      "crop": null,
+      "source": "https://nandemoichiran.com/%E3%82%AD%E3%83%83%E3%83%88%E3%83%B3/",
+      "image": "https://nandemoichiran.com/wp-content/uploads/2023/04/66ffc85b75110656b73a643f6b0cb822.jpg",
+      "evidence": "Visually matched this colorized manga crop to the complete chapter819 cover: same face, fur hood, rifle, pink straps, breath cloud and numbered gorilla shoulder. The independent full page visibly labels chapter819. This is the young manga counterpart, not the anime child. Colorization provenance is not independently established.",
+      "cutoff": "Chapter819 cover (2016-03-14).",
+      "frameReference": "https://dkimura.com/wp-content/uploads/2022/10/onepiece819.jpg",
+      "frameIndex": "https://dkimura.com/comics/onepiece-coverart17.html",
+      "sourceNote": "Chapter 819 manga-cover depiction. Kitton is the retained anime-derived roster name for the unnamed manga counterpart.",
+      "sha256": "da52b398e36453e1b7204e8d8ba40bb8da1ecf0902806b497531cb3d637aa691"
+    }
+  ]
+}

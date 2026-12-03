@@ -1,0 +1,33 @@
+{
+  "reviewedAt": "2026-11-11",
+  "scope": "Disposition review of three legacy identities and twenty held portraits. No identity reassignment, portrait replacement, ranking mutation, or spoiler-scope change.",
+  "identities": [
+    {"id":273,"name":"Bagi","legacyDescription":"Impel Down; Human; Captor","disposition":"unresolved_legacy_entry_requires_editorial_decision","finding":"The official Buggy profile names バギー and describes his Impel Down escape. This supports a possible romanization collision, but does not identify the legacy Captor entry. Buggy already has ID 15. Never merge ranks by name similarity.","sources":["https://one-piece.com/character/Buggy/index.html"]},
+    {"id":450,"name":"Solon","legacyDescription":"Tontatta Tribe; Dwarf; Warrior","disposition":"unresolved_legacy_entry_requires_editorial_decision","finding":"Targeted English/Japanese searches and the translated SBS73 named Tontatta list did not establish a separate Tontatta named Solon. Results for Solon largely refer to Zoro; that is not proof of this record's identity. No replacement selected.","sources":["https://onepiece.fandom.com/wiki/SBS_Volume_73","https://www.opgt.it/sbs-volume-73/"]},
+    {"id":451,"name":"Tank","legacyDescription":"Tontatta Tribe; Dwarf; Warrior","disposition":"unresolved_legacy_entry_requires_editorial_decision","finding":"The official named Tank Lepanto profile identifies the Dressrosa military commander. He already has roster ID454. No separate Tontatta Tank was established by targeted searches or the translated SBS73 list. No replacement selected.","sources":["https://one-piece.com/character/tank_lepanto/index.html","https://onepiece.fandom.com/wiki/SBS_Volume_73"]}
+  ],
+  "identityDecision": "Ask whether to retire these three unverified entries from future ranking queues while preserving IDs and any saved ranks, unless the user has an identifying original source. This is a proposed editorial change, not implemented or authorized by research alone.",
+  "portraitSummary": {
+    "unchangedHolds":20,
+    "unchangedAcceptedPortraits":139,
+    "identityDecisionIds":[273,450,451],
+    "postWanoDesignCandidates":[1231,1232,1233],
+    "silhouetteOnlyCandidates":[1230,1245],
+    "conceptOnlyCandidate":[1239],
+    "adaptationOnlyCandidate":[1250],
+    "noVerifiedCharacterFace":[1224,1229,1242,1244,1246,1248,1249,1252,1254,1255],
+    "caution":"These are current disposition categories, not a certification that all possible publications contain no face. The database cutoff waiver does not by itself resolve portrait spoiler/medium policy. No ongoing automatic research is scheduled for mention-only characters."
+  },
+  "portraitSources": [
+    {"ids":[1233],"url":"https://one-piece.com/character/Vegapunk/index.html","kind":"official_character_profile","support":"Current official character profile exists; this design postdates the former chapter1057 portrait cutoff."},
+    {"ids":[1231,1232],"url":"https://onepiece.fandom.com/wiki/Ochoku","kind":"secondary_identity_reference","support":"Reference indexes point to later manga appearances. Original panel identity/crop still requires verification before using a face."},
+    {"ids":[1232],"url":"https://onepiece.fandom.com/wiki/Kyo","kind":"secondary_identity_reference","support":"Silver Axe is indexed as Kyo, with Chapter1156 appearance; no primary panel was inspected in this pass."},
+    {"ids":[1232],"url":"https://www.viz.com/shonenjump/one-piece-chapter-1156/chapter/47341","kind":"official_chapter_listing","support":"Official release locator only, not claim of reading subscription-gated chapter images."},
+    {"ids":[1239],"url":"https://onepiece.fandom.com/wiki/Kurokoma","kind":"secondary_reference","support":"Road to Laugh Tale deleted-scene concept, not final manga appearance."},
+    {"ids":[1250],"url":"https://onepiece.fandom.com/wiki/Miss_Thursday","kind":"secondary_reference","support":"Later live-action appearance is not a manga design and should not silently replace a manga portrait hold."},
+    {"ids":[1224],"url":"https://onepiece.fandom.com/wiki/Kotetsu","kind":"secondary_reference","support":"Swordsmith is distinct from Movie6 character of same romanized name; do not use the movie character."},
+    {"ids":[1224,1229,1242,1244,1246,1248,1249,1252,1254],"url":"https://onepiece.fandom.com/wiki/Category:Unknown_Appearance_Characters","kind":"secondary_category","support":"Current indexed category corroborates mention-only/no-known-face classification, not exhaustive primary certification."}
+  ],
+  "portraitDecision": "If the user permits later manga/anime faces beyond Wano, retrieve and verify eligible held designs first. Do not include adaptation-only or discarded concept artwork without explicit matching scope. Keep all 139 accepted portraits unchanged.",
+  "retrievalLimits": "Official indexed page text was available. Some full official pages are blocked to this client. SBS73 was reviewed as a secondary translation, not an original Japanese page. Negative searches are not proof of nonexistence."
+}

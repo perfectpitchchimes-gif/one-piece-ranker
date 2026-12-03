@@ -1,0 +1,16 @@
+{
+  "htmlBefore": 6590370,
+  "htmlAfter": 3968020,
+  "gzipBefore": 2524604,
+  "gzipAfter": 617445,
+  "backgroundPng": 1966834,
+  "backgroundWebp": 1432988,
+  "pixelsIdentical": true,
+  "gzipLevel": 9,
+  "htmlReductionPercent": 39.79,
+  "gzipHtmlReductionPercent": 75.54,
+  "backgroundReductionPercent": 27.14,
+  "estimatedColdHtmlPlusBackgroundGzipBefore": 2524604,
+  "estimatedColdHtmlPlusBackgroundGzipAfter": 2050433,
+  "estimatedCombinedReductionPercent": 18.78
+}

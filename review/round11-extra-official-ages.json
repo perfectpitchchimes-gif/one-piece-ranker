@@ -1,0 +1,150 @@
+{
+  "sources": [
+    {
+      "id": "official-round11-642-profile",
+      "title": "ONE PIECE.com official character profile: Charlotte Dolce",
+      "url": "https://one-piece.com/character/Charlotte_Dolce/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current post-timeskip character profile, indexed November 11, 2026",
+      "access": "Named official character profile and explicit 年齢 field read in web-search indexed page text. No original SBS/card image certification.",
+      "accessedAt": "2026-11-11"
+    },
+    {
+      "id": "official-round11-643-profile",
+      "title": "ONE PIECE.com official character profile: Charlotte Dragée",
+      "url": "https://one-piece.com/character/Charlotte_Dragee/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current post-timeskip character profile, indexed November 11, 2026",
+      "access": "Named official character profile and explicit 年齢 field read in web-search indexed page text. No original SBS/card image certification.",
+      "accessedAt": "2026-11-11"
+    },
+    {
+      "id": "official-round11-640-profile",
+      "title": "ONE PIECE.com official character profile: Charlotte Noisette",
+      "url": "https://one-piece.com/character/Charlotte_noisette/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current post-timeskip character profile, indexed November 11, 2026",
+      "access": "Named official character profile and explicit 年齢 field read in web-search indexed page text. No original SBS/card image certification.",
+      "accessedAt": "2026-11-11"
+    },
+    {
+      "id": "official-round11-656-profile",
+      "title": "ONE PIECE.com official character profile: Charlotte Myukuru",
+      "url": "https://one-piece.com/character/Charlotte_Myukuru/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current post-timeskip character profile, indexed November 11, 2026",
+      "access": "Named official character profile and explicit 年齢 field read in web-search indexed page text. No original SBS/card image certification.",
+      "accessedAt": "2026-11-11"
+    },
+    {
+      "id": "official-round11-658-profile",
+      "title": "ONE PIECE.com official character profile: Charlotte Anana",
+      "url": "https://one-piece.com/character/Charlotte_Anana/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current post-timeskip character profile, indexed November 11, 2026",
+      "access": "Named official character profile and explicit 年齢 field read in web-search indexed page text. No original SBS/card image certification.",
+      "accessedAt": "2026-11-11"
+    },
+    {
+      "id": "official-round11-648-profile",
+      "title": "ONE PIECE.com official character profile: Charlotte Anglais",
+      "url": "https://one-piece.com/character/Charlotte_Anglaise/index.html",
+      "kind": "official_character_profile",
+      "edition": "Current post-timeskip character profile, indexed November 11, 2026",
+      "access": "Named official character profile and explicit 年齢 field read in web-search indexed page text. No original SBS/card image certification.",
+      "accessedAt": "2026-11-11"
+    }
+  ],
+  "facts": [
+    {
+      "id": "official-round11-642-age",
+      "characterId": 642,
+      "name": "Charlotte Dolce",
+      "field": "age",
+      "value": 9,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "official-round11-642-profile"
+      ],
+      "locator": "Character overview, 年齢: 9歳",
+      "measurementContext": "Post-timeskip age explicitly listed on the official character profile; not calculated from another character or historical date."
+    },
+    {
+      "id": "official-round11-643-age",
+      "characterId": 643,
+      "name": "Charlotte Dragée",
+      "field": "age",
+      "value": 9,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "official-round11-643-profile"
+      ],
+      "locator": "Character overview, 年齢: 9歳",
+      "measurementContext": "Post-timeskip age explicitly listed on the official character profile; not calculated from another character or historical date."
+    },
+    {
+      "id": "official-round11-640-age",
+      "characterId": 640,
+      "name": "Charlotte Noisette",
+      "field": "age",
+      "value": 41,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "official-round11-640-profile"
+      ],
+      "locator": "Character overview, 年齢: 41歳",
+      "measurementContext": "Post-timeskip age explicitly listed on the official character profile; not calculated from another character or historical date."
+    },
+    {
+      "id": "official-round11-656-age",
+      "characterId": 656,
+      "name": "Charlotte Myukuru",
+      "field": "age",
+      "value": 25,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "official-round11-656-profile"
+      ],
+      "locator": "Character overview, 年齢: 25歳",
+      "measurementContext": "Post-timeskip age explicitly listed on the official character profile; not calculated from another character or historical date."
+    },
+    {
+      "id": "official-round11-658-age",
+      "characterId": 658,
+      "name": "Charlotte Anana",
+      "field": "age",
+      "value": 8,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "official-round11-658-profile"
+      ],
+      "locator": "Character overview, 年齢: 8歳",
+      "measurementContext": "Post-timeskip age explicitly listed on the official character profile; not calculated from another character or historical date."
+    },
+    {
+      "id": "official-round11-648-age",
+      "characterId": 648,
+      "name": "Charlotte Anglais",
+      "field": "age",
+      "value": 14,
+      "status": "reviewed",
+      "cutoffStatus": "not_applied",
+      "cutoffChapter": null,
+      "sources": [
+        "official-round11-648-profile"
+      ],
+      "locator": "Character overview, 年齢: 14歳",
+      "measurementContext": "Post-timeskip age explicitly listed on the official character profile; not calculated from another character or historical date."
+    }
+  ]
+}

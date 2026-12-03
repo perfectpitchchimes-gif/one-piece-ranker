@@ -1,0 +1,1224 @@
+[
+  {
+    "id": 0,
+    "name": "Monkey D. Luffy",
+    "title": "Luffy",
+    "zoom": 1.25,
+    "x": 52,
+    "y": 0,
+    "fill": "linear-gradient(180deg,#82d5f0 0%,#80d3ea 48%,#a4e5de 100%)",
+    "detail": "25% closer \u00b7 Straw hat and face kept intact \u00b7 Sky-colored blend"
+  },
+  {
+    "id": 5,
+    "name": "Higuma",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 9,
+    "name": "Roronoa Zoro",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 11,
+    "name": "Helmeppo",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 15,
+    "name": "Buggy",
+    "title": "Buggy",
+    "zoom": 1.18,
+    "x": 51,
+    "y": 50,
+    "fill": "linear-gradient(180deg,#290810 12%,#69131e 48%,#a31d28 86%)",
+    "detail": "18% closer \u00b7 Face centered \u00b7 Burgundy-to-red edge blend"
+  },
+  {
+    "id": 18,
+    "name": "Cabaji",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 24,
+    "name": "Nami",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 25,
+    "name": "Usopp",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 26,
+    "name": "Kaya",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 28,
+    "name": "Jango",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 29,
+    "name": "Sham",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 31,
+    "name": "Merry",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 36,
+    "name": "Sanji",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 47,
+    "name": "Dracule Mihawk",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 49,
+    "name": "Hatchan / Hachi",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 51,
+    "name": "Chew",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 55,
+    "name": "Nojiko",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 63,
+    "name": "Alvida",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 71,
+    "name": "Miss Monday",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 72,
+    "name": "Mr. 7",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 73,
+    "name": "Miss Father's Day",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 74,
+    "name": "Nefertari Vivi",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 75,
+    "name": "Mr. 5 / Gem",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 76,
+    "name": "Miss Valentine",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 82,
+    "name": "Miss Goldenweek",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 85,
+    "name": "Chess",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 88,
+    "name": "Dr. Kureha",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 89,
+    "name": "Dr. Hiriluk",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 94,
+    "name": "Mr. 1 / Daz Bones",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 95,
+    "name": "Miss Doublefinger",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 96,
+    "name": "Mr. 2 Bon Clay",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 123,
+    "name": "Bellamy",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 128,
+    "name": "Calgara",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 136,
+    "name": "Lafitte",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 137,
+    "name": "Wyper",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 139,
+    "name": "Conis",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 142,
+    "name": "Gan Fall",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 146,
+    "name": "Ohm",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 154,
+    "name": "Genbo",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 162,
+    "name": "Silvers Rayleigh",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 164,
+    "name": "Porche",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 168,
+    "name": "Itomimizu",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 171,
+    "name": "Tonjit",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 180,
+    "name": "Kalifa",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 181,
+    "name": "Rob Lucci",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 192,
+    "name": "Zambai",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 193,
+    "name": "Kop",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 203,
+    "name": "T-Bone",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 209,
+    "name": "Nero",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 213,
+    "name": "Nico Olvia",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 216,
+    "name": "Spandine",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 220,
+    "name": "Perona",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 231,
+    "name": "Ryuma",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 233,
+    "name": "Jigoro",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 235,
+    "name": "Shakuyaku / Shakky",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 243,
+    "name": "Peterman",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 244,
+    "name": "Trafalgar D. Water Law",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 247,
+    "name": "Capone Bege",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 256,
+    "name": "Boa Hancock",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 264,
+    "name": "Aphelandra",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 269,
+    "name": "Domino",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 270,
+    "name": "Sadi-chan",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 279,
+    "name": "Portgas D. Ace",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 282,
+    "name": "Inazuma",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 294,
+    "name": "Namur",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 302,
+    "name": "Izo",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 305,
+    "name": "Whitey Bay",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 306,
+    "name": "Doma",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 311,
+    "name": "Mihar",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 316,
+    "name": "Onigumo",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 333,
+    "name": "Sabo",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 337,
+    "name": "Outlook III",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 339,
+    "name": "Portgas D. Rouge",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 350,
+    "name": "Ryuboshi",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 364,
+    "name": "Zeo",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 366,
+    "name": "Hyouzou",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 372,
+    "name": "Charlotte Praline",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 379,
+    "name": "Mjosgard",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 383,
+    "name": "Tamago",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 385,
+    "name": "Vergo",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 386,
+    "name": "Monet",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 389,
+    "name": "Mocha",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 396,
+    "name": "Kin'emon",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 397,
+    "name": "Kozuki Momonosuke",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 400,
+    "name": "Diamante",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 402,
+    "name": "Sugar",
+    "title": "Sugar",
+    "zoom": 1.18,
+    "x": 50,
+    "y": 0,
+    "fill": "#150228",
+    "detail": "18% closer \u00b7 Hat and face kept intact \u00b7 Dark-purple edge match"
+  },
+  {
+    "id": 403,
+    "name": "Lao G",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 405,
+    "name": "Dellinger",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 409,
+    "name": "Baby 5",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 411,
+    "name": "Donquixote Rosinante / Corazon",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Head-anchored modest enlargement of underfilled single-character portrait; trims lower-body framing."
+  },
+  {
+    "id": 420,
+    "name": "Bartolomeo",
+    "zoom": 1.22,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 421,
+    "name": "Gambia",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 422,
+    "name": "Cavendish",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 430,
+    "name": "Ideo",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 431,
+    "name": "Blue Gilly",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 434,
+    "name": "Suleiman",
+    "zoom": 1.18,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 438,
+    "name": "Orlumbus",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 447,
+    "name": "Rampo",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 449,
+    "name": "Daikon",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 452,
+    "name": "Riku Doldo III",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 453,
+    "name": "Viola / Violet",
+    "zoom": 1.18,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 455,
+    "name": "Rebecca",
+    "zoom": 1.22,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 456,
+    "name": "Kyros",
+    "zoom": 1.22,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 459,
+    "name": "Shachi",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 460,
+    "name": "Penguin",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 461,
+    "name": "Ikkaku",
+    "zoom": 1.18,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 468,
+    "name": "Wanda",
+    "zoom": 1.22,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 469,
+    "name": "Carrot (Mink)",
+    "zoom": 1.25,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 470,
+    "name": "Sicilian",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 473,
+    "name": "Bariete",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 474,
+    "name": "Concelot",
+    "zoom": 1.22,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 478,
+    "name": "Milky",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 484,
+    "name": "Ginrummy",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 503,
+    "name": "Bao Huang",
+    "zoom": 1.18,
+    "x": 43,
+    "y": 0,
+    "note": "Small foreground character sits left of center; modest zoom and left-biased anchor preserve headdress."
+  },
+  {
+    "id": 540,
+    "name": "Morgans",
+    "zoom": 1.12,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 565,
+    "name": "Ukkari",
+    "zoom": 1.15,
+    "x": 55,
+    "y": 0,
+    "note": "Isolated full-body figure has generous whitespace; slight rightward focal anchor preserves face and stance."
+  },
+  {
+    "id": 688,
+    "name": "Akumai",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 722,
+    "name": "Michael",
+    "zoom": 1.12,
+    "x": 50,
+    "y": 0,
+    "note": "Modest upper-body emphasis for underfilled single-character portrait; top anchored to preserve head."
+  },
+  {
+    "id": 842,
+    "name": "Bunny Joe",
+    "zoom": 1.12,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 846,
+    "name": "Minister of the Left",
+    "zoom": 1.18,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 878,
+    "name": "Yuki",
+    "zoom": 1.16,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 881,
+    "name": "Okame",
+    "zoom": 1.2,
+    "x": 63,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 883,
+    "name": "Maidy",
+    "zoom": 1.18,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 889,
+    "name": "Antonio",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 45,
+    "note": "Modest enlargement of underfilled single-character portrait; position tuned to keep face comfortably framed."
+  },
+  {
+    "id": 899,
+    "name": "Ahho Zurako",
+    "zoom": 1.18,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 907,
+    "name": "Charlotte Kato",
+    "zoom": 1.12,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 933,
+    "name": "Spencer",
+    "zoom": 1.18,
+    "x": 50,
+    "y": 46,
+    "note": "Modest enlargement of underfilled single-character portrait; position tuned to keep face comfortably framed."
+  },
+  {
+    "id": 941,
+    "name": "Pomp",
+    "zoom": 1.14,
+    "x": 50,
+    "y": 45,
+    "note": "Modest enlargement of underfilled single-character portrait; position tuned to keep face comfortably framed."
+  },
+  {
+    "id": 944,
+    "name": "Hip",
+    "zoom": 1.18,
+    "x": 43,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 975,
+    "name": "Charlotte Nutmeg",
+    "zoom": 1.22,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 978,
+    "name": "Charlotte Harumeg",
+    "zoom": 1.16,
+    "x": 52,
+    "y": 52,
+    "note": "Modest enlargement of underfilled single-character portrait; position tuned to keep face comfortably framed."
+  },
+  {
+    "id": 987,
+    "name": "Charlotte Newsan",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 45,
+    "note": "Modest enlargement of underfilled single-character portrait; position tuned to keep face comfortably framed."
+  },
+  {
+    "id": 1044,
+    "name": "Schollzo",
+    "zoom": 1.18,
+    "x": 48,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1050,
+    "name": "Buche",
+    "zoom": 1.14,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1057,
+    "name": "Seki",
+    "zoom": 1.18,
+    "x": 52,
+    "y": 50,
+    "note": "Modest enlargement of underfilled single-character portrait; position tuned to keep face comfortably framed."
+  },
+  {
+    "id": 1069,
+    "name": "Busshiri",
+    "zoom": 1.2,
+    "x": 40,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1071,
+    "name": "Hocha",
+    "zoom": 1.12,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1078,
+    "name": "Yamenahare",
+    "zoom": 1.12,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1098,
+    "name": "Jeep",
+    "zoom": 1.13,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1103,
+    "name": "Neggy",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1104,
+    "name": "Sauce",
+    "zoom": 1.16,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1105,
+    "name": "Tritobu",
+    "zoom": 1.12,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1108,
+    "name": "Takao",
+    "zoom": 1.15,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1118,
+    "name": "Genrin",
+    "zoom": 1.2,
+    "x": 62,
+    "y": 49,
+    "note": "Modest enlargement of underfilled single-character portrait; position tuned to keep face comfortably framed."
+  },
+  {
+    "id": 1129,
+    "name": "Yokan",
+    "zoom": 1.17,
+    "x": 50,
+    "y": 45,
+    "note": "Modest enlargement of underfilled single-character portrait; position tuned to keep face comfortably framed."
+  },
+  {
+    "id": 1136,
+    "name": "Kagero",
+    "zoom": 1.12,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1178,
+    "name": "Gode",
+    "zoom": 1.12,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1184,
+    "name": "Sancrin",
+    "zoom": 1.16,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1196,
+    "name": "Tate",
+    "zoom": 1.17,
+    "x": 63,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1210,
+    "name": "Jorge",
+    "zoom": 1.16,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  },
+  {
+    "id": 1211,
+    "name": "Kakukaku",
+    "zoom": 1.2,
+    "x": 50,
+    "y": 48,
+    "note": "Modest enlargement of underfilled single-character portrait; position tuned to keep face comfortably framed."
+  },
+  {
+    "id": 1221,
+    "name": "Leonero",
+    "zoom": 1.18,
+    "x": 50,
+    "y": 0,
+    "note": "Modest enlargement of underfilled single-character portrait; top anchored to preserve headwear/hair."
+  }
+]

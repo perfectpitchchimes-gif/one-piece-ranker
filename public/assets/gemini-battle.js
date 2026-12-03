@@ -1,0 +1,459 @@
+/* Gemini Live Battle Arena add-on:
+   - Stage & Fight Mode selectors (Egghead Labophase, Onigashima Rooftop, Marineford, Enies Lobby, Sabaody; Canon/Prime/Awakening/Banquet Chaos)
+   - Copyable Matchup Deep Link (#battle?a=X&b=Y)
+   - Staggered Manga Beat-by-Beat Reveal + Fullscreen Lightbox
+   - Shared SQLite "Hall of Clashes" Archive with live Cheers!
+*/
+(function (global) {
+  'use strict';
+
+  const STAGES = [
+    ['neutral', 'Stage: Neutral Dry Ground'],
+    ['egghead', 'Stage: Egghead Labophase'],
+    ['onigashima', 'Stage: Onigashima Skull Rooftop'],
+    ['marineford', 'Stage: Marineford Crescent Bay'],
+    ['enieslobby', 'Stage: Enies Lobby Bridge'],
+    ['sabaody', 'Stage: Sabaody Mangrove Grove']
+  ];
+  const STAGE_LABEL = Object.fromEntries(STAGES.map(([k, v]) => [k, v.replace(/^Stage:\s*/, '')]));
+
+  const MODES = [
+    ['canon', 'Mode: Canon Current (Ch. 1125)'],
+    ['prime', 'Mode: All-Time Prime'],
+    ['awakening', 'Mode: All-Out Haki & Awakening'],
+    ['comedy', 'Mode: Oda Banquet Chaos']
+  ];
+  const MODE_LABEL = Object.fromEntries(MODES.map(([k, v]) => [k, v.replace(/^Mode:\s*/, '')]));
+
+  function GeminiBattlePanel({ left, right, charactersById, PortraitComponent, onSelectMatchup }) {
+    const React = global.React;
+    const e = React.createElement;
+    const { useState, useEffect, useRef, useCallback } = React;
+
+    const [status, setStatus] = useState(null);
+    const [busy, setBusy] = useState(false);
+    const [analysis, setAnalysis] = useState(null);
+    const [revealedBeats, setRevealedBeats] = useState(0);
+    const [error, setError] = useState('');
+
+    const [stage, setStage] = useState('egghead');
+    const [mode, setMode] = useState('canon');
+    const [style, setStyle] = useState('manga');
+    const [panelBusy, setPanelBusy] = useState(false);
+    const [panel, setPanel] = useState(null);
+    const [panelError, setPanelError] = useState('');
+    const [lightboxUrl, setLightboxUrl] = useState(null);
+    const [lightboxCaption, setLightboxCaption] = useState('');
+
+    const [archive, setArchive] = useState([]);
+    const [archiveLoading, setArchiveLoading] = useState(false);
+    const [expandedBattleId, setExpandedBattleId] = useState(null);
+    const [cheeredIds, setCheeredIds] = useState(() => new Set());
+
+    const reqRef = useRef(null);
+    const panelReqRef = useRef(null);
+
+    const fetchArchive = useCallback(async () => {
+      if (global.location?.protocol === 'file:') return;
+      setArchiveLoading(true);
+      try {
+        const res = await fetch('/api/gemini-battle/archive', { credentials: 'same-origin', cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          setArchive(Array.isArray(data.battles) ? data.battles : []);
+        }
+      } catch {
+        // Ignore offline
+      } finally {
+        setArchiveLoading(false);
+      }
+    }, []);
+
+    useEffect(() => {
+      let alive = true;
+      (async () => {
+        try {
+          if (global.location?.protocol === 'file:') {
+            if (alive) setStatus({ enabled: false });
+            return;
+          }
+          const res = await fetch('/api/gemini-battle/status', { credentials: 'same-origin', cache: 'no-store' });
+          if (alive && res.ok) setStatus(await res.json());
+          else if (alive) setStatus({ enabled: false });
+        } catch {
+          if (alive) setStatus({ enabled: false });
+        }
+      })();
+      fetchArchive();
+      return () => {
+        alive = false;
+        reqRef.current?.abort();
+        panelReqRef.current?.abort();
+      };
+    }, [fetchArchive]);
+
+    // Staggered beat-by-beat curtain reveal
+    useEffect(() => {
+      const total = Array.isArray(analysis?.playByPlay) ? analysis.playByPlay.length : 0;
+      if (!total) { setRevealedBeats(0); return; }
+      const reduced = global.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) { setRevealedBeats(total); return; }
+      setRevealedBeats(1);
+      const timers = [];
+      for (let i = 2; i <= total; i++) {
+        timers.push(setTimeout(() => setRevealedBeats(i), (i - 1) * 280));
+      }
+      return () => timers.forEach(clearTimeout);
+    }, [analysis]);
+
+    // Reset results when fighter selection changes
+    useEffect(() => {
+      reqRef.current?.abort();
+      reqRef.current = null;
+      panelReqRef.current?.abort();
+      panelReqRef.current = null;
+      setBusy(false);
+      setPanelBusy(false);
+      setAnalysis(null);
+      setError('');
+      setPanel(null);
+      setPanelError('');
+    }, [left, right]);
+
+    const runNarration = async () => {
+      if (busy || left === right) return;
+      reqRef.current?.abort();
+      const ac = new AbortController();
+      reqRef.current = ac;
+      setBusy(true);
+      setError('');
+      setAnalysis(null);
+      setPanel(null);
+      setPanelError('');
+      global.GrandLineUI?.audio?.playClashImpact?.();
+      try {
+        const res = await fetch('/api/gemini-battle/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          signal: ac.signal,
+          body: JSON.stringify({ left, right, stage, mode })
+        });
+        const body = await res.json();
+        if (reqRef.current !== ac) return;
+        if (!res.ok) {
+          setError(body.error || 'Gemini battle narration failed.');
+          return;
+        }
+        setAnalysis(body);
+        fetchArchive();
+      } catch {
+        if (reqRef.current === ac) setError('Battle request cancelled or unreachable.');
+      } finally {
+        if (reqRef.current === ac) {
+          reqRef.current = null;
+          setBusy(false);
+        }
+      }
+    };
+
+    const runPanel = async () => {
+      if (panelBusy || left === right) return;
+      panelReqRef.current?.abort();
+      const ac = new AbortController();
+      panelReqRef.current = ac;
+      setPanelBusy(true);
+      setPanelError('');
+      try {
+        const res = await fetch('/api/gemini-battle/panel', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          signal: ac.signal,
+          body: JSON.stringify({
+            left,
+            right,
+            style,
+            stage,
+            battleId: analysis?.battleId || undefined,
+            scenePrompt: analysis?.scenePrompt || ''
+          })
+        });
+        const body = await res.json();
+        if (panelReqRef.current !== ac) return;
+        if (!res.ok) {
+          setPanelError(body.error || 'Battle panel generation failed.');
+          return;
+        }
+        setPanel(body);
+        if (analysis?.battleId) fetchArchive();
+      } catch {
+        if (panelReqRef.current === ac) setPanelError('Battle panel generation cancelled or unreachable.');
+      } finally {
+        if (panelReqRef.current === ac) {
+          panelReqRef.current = null;
+          setPanelBusy(false);
+        }
+      }
+    };
+
+    const handleCheer = async battleId => {
+      if (cheeredIds.has(battleId)) return;
+      setCheeredIds(prev => new Set(prev).add(battleId));
+      global.GrandLineUI?.audio?.playDenDenMushi?.();
+      try {
+        const res = await fetch('/api/gemini-battle/archive/cheer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ id: battleId })
+        });
+        if (res.ok) {
+          const { cheers } = await res.json();
+          setArchive(prev => prev.map(b => (b.id === battleId ? { ...b, cheers } : b)));
+        }
+      } catch {}
+    };
+
+    const leftChar = charactersById[left];
+    const rightChar = charactersById[right];
+    const enabled = status?.enabled === true;
+
+    return e('section', { className: 'opx-gemini-arena', 'aria-label': 'Gemini Live Battle Arena' },
+      e('div', { className: 'opx-gemini-top' },
+        e('div', null,
+          e('div', { className: 'opx-gemini-kicker' }, 'MANGA CLASH SPREAD · END OF EGGHEAD (CH. 1125)'),
+          e('h3', null, 'Gemini Live Battle Arena')
+        ),
+        e('div', { style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
+          global.GrandLineUI?.CopyLinkButton && e(global.GrandLineUI.CopyLinkButton, {
+            hashPath: `battle?a=${left}&b=${right}`,
+            label: 'Share Matchup',
+            ariaLabel: `Copy shareable link for ${leftChar?.name || 'Fighter 1'} vs ${rightChar?.name || 'Fighter 2'}`
+          }),
+          e('span', { className: 'opx-gemini-badge ' + (enabled ? 'is-live' : 'is-off') },
+            enabled
+              ? `LIVE · ${status.textModel} + ${status.imageModel}`
+              : 'Setup needed · Set GEMINI_API_KEY in .env.local'
+          )
+        )
+      ),
+      e('p', { className: 'opx-gemini-lead' },
+        enabled
+          ? `Pick an iconic Grand Line battlefield & ruleset for ${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}, narrate the clash through Ch. 1125, and generate a 16:9 manga spread.`
+          : 'Add GEMINI_API_KEY=... to .env.local (or your cloud host environment variables) and restart the server to unlock live Gemini fight narration, stage-aware manga panels, and the shared Hall of Clashes.'
+      ),
+
+      e('div', { className: 'gl-battle-staging', role: 'group', 'aria-label': 'Battle stage and rules' },
+        e('select', {
+          'aria-label': 'Battlefield stage',
+          value: stage,
+          disabled: busy || panelBusy,
+          onChange: ev => setStage(ev.target.value)
+        }, STAGES.map(([k, lbl]) => e('option', { key: k, value: k }, lbl))),
+        e('select', {
+          'aria-label': 'Battle ruleset mode',
+          value: mode,
+          disabled: busy,
+          onChange: ev => setMode(ev.target.value)
+        }, MODES.map(([k, lbl]) => e('option', { key: k, value: k }, lbl))),
+        e('select', {
+          'aria-label': 'Battle panel art style',
+          value: style,
+          disabled: panelBusy,
+          onChange: ev => setStyle(ev.target.value)
+        },
+          e('option', { value: 'manga' }, 'Art: Shonen Manga Ink'),
+          e('option', { value: 'color' }, 'Art: Anime Color Spread'),
+          e('option', { value: 'poster' }, 'Art: Epic Clash Illustration')
+        )
+      ),
+
+      e('div', { className: 'opx-gemini-actions' },
+        e('button', {
+          type: 'button',
+          className: 'opx-comm-btn',
+          disabled: !enabled || busy || left === right,
+          onClick: runNarration
+        }, busy ? 'Narrating clash…' : '⚔ Narrate & Decide Fight (Gemini)'),
+        busy && e('button', {
+          type: 'button',
+          className: 'opx-comm-btn is-danger',
+          onClick: () => { reqRef.current?.abort(); setBusy(false); }
+        }, 'Cancel'),
+        e('button', {
+          type: 'button',
+          className: 'opx-comm-btn',
+          disabled: !enabled || panelBusy || left === right,
+          onClick: runPanel
+        }, panelBusy ? 'Drawing manga spread…' : '🎨 Generate 16:9 Battle Panel'),
+        panelBusy && e('button', {
+          type: 'button',
+          className: 'opx-comm-btn is-danger',
+          onClick: () => { panelReqRef.current?.abort(); setPanelBusy(false); }
+        }, 'Cancel')
+      ),
+
+      error && e('div', { className: 'opx-error', role: 'alert' }, error),
+
+      analysis && e('div', { className: 'opx-gemini-result', role: 'status', 'aria-live': 'polite' },
+        e('div', { style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
+          e('strong', { style: { fontSize: 22 } },
+            analysis.verdict === 'uncertain'
+              ? 'Too uncertain to call'
+              : analysis.verdict === 'draw'
+                ? 'Deadlock / Draw'
+                : `${charactersById[analysis.verdict === 'left' ? left : right]?.name} favored`
+          ),
+          e('span', { className: 'opx-pill', style: { background: '#1f3c40', textTransform: 'uppercase' } }, `${analysis.confidence} confidence`),
+          analysis.stageLabel && e('span', { className: 'opx-pill', style: { background: '#7b4f1d' } }, analysis.stageLabel),
+          analysis.modeLabel && e('span', { className: 'opx-pill', style: { background: '#6e2121' } }, analysis.modeLabel)
+        ),
+        e('div', { className: 'opx-gemini-headline' }, analysis.headline),
+        e('p', { style: { margin: '0 0 10px' } }, analysis.summary),
+
+        Array.isArray(analysis.playByPlay) && analysis.playByPlay.length > 0 && e('div', { className: 'opx-gemini-beats' },
+          e('strong', null, 'Play-by-Play Manga Beats'),
+          e('ol', { className: 'opx-gemini-beat-list' },
+            analysis.playByPlay.slice(0, Math.max(1, revealedBeats)).map((beat, i) => e('li', { key: i, className: 'opx-gemini-beat-item is-revealed' },
+              e('span', { className: 'opx-beat-num', 'aria-hidden': true }, String(i + 1).padStart(2, '0')),
+              e('span', null, beat)
+            ))
+          )
+        ),
+
+        e('details', { open: true },
+          e('summary', { style: { cursor: 'pointer', fontWeight: 700 } }, 'Tactical Breakdown & Caveats'),
+          (analysis.reasoning || []).map((r, i) => e('p', { key: 'r' + i, style: { margin: '6px 0' } }, '• ' + r)),
+          (analysis.uncertainty || []).map((u, i) => e('p', { key: 'u' + i, style: { margin: '6px 0', color: '#6b4c1e' } }, '⚠ ' + u))
+        )
+      ),
+
+      panelError && e('div', { className: 'opx-error', role: 'alert' }, panelError),
+
+      panel?.dataUrl && e('figure', { className: 'opx-gemini-figure' },
+        e('img', {
+          src: panel.dataUrl,
+          className: 'is-expandable',
+          alt: `${leftChar?.name || 'Fighter 1'} vs ${rightChar?.name || 'Fighter 2'} — ${panel.styleLabel}`,
+          title: 'Click to inspect fullscreen',
+          onClick: () => {
+            setLightboxUrl(panel.dataUrl);
+            setLightboxCaption(`${leftChar?.name || 'Fighter 1'} vs ${rightChar?.name || 'Fighter 2'} · ${panel.styleLabel}`);
+          }
+        }),
+        e('figcaption', null,
+          e('span', null, `${panel.styleLabel} · Gemini Nano Banana 2.1${panel.usedReferences?.left || panel.usedReferences?.right ? ' (reference portraits used)' : ''}`),
+          e('span', { style: { display: 'inline-flex', gap: 12, alignItems: 'center' } },
+            e('button', {
+              type: 'button',
+              className: 'opx-comm-btn',
+              style: { padding: '5px 10px', fontSize: 11 },
+              onClick: () => {
+                setLightboxUrl(panel.dataUrl);
+                setLightboxCaption(`${leftChar?.name || 'Fighter 1'} vs ${rightChar?.name || 'Fighter 2'} · ${panel.styleLabel}`);
+              }
+            }, 'Fullscreen'),
+            e('a', { href: panel.dataUrl, download: `one-piece-battle-${left}-vs-${right}.png` }, 'Download Panel')
+          )
+        )
+      ),
+
+      /* ---------- Shared "Hall of Clashes" SQLite Battle Archive ---------- */
+      e('section', { className: 'gl-hall-of-clashes', 'aria-label': 'Hall of Clashes Battle Archive' },
+        e('div', { className: 'gl-hall-head' },
+          e('div', null,
+            e('div', { className: 'opx-folio-kicker' }, 'SHARED CREW REPLAY GALLERY'),
+            e('h4', null, `Hall of Clashes (${archive.length})`)
+          ),
+          e('button', {
+            type: 'button',
+            className: 'opx-comm-btn',
+            style: { padding: '6px 12px', fontSize: 11 },
+            disabled: archiveLoading,
+            onClick: fetchArchive
+          }, archiveLoading ? 'Refreshing…' : '↻ Refresh Archive')
+        ),
+        archive.length === 0
+          ? e('p', { className: 'gl-hall-empty' }, 'No clashes archived yet. Every Gemini battle generated on this server is automatically recorded here for your crew to replay and cheer!')
+          : e('div', { className: 'gl-hall-grid' },
+              archive.map(b => {
+                const lc = charactersById[b.leftId];
+                const rc = charactersById[b.rightId];
+                const isExpanded = expandedBattleId === b.id;
+                const winnerText = b.verdict === 'left'
+                  ? `${b.leftName} favored`
+                  : b.verdict === 'right'
+                    ? `${b.rightName} favored`
+                    : b.verdict === 'draw' ? 'Draw' : 'Uncertain';
+                return e('article', { key: b.id, className: 'gl-hall-card' },
+                  e('div', { className: 'gl-hall-card-top' },
+                    PortraitComponent && lc && e(PortraitComponent, { char: lc, size: 40, rounded: 4 }),
+                    e('span', { className: 'gl-hall-vs' }, 'VS'),
+                    PortraitComponent && rc && e(PortraitComponent, { char: rc, size: 40, rounded: 4 }),
+                    e('div', { style: { flex: 1, minWidth: 0 } },
+                      e('strong', { style: { display: 'block', fontSize: 16, lineHeight: 1.15 } }, `${b.leftName} vs. ${b.rightName}`),
+                      e('small', { style: { opacity: 0.78, fontSize: 11.5 } }, `${winnerText} · ${STAGE_LABEL[b.stage] || b.stage} · ${MODE_LABEL[b.mode] || b.mode}`)
+                    )
+                  ),
+                  e('div', { className: 'gl-hall-headline' }, b.headline),
+                  b.panelDataUrl && e('img', {
+                    src: b.panelDataUrl,
+                    className: 'gl-hall-thumb is-expandable',
+                    alt: `${b.leftName} vs ${b.rightName} battle panel`,
+                    onClick: () => {
+                      setLightboxUrl(b.panelDataUrl);
+                      setLightboxCaption(`${b.leftName} vs ${b.rightName} · ${b.headline}`);
+                    }
+                  }),
+                  isExpanded && e('div', { className: 'gl-hall-details' },
+                    e('p', { style: { margin: '6px 0' } }, b.summary),
+                    Array.isArray(b.playByPlay) && b.playByPlay.length > 0 && e('ol', { className: 'opx-gemini-beat-list' },
+                      b.playByPlay.map((beat, i) => e('li', { key: i, className: 'opx-gemini-beat-item' },
+                        e('span', { className: 'opx-beat-num', 'aria-hidden': true }, String(i + 1).padStart(2, '0')),
+                        e('span', null, beat)
+                      ))
+                    )
+                  ),
+                  e('div', { className: 'gl-hall-foot' },
+                    e('button', {
+                      type: 'button',
+                      className: 'gl-hall-action',
+                      onClick: () => setExpandedBattleId(isExpanded ? null : b.id)
+                    }, isExpanded ? 'Hide Replay' : 'Read Clash'),
+                    onSelectMatchup && e('button', {
+                      type: 'button',
+                      className: 'gl-hall-action',
+                      onClick: () => onSelectMatchup(b.leftId, b.rightId)
+                    }, 'Rematch'),
+                    e('button', {
+                      type: 'button',
+                      className: 'gl-hall-cheer' + (cheeredIds.has(b.id) ? ' is-cheered' : ''),
+                      onClick: () => handleCheer(b.id)
+                    }, `🔥 ${b.cheers || 0}`)
+                  )
+                );
+              })
+            )
+      ),
+
+      lightboxUrl && e('div', {
+        className: 'gl-lightbox',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-label': 'Fullscreen Battle Panel',
+        onClick: ev => { if (ev.target === ev.currentTarget) setLightboxUrl(null); },
+        onKeyDown: ev => { if (ev.key === 'Escape') setLightboxUrl(null); }
+      },
+        e('img', { src: lightboxUrl, alt: lightboxCaption }),
+        e('div', { className: 'gl-lightbox-bar' },
+          e('span', null, lightboxCaption),
+          e('a', { href: lightboxUrl, download: `one-piece-battle-${left}-vs-${right}.png`, style: { color: '#f3d68e' } }, 'Download PNG'),
+          e('button', { type: 'button', className: 'gl-cmd-close', onClick: () => setLightboxUrl(null) }, 'Close (ESC)')
+        )
+      )
+    );
+  }
+
+  global.GeminiBattle = Object.freeze({ Panel: GeminiBattlePanel, STAGES, MODES });
+})(typeof window !== 'undefined' ? window : globalThis);

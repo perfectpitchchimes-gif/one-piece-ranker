@@ -1,0 +1,36 @@
+/* Fixed geometry: the decision trail never shifts the ranking controls. */
+.judge-recent{height:99px;margin-top:24px;padding-top:12px;border-top:1px solid var(--journal-rule);color:var(--journal-ink)}
+.judge-recent-heading{display:flex;justify-content:space-between;align-items:center;height:24px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--journal-muted)}
+.judge-recent-heading button{min-height:30px!important;padding:0 5px;border:0;background:none;color:var(--journal-ink);font-size:12px;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px}
+.judge-recent-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px;height:47px;overflow:hidden}
+.judge-recent-choice{display:flex;min-width:0;align-items:center;gap:10px;height:46px;padding:0;text-align:left;background:none;border:0;color:var(--journal-ink);border-radius:3px}
+.judge-recent-choice:hover .judge-recent-copy strong{text-decoration:underline;text-underline-offset:3px}
+.judge-recent-portrait{width:42px;height:42px;flex:none;border:1px solid var(--journal-rule);overflow:hidden;border-radius:3px}
+.judge-recent-copy{min-width:0;display:flex;flex-direction:column;gap:3px;font-size:12px}
+.judge-recent-copy strong{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.judge-recent-copy small{font-size:11px;color:var(--journal-muted)}
+.judge-recent-empty{margin:0;grid-column:1/-1;align-self:center;color:var(--journal-muted);font-size:12px}
+.judge-feedback{position:absolute;inset:9px;pointer-events:none;z-index:2;overflow:hidden;border-radius:2px}
+.judge-feedback>[role=img]{width:100%!important;height:100%!important}
+.judge-feedback-stamp{position:absolute;bottom:20px;left:50%;translate:-50% 0;min-width:78px;text-align:center;white-space:nowrap;padding:10px 15px;border:3px double currentColor;border-radius:3px;background:var(--journal-paper-light);color:var(--journal-ink);font:700 22px Georgia,serif;box-shadow:0 3px 12px #102b3826;animation:judge-ink-stamp .18s ease-out both}
+@keyframes judge-ink-stamp{from{opacity:.1;transform:scale(1.15) rotate(-5deg)}to{opacity:1;transform:scale(1) rotate(-5deg)}}
+.judge-choice-history{margin:0 0 24px}
+.voyage-recap-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important}
+.voyage-recap-list>li{min-width:0!important;padding:7px!important;display:flex!important;align-items:center;gap:10px!important;background:transparent!important}
+.voyage-recap-portrait{width:44px!important;height:44px!important;flex:none;overflow:hidden;border:1px solid var(--journal-rule)}
+.voyage-recap-portrait>[role=img]{width:44px!important;height:44px!important}
+.voyage-recap-entry{min-width:0;font-size:12px;display:flex;flex-direction:column;gap:4px}
+.voyage-recap-entry>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.voyage-recap-tier{font-size:11px!important}
+.voyage-rest .voyage-controls>button:last-child{font-weight:600}
+@media(max-width:650px){.judge-recent{margin-top:20px;height:98px}.judge-recent-list{grid-template-columns:1fr}.judge-recent-choice:not(:first-child){display:none}.voyage-recap-list{gap:6px!important}.voyage-recap-list>li{gap:7px!important;padding:5px!important}.voyage-recap-entry{font-size:11px}.judge-feedback{inset:7px}.judge-feedback-stamp{bottom:12px;font-size:18px;padding:7px 13px}}
+@media(max-width:360px){.voyage-recap-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.judge-feedback-stamp{animation:none;transform:none}}
+
+/* One quiet discovery, rather than a stack over the ranking controls. */
+.journal-souvenirs{max-width:290px!important;bottom:12px!important;right:12px!important}
+.journal-souvenir{background:var(--journal-paper-light)!important;color:var(--journal-ink)!important;border:1px solid var(--journal-rule)!important;box-shadow:var(--journal-shadow)!important;padding:10px 12px!important;animation:none!important}
+.journal-souvenir .trophy-sprite{width:32px;height:32px}
+.journal-souvenir>div>div>div{font-family:var(--journal-font)!important;color:var(--journal-ink)!important;font-size:12px!important;letter-spacing:0!important}
+.journal-souvenir>div>div>div:first-child,.journal-souvenir>div>div>div:last-child{font-size:10px!important;font-weight:400!important;color:var(--journal-muted)!important}
+@media(max-width:650px){.journal-souvenirs{max-width:245px!important}.journal-souvenir{padding:8px 10px!important}}
