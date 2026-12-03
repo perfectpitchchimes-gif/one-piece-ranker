@@ -3450,14 +3450,14 @@ html[data-journal-theme="egghead"] .gl-cosmetic-card {
   color: #082030;
 }
 
-html[data-journal-theme="dark"] .gl-fast-mode-toggle,
-html[data-journal-theme="egghead"] .gl-fast-mode-toggle {
+html[data-theme="dark"] .gl-fast-mode-toggle,
+html[data-theme="egghead"] .gl-fast-mode-toggle {
   background: rgba(18, 34, 46, 0.85);
   color: #f3e9d3;
 }
 
-html[data-journal-theme="dark"] .gl-fast-mode-toggle.is-on,
-html[data-journal-theme="egghead"] .gl-fast-mode-toggle.is-on {
+html[data-theme="dark"] .gl-fast-mode-toggle.is-on,
+html[data-theme="egghead"] .gl-fast-mode-toggle.is-on {
   background: linear-gradient(90deg, #1b4d68 0%, #126282 100%);
   color: #ffffff;
 }
@@ -3663,4 +3663,552 @@ html[data-journal-theme="egghead"] .gl-fast-mode-toggle.is-on {
 
 .gl-trophy-banner-close:hover {
   background: rgba(255, 255, 255, 0.25);
+}
+
+/* ==========================================================================
+   17. SIX-UPGRADE POLISH: DOSSIER QUICK RANK, BOARD DND, S+ SHRINE,
+       COMMUNITY FLAIR & CREW HOT TAKES, AND MOBILE RESPONSIVE HARDENING
+   ========================================================================== */
+
+/* 17A. 1-Click Quick Tier Re-Edit Inside Character Dossier */
+.dossier-quick-tier {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: 1.5px solid var(--gl-rule, rgba(139, 101, 44, 0.35));
+  background: var(--gl-folio-inset, rgba(240, 224, 186, 0.55));
+}
+
+.dossier-quick-label {
+  font-family: var(--gl-engraved);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gl-ink-soft);
+  margin-right: 4px;
+}
+
+.dossier-tier-pill {
+  min-width: 38px !important;
+  min-height: 34px !important;
+  padding: 4px 10px !important;
+  border-radius: 5px;
+  border: 1.5px solid rgba(34, 22, 12, 0.35) !important;
+  background: var(--gl-folio-hi, #fbf1d8) !important;
+  color: var(--gl-ink, #23180c) !important;
+  font-family: var(--gl-engraved);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.dossier-tier-pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  border-color: var(--gl-brass, #b58d47) !important;
+}
+
+.dossier-tier-pill.is-tier-splus {
+  background: linear-gradient(135deg, #fff1a8 0%, #eab428 100%) !important;
+  color: #1f1102 !important;
+  border-color: #8c5a08 !important;
+}
+
+.dossier-tier-pill.is-active {
+  box-shadow: 0 0 0 2.5px var(--gl-ink, #1b1208), 0 4px 10px rgba(0, 0, 0, 0.22);
+  transform: translateY(-1px);
+}
+
+.dossier-tier-pill.is-tier-s.is-active { background: linear-gradient(180deg, #cb3f32, #9b241b) !important; color: #fff6e0 !important; }
+.dossier-tier-pill.is-tier-a.is-active { background: linear-gradient(180deg, #dc9340, #b56c20) !important; color: #2b1a0c !important; }
+.dossier-tier-pill.is-tier-b.is-active { background: linear-gradient(180deg, #e2bc5b, #be9432) !important; color: #2b1d0c !important; }
+.dossier-tier-pill.is-tier-c.is-active { background: linear-gradient(180deg, #37879f, #215d70) !important; color: #f4fbff !important; }
+.dossier-tier-pill.is-tier-d.is-active { background: linear-gradient(180deg, #5a7b96, #3d5870) !important; color: #f2f7fc !important; }
+.dossier-tier-pill.is-tier-f.is-active { background: linear-gradient(180deg, #7c7e74, #5a5c54) !important; color: #f5f2ea !important; }
+.dossier-tier-pill.is-tier-q.is-active { background: #4b5563 !important; color: #f8fafc !important; }
+
+.dossier-tier-pill.is-clear {
+  margin-left: auto;
+  border-style: dashed !important;
+  background: transparent !important;
+  color: var(--gl-crimson, #a8261c) !important;
+  border-color: rgba(168, 38, 28, 0.45) !important;
+}
+
+.dossier-tier-pill.is-clear:hover {
+  background: rgba(168, 38, 28, 0.1) !important;
+}
+
+html[data-theme="dark"] .dossier-tier-pill.is-active,
+html[data-theme="egghead"] .dossier-tier-pill.is-active {
+  box-shadow: 0 0 0 2.5px #f7d36c, 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* 17B. Judge Queue Sort Reshuffle Button */
+.judge-reshuffle {
+  min-width: 38px !important;
+  min-height: 36px !important;
+  padding: 0 10px !important;
+  border-radius: 6px;
+  border: 1.5px solid var(--gl-brass, #b58d47) !important;
+  background: var(--gl-folio-hi, #fbf1d8) !important;
+  color: var(--gl-ink, #23180c) !important;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.judge-reshuffle:hover {
+  transform: rotate(-10deg) scale(1.06);
+  background: var(--gl-folio-inset) !important;
+}
+
+/* 17C. Board S+ Pirate King Shrine Showcase */
+.gl-splus-shrine {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 12px 0 16px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  border: 2.5px solid #d49b20;
+  background:
+    radial-gradient(circle at 14% 50%, rgba(255, 224, 122, 0.34), transparent 55%),
+    linear-gradient(135deg, #1b2f3d 0%, #10212d 62%, #1d2c36 100%);
+  color: #fff6dd;
+  box-shadow:
+    0 12px 28px rgba(10, 22, 32, 0.32),
+    0 0 0 3px rgba(244, 200, 78, 0.22),
+    inset 0 1px 0 rgba(255, 240, 178, 0.38);
+}
+
+.gl-shrine-poster {
+  flex: none;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gl-shrine-poster:hover {
+  transform: translateY(-3px) rotate(-1deg) scale(1.02);
+}
+
+.gl-shrine-frame {
+  width: 146px;
+  border-radius: 6px;
+  border: 2.5px solid #f7cf60;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 22px rgba(246, 198, 66, 0.34);
+  overflow: hidden;
+  background: #f5dfb0;
+}
+
+.gl-shrine-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.gl-shrine-kicker {
+  font-family: var(--gl-engraved);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f8cf5c;
+}
+
+.gl-shrine-copy h3 {
+  margin: 0;
+  font-family: var(--gl-display);
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 400;
+  line-height: 1.02;
+  color: #fffdf4;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
+}
+
+.gl-shrine-copy p {
+  margin: 0;
+  font-family: var(--gl-serif);
+  font-size: 16px;
+  color: #d6e4ed;
+}
+
+.gl-shrine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.gl-shrine-btn {
+  min-height: 38px !important;
+  padding: 6px 14px !important;
+  border-radius: 6px;
+  border: 1.5px solid #f2c85b !important;
+  background: linear-gradient(180deg, #ffe58f 0%, #dca125 100%) !important;
+  color: #1f1202 !important;
+  font-family: var(--gl-engraved);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+
+.gl-shrine-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+/* 17D. Board Drag-and-Drop Visual States */
+.board-character[draggable="true"] {
+  cursor: grab;
+  transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
+}
+
+.board-character[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.board-character.is-dragging {
+  opacity: 0.38;
+  transform: scale(0.95);
+}
+
+.board-tier.is-drop-target {
+  outline: 2.5px dashed #e6b33a;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px rgba(230, 179, 58, 0.25), 0 0 20px rgba(230, 179, 58, 0.2);
+}
+
+.board-character.is-drop-before {
+  position: relative;
+}
+
+.board-character.is-drop-before::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: -6px;
+  width: 4px;
+  border-radius: 999px;
+  background: #f2be35;
+  box-shadow: 0 0 8px rgba(242, 190, 53, 0.85);
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* 17E. Community Crew Flair Picker, Flair Badges, Crowns & Wildest Crew Hot Takes */
+.gl-flair-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px dashed var(--gl-rule);
+  background: var(--gl-folio-inset);
+}
+
+.gl-flair-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 190px;
+  flex: 1;
+}
+
+.gl-flair-field span {
+  font-family: var(--gl-engraved);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gl-ink-soft);
+}
+
+.gl-flair-field select {
+  min-height: 36px !important;
+  padding: 0 10px;
+  border-radius: 5px;
+  border: 1.5px solid var(--gl-brass) !important;
+  background: var(--gl-folio-hi) !important;
+  color: var(--gl-ink) !important;
+  font-family: var(--gl-serif);
+  font-size: 14.5px;
+}
+
+.gl-flair-preview {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--gl-brass);
+  background: var(--gl-folio-hi);
+  font-family: var(--gl-serif);
+  font-size: 15px;
+  color: var(--gl-ink);
+}
+
+.gl-crew-flair {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.gl-crew-flair-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 4px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
+
+.gl-crew-flair-emoji {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.gl-crew-flair-title {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 146, 44, 0.7);
+  background: linear-gradient(180deg, rgba(246, 211, 108, 0.26), rgba(196, 146, 44, 0.14));
+  color: var(--gl-ink);
+  font-family: var(--gl-engraved);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+html[data-theme="dark"] .gl-crew-flair-title,
+html[data-theme="egghead"] .gl-crew-flair-title {
+  color: #ffe89e;
+  border-color: rgba(246, 211, 108, 0.55);
+}
+
+.gl-hottakes-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gl-section-subhead {
+  margin: 0 0 10px;
+  font-family: var(--gl-engraved);
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gl-ink);
+}
+
+.gl-crew-crowns-box {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 2px solid #d49b20;
+  background: linear-gradient(180deg, rgba(250, 224, 146, 0.22), rgba(212, 155, 32, 0.08));
+}
+
+.gl-crew-crowns-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 10px;
+}
+
+.gl-crew-crown-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px !important;
+  border-radius: 7px;
+  border: 1.5px solid var(--gl-brass) !important;
+  background: var(--gl-folio-hi) !important;
+  color: var(--gl-ink) !important;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gl-crew-crown-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+}
+
+.gl-crew-crown-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gl-crew-crown-copy strong {
+  font-family: var(--gl-serif);
+  font-size: 15.5px;
+  line-height: 1.18;
+  color: var(--gl-ink);
+}
+
+.gl-crew-crown-by {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  font-size: 12.5px;
+  color: var(--gl-ink-soft);
+}
+
+.gl-take-callout {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  line-height: 1.45;
+}
+
+.gl-mini-tier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(20, 14, 8, 0.45);
+  font-family: var(--gl-engraved);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.opx-row.is-clickable {
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.opx-row.is-clickable:hover {
+  background: var(--gl-folio-inset);
+}
+
+/* 17F. Mobile-Friendly Responsive Hardening */
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 680px) {
+  .judge-toolbar {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  .judge-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px !important;
+    width: 100%;
+  }
+
+  .judge-toolbar-actions select {
+    flex: 1 1 140px;
+    min-height: 40px !important;
+  }
+
+  .judge-undo.is-ready {
+    max-width: 100%;
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .judge-character {
+    height: 14.5rem !important;
+    min-height: 14.5rem !important;
+    max-height: 14.5rem !important;
+  }
+
+  .verdict-grid button,
+  .verdict-secondary button,
+  .verdict-splus-crown {
+    min-height: 44px !important;
+  }
+
+  .gl-splus-shrine {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .gl-shrine-actions {
+    justify-content: center;
+  }
+
+  .gl-flair-picker {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gl-flair-field {
+    min-width: 0;
+  }
+
+  .gl-trophy-banner-stack {
+    right: 10px;
+    left: 10px;
+    top: 64px;
+    max-width: none;
+  }
+
+  .dossier-quick-tier {
+    grid-column: 1 / -1;
+    padding: 8px 10px;
+  }
+
+  .dossier-tier-pill {
+    min-height: 38px !important;
+    min-width: 40px !important;
+  }
+
+  .gl-locker-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .gl-crew-crowns-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 430px) {
+  .verdict-secondary {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .verdict-secondary button {
+    font-size: 11px !important;
+    padding: 6px 4px !important;
+  }
 }

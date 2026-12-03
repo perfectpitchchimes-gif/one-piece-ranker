@@ -11,6 +11,44 @@
   const HANDLE_KEY = 'op-community-default-handle-v1';
   const LAST_SIG_KEY = 'op-community-last-sig-v1';
   const WELCOME_KEY = 'op-community-welcome-seen-v1';
+  const BADGE_KEY = 'op-community-flair-badge-v1';
+  const TITLE_KEY = 'op-community-flair-title-v1';
+
+  const CREW_BADGES = Object.freeze([
+    { id: '', label: 'No Badge', icon: '—', reqTrophies: 0 },
+    { id: 'straw-hat', label: 'Straw Hat', icon: '👒', img: 'assets/cursors/straw-hat-preview.png', reqTrophies: 0 },
+    { id: 'heart', label: 'Heart Pirates', icon: '💛', reqTrophies: 2 },
+    { id: 'red-hair', label: 'Red-Hair', icon: '⚔', img: 'assets/cursors/katana-preview.png', reqTrophies: 4 },
+    { id: 'whitebeard', label: 'Whitebeard', icon: '⚓', reqTrophies: 6 },
+    { id: 'marine', label: 'Marine Justice', icon: '🕊', img: 'assets/cursors/marine-gull-preview.png', reqTrophies: 8 },
+    { id: 'revolutionary', label: 'Revolutionary', icon: '🐉', reqTrophies: 12 },
+    { id: 'cross-guild', label: 'Cross Guild', icon: '🃏', reqTrophies: 15 },
+    { id: 'wano', label: 'Wano Samurai', icon: '🗡', img: 'assets/cursors/enma-preview.png', reqTrophies: 18 },
+    { id: 'nika', label: 'Sun God Nika', icon: '☀', img: 'assets/cursors/nika-swirl-preview.png', reqTrophies: 22 },
+    { id: 'pirate-king', label: 'Pirate King', icon: '👑', img: 'assets/cursors/pirate-king-preview.png', reqTrophies: 25, allowSPlusUnlock: true }
+  ]);
+
+  const CREW_TITLES = Object.freeze([
+    { title: '', reqTrophies: 0 },
+    { title: 'East Blue Rookie', reqTrophies: 0 },
+    { title: 'Grand Line Navigator', reqTrophies: 2 },
+    { title: 'Supernova', reqTrophies: 5 },
+    { title: 'Sniper King', reqTrophies: 8 },
+    { title: 'Warlord of the Sea', reqTrophies: 12 },
+    { title: 'First Mate', reqTrophies: 16 },
+    { title: "World's Greatest Critic", reqTrophies: 20 },
+    { title: 'Dark King', reqTrophies: 25 },
+    { title: 'Emperor of the Sea', reqTrophies: 32 },
+    { title: 'Pirate King', reqTrophies: 45, allowSPlusUnlock: true }
+  ]);
+
+  const BADGE_BY_ID = Object.fromEntries(CREW_BADGES.map(b => [b.id, b]));
+
+  function isFlairUnlocked(item, trophyCount, hasSPlus) {
+    if (!item || item.reqTrophies <= 0) return true;
+    if (item.allowSPlusUnlock && hasSPlus) return true;
+    return trophyCount >= item.reqTrophies;
+  }
 
   function safeGet(key, fallback = '') {
     try { return global.localStorage?.getItem(key) ?? fallback; } catch { return fallback; }
@@ -31,14 +69,14 @@
     return existing;
   }
 
-  function buildPayloadSignature(displayName, snap) {
+  function buildPayloadSignature(displayName, snap, flairBadge = '', flairTitle = '') {
     const a = snap?.assignments || {};
     const aa = snap?.arcAssignments || {};
     const to = snap?.tierOrders || {};
     const ato = snap?.arcTierOrders || {};
     const sortedObj = obj => Object.keys(obj).sort().map(k => `${k}:${obj[k]}`).join(',');
     const sortedOrders = obj => ORDERED_TIERS.map(t => `${t}=[${Array.isArray(obj[t]) ? obj[t].join(',') : ''}]`).join(';');
-    return `${displayName}|c:${sortedObj(a)}|co:${sortedOrders(to)}|a:${sortedObj(aa)}|ao:${sortedOrders(ato)}`;
+    return `${displayName}|fb:${flairBadge}|ft:${flairTitle}|c:${sortedObj(a)}|co:${sortedOrders(to)}|a:${sortedObj(aa)}|ao:${sortedOrders(ato)}`;
   }
 
   function createAutoSyncManager() {
@@ -53,6 +91,8 @@
     let state = {
       autoEnabled: safeGet(AUTO_KEY, '1') !== '0',
       displayName: safeGet(NAME_KEY, ''),
+      flairBadge: safeGet(BADGE_KEY, ''),
+      flairTitle: safeGet(TITLE_KEY, ''),
       editToken: safeGet(TOKEN_KEY, ''),
       passcode: safeGet(PASSCODE_KEY, ''),
       lastSyncedSig: safeGet(LAST_SIG_KEY, ''),
@@ -95,7 +135,7 @@
         return { ok: false };
       }
       const nameToSend = resolvedName();
-      const sig = buildPayloadSignature(nameToSend, snap);
+      const sig = buildPayloadSignature(nameToSend, snap, state.flairBadge, state.flairTitle);
       if (!manual && (state.editToken || state.passcode) && sig === state.lastSyncedSig) {
         emit({
           phase: 'synced',
@@ -122,6 +162,8 @@
       try {
         const payload = {
           displayName: nameToSend,
+          flairBadge: state.flairBadge || '',
+          flairTitle: state.flairTitle || '',
           editToken: state.editToken || undefined,
           passcode: state.passcode || undefined,
           assignments: snap.assignments || {},
@@ -201,7 +243,7 @@
         emit({ phase: 'idle', message: 'Rank any character or arc to auto-sync to Community.' });
         return;
       }
-      const sig = buildPayloadSignature(resolvedName(), latestSnap);
+      const sig = buildPayloadSignature(resolvedName(), latestSnap, state.flairBadge, state.flairTitle);
       if ((state.editToken || state.passcode) && sig === state.lastSyncedSig) {
         if (state.phase !== 'synced') {
           emit({
@@ -226,6 +268,17 @@
       emit({ displayName: clean });
       if (state.autoEnabled && latestSnap && hasVotes(latestSnap)) {
         schedule(latestSnap, 900);
+      }
+    }
+
+    function setFlair(badge, title) {
+      const nextBadge = badge !== undefined ? String(badge || '') : state.flairBadge;
+      const nextTitle = title !== undefined ? String(title || '').slice(0, 32) : state.flairTitle;
+      safeSet(BADGE_KEY, nextBadge);
+      safeSet(TITLE_KEY, nextTitle);
+      emit({ flairBadge: nextBadge, flairTitle: nextTitle });
+      if (state.autoEnabled && latestSnap && hasVotes(latestSnap)) {
+        schedule(latestSnap, 650);
       }
     }
 
@@ -329,11 +382,15 @@
           arcTierOrders: body.arcTierOrders || {}
         };
         const cleanName = String(body.displayName || '').trim().slice(0, 32);
-        const sig = buildPayloadSignature(cleanName || getOrCreateDefaultHandle(), restoredSnap);
+        const restoredBadge = String(body.flairBadge || '');
+        const restoredTitle = String(body.flairTitle || '').slice(0, 32);
+        const sig = buildPayloadSignature(cleanName || getOrCreateDefaultHandle(), restoredSnap, restoredBadge, restoredTitle);
         if (body.passcode) safeSet(PASSCODE_KEY, body.passcode);
         if (body.editToken) safeSet(TOKEN_KEY, body.editToken);
         else safeRemove(TOKEN_KEY);
         if (cleanName) safeSet(NAME_KEY, cleanName);
+        safeSet(BADGE_KEY, restoredBadge);
+        safeSet(TITLE_KEY, restoredTitle);
         safeSet(WELCOME_KEY, '1');
         safeSet(AUTO_KEY, '1');
         safeSet(LAST_SIG_KEY, sig);
@@ -348,6 +405,8 @@
         }
         emit({
           displayName: cleanName,
+          flairBadge: restoredBadge,
+          flairTitle: restoredTitle,
           editToken: body.editToken || '',
           passcode: body.passcode || trimmed.toUpperCase(),
           lastSyncedSig: sig,
@@ -402,6 +461,7 @@
         return doSync({ manual: true });
       },
       setDisplayName,
+      setFlair,
       setAutoEnabled,
       removeSubmission,
       restoreWithPasscode,
@@ -423,12 +483,26 @@
     bountyLabel,
     tierInfo,
     sagaColors,
-    PortraitComponent
+    PortraitComponent,
+    trophyCount = 0,
+    hasSPlus = false,
+    onOpenDossier
   }) {
     const React = global.React;
     const e = React.createElement;
     const { useState, useEffect, useMemo, useCallback } = React;
     const arcById = (global.ArcRanker && global.ArcRanker.ARC_BY_ID) || {};
+
+    const renderFlair = (badgeId, title) => {
+      const b = BADGE_BY_ID[badgeId];
+      if ((!b || !b.id) && !title) return null;
+      return e('span', { className: 'gl-crew-flair' },
+        b && b.id && (b.img
+          ? e('img', { src: b.img, alt: b.label, title: b.label, className: 'gl-crew-flair-img' })
+          : e('span', { className: 'gl-crew-flair-emoji', title: b.label }, b.icon)),
+        title && e('span', { className: 'gl-crew-flair-title' }, title)
+      );
+    };
 
     const [subTab, setSubTab] = useState('characters');
     const [data, setData] = useState(null);
@@ -746,6 +820,48 @@
             onClick: handleDelete
           }, 'Remove Mine')
         ),
+        e('div', { className: 'gl-flair-picker' },
+          e('label', { className: 'gl-flair-field' },
+            e('span', null, 'Crew Badge'),
+            e('select', {
+              'aria-label': 'Crew Badge Flair',
+              value: syncInfo.flairBadge || '',
+              onChange: ev => {
+                autoSync.setFlair(ev.target.value, undefined);
+                if (global.GrandLineSFX) global.GrandLineSFX.play('equip-cosmetic');
+              }
+            }, CREW_BADGES.map(b => {
+              const unlocked = isFlairUnlocked(b, trophyCount, hasSPlus);
+              return e('option', { key: b.id || 'none', value: b.id, disabled: !unlocked },
+                unlocked
+                  ? `${b.id ? b.icon + ' ' : ''}${b.label}`
+                  : `🔒 ${b.label} (${b.reqTrophies} trophies${b.allowSPlusUnlock ? ' or S+' : ''})`
+              );
+            }))
+          ),
+          e('label', { className: 'gl-flair-field' },
+            e('span', null, 'Pirate Title'),
+            e('select', {
+              'aria-label': 'Pirate Title Flair',
+              value: syncInfo.flairTitle || '',
+              onChange: ev => {
+                autoSync.setFlair(undefined, ev.target.value);
+                if (global.GrandLineSFX) global.GrandLineSFX.play('equip-cosmetic');
+              }
+            }, CREW_TITLES.map(t => {
+              const unlocked = isFlairUnlocked(t, trophyCount, hasSPlus);
+              return e('option', { key: t.title || 'none', value: t.title, disabled: !unlocked },
+                unlocked
+                  ? (t.title || 'No Title')
+                  : `🔒 ${t.title} (${t.reqTrophies} trophies${t.allowSPlusUnlock ? ' or S+' : ''})`
+              );
+            }))
+          ),
+          (syncInfo.flairBadge || syncInfo.flairTitle) && e('div', { className: 'gl-flair-preview' },
+            e('strong', null, autoSync.getResolvedName()),
+            renderFlair(syncInfo.flairBadge, syncInfo.flairTitle)
+          )
+        ),
         e('div', { className: 'gl-autosync-row' },
           e('label', { className: 'gl-autosync-toggle' },
             e('input', {
@@ -790,7 +906,7 @@
           ['characters', `Characters (${data?.characters?.length || 0})`],
           ['arcs', `Story Arcs (${data?.arcs?.length || 0})`],
           ['controversial', `Controversial (${controversial.length})`],
-          ['hottakes', `My Hot Takes (${hotTakes.length})`],
+          ['hottakes', `🔥 Hot Takes (${(data?.crewHotTakes?.length || 0) + hotTakes.length})`],
           ['contributors', `Rankers & Compare (${data?.contributors?.length || 0})`]
         ].map(([k, lbl]) => e('button', {
           key: k,
@@ -910,27 +1026,90 @@
             )
       ),
 
-      !loading && data && subTab === 'hottakes' && (
-        hotTakes.length === 0
-          ? e('div', { className: 'opx-empty' }, 'No major disagreements with the group yet — publish rankings with your friends to see your spicy takes!')
-          : e('div', { className: 'opx-list' },
-              hotTakes.map(t => e('div', { key: t.key, className: 'opx-row' },
-                t.char && e(PortraitComponent, { char: t.char, size: 46, rounded: 4 }),
-                e('div', { className: 'opx-row-main' },
-                  e('div', { style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
-                    e('span', { className: 'opx-row-name' }, t.name),
-                    e('span', { className: 'opx-hot-stamp' }, t.diff > 0 ? `+${t.diff.toFixed(1)} HOT TAKE` : `${t.diff.toFixed(1)} HOT TAKE`)
-                  ),
-                  e('div', { className: 'opx-row-sub' }, t.sub)
-                ),
-                e('div', { className: 'opx-row-scores' },
-                  e('strong', { style: { fontSize: 13, color: t.diff > 0 ? '#1b6e2f' : '#9c251d' } },
-                    t.diff > 0 ? `+${t.diff.toFixed(1)} above group` : `${t.diff.toFixed(1)} below group`
-                  ),
-                  e('div', { className: 'opx-score-line' }, `You: ${t.myTier} vs. Group: ${t.consensusTier} (${t.avgScore.toFixed(2)}/6)`)
+      !loading && data && subTab === 'hottakes' && e('div', { className: 'gl-hottakes-stack' },
+        (data.sPlusCrowns || []).length > 0 && e('section', { className: 'gl-crew-crowns-box' },
+          e('h4', { className: 'gl-section-subhead' }, '👑 Crew Pirate King Crowns (Single #1 Favorites)'),
+          e('div', { className: 'gl-crew-crowns-grid' },
+            data.sPlusCrowns.map(cr => {
+              const ch = charactersById[cr.characterId];
+              if (!ch) return null;
+              return e('button', {
+                key: cr.submissionId,
+                type: 'button',
+                className: 'gl-crew-crown-card',
+                onClick: ev => onOpenDossier && onOpenDossier(ch.id, ev)
+              },
+                e(PortraitComponent, { char: ch, size: 46, rounded: 4 }),
+                e('div', { className: 'gl-crew-crown-copy' },
+                  e('strong', null, ch.name),
+                  e('span', { className: 'gl-crew-crown-by' }, 'Crowned by ', cr.displayName, renderFlair(cr.flairBadge, cr.flairTitle))
                 )
-              ))
-            )
+              );
+            })
+          )
+        ),
+        e('section', { className: 'gl-crew-takes-box' },
+          e('h4', { className: 'gl-section-subhead' }, '🔥 Wildest Crew Hot Takes'),
+          (data.crewHotTakes || []).length === 0
+            ? e('div', { className: 'opx-empty' }, 'Needs at least 2 crew members ranking the same characters to call out spicy group-chat disagreements!')
+            : e('div', { className: 'opx-list' },
+                data.crewHotTakes.map((ht, idx) => {
+                  const ch = charactersById[ht.characterId];
+                  if (!ch) return null;
+                  const tInfo = tierInfo[ht.tier] || { bg: '#666', text: '#fff' };
+                  const gInfo = tierInfo[ht.othersTier] || { bg: '#666', text: '#fff' };
+                  return e('div', {
+                    key: `${ht.submissionId}-${ht.characterId}-${idx}`,
+                    className: 'opx-row is-clickable',
+                    onClick: ev => onOpenDossier && onOpenDossier(ch.id, ev)
+                  },
+                    e(PortraitComponent, { char: ch, size: 48, rounded: 4 }),
+                    e('div', { className: 'opx-row-main' },
+                      e('div', { style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
+                        e('span', { className: 'opx-row-name' }, ch.name),
+                        e('span', { className: 'opx-hot-stamp' }, ht.diff > 0 ? `+${ht.diff.toFixed(1)} GLAZE` : `${ht.diff.toFixed(1)} SLANDER`)
+                      ),
+                      e('div', { className: 'opx-row-sub gl-take-callout' },
+                        e('strong', null, ht.displayName),
+                        renderFlair(ht.flairBadge, ht.flairTitle),
+                        ` put ${ch.name.split(' / ')[0]} in `,
+                        e('span', { className: 'gl-mini-tier', style: { background: tInfo.bg, color: tInfo.text } }, ht.tier),
+                        ' while the rest of the crew averages ',
+                        e('span', { className: 'gl-mini-tier', style: { background: gInfo.bg, color: gInfo.text } }, ht.othersTier),
+                        ` (${ht.othersAvg}/6)`
+                      )
+                    )
+                  );
+                })
+              )
+        ),
+        e('section', { className: 'gl-my-takes-box' },
+          e('h4', { className: 'gl-section-subhead' }, `My Personal Hot Takes (${hotTakes.length})`),
+          hotTakes.length === 0
+            ? e('div', { className: 'opx-empty' }, 'No major personal disagreements with the group average yet.')
+            : e('div', { className: 'opx-list' },
+                hotTakes.map(t => e('div', {
+                  key: t.key,
+                  className: 'opx-row' + (t.char ? ' is-clickable' : ''),
+                  onClick: ev => t.char && onOpenDossier && onOpenDossier(t.char.id, ev)
+                },
+                  t.char && e(PortraitComponent, { char: t.char, size: 46, rounded: 4 }),
+                  e('div', { className: 'opx-row-main' },
+                    e('div', { style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
+                      e('span', { className: 'opx-row-name' }, t.name),
+                      e('span', { className: 'opx-hot-stamp' }, t.diff > 0 ? `+${t.diff.toFixed(1)} HOT TAKE` : `${t.diff.toFixed(1)} HOT TAKE`)
+                    ),
+                    e('div', { className: 'opx-row-sub' }, t.sub)
+                  ),
+                  e('div', { className: 'opx-row-scores' },
+                    e('strong', { style: { fontSize: 13, color: t.diff > 0 ? '#1b6e2f' : '#9c251d' } },
+                      t.diff > 0 ? `+${t.diff.toFixed(1)} above group` : `${t.diff.toFixed(1)} below group`
+                    ),
+                    e('div', { className: 'opx-score-line' }, `You: ${t.myTier} vs. Group: ${t.consensusTier} (${t.avgScore.toFixed(2)}/6)`)
+                  )
+                ))
+              )
+        )
       ),
 
       !loading && data && subTab === 'controversial' && (
@@ -969,7 +1148,7 @@
                 e('div', { className: 'gl-rivalry-head' },
                   e('div', null,
                     e('div', { className: 'opx-folio-kicker' }, 'HEAD-TO-HEAD PIRATE RIVALRY'),
-                    e('h3', null, `You vs. ${rivalData.displayName}`)
+                    e('h3', null, `You vs. ${rivalData.displayName}`, renderFlair(rivalData.flairBadge, rivalData.flairTitle))
                   ),
                   e('div', { className: 'gl-rivalry-score' },
                     rivalrySummary.matchPct !== null
@@ -1008,7 +1187,10 @@
               e('div', { className: 'opx-list' },
                 data.contributors.map(c => e('div', { key: c.id, className: 'opx-row' },
                   e('div', { className: 'opx-row-main' },
-                    e('div', { className: 'opx-row-name' }, c.displayName),
+                    e('div', { className: 'opx-row-name', style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
+                      e('span', null, c.displayName),
+                      renderFlair(c.flairBadge, c.flairTitle)
+                    ),
                     e('div', { className: 'opx-row-sub' }, `${c.characterCount} characters · ${c.arcCount} arcs · Updated ${new Date(c.updatedAt).toLocaleString()}`)
                   ),
                   e('button', {
@@ -1236,5 +1418,5 @@
     );
   }
 
-  global.CommunityRanker = Object.freeze({ View: CommunityView, TopBarSyncBox, WelcomeModal, PasscodePanel, autoSync });
+  global.CommunityRanker = Object.freeze({ View: CommunityView, TopBarSyncBox, WelcomeModal, PasscodePanel, autoSync, CREW_BADGES, CREW_TITLES, isFlairUnlocked });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -154,7 +154,7 @@
     bountyLabel,
     tierInfo
   }) {
-    const W = 1200, H = 675;
+    const W = 1280, H = 860;
     const canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
@@ -162,9 +162,12 @@
     if (!ctx) throw new Error('Canvas unavailable');
 
     let pirateName = 'Grand Line Captain';
+    let flairTitle = '';
     try {
       const savedName = localStorage.getItem('op-community-display-name-v1');
       if (savedName && savedName.trim()) pirateName = savedName.trim();
+      const savedTitle = localStorage.getItem('op-community-flair-title-v1');
+      if (savedTitle && savedTitle.trim()) flairTitle = savedTitle.trim();
     } catch {}
 
     const byId = new Map((characters || []).map(c => [c.id, c]));
@@ -178,9 +181,9 @@
       const ordered = [...order.filter(id => inTier.includes(id)), ...inTier.filter(id => !order.includes(id))];
       for (const id of ordered) {
         const c = byId.get(id);
-        if (c && topChars.length < 5) topChars.push({ char: c, tier: t });
+        if (c && topChars.length < 9) topChars.push({ char: c, tier: t });
       }
-      if (topChars.length >= 5) break;
+      if (topChars.length >= 9) break;
     }
 
     const totalCharRanked = Object.values(assignments || {}).filter(t => t && t !== '?').length;
@@ -196,7 +199,7 @@
       const firstId = ord.find(id => inTier.includes(id)) || inTier[0];
       if (firstId && arcById[firstId]) { topArc = { arc: arcById[firstId], tier: t }; break; }
     }
-    const TIER_SCORE = { S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 };
+    const TIER_SCORE = { 'S+': 7, S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 };
     const sagaTotals = {};
     for (const a of arcs) {
       const t = arcAssignments && arcAssignments[a.id];
@@ -209,19 +212,19 @@
 
     // 1. Background — Sunlit Oda Grand Line Ocean + Parchment Sheet
     const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-    bgGrad.addColorStop(0, '#0d2a3a');
-    bgGrad.addColorStop(0.5, '#17495e');
-    bgGrad.addColorStop(1, '#0b2230');
+    bgGrad.addColorStop(0, '#0a2333');
+    bgGrad.addColorStop(0.5, '#154459');
+    bgGrad.addColorStop(1, '#081b28');
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle nautical compass lines in ocean border
+    // Subtle nautical compass rings in ocean border
     ctx.save();
     ctx.strokeStyle = 'rgba(235, 203, 130, 0.14)';
     ctx.lineWidth = 1.5;
     for (const [cx, cy] of [[42, 42], [W - 42, 42], [42, H - 42], [W - 42, H - 42]]) {
       ctx.beginPath();
-      ctx.arc(cx, cy, 88, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 94, 0, Math.PI * 2);
       ctx.stroke();
     }
     ctx.restore();
@@ -229,8 +232,8 @@
     // Inner parchment folio with Oda manga ink border
     const pad = 26;
     const folioGrad = ctx.createLinearGradient(pad, pad, pad, H - pad);
-    folioGrad.addColorStop(0, '#fbf0d4');
-    folioGrad.addColorStop(1, '#edd7a7');
+    folioGrad.addColorStop(0, '#fbf1d7');
+    folioGrad.addColorStop(1, '#ebd4a2');
     ctx.fillStyle = folioGrad;
     ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
 
@@ -241,11 +244,11 @@
     ctx.lineWidth = 2;
     ctx.strokeRect(pad + 8, pad + 8, W - (pad + 8) * 2, H - (pad + 8) * 2);
 
-    // Halftone corner dots (Oda manga accent)
-    ctx.fillStyle = 'rgba(138, 102, 48, 0.14)';
-    for (let x = pad + 18; x < pad + 120; x += 10) {
-      for (let y = pad + 18; y < pad + 80; y += 10) {
-        if ((x - pad) + (y - pad) < 120) {
+    // Halftone corner accent
+    ctx.fillStyle = 'rgba(138, 102, 48, 0.13)';
+    for (let x = pad + 18; x < pad + 130; x += 10) {
+      for (let y = pad + 18; y < pad + 84; y += 10) {
+        if ((x - pad) + (y - pad) < 130) {
           ctx.beginPath();
           ctx.arc(x, y, 2, 0, Math.PI * 2);
           ctx.fill();
@@ -254,40 +257,49 @@
     }
 
     // Header masthead
-    ctx.fillStyle = '#1a2730';
-    ctx.fillRect(pad + 16, pad + 16, W - (pad + 16) * 2, 92);
-    ctx.strokeStyle = '#e4be6d';
+    ctx.fillStyle = '#14222c';
+    ctx.fillRect(pad + 18, pad + 16, W - (pad + 18) * 2, 94);
+    ctx.strokeStyle = '#e6c16d';
     ctx.lineWidth = 2;
-    ctx.strokeRect(pad + 16, pad + 16, W - (pad + 16) * 2, 92);
+    ctx.strokeRect(pad + 18, pad + 16, W - (pad + 18) * 2, 94);
 
     ctx.fillStyle = '#ebcb82';
     ctx.font = '700 13px Georgia, serif';
-    ctx.fillText('WORLD ECONOMIC JOURNAL · ONE PIECE RANKER (EP. 1138 / CH. 1104)', pad + 36, pad + 44);
+    ctx.fillText('WORLD ECONOMIC JOURNAL · ONE PIECE RANKER (EP. 1138 / CH. 1104)', pad + 38, pad + 44);
 
     ctx.fillStyle = '#fff7e2';
     ctx.font = '700 38px Georgia, serif';
-    ctx.fillText(pirateName.toUpperCase(), pad + 36, pad + 88);
+    const nameUpper = pirateName.toUpperCase().slice(0, 24);
+    ctx.fillText(nameUpper, pad + 38, pad + 89);
+
+    if (flairTitle) {
+      const nameW = ctx.measureText(nameUpper).width;
+      const badgeX = pad + 54 + nameW;
+      if (badgeX < W - pad - 340) {
+        const titleUpper = ('★ ' + flairTitle.toUpperCase()).slice(0, 26);
+        ctx.font = '700 13px Georgia, serif';
+        const tw = ctx.measureText(titleUpper).width;
+        ctx.fillStyle = 'rgba(241, 194, 78, 0.2)';
+        ctx.fillRect(badgeX, pad + 62, tw + 22, 28);
+        ctx.strokeStyle = '#e6c16d';
+        ctx.lineWidth = 1.4;
+        ctx.strokeRect(badgeX, pad + 62, tw + 22, 28);
+        ctx.fillStyle = '#ffe99e';
+        ctx.fillText(titleUpper, badgeX + 11, pad + 81);
+      }
+    }
 
     // Right side Bounty stamp
     ctx.textAlign = 'right';
     ctx.fillStyle = '#ebcb82';
     ctx.font = '700 12px Georgia, serif';
-    ctx.fillText('CAPTAIN BOUNTY', W - pad - 36, pad + 44);
+    ctx.fillText('CAPTAIN BOUNTY', W - pad - 38, pad + 44);
     ctx.fillStyle = '#fff5d6';
-    ctx.font = '700 34px Georgia, serif';
-    ctx.fillText(bountyLabel || '฿0', W - pad - 36, pad + 86);
+    ctx.font = '700 36px Georgia, serif';
+    ctx.fillText(bountyLabel || '฿0', W - pad - 38, pad + 88);
     ctx.textAlign = 'left';
 
-    // Section title
-    ctx.fillStyle = '#1b1610';
-    ctx.font = '700 20px Georgia, serif';
-    ctx.fillText(
-      topChars.length ? `TOP ${topChars.length} FLAGSHIP CREW MEMBERS` : 'NO CHARACTERS RANKED YET — START JUDGING TO FILL YOUR POSTERS!',
-      pad + 26,
-      pad + 144
-    );
-
-    // Load portraits for top 5 characters
+    // Load portraits for top 9 characters
     const loadedImgs = await Promise.all(
       topChars.map(async item => {
         const rec = typeof global.getEmbeddedPortrait === 'function' ? global.getEmbeddedPortrait(item.char.id) : null;
@@ -300,20 +312,167 @@
       })
     );
 
-    // Draw 5 Wanted Poster slots
-    const cardW = 198, cardH = 310, gap = 22;
-    const totalRowW = 5 * cardW + 4 * gap;
-    const startX = Math.round((W - totalRowW) / 2);
-    const startY = pad + 162;
+    const flagship = loadedImgs[0] || null;
+    const isCrownedSPlus = Boolean(flagship && flagship.item.tier === 'S+');
+    const crewSlots = loadedImgs.slice(1, 9);
 
-    for (let i = 0; i < 5; i++) {
-      const x = startX + i * (cardW + gap);
-      const y = startY;
-      const entry = loadedImgs[i];
+    // 2. Left Column — Giant Gold-Foil S+ Pirate King Shrine Wanted Poster
+    const shrineX = pad + 26;
+    const shrineY = pad + 132;
+    const shrineW = 374;
+    const shrineH = 548;
 
-      // Poster drop shadow
-      ctx.fillStyle = 'rgba(27, 22, 16, 0.22)';
-      ctx.fillRect(x + 5, y + 6, cardW, cardH);
+    // Gold aura + shadow
+    ctx.save();
+    ctx.shadowColor = isCrownedSPlus ? 'rgba(218, 160, 28, 0.52)' : 'rgba(27, 22, 16, 0.28)';
+    ctx.shadowBlur = isCrownedSPlus ? 24 : 12;
+    ctx.shadowOffsetX = 4;
+    ctx.shadowOffsetY = 6;
+    const sGrad = ctx.createLinearGradient(shrineX, shrineY, shrineX, shrineY + shrineH);
+    if (isCrownedSPlus) {
+      sGrad.addColorStop(0, '#fff3bd');
+      sGrad.addColorStop(0.5, '#f0c457');
+      sGrad.addColorStop(1, '#cf9424');
+    } else {
+      sGrad.addColorStop(0, '#fae7bb');
+      sGrad.addColorStop(1, '#dec082');
+    }
+    ctx.fillStyle = sGrad;
+    ctx.fillRect(shrineX, shrineY, shrineW, shrineH);
+    ctx.restore();
+
+    ctx.strokeStyle = '#1b1610';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(shrineX, shrineY, shrineW, shrineH);
+    ctx.strokeStyle = isCrownedSPlus ? '#8a1f16' : '#856028';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(shrineX + 8, shrineY + 8, shrineW - 16, shrineH - 16);
+
+    // Crown Ribbon Banner
+    ctx.fillStyle = isCrownedSPlus ? '#8d1914' : '#1c3544';
+    ctx.fillRect(shrineX + 18, shrineY + 16, shrineW - 36, 30);
+    ctx.strokeStyle = '#f2cf70';
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(shrineX + 18, shrineY + 16, shrineW - 36, 30);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fff3c4';
+    ctx.font = '800 13px Georgia, serif';
+    ctx.fillText(
+      isCrownedSPlus ? '★  PIRATE KING · EXCLUSIVE S+  ★' : '★  #1 FLAGSHIP FAVORITE  ★',
+      shrineX + shrineW / 2,
+      shrineY + 36
+    );
+
+    // Giant WANTED header
+    ctx.fillStyle = '#201408';
+    ctx.font = '900 42px Georgia, serif';
+    ctx.fillText('WANTED', shrineX + shrineW / 2, shrineY + 88);
+
+    // Giant Shrine Portrait
+    const spSize = 304;
+    const spX = shrineX + Math.round((shrineW - spSize) / 2);
+    const spY = shrineY + 98;
+    ctx.fillStyle = '#e5cfa0';
+    ctx.fillRect(spX, spY, spSize, spSize);
+    if (flagship && flagship.img) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(spX, spY, spSize, spSize);
+      ctx.clip();
+      if (typeof global.drawPortraitDisplay === 'function') {
+        global.drawPortraitDisplay(ctx, flagship.img, flagship.rec, flagship.item.char.id, spX, spY, spSize, '#e5cfa0');
+      } else {
+        ctx.drawImage(flagship.img, spX, spY, spSize, spSize);
+      }
+      ctx.restore();
+    } else if (flagship) {
+      ctx.fillStyle = '#24404e';
+      ctx.fillRect(spX, spY, spSize, spSize);
+      ctx.fillStyle = '#fff5dc';
+      ctx.font = '700 84px Georgia, serif';
+      ctx.fillText((flagship.item.char.name || '?').slice(0, 2).toUpperCase(), spX + spSize / 2, spY + spSize / 2 + 28);
+    } else {
+      ctx.fillStyle = 'rgba(27,22,16,0.08)';
+      ctx.fillRect(spX, spY, spSize, spSize);
+      ctx.fillStyle = 'rgba(27,22,16,0.45)';
+      ctx.font = '700 18px Georgia, serif';
+      ctx.fillText('CROWN YOUR S+ PIRATE KING', spX + spSize / 2, spY + spSize / 2 + 6);
+    }
+    ctx.strokeStyle = '#1b1610';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(spX, spY, spSize, spSize);
+
+    // Angled S+ or #1 Seal on Shrine Portrait
+    if (flagship) {
+      const fMeta = (tierInfo && tierInfo[flagship.item.tier]) || { bg: '#d49a1a', text: '#1f1102' };
+      ctx.save();
+      ctx.translate(spX + spSize - 30, spY + 30);
+      ctx.rotate(0.16);
+      ctx.fillStyle = isCrownedSPlus ? '#f5c23b' : fMeta.bg;
+      ctx.fillRect(-30, -22, 60, 44);
+      ctx.strokeStyle = '#1b1610';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(-30, -22, 60, 44);
+      ctx.fillStyle = isCrownedSPlus ? '#1f1102' : fMeta.text;
+      ctx.font = '900 24px Georgia, serif';
+      ctx.fillText(flagship.item.tier, 0, 9);
+      ctx.restore();
+    }
+
+    ctx.fillStyle = '#3b2814';
+    ctx.font = '800 13px Georgia, serif';
+    ctx.fillText('DEAD OR ALIVE', shrineX + shrineW / 2, spY + spSize + 24);
+
+    if (flagship) {
+      const fName = flagship.item.char.name || '';
+      ctx.fillStyle = '#1b1208';
+      ctx.font = fName.length > 18 ? '900 23px Georgia, serif' : '900 29px Georgia, serif';
+      ctx.fillText(fName.slice(0, 24), shrineX + shrineW / 2, spY + spSize + 60);
+      ctx.fillStyle = '#4f381b';
+      ctx.font = 'italic 16px Georgia, serif';
+      const subLine = [flagship.item.char.aff, flagship.item.char.saga ? flagship.item.char.saga + ' Saga' : ''].filter(Boolean).join(' · ');
+      ctx.fillText(subLine.slice(0, 38), shrineX + shrineW / 2, spY + spSize + 86);
+    }
+
+    ctx.fillStyle = 'rgba(42, 28, 12, 0.55)';
+    ctx.font = '700 11px Georgia, serif';
+    ctx.fillText('M A R I N E', shrineX + shrineW / 2, shrineY + shrineH - 20);
+
+    // 3. Right Column — Top 8 Crew Wanted Mini-Posters (2 rows × 4 cols = Top 9 Total!)
+    const gridX = shrineX + shrineW + 28;
+    const gridHeaderY = shrineY + 18;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#1b1610';
+    ctx.font = '800 17px Georgia, serif';
+    ctx.fillText(
+      topChars.length > 1 ? `TOP CREW ROSTER (#2 – #${topChars.length})` : 'TOP CREW ROSTER (#2 – #9)',
+      gridX,
+      gridHeaderY
+    );
+    ctx.strokeStyle = 'rgba(138, 102, 48, 0.55)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(gridX, gridHeaderY + 9);
+    ctx.lineTo(W - pad - 26, gridHeaderY + 9);
+    ctx.stroke();
+
+    const colsN = 4;
+    const cardW = 186;
+    const cardH = 248;
+    const gapX = 16;
+    const gapY = 16;
+    const gridStartY = shrineY + 36;
+
+    for (let i = 0; i < 8; i++) {
+      const col = i % colsN;
+      const row = Math.floor(i / colsN);
+      const x = gridX + col * (cardW + gapX);
+      const y = gridStartY + row * (cardH + gapY);
+      const entry = crewSlots[i];
+
+      // Drop shadow
+      ctx.fillStyle = 'rgba(27, 22, 16, 0.2)';
+      ctx.fillRect(x + 4, y + 5, cardW, cardH);
 
       // Poster parchment body (gold sheen for S tier)
       const isS = entry && entry.item.tier === 'S';
@@ -323,24 +482,23 @@
       ctx.fillStyle = pGrad;
       ctx.fillRect(x, y, cardW, cardH);
 
-      // Ink border
       ctx.strokeStyle = '#1b1610';
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 2.5;
       ctx.strokeRect(x, y, cardW, cardH);
       ctx.strokeStyle = isS ? '#a82e23' : '#7b5b2a';
-      ctx.lineWidth = 1.2;
-      ctx.strokeRect(x + 6, y + 6, cardW - 12, cardH - 12);
+      ctx.lineWidth = 1.1;
+      ctx.strokeRect(x + 5, y + 5, cardW - 10, cardH - 10);
 
       // WANTED header
       ctx.fillStyle = '#251a10';
       ctx.textAlign = 'center';
-      ctx.font = '900 26px Georgia, serif';
-      ctx.fillText('WANTED', x + cardW / 2, y + 36);
+      ctx.font = '900 20px Georgia, serif';
+      ctx.fillText('WANTED', x + cardW / 2, y + 27);
 
       // Portrait frame
-      const pSize = 158;
-      const px = x + (cardW - pSize) / 2;
-      const py = y + 46;
+      const pSize = 142;
+      const px = x + Math.round((cardW - pSize) / 2);
+      const py = y + 34;
       ctx.fillStyle = '#e5cfa0';
       ctx.fillRect(px, py, pSize, pSize);
 
@@ -359,60 +517,58 @@
         ctx.fillStyle = '#2c4856';
         ctx.fillRect(px, py, pSize, pSize);
         ctx.fillStyle = '#fff5dc';
-        ctx.font = '700 48px Georgia, serif';
-        ctx.fillText((entry.item.char.name || '?').slice(0, 2).toUpperCase(), px + pSize / 2, py + pSize / 2 + 16);
+        ctx.font = '700 42px Georgia, serif';
+        ctx.fillText((entry.item.char.name || '?').slice(0, 2).toUpperCase(), px + pSize / 2, py + pSize / 2 + 14);
       } else {
-        ctx.fillStyle = 'rgba(27,22,16,0.08)';
+        ctx.fillStyle = 'rgba(27,22,16,0.07)';
         ctx.fillRect(px, py, pSize, pSize);
-        ctx.fillStyle = 'rgba(27,22,16,0.35)';
-        ctx.font = '700 14px Georgia, serif';
-        ctx.fillText('OPEN SLOT', px + pSize / 2, py + pSize / 2 + 5);
+        ctx.fillStyle = 'rgba(27,22,16,0.34)';
+        ctx.font = '700 12px Georgia, serif';
+        ctx.fillText(`SLOT #${i + 2}`, px + pSize / 2, py + pSize / 2 + 4);
       }
 
       ctx.strokeStyle = '#1b1610';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.8;
       ctx.strokeRect(px, py, pSize, pSize);
 
-      // DEAD OR ALIVE
       ctx.fillStyle = '#3b2b18';
-      ctx.font = '700 10px Georgia, serif';
-      ctx.fillText('DEAD OR ALIVE', x + cardW / 2, py + pSize + 18);
+      ctx.font = '700 9px Georgia, serif';
+      ctx.fillText('DEAD OR ALIVE', x + cardW / 2, py + pSize + 15);
 
-      // Character Name
       if (entry) {
         const name = entry.item.char.name || '';
         ctx.fillStyle = '#1b1610';
-        ctx.font = name.length > 16 ? '700 15px Georgia, serif' : '700 18px Georgia, serif';
-        ctx.fillText(name.slice(0, 21), x + cardW / 2, py + pSize + 44);
+        ctx.font = name.length > 16 ? '700 13.5px Georgia, serif' : '700 15.5px Georgia, serif';
+        ctx.fillText(name.slice(0, 20), x + cardW / 2, py + pSize + 36);
         ctx.fillStyle = '#5a4326';
-        ctx.font = 'italic 12px Georgia, serif';
-        ctx.fillText((entry.item.char.saga || '') + ' Saga', x + cardW / 2, py + pSize + 64);
+        ctx.font = 'italic 11px Georgia, serif';
+        ctx.fillText((entry.item.char.saga || '') + ' Saga', x + cardW / 2, py + pSize + 53);
 
         // Angled Tier Stamp in top-right of portrait
         const tMeta = (tierInfo && tierInfo[entry.item.tier]) || { bg: '#b82520', text: '#fff' };
         ctx.save();
-        ctx.translate(px + pSize - 18, py + 20);
+        ctx.translate(px + pSize - 17, py + 18);
         ctx.rotate(0.18);
         ctx.fillStyle = tMeta.bg;
-        ctx.fillRect(-18, -16, 36, 32);
+        ctx.fillRect(-16, -14, 32, 28);
         ctx.strokeStyle = '#1b1610';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(-18, -16, 36, 32);
+        ctx.lineWidth = 1.8;
+        ctx.strokeRect(-16, -14, 32, 28);
         ctx.fillStyle = tMeta.text;
-        ctx.font = '900 19px Georgia, serif';
-        ctx.fillText(entry.item.tier, 0, 7);
+        ctx.font = '900 17px Georgia, serif';
+        ctx.fillText(entry.item.tier, 0, 6);
         ctx.restore();
       }
     }
 
-    // Footer Ledger Stats Strip
+    // 4. Footer Ledger Stats Strip
     const footY = H - pad - 102;
     ctx.textAlign = 'left';
     ctx.fillStyle = 'rgba(26, 39, 48, 0.08)';
-    ctx.fillRect(pad + 22, footY, W - (pad + 22) * 2, 78);
+    ctx.fillRect(pad + 26, footY, W - (pad + 26) * 2, 78);
     ctx.strokeStyle = '#9c783c';
     ctx.lineWidth = 1.5;
-    ctx.strokeRect(pad + 22, footY, W - (pad + 22) * 2, 78);
+    ctx.strokeRect(pad + 26, footY, W - (pad + 26) * 2, 78);
 
     const cols = [
       { label: 'CHARACTERS RANKED', val: `${totalCharRanked.toLocaleString()} / ${(characters || []).length.toLocaleString()}` },
@@ -420,9 +576,9 @@
       { label: '#1 STORY ARC', val: topArc ? `${topArc.arc.name} (${topArc.tier})` : 'Not ranked yet' },
       { label: 'FAVORITE SAGA', val: favSaga ? `${favSaga.saga} Saga` : 'Voyage in progress' }
     ];
-    const colW = (W - (pad + 22) * 2) / cols.length;
+    const colW = (W - (pad + 26) * 2) / cols.length;
     cols.forEach((col, idx) => {
-      const cx = pad + 38 + idx * colW;
+      const cx = pad + 44 + idx * colW;
       ctx.fillStyle = '#745526';
       ctx.font = '700 11px Georgia, serif';
       ctx.fillText(col.label, cx, footY + 28);
@@ -466,7 +622,7 @@
       className: compact ? 'gl-utility-pill' : 'gl-captains-card-btn',
       disabled: busy,
       'aria-label': 'Download shareable Captain’s Card PNG collage',
-      title: 'Export a Discord-ready 1200×675 Wanted Poster Crew Sheet PNG',
+      title: 'Export a Discord-ready 1280×860 Pirate King & Top Crew Wanted Poster PNG',
       onClick: handleExport
     }, busy ? 'Rendering Card…' : done ? '✓ Captain’s Card Saved!' : '🏴‍☠️ Captain’s Card PNG');
   }

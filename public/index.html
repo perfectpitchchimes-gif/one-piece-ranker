@@ -6892,7 +6892,7 @@ function characterDossierRanking(char,assignments,tierOrders,tierEvidence) {
   const entry=orderedTierEntries(assignments,tierOrders,tier,tierEvidence).find(entry=>entry.id===char.id);
   return {tier,title:entry?.tierRank?`${entry.tied?'Shared ':''}#${entry.tierRank} in tier ${tier}`:`Tier ${tier}`,detail:entry?rankEvidenceLabel(entry):'Unordered within tier'};
 }
-function CharacterDossier({char,assignments,tierOrders,tierEvidence,favorites,skipped,onFavorite,onClose,onJudge,opener,origin,characterNotes={},setCharacterNotes,ledgerSnapshots=[],decisionLog=[],saveBlocked=false,saveError=false}) {
+function CharacterDossier({char,assignments,tierOrders,tierEvidence,favorites,skipped,onFavorite,onSetTier,onClose,onJudge,opener,origin,characterNotes={},setCharacterNotes,ledgerSnapshots=[],decisionLog=[],saveBlocked=false,saveError=false}) {
   const e=React.createElement,dialog=useRef(null);
   useEffect(()=>{
     const node=dialog.current,previousOverflow=document.body.style.overflow;
@@ -6907,10 +6907,22 @@ function CharacterDossier({char,assignments,tierOrders,tierEvidence,favorites,sk
   return e('dialog',{ref:dialog,className:'character-dossier','aria-labelledby':'dossier-title',onCancel:event=>{event.preventDefault();onClose();},onKeyDown:event=>event.stopPropagation()},
     e('header',{className:'dossier-bar'},e('span',null,'Character dossier'),e('div',{style:{display:'flex',alignItems:'center',gap:8}},typeof window!=='undefined'&&window.GrandLineUI?.CopyLinkButton&&e(window.GrandLineUI.CopyLinkButton,{hashPath:'roster?char='+char.id,label:'Share Dossier',ariaLabel:`Copy shareable link for ${char.name}`}),e('button',{type:'button',className:'dossier-close',onClick:onClose,'aria-label':'Close dossier and return to '+originLabel,autoFocus:true},'Back to '+originLabel,e(JournalIcon,{name:'X',size:17})))),
     e('article',{className:'dossier-body'},e('div',{className:'dossier-hero'},
-      e('div',{className:'dossier-portrait','data-poster-frame':true},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:char.name}),e(CharacterPortrait,{char,size:320,rounded:0})),
+      e('div',{className:'dossier-portrait','data-poster-frame':true,'data-tier':ranking.tier||undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:char.name}),e(CharacterPortrait,{char,size:320,rounded:0})),
       e('div',{className:'dossier-hero-copy'},e('div',{className:'dossier-identity'},e('p',{className:'dossier-eyebrow'},char.saga),e('h2',{id:'dossier-title'},displayCharacterName(char)),rosterAffiliation(char)&&e('p',{className:'dossier-affiliation'},rosterAffiliation(char),rosterFieldReviewState(char,'affiliation')==='not_verified'&&e('small',{className:'dossier-review-state'},'Unverified')),
         e('div',{className:'dossier-ranking','aria-label':'Your ranking'},e('span',{className:'dossier-tier','aria-hidden':true},ranking.tier||'—'),e('div',null,e('strong',null,ranking.title),ranking.detail&&e('small',null,ranking.detail),skipped.has(char.id)&&e('small',null,'Skipped')))),
         e('p',{className:'dossier-summary'},description||rosterIdentityNotice(char)||'No reviewed profile is available for this entry.'),
+        onSetTier&&isRankableCharacter(char)&&e('div',{className:'dossier-quick-tier',role:'group','aria-label':`Quick assign tier for ${char.name}`},
+          e('span',{className:'dossier-quick-label'},'Quick Rank:'),
+          ['S+','S','A','B','C','D','F','?'].map(t=>e('button',{
+            key:t,
+            type:'button',
+            className:`dossier-tier-pill is-tier-${tierCssSlug(t)}${ranking.tier===t?' is-active':''}`,
+            'aria-pressed':ranking.tier===t,
+            title:t==='S+'?'Crown as your single #1 Favorite (S+)':t==='?'?"Don't care":`Set tier ${t}`,
+            onClick:()=>onSetTier(char.id,t)
+          },t==='S+'?'👑 S+':t)),
+          ranking.tier&&e('button',{type:'button',className:'dossier-tier-pill is-clear',title:'Remove rank',onClick:()=>onSetTier(char.id,null)},'Clear')
+        ),
         e('div',{className:'dossier-actions'},onJudge&&isRankableCharacter(char)&&e('button',{type:'button',onClick:onJudge},'Judge',e(JournalIcon,{name:'ArrowRight',size:15})),e('button',{type:'button','aria-pressed':favorites.has(char.id),'aria-label':`${favorites.has(char.id)?'Remove':'Add'} ${char.name} ${favorites.has(char.id)?'from':'to'} favorites`,onClick:()=>onFavorite(char.id)},e(JournalIcon,{name:'Star',size:15}),favorites.has(char.id)?'Favorited':'Favorite'),e('a',{href:getWikiUrl(char.name),target:'_blank',rel:'noopener noreferrer'},'Wiki',e(JournalIcon,{name:'ExternalLink',size:14}))))),
       window.JudgeJournal && e('section',{className:'dossier-sections'},e(window.JudgeJournal.History,{characterId:char.id,decisions:decisionLog})),
       window.DossierJournal && e(window.DossierJournal.DossierJournal,{characterId:char.id,characterName:char.name,notes:characterNotes,setNotes:setCharacterNotes,snapshots:ledgerSnapshots,assignments,tierOrders,tierEvidence,saveBlocked,saveError}),
@@ -7305,14 +7317,58 @@ function App() {
     setMode('rank');
   };
 
+  // Smart Queue Sort (Chronological | Major Characters First | Shuffle) + Board Drag state
+  const [judgeSort, setJudgeSort] = useState(() => {
+    try {
+      const saved = typeof window !== 'undefined' ? window.localStorage?.getItem('op-judge-sort') : '';
+      return ['chrono', 'iconic', 'shuffle'].includes(saved) ? saved : 'chrono';
+    } catch { return 'chrono'; }
+  });
+  const [shuffleSeed, setShuffleSeed] = useState(1138);
+  const swipeTouchRef = useRef(null);
+  const [boardDragId, setBoardDragId] = useState(null);
+  const [boardDropTier, setBoardDropTier] = useState(null);
+  const [boardDropBeforeId, setBoardDropBeforeId] = useState(null);
+
+  const changeJudgeSort = useCallback(next => {
+    setJudgeSort(next);
+    setCurrentIdx(0);
+    try { window.localStorage?.setItem('op-judge-sort', next); } catch {}
+    if (next === 'shuffle') setShuffleSeed(s => (s * 1664525 + 1013904223) >>> 0);
+  }, []);
+
+  const iconicWeight = useCallback(c => {
+    const flags = getCharacterFlags(c);
+    let score = 0;
+    if (flags.includes('straw_hat')) score += 120;
+    if (flags.some(f => ['yonko', 'admiral', 'warlord', 'supernova', 'revolutionary', 'roger_pirate', 'whitebeard_pirate', 'red_hair_pirate'].includes(f))) score += 85;
+    if (flags.some(f => ['marine', 'cp9', 'cp0', 'baroque_works', 'beast_pirate', 'big_mom_pirate', 'blackbeard_pirate', 'donquixote', 'shichibukai', 'heart_pirate', 'kid_pirate', 'grand_fleet'].includes(f))) score += 55;
+    if (c.id >= 1258) score += 45;
+    if (c.id < 495) score += 28;
+    if (flags.includes('df') || flags.includes('haki') || flags.includes('swordsman')) score += 22;
+    if (c.affiliation && c.affiliation !== 'Unknown' && c.affiliation !== 'None') score += 14;
+    if (c.race === 'Animal' && !flags.includes('straw_hat') && score < 40) score -= 20;
+    return score;
+  }, []);
+
   // Queue for rank mode (always uses full active roster & saga/status filters; never trapped by legacy voyages)
   const queue = useMemo(() => {
     let q = ACTIVE_CHARACTERS.slice();
     if (filterSaga !== 'All') q = q.filter(c => c.saga === filterSaga);
     if (hideRanked) q = q.filter(c => !assignments[c.id]);
     if (hideSkipped) q = q.filter(c => !skipped.has(c.id));
+    if (judgeSort === 'iconic') {
+      q.sort((a, b) => iconicWeight(b) - iconicWeight(a) || a.id - b.id);
+    } else if (judgeSort === 'shuffle') {
+      const hashId = id => {
+        let h = (id * 2654435761 ^ shuffleSeed) >>> 0;
+        h = Math.imul(h ^ (h >>> 16), 2246822507) >>> 0;
+        return h;
+      };
+      q.sort((a, b) => hashId(a.id) - hashId(b.id));
+    }
     return q;
-  }, [filterSaga, hideRanked, hideSkipped, assignments, skipped]);
+  }, [filterSaga, hideRanked, hideSkipped, assignments, skipped, judgeSort, shuffleSeed, iconicWeight]);
   const currentChar = useMemo(() => {
     if (queue.length === 0) return null;
     const idx = clampQueueIndex(currentIdx, queue.length);
@@ -7505,6 +7561,133 @@ function App() {
     if (totalRanked < 400) return null;
     return generateReport(achievementState);
   }, [achievementState, totalRanked]);
+  const setCharacterTier = useCallback((charId, tier) => {
+    const targetChar = CHARACTER_BY_ID[charId];
+    if (!targetChar || !isRankableCharacter(targetChar)) return false;
+    if (tier === null) {
+      setAssignments(prev => {
+        if (!prev[charId]) return prev;
+        const next = { ...prev };
+        delete next[charId];
+        return next;
+      });
+      setTierOrders(prev => {
+        const next = {};
+        for (const [k, arr] of Object.entries(prev)) {
+          next[k] = Array.isArray(arr) ? arr.filter(id => id !== charId) : [];
+        }
+        return next;
+      });
+      if (soundEnabled) { try { window.GrandLineSFX?.play('page-flip'); } catch {} }
+      return true;
+    }
+    if (!TIERS.includes(tier)) return false;
+    let displacedKingId = null;
+    if (tier === 'S+') {
+      const existingEntry = Object.entries(assignments).find(([id, t]) => t === 'S+' && Number(id) !== charId);
+      if (existingEntry) {
+        const prevId = Number(existingEntry[0]);
+        const prevName = CHARACTER_BY_ID[prevId]?.name || 'your current #1';
+        if (typeof window !== 'undefined' && typeof window.confirm === 'function') {
+          const ok = window.confirm(`${prevName} currently holds your exclusive S+ (Pirate King) crown.\n\nCrown ${targetChar.name} as your #1 favorite instead? (${prevName} will move to the top of S tier.)`);
+          if (!ok) return false;
+        }
+        displacedKingId = prevId;
+      }
+    }
+    setDecisionLog(log => window.JudgeJournal ? window.JudgeJournal.record(log, charId, tier, assignments[charId]) : log);
+    setAssignments(prev => {
+      const next = { ...prev, [charId]: tier };
+      if (displacedKingId !== null) next[displacedKingId] = 'S';
+      return next;
+    });
+    setTierOrders(prev => {
+      const next = {};
+      for (const [k, arr] of Object.entries(prev)) {
+        next[k] = Array.isArray(arr) ? arr.filter(id => id !== charId && (displacedKingId === null || id !== displacedKingId)) : [];
+      }
+      if (tier === 'S+') {
+        next['S+'] = [charId];
+        if (displacedKingId !== null) next.S = [displacedKingId, ...(next.S || [])];
+      } else if (tier !== '?') {
+        next[tier] = [...(next[tier] || []), charId];
+      }
+      return next;
+    });
+    setSkipped(prev => {
+      if (!prev.has(charId)) return prev;
+      const n = new Set(prev);
+      n.delete(charId);
+      return n;
+    });
+    if (soundEnabled) {
+      try { playStampSound(audioCtxRef, tier); } catch {}
+    }
+    return true;
+  }, [assignments, soundEnabled]);
+
+  const moveBoardCharacter = useCallback((dragId, targetTier, beforeId = null) => {
+    const id = Number(dragId);
+    if (!Number.isInteger(id) || !CHARACTER_BY_ID[id] || !TIERS.includes(targetTier)) return;
+    if (beforeId === id) return;
+    const prevTier = assignments[id];
+    let displacedKingId = null;
+    if (targetTier === 'S+') {
+      const existingEntry = Object.entries(assignments).find(([cid, t]) => t === 'S+' && Number(cid) !== id);
+      if (existingEntry) {
+        const prevKingId = Number(existingEntry[0]);
+        const prevName = CHARACTER_BY_ID[prevKingId]?.name || 'your current #1';
+        const dragName = CHARACTER_BY_ID[id]?.name || 'this character';
+        if (typeof window !== 'undefined' && typeof window.confirm === 'function') {
+          const ok = window.confirm(`${prevName} currently holds your exclusive S+ (Pirate King) crown.\n\nMove ${dragName} into S+ instead? (${prevName} will move to the top of S tier.)`);
+          if (!ok) return;
+        }
+        displacedKingId = prevKingId;
+      }
+    }
+    if (prevTier !== targetTier) {
+      setDecisionLog(log => window.JudgeJournal ? window.JudgeJournal.record(log, id, targetTier, prevTier) : log);
+    }
+    setAssignments(prev => {
+      const next = { ...prev, [id]: targetTier };
+      if (displacedKingId !== null) next[displacedKingId] = 'S';
+      return next;
+    });
+    setTierOrders(prev => {
+      const next = { ...prev };
+      // Build full ordered list for targetTier based on current visual order so dragging anywhere inserts predictably
+      const currentTargetList = orderedTierEntries(assignments, prev, targetTier)
+        .map(entry => entry.id)
+        .filter(cid => cid !== id && (displacedKingId === null || cid !== displacedKingId));
+      for (const t of TIERS) {
+        if (Array.isArray(next[t])) {
+          next[t] = next[t].filter(cid => cid !== id && (displacedKingId === null || cid !== displacedKingId));
+        }
+      }
+      if (targetTier === 'S+') {
+        next['S+'] = [id];
+        if (displacedKingId !== null) {
+          const sList = orderedTierEntries(assignments, prev, 'S')
+            .map(entry => entry.id)
+            .filter(cid => cid !== id && cid !== displacedKingId);
+          next.S = [displacedKingId, ...sList];
+        }
+      } else if (targetTier !== '?') {
+        const insertIdx = beforeId !== null ? currentTargetList.indexOf(Number(beforeId)) : -1;
+        if (insertIdx >= 0) currentTargetList.splice(insertIdx, 0, id);
+        else currentTargetList.push(id);
+        next[targetTier] = currentTargetList;
+      }
+      return next;
+    });
+    if (soundEnabled) {
+      try {
+        if (targetTier === 'S+') playStampSound(audioCtxRef, 'S+');
+        else window.GrandLineSFX?.play('page-flip');
+      } catch {}
+    }
+  }, [assignments, soundEnabled]);
+
   const assign = useCallback(tier => {
     if (!currentChar) return;
     const charId = currentChar.id;
@@ -8276,7 +8459,7 @@ function App() {
 , /*#__PURE__*/React.createElement("main", {
     id: "ranking-workspace",
     tabIndex: -1
-  }, window.CommunityRanker?.WelcomeModal&&React.createElement(window.CommunityRanker.WelcomeModal,null), window.GrandLineUI&&React.createElement(window.GrandLineUI.CommandPalette,{open:cmdOpen,onClose:()=>setCmdOpen(false),characters:ACTIVE_CHARACTERS,assignments,PortraitComponent:CharacterPortrait,onOpenDossier:id=>openDossier(id),onNavigate:next=>setMode(next)}), dossierId!==null&&CHARACTER_BY_ID[dossierId]&&React.createElement(CharacterDossier,{key:dossierId,char:CHARACTER_BY_ID[dossierId],assignments,tierOrders,tierEvidence,favorites,skipped,characterNotes,setCharacterNotes,ledgerSnapshots,decisionLog,saveBlocked,saveError,onFavorite:toggleFavorite,onClose:closeDossier,onJudge:()=>{leaveDossier();judgeFromRoster(dossierId);},opener:dossierOpener,origin:mode}), saveError && React.createElement('div', {className:'journal-alert',role:'alert'},saveStatus),
+  }, window.CommunityRanker?.WelcomeModal&&React.createElement(window.CommunityRanker.WelcomeModal,null), window.GrandLineUI&&React.createElement(window.GrandLineUI.CommandPalette,{open:cmdOpen,onClose:()=>setCmdOpen(false),characters:ACTIVE_CHARACTERS,assignments,PortraitComponent:CharacterPortrait,onOpenDossier:id=>openDossier(id),onNavigate:next=>setMode(next)}), dossierId!==null&&CHARACTER_BY_ID[dossierId]&&React.createElement(CharacterDossier,{key:dossierId,char:CHARACTER_BY_ID[dossierId],assignments,tierOrders,tierEvidence,favorites,skipped,characterNotes,setCharacterNotes,ledgerSnapshots,decisionLog,saveBlocked,saveError,onFavorite:toggleFavorite,onSetTier:setCharacterTier,onClose:closeDossier,onJudge:()=>{leaveDossier();judgeFromRoster(dossierId);},opener:dossierOpener,origin:mode}), saveError && React.createElement('div', {className:'journal-alert',role:'alert'},saveStatus),
   ['conflict','local-conflict'].includes(syncState.phase)&&React.createElement('div',{className:'journal-alert',role:'status'},syncState.message,' Open the Save menu to review.'),
   backupNotice && React.createElement('div', {className:'journal-notice',role:'status'},backupNotice),
   mode === 'roster' && React.createElement('section',{className:'roster-workspace','aria-labelledby':'roster-title'},
@@ -8302,6 +8485,12 @@ function App() {
     React.createElement('h2',{id:'judge-title'},'Judge'),
     React.createElement('div',{className:'judge-toolbar-actions'},
       React.createElement('select',{value:filterSaga,'aria-label':'Filter characters by saga',onChange:e=>{setFilterSaga(e.target.value);setCurrentIdx(0)}},sagas.map(s=>React.createElement('option',{key:s,value:s},s==='All'?'All sagas':s))),
+      React.createElement('select',{value:judgeSort,'aria-label':'Sort judge queue',onChange:e=>changeJudgeSort(e.target.value)},
+        React.createElement('option',{value:'chrono'},'Order: Chronological'),
+        React.createElement('option',{value:'iconic'},'Order: Major First'),
+        React.createElement('option',{value:'shuffle'},'Order: Shuffle')
+      ),
+      judgeSort==='shuffle'&&React.createElement('button',{type:'button',className:'judge-reshuffle',title:'Reshuffle queue order',onClick:()=>{setShuffleSeed(s=>(s*1664525+1013904223)>>>0);setCurrentIdx(0);}},'🔀'),
       React.createElement('details',{className:'judge-filter-menu'},
         React.createElement('summary',null,React.createElement(JournalIcon,{name:'SlidersHorizontal',size:17}),'Filters'),
         React.createElement('div',{className:'judge-filter-panel'},
@@ -8312,7 +8501,19 @@ function App() {
   React.createElement('div',{className:'sr-only',role:'status','aria-live':'polite','aria-atomic':'true'},currentChar?`Now judging ${currentChar.name}. ${queue.length} characters in this filtered queue.`:'No characters remain in this filtered queue.'),
   currentChar?React.createElement('article',{className:'judge-stage wanted-poster','aria-labelledby':'judge-character-name'},
     React.createElement('div',{className:'judge-portrait-col'},
-      React.createElement('div',{className:'judge-portrait','data-poster-frame':true,'data-tier':assignments[currentChar.id]||undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:currentChar.name}),
+      React.createElement('div',{
+        className:'judge-portrait',
+        'data-poster-frame':true,
+        'data-tier':assignments[currentChar.id]||undefined,
+        onTouchStart:ev=>{const t=ev.changedTouches?.[0];if(t)swipeTouchRef.current={x:t.clientX,y:t.clientY};},
+        onTouchEnd:ev=>{
+          const start=swipeTouchRef.current;swipeTouchRef.current=null;
+          const t=ev.changedTouches?.[0];
+          if(!start||!t)return;
+          const dx=t.clientX-start.x,dy=Math.abs(t.clientY-start.y);
+          if(Math.abs(dx)>72&&dy<52){if(dx<0)skipChar();else if(history.length>0)undo();}
+        }
+      },typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:currentChar.name}),
         React.createElement(CharacterPortrait,{char:currentChar,size:320,rounded:0}),
         judgmentFeedback&&React.createElement('div',{key:judgmentFeedback.at,className:'judge-feedback'+(judgmentFeedback.choice==='S+'?' is-splus-burst':judgmentFeedback.choice==='S'?' is-emperor-burst':''),'aria-hidden':true,'data-poster-frame':true,'data-tier':judgmentFeedback.choice||undefined},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:CHARACTER_BY_ID[judgmentFeedback.id].name}),React.createElement(CharacterPortrait,{char:CHARACTER_BY_ID[judgmentFeedback.id],size:320,rounded:0}),React.createElement('span',{className:'judge-feedback-stamp'+(judgmentFeedback.choice==='S+'?' is-splus-slam':judgmentFeedback.choice==='S'?' is-emperor-slam':' is-standard-slam')},window.JudgeJournal.choiceLabel(judgmentFeedback.choice))),
         React.createElement('button',{className:'journal-favorite',type:'button','aria-label':`${favorites.has(currentChar.id)?'Remove':'Add'} ${currentChar.name} ${favorites.has(currentChar.id)?'from':'to'} favorites`,'aria-pressed':favorites.has(currentChar.id),onClick:()=>toggleFavorite(currentChar.id)},React.createElement(JournalIcon,{name:'Star',size:21}))),
@@ -8370,21 +8571,76 @@ function App() {
       if(btn){btn.disabled=false;btn.textContent='Export PNG';}
     }},'Export PNG')),
   window.GrandLineUI&&React.createElement(window.GrandLineUI.BoardControls,{sagas,boardSaga,setBoardSaga,density:boardDensity,setDensity:setBoardDensity,visibleCount:Object.keys(assignments).filter(id=>boardSaga==='All'||CHARACTER_BY_ID[id]?.saga===boardSaga).length,totalRanked,characters:CHARACTERS,assignments,tierOrders,arcAssignments,arcTierOrders,bountyLabel:formatBounty(bounty.total),tierInfo:TIER_INFO}),
+  currentSPlusEntry&&React.createElement('section',{className:'gl-splus-shrine','aria-label':'Pirate King S+ Favorite Shrine'},
+    React.createElement('button',{type:'button',className:'gl-shrine-poster',onClick:ev=>openDossier(currentSPlusEntry.id,ev),'aria-label':`Open dossier for Pirate King #1 ${currentSPlusEntry.char.name}`},
+      React.createElement('div',{className:'gl-shrine-frame','data-poster-frame':true,'data-tier':'S+'},
+        typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:currentSPlusEntry.char.name}),
+        React.createElement(CharacterPortrait,{char:currentSPlusEntry.char,size:150,rounded:0})
+      )
+    ),
+    React.createElement('div',{className:'gl-shrine-copy'},
+      React.createElement('span',{className:'gl-shrine-kicker'},'👑 EXCLUSIVE S+ · PIRATE KING SHRINE'),
+      React.createElement('h3',null,displayCharacterName(currentSPlusEntry.char)),
+      React.createElement('p',null,[rosterAffiliation(currentSPlusEntry.char),currentSPlusEntry.char.saga+' Saga'].filter(Boolean).join(' · ')),
+      React.createElement('div',{className:'gl-shrine-actions'},
+        React.createElement('button',{type:'button',className:'gl-shrine-btn',onClick:ev=>openDossier(currentSPlusEntry.id,ev)},'Inspect Dossier'),
+        window.GrandLineUI?.CaptainsCardButton&&React.createElement(window.GrandLineUI.CaptainsCardButton,{characters:CHARACTERS,assignments,tierOrders,arcAssignments,arcTierOrders,bountyLabel:formatBounty(bounty.total),tierInfo:TIER_INFO})
+      )
+    )
+  ),
   totalRanked===0&&React.createElement('div',{className:'board-empty-state'},
     React.createElement('p',null,'Place your first character in a tier.'),
     React.createElement('button',{type:'button',onClick:()=>setMode('rank')},'Judge characters')),
-  React.createElement('p',{className:'board-order-note'},'Use the Duel tab to fine-tune rankings inside each tier.'),
+  React.createElement('p',{className:'board-order-note'},'Drag any character card to move tiers or reorder within a tier — or use the Duel tab for head-to-head matchups.'),
   React.createElement('div',{className:'board-tiers'},TIERS.map(t=>{
     const charsInTier=orderedTierEntries(assignments,tierOrders,t).map(entry=>CHARACTER_BY_ID[entry.id]).filter(c=>boardSaga==='All'||c.saga===boardSaga);
     const isQ=t==='?';
     const isSPlus=t==='S+';
     const slug=tierCssSlug(t);
-    return React.createElement('section',{key:t,className:`board-tier board-tier-${slug}${charsInTier.length?'':' is-empty'}`,'aria-labelledby':`board-tier-${slug}`},
+    const isDropHere=boardDropTier===t&&boardDragId!==null;
+    return React.createElement('section',{
+      key:t,
+      className:`board-tier board-tier-${slug}${charsInTier.length?'':' is-empty'}${isDropHere?' is-drop-target':''}`,
+      'aria-labelledby':`board-tier-${slug}`,
+      onDragOver:ev=>{ev.preventDefault();if(ev.dataTransfer)ev.dataTransfer.dropEffect='move';if(boardDropTier!==t)setBoardDropTier(t);},
+      onDragLeave:ev=>{if(!ev.currentTarget.contains(ev.relatedTarget)){setBoardDropTier(prev=>prev===t?null:prev);setBoardDropBeforeId(null);}},
+      onDrop:ev=>{
+        ev.preventDefault();
+        const raw=ev.dataTransfer?.getData('text/plain');
+        const dragId=raw?Number(raw):boardDragId;
+        if(Number.isInteger(dragId))moveBoardCharacter(dragId,t,boardDropBeforeId);
+        setBoardDragId(null);setBoardDropTier(null);setBoardDropBeforeId(null);
+      }
+    },
       React.createElement('h3',{id:`board-tier-${slug}`,className:'board-tier-label',title:isQ?'Don’t care':isSPlus?'S+ · Exclusive Pirate King (#1 Favorite)':`Tier ${t}`,'aria-label':`${isQ?"Don't care":isSPlus?'S+ Pirate King':('Tier '+t)}: ${charsInTier.length} ${charsInTier.length===1?'character':'characters'}`},
         React.createElement('span',{className:'board-tier-letter','aria-hidden':true},isSPlus?'👑 S+':t),React.createElement('span',{className:'board-tier-count','aria-hidden':true},isSPlus?`${charsInTier.length}/1`:charsInTier.length)),
       React.createElement('div',{className:'board-tier-content',role:'list'},
-        charsInTier.length===0&&React.createElement('span',{className:'board-empty','aria-hidden':true},isSPlus?'Crown your single #1 favorite character':'—'),
-        charsInTier.map(c=>React.createElement('div',{key:c.id,className:'board-character',role:'listitem',title:[c.name,rosterAffiliation(c)].filter(Boolean).join(' · ')},
+        charsInTier.length===0&&React.createElement('span',{className:'board-empty','aria-hidden':true},isSPlus?'Drop or crown your single #1 favorite character':'Drop characters here'),
+        charsInTier.map(c=>React.createElement('div',{
+          key:c.id,
+          className:`board-character${boardDragId===c.id?' is-dragging':''}${boardDropBeforeId===c.id&&boardDragId!==c.id?' is-drop-before':''}`,
+          role:'listitem',
+          draggable:true,
+          title:[c.name,rosterAffiliation(c),'Drag to move or reorder'].filter(Boolean).join(' · '),
+          onDragStart:ev=>{
+            setBoardDragId(c.id);
+            if(ev.dataTransfer){ev.dataTransfer.effectAllowed='move';ev.dataTransfer.setData('text/plain',String(c.id));}
+          },
+          onDragOver:ev=>{
+            ev.preventDefault();
+            if(boardDropTier!==t)setBoardDropTier(t);
+            if(boardDragId!==c.id&&boardDropBeforeId!==c.id)setBoardDropBeforeId(c.id);
+          },
+          onDrop:ev=>{
+            ev.preventDefault();
+            ev.stopPropagation();
+            const raw=ev.dataTransfer?.getData('text/plain');
+            const dragId=raw?Number(raw):boardDragId;
+            if(Number.isInteger(dragId))moveBoardCharacter(dragId,t,c.id);
+            setBoardDragId(null);setBoardDropTier(null);setBoardDropBeforeId(null);
+          },
+          onDragEnd:()=>{setBoardDragId(null);setBoardDropTier(null);setBoardDropBeforeId(null);}
+        },
           React.createElement('button',{type:'button',className:'board-dossier-open','aria-label':`Open dossier for ${c.name}`,onClick:event=>openDossier(c.id,event)},React.createElement('div',{className:'board-portrait','data-poster-frame':true,'data-tier':t},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:c.name}),React.createElement(CharacterPortrait,{char:c,size:80,rounded:0})),
           React.createElement('div',{className:'board-character-name'},c.name,archivedLabel(c))),
           React.createElement('details',{className:'board-card-menu'},
@@ -8392,10 +8648,10 @@ function App() {
             React.createElement('div',{className:'board-card-actions'},
               React.createElement('a',{className:'board-wiki',href:getWikiUrl(c.name),target:'_blank',rel:'noopener noreferrer','aria-label':`Wiki for ${c.name}`,onClick:e=>e.stopPropagation()},React.createElement(JournalIcon,{name:'ExternalLink',size:14}),'Wiki'),
               React.createElement('button',{type:'button',className:'board-remove','aria-label':`Remove ${c.name} from tier ${t}`,onClick:()=>{
-                if(confirm(`Remove ${c.name} from tier ${t}?`)){setAssignments(a=>{const n={...a};delete n[c.id];return n;});}
+                if(confirm(`Remove ${c.name} from tier ${t}?`)){setCharacterTier(c.id,null);}
               }},React.createElement(JournalIcon,{name:'X',size:14}),'Remove')))))));
   })),
-  React.createElement('div',{className:'board-status'},(totalChars-totalActiveRanked).toLocaleString(),' active unranked',totalSkipped>0?` · ${totalSkipped} skipped`:'')), mode === 'battle' && /*#__PURE__*/React.createElement(BattleMode, null), mode === 'arcs' && typeof window!=='undefined' && window.ArcRanker && React.createElement(window.ArcRanker.View,{arcAssignments,arcTierOrders,onChangeArcs:(nextA,nextO)=>{setArcAssignments(nextA);setArcTierOrders(nextO);},charactersById:CHARACTER_BY_ID,tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait}), mode === 'community' && typeof window!=='undefined' && window.CommunityRanker && React.createElement(window.CommunityRanker.View,{assignments,tierOrders,arcAssignments,arcTierOrders,characters:CHARACTERS,charactersById:CHARACTER_BY_ID,bountyLabel:formatBounty(bounty.total),tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait}), mode === 'compare' && React.createElement(DuelScreen,{assignments,tierOrders,compareState,quickRank,crossTier,duelPaused,duelNotice,tierEvidence,duelUndo,undoDuelChoice,deferPrecisePair,deferQuickPair,pauseDuel,resumeDuel,discardDuel,startCompare,startQuickRank,startCrossTier,stopCompare,stopQuickRank,stopCrossTier,pickCompareWinner,pickQuickRankWinner,pickCrossTierWinner,restartTierOrder,applyQuickRank,applyCrossTierMovements,setMode,onOpenDossier:openDossier}), mode === 'results' && React.createElement(LedgerScreen,{progress,rankedList,assignments,tierOrders,ledgerSnapshots,setLedgerSnapshots,saveBlocked,saveError,tierEvidence,skipped,logInitialScope,logKeepsakeOpen,sessionStats,shareLimit,setShareLimit,shareFavorites,setShareFavorites,sharePreview,shareText,copySummary,downloadSummary,shareNotice,setMode}), mode === 'trophies' && React.createElement(TrophiesScreen,{unlockedAchievements,trophyPins,setTrophyPins,hasSPlus:Boolean(currentSPlusEntry)}), mode === 'report' && totalRanked >= 400 && reportData && React.createElement(ReportScreen,{reportData,bounty,totalRanked,totalChars,unlockedAchievements,sessionStats,assignments,tierOrders,bountyTitle}), sagaCelebrate && /*#__PURE__*/React.createElement("div", {
+  React.createElement('div',{className:'board-status'},(totalChars-totalActiveRanked).toLocaleString(),' active unranked',totalSkipped>0?` · ${totalSkipped} skipped`:'')), mode === 'battle' && /*#__PURE__*/React.createElement(BattleMode, null), mode === 'arcs' && typeof window!=='undefined' && window.ArcRanker && React.createElement(window.ArcRanker.View,{arcAssignments,arcTierOrders,onChangeArcs:(nextA,nextO)=>{setArcAssignments(nextA);setArcTierOrders(nextO);},charactersById:CHARACTER_BY_ID,tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait}), mode === 'community' && typeof window!=='undefined' && window.CommunityRanker && React.createElement(window.CommunityRanker.View,{assignments,tierOrders,arcAssignments,arcTierOrders,characters:CHARACTERS,charactersById:CHARACTER_BY_ID,bountyLabel:formatBounty(bounty.total),tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait,trophyCount:unlockedAchievements.size,hasSPlus:Boolean(currentSPlusEntry),onOpenDossier:openDossier}), mode === 'compare' && React.createElement(DuelScreen,{assignments,tierOrders,compareState,quickRank,crossTier,duelPaused,duelNotice,tierEvidence,duelUndo,undoDuelChoice,deferPrecisePair,deferQuickPair,pauseDuel,resumeDuel,discardDuel,startCompare,startQuickRank,startCrossTier,stopCompare,stopQuickRank,stopCrossTier,pickCompareWinner,pickQuickRankWinner,pickCrossTierWinner,restartTierOrder,applyQuickRank,applyCrossTierMovements,setMode,onOpenDossier:openDossier}), mode === 'results' && React.createElement(LedgerScreen,{progress,rankedList,assignments,tierOrders,ledgerSnapshots,setLedgerSnapshots,saveBlocked,saveError,tierEvidence,skipped,logInitialScope,logKeepsakeOpen,sessionStats,shareLimit,setShareLimit,shareFavorites,setShareFavorites,sharePreview,shareText,copySummary,downloadSummary,shareNotice,setMode}), mode === 'trophies' && React.createElement(TrophiesScreen,{unlockedAchievements,trophyPins,setTrophyPins,hasSPlus:Boolean(currentSPlusEntry)}), mode === 'report' && totalRanked >= 400 && reportData && React.createElement(ReportScreen,{reportData,bounty,totalRanked,totalChars,unlockedAchievements,sessionStats,assignments,tierOrders,bountyTitle}), sagaCelebrate && /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'fixed',
       inset: 0,

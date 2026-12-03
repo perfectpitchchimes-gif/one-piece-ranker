@@ -671,3 +671,152 @@ test('TrophyCosmetics unlocks cursors and pointer trails by trophy count and S+ 
   assert.equal(tc.isItemUnlocked(hakiTrail, 29, true), false);
   assert.equal(tc.isItemUnlocked(hakiTrail, 30, false), true);
 });
+
+test('Community Crew Flair, non-destructive SQLite migration, Pirate King Crowns, and Crew Hot Takes work end-to-end', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { mkdtempSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+
+  const tmpDir = mkdtempSync(join(tmpdir(), 'op-ranker-flair-'));
+  const dbPath = join(tmpDir, 'legacy.sqlite');
+  try {
+    // 1. Seed a legacy SQLite DB WITHOUT flair_badge / flair_title columns (simulating production upgrade)
+    const legacyDb = new DatabaseSync(dbPath);
+    legacyDb.exec(`
+      CREATE TABLE submissions (
+        id TEXT PRIMARY KEY,
+        edit_token_hash TEXT UNIQUE NOT NULL,
+        passcode_hash TEXT UNIQUE,
+        display_name TEXT NOT NULL,
+        character_count INTEGER NOT NULL DEFAULT 0,
+        arc_count INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE TABLE character_votes (
+        submission_id TEXT NOT NULL,
+        character_id INTEGER NOT NULL,
+        tier TEXT NOT NULL,
+        rank_in_tier INTEGER,
+        PRIMARY KEY (submission_id, character_id)
+      );
+      CREATE TABLE arc_votes (
+        submission_id TEXT NOT NULL,
+        arc_id TEXT NOT NULL,
+        tier TEXT NOT NULL,
+        rank_in_tier INTEGER,
+        PRIMARY KEY (submission_id, arc_id)
+      );
+      INSERT INTO submissions (id, edit_token_hash, display_name, character_count, arc_count, created_at, updated_at)
+      VALUES ('legacy-1', 'deadbeef', 'Legacy Captain', 1, 0, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z');
+      INSERT INTO character_votes (submission_id, character_id, tier, rank_in_tier)
+      VALUES ('legacy-1', 0, 'S', 0);
+    `);
+    legacyDb.close();
+
+    // 2. Open with createCommunityStore — verify non-destructive migration preserves legacy row!
+    const validCharacterIds = new Set([0, 9, 25]);
+    const community = createCommunityStore({ dbPath, validCharacterIds, validArcIds: ARC_IDS });
+    const fighterLookup = {
+      validCharacterIds,
+      curatedEvidence: [],
+      getFighterProfile: id => ({ id, name: 'Char ' + id })
+    };
+    const handler = createPortableHandler({
+      publicRoot: PUBLIC,
+      fighterLookup,
+      community,
+      rateLimiter: createRateLimiter(),
+      allowPublicHost: true
+    });
+    const srv = http.createServer(handler);
+    await new Promise(r => srv.listen(0, '127.0.0.1', r));
+    const { port } = srv.address();
+    const base = `http://127.0.0.1:${port}`;
+
+    try {
+      // Legacy row survived intact with empty flair defaults
+      const initialAgg = await (await fetch(`${base}/api/community/summary`)).json();
+      assert.equal(initialAgg.stats.totalSubmissions, 1);
+      assert.equal(initialAgg.contributors[0].displayName, 'Legacy Captain');
+      assert.equal(initialAgg.contributors[0].flairBadge, '');
+      assert.equal(initialAgg.contributors[0].flairTitle, '');
+
+      // Submit Captain A with valid badge + title and S+ crown on Luffy, F on Usopp
+      const subA = await (await fetch(`${base}/api/community/submit`, {
+        method: 'POST',
+        headers: { Origin: base, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          displayName: 'Zoro Stan',
+          flairBadge: 'pirate-king',
+          flairTitle: 'Emperor of the Sea',
+          assignments: { 0: 'S+', 25: 'F' }
+        })
+      })).json();
+      assert.equal(subA.flairBadge, 'pirate-king');
+      assert.equal(subA.flairTitle, 'Emperor of the Sea');
+
+      // Submit Captain B with invalid badge (sanitized to '') and S+ crown on Usopp
+      const subB = await (await fetch(`${base}/api/community/submit`, {
+        method: 'POST',
+        headers: { Origin: base, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          displayName: 'Sogeking Fan',
+          flairBadge: 'not-a-real-badge',
+          flairTitle: 'Sniper King',
+          assignments: { 0: 'B', 25: 'S+' }
+        })
+      })).json();
+      assert.equal(subB.flairBadge, '');
+      assert.equal(subB.flairTitle, 'Sniper King');
+
+      // Verify summary includes sPlusCrowns and crewHotTakes with flair metadata
+      const agg = await (await fetch(`${base}/api/community/summary`)).json();
+      assert.equal(agg.stats.totalSubmissions, 3);
+      assert.equal(agg.sPlusCrowns.length, 2);
+      const luffyCrown = agg.sPlusCrowns.find(c => c.characterId === 0);
+      assert.equal(luffyCrown.displayName, 'Zoro Stan');
+      assert.equal(luffyCrown.flairBadge, 'pirate-king');
+      assert.equal(luffyCrown.flairTitle, 'Emperor of the Sea');
+
+      assert.ok(agg.crewHotTakes.length >= 2, 'Expected crew hot takes for large tier gaps');
+      const usoppGlaze = agg.crewHotTakes.find(h => h.characterId === 25);
+      assert.ok(usoppGlaze, 'Expected Usopp hot take to be flagged');
+      assert.equal(usoppGlaze.displayName, 'Sogeking Fan');
+      assert.equal(usoppGlaze.tier, 'S+');
+      assert.equal(usoppGlaze.othersTier, 'F');
+      assert.equal(usoppGlaze.diff, 6);
+
+      // Verify Crew Passcode restore returns flairBadge & flairTitle
+      const restored = await (await fetch(`${base}/api/community/restore`, {
+        method: 'POST',
+        headers: { Origin: base, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ passcode: subA.passcode })
+      })).json();
+      assert.equal(restored.flairBadge, 'pirate-king');
+      assert.equal(restored.flairTitle, 'Emperor of the Sea');
+
+      // Verify frontend CommunityRanker flair unlock helper
+      const ctx = vm.createContext({
+        location: { protocol: 'https:' },
+        localStorage: { getItem: () => null, setItem() {}, removeItem() {} }
+      });
+      ctx.window = ctx;
+      ctx.globalThis = ctx;
+      vm.runInContext(await readFile(resolve(PUBLIC, 'assets/community-ranker.js'), 'utf8'), ctx);
+      const cr = ctx.CommunityRanker;
+      assert.ok(Array.isArray(cr.CREW_BADGES) && cr.CREW_BADGES.length >= 10);
+      assert.ok(Array.isArray(cr.CREW_TITLES) && cr.CREW_TITLES.length >= 10);
+      const pkBadge = cr.CREW_BADGES.find(b => b.id === 'pirate-king');
+      assert.equal(cr.isFlairUnlocked(pkBadge, 0, false), false);
+      assert.equal(cr.isFlairUnlocked(pkBadge, 0, true), true);
+      assert.equal(cr.isFlairUnlocked(pkBadge, 25, false), true);
+    } finally {
+      srv.close();
+      community.close();
+    }
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

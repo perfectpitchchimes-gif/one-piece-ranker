@@ -70,6 +70,21 @@ function sanitizeDisplayName(raw) {
   return cleaned || 'Anonymous Pirate';
 }
 
+const VALID_FLAIR_BADGES = new Set([
+  '', 'straw-hat', 'heart', 'red-hair', 'whitebeard', 'marine', 'revolutionary', 'cross-guild', 'nika', 'wano', 'pirate-king'
+]);
+
+function sanitizeFlairBadge(raw) {
+  if (typeof raw !== 'string') return '';
+  const clean = raw.trim().toLowerCase();
+  return VALID_FLAIR_BADGES.has(clean) ? clean : '';
+}
+
+function sanitizeFlairTitle(raw) {
+  if (typeof raw !== 'string') return '';
+  return raw.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32);
+}
+
 export class CommunityError extends Error {
   constructor(code, message, status = 400) {
     super(message);
@@ -143,10 +158,16 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     CREATE INDEX IF NOT EXISTS idx_battle_archive_created ON battle_archive(created_at DESC);
   `);
 
-  // Safe migration for existing SQLite databases created before Crew Passcodes
+  // Safe migration for existing SQLite databases created before Crew Passcodes & Crew Flair
   const subCols = db.prepare('PRAGMA table_info(submissions)').all();
   if (!subCols.some(c => c.name === 'passcode_hash')) {
     db.exec('ALTER TABLE submissions ADD COLUMN passcode_hash TEXT');
+  }
+  if (!subCols.some(c => c.name === 'flair_badge')) {
+    db.exec("ALTER TABLE submissions ADD COLUMN flair_badge TEXT NOT NULL DEFAULT ''");
+  }
+  if (!subCols.some(c => c.name === 'flair_title')) {
+    db.exec("ALTER TABLE submissions ADD COLUMN flair_title TEXT NOT NULL DEFAULT ''");
   }
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_submissions_passcode_hash ON submissions(passcode_hash) WHERE passcode_hash IS NOT NULL');
 
@@ -155,6 +176,8 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       throw new CommunityError('INVALID_PAYLOAD', 'Submission must be a JSON object.');
     }
     const displayName = sanitizeDisplayName(input.displayName);
+    const flairBadge = sanitizeFlairBadge(input.flairBadge);
+    const flairTitle = sanitizeFlairTitle(input.flairTitle);
     const editToken = typeof input.editToken === 'string' && /^[a-f0-9]{64}$/.test(input.editToken)
       ? input.editToken
       : null;
@@ -211,11 +234,11 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       throw new CommunityError('EMPTY_SUBMISSION', 'Rank at least one character or story arc before publishing.');
     }
 
-    return { displayName, editToken, passcode, charRows, arcRows };
+    return { displayName, flairBadge, flairTitle, editToken, passcode, charRows, arcRows };
   }
 
   function submitRanking(input) {
-    const { displayName, editToken, passcode, charRows, arcRows } = validatePayload(input);
+    const { displayName, flairBadge, flairTitle, editToken, passcode, charRows, arcRows } = validatePayload(input);
     const now = new Date().toISOString();
 
     let submissionId = null;
@@ -261,19 +284,19 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       if (updated) {
         if (!existingHasPasscode && passcodeHash) {
           db.prepare(
-            'UPDATE submissions SET display_name = ?, character_count = ?, arc_count = ?, passcode_hash = ?, updated_at = ? WHERE id = ?'
-          ).run(displayName, charRows.length, arcRows.length, passcodeHash, now, submissionId);
+            'UPDATE submissions SET display_name = ?, flair_badge = ?, flair_title = ?, character_count = ?, arc_count = ?, passcode_hash = ?, updated_at = ? WHERE id = ?'
+          ).run(displayName, flairBadge, flairTitle, charRows.length, arcRows.length, passcodeHash, now, submissionId);
         } else {
           db.prepare(
-            'UPDATE submissions SET display_name = ?, character_count = ?, arc_count = ?, updated_at = ? WHERE id = ?'
-          ).run(displayName, charRows.length, arcRows.length, now, submissionId);
+            'UPDATE submissions SET display_name = ?, flair_badge = ?, flair_title = ?, character_count = ?, arc_count = ?, updated_at = ? WHERE id = ?'
+          ).run(displayName, flairBadge, flairTitle, charRows.length, arcRows.length, now, submissionId);
         }
         db.prepare('DELETE FROM character_votes WHERE submission_id = ?').run(submissionId);
         db.prepare('DELETE FROM arc_votes WHERE submission_id = ?').run(submissionId);
       } else {
         db.prepare(
-          'INSERT INTO submissions (id, edit_token_hash, passcode_hash, display_name, character_count, arc_count, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-        ).run(submissionId, tokenHash, passcodeHash, displayName, charRows.length, arcRows.length, now, now);
+          'INSERT INTO submissions (id, edit_token_hash, passcode_hash, display_name, flair_badge, flair_title, character_count, arc_count, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        ).run(submissionId, tokenHash, passcodeHash, displayName, flairBadge, flairTitle, charRows.length, arcRows.length, now, now);
       }
 
       const insChar = db.prepare(
@@ -297,6 +320,8 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       editToken: finalToken || undefined,
       passcode: finalPasscode || undefined,
       displayName,
+      flairBadge,
+      flairTitle,
       characterCount: charRows.length,
       arcCount: arcRows.length,
       updated,
@@ -313,8 +338,8 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       throw new CommunityError('INVALID_PASSCODE', 'Enter a valid Crew Passcode (format: OP-XXXX-XXXX-XXXX-XXXX).', 400);
     }
     const row = passcode
-      ? db.prepare('SELECT id, display_name, character_count, arc_count, passcode_hash, updated_at FROM submissions WHERE passcode_hash = ?').get(hashToken(passcode))
-      : db.prepare('SELECT id, display_name, character_count, arc_count, passcode_hash, updated_at FROM submissions WHERE edit_token_hash = ?').get(hashToken(legacyHex));
+      ? db.prepare('SELECT id, display_name, flair_badge, flair_title, character_count, arc_count, passcode_hash, updated_at FROM submissions WHERE passcode_hash = ?').get(hashToken(passcode))
+      : db.prepare('SELECT id, display_name, flair_badge, flair_title, character_count, arc_count, passcode_hash, updated_at FROM submissions WHERE edit_token_hash = ?').get(hashToken(legacyHex));
     if (!row) {
       throw new CommunityError('NOT_FOUND', 'No saved crew logbook matched that passcode. Double-check the characters and try again.', 404);
     }
@@ -338,6 +363,8 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     return {
       submissionId: row.id,
       displayName: row.display_name,
+      flairBadge: row.flair_badge || '',
+      flairTitle: row.flair_title || '',
       passcode: finalPasscode || undefined,
       editToken: legacyHex || undefined,
       characterCount: row.character_count,
@@ -428,13 +455,64 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
 
   function getAggregate() {
     const submissions = db
-      .prepare('SELECT id, display_name, character_count, arc_count, updated_at FROM submissions ORDER BY updated_at DESC')
+      .prepare('SELECT id, display_name, flair_badge, flair_title, character_count, arc_count, updated_at FROM submissions ORDER BY updated_at DESC')
       .all();
-    const charVotes = db.prepare('SELECT character_id, tier FROM character_votes').all();
+    const charVotes = db.prepare('SELECT submission_id, character_id, tier FROM character_votes').all();
     const arcVotes = db.prepare('SELECT arc_id, tier FROM arc_votes').all();
 
     const characters = aggregateVotes(charVotes, 'character_id');
     const arcs = aggregateVotes(arcVotes, 'arc_id');
+
+    const subById = new Map(submissions.map(s => [s.id, s]));
+    const votesByChar = new Map();
+    const sPlusCrowns = [];
+    for (const v of charVotes) {
+      const sub = subById.get(v.submission_id);
+      if (v.tier === 'S+' && sub) {
+        sPlusCrowns.push({
+          submissionId: sub.id,
+          displayName: sub.display_name,
+          flairBadge: sub.flair_badge || '',
+          flairTitle: sub.flair_title || '',
+          characterId: v.character_id
+        });
+      }
+      const sc = TIER_SCORE[v.tier];
+      if (sc === undefined) continue;
+      let list = votesByChar.get(v.character_id);
+      if (!list) { list = []; votesByChar.set(v.character_id, list); }
+      list.push({ submissionId: v.submission_id, tier: v.tier, score: sc });
+    }
+
+    // Crew-wide Biggest Hot Takes (largest single-ranker deviations from rest-of-crew consensus)
+    const crewHotTakes = [];
+    for (const [characterId, vlist] of votesByChar.entries()) {
+      if (vlist.length < 2) continue;
+      const totalSum = vlist.reduce((s, x) => s + x.score, 0);
+      let best = null;
+      for (const item of vlist) {
+        const othersAvg = (totalSum - item.score) / (vlist.length - 1);
+        const diff = item.score - othersAvg;
+        if (Math.abs(diff) >= 1.25 && (!best || Math.abs(diff) > Math.abs(best.diff) || (Math.abs(diff) === Math.abs(best.diff) && diff > best.diff))) {
+          const sub = subById.get(item.submissionId);
+          if (!sub) continue;
+          best = {
+            characterId,
+            submissionId: sub.id,
+            displayName: sub.display_name,
+            flairBadge: sub.flair_badge || '',
+            flairTitle: sub.flair_title || '',
+            tier: item.tier,
+            othersAvg: Number(othersAvg.toFixed(2)),
+            othersTier: scoreToTier(othersAvg),
+            diff: Number(diff.toFixed(2)),
+            totalVotes: vlist.length
+          };
+        }
+      }
+      if (best) crewHotTakes.push(best);
+    }
+    crewHotTakes.sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff) || b.totalVotes - a.totalVotes);
 
     return {
       stats: {
@@ -447,10 +525,14 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       contributors: submissions.slice(0, 50).map(s => ({
         id: s.id,
         displayName: s.display_name,
+        flairBadge: s.flair_badge || '',
+        flairTitle: s.flair_title || '',
         characterCount: s.character_count,
         arcCount: s.arc_count,
         updatedAt: s.updated_at
       })),
+      sPlusCrowns: sPlusCrowns.slice(0, 24),
+      crewHotTakes: crewHotTakes.slice(0, 18),
       characters,
       arcs
     };
@@ -461,7 +543,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       throw new CommunityError('INVALID_ID', 'Invalid ranker ID.', 400);
     }
     const row = db
-      .prepare('SELECT id, display_name, character_count, arc_count, updated_at FROM submissions WHERE id = ?')
+      .prepare('SELECT id, display_name, flair_badge, flair_title, character_count, arc_count, updated_at FROM submissions WHERE id = ?')
       .get(submissionId);
     if (!row) {
       throw new CommunityError('NOT_FOUND', 'Ranker submission not found.', 404);
@@ -481,6 +563,8 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     return {
       id: row.id,
       displayName: row.display_name,
+      flairBadge: row.flair_badge || '',
+      flairTitle: row.flair_title || '',
       characterCount: row.character_count,
       arcCount: row.arc_count,
       updatedAt: row.updated_at,
