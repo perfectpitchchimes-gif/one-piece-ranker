@@ -6467,10 +6467,9 @@ function DuelMatchup({left,right,onTie,onUnknown,onOpenDossier}) {
     React.createElement('div',{className:'duel-matchup'},React.createElement(DuelChoice,{...left,onOpenDossier}),React.createElement('span',{className:'duel-versus','aria-hidden':true},'vs'),React.createElement(DuelChoice,{...right,onOpenDossier})),
     (onTie||onUnknown)&&React.createElement('div',{className:'duel-tie-row'},onTie&&React.createElement('button',{type:'button',className:'duel-tie',onClick:onTie,title:'Record equal preference · T'},'Equal preference'),onUnknown&&React.createElement('button',{type:'button',className:'duel-tie',onClick:onUnknown,title:'Leave undecided without recording a tie'},'Not sure yet')));
 }
-function DuelScreen({assignments,tierOrders,compareState,quickRank,crossTier,duelPaused,duelNotice,tierEvidence={},duelUndo,undoDuelChoice,deferPrecisePair,deferQuickPair,pauseDuel,resumeDuel,discardDuel,startCompare,startQuickRank,startCrossTier,stopCompare,stopQuickRank,stopCrossTier,pickCompareWinner,pickQuickRankWinner,pickCrossTierWinner,restartTierOrder,applyQuickRank,applyCrossTierMovements,onApplyDirectTierOrder,onOpenTriage,setMode,onOpenDossier}) {
-  const [strategy,setStrategy]=useState('quartet');
-  const [quartetSession,setQuartetSession]=useState(null);
-  const [spotlightSize,setSpotlightSize]=useState(10);
+function DuelScreen({assignments,tierOrders,favorites,compareState,quickRank,crossTier,duelPaused,duelNotice,tierEvidence={},duelUndo,undoDuelChoice,deferPrecisePair,deferQuickPair,pauseDuel,resumeDuel,discardDuel,startCompare,startQuickRank,startCrossTier,stopCompare,stopQuickRank,stopCrossTier,pickCompareWinner,pickQuickRankWinner,pickCrossTierWinner,restartTierOrder,applyQuickRank,applyCrossTierMovements,onApplyDirectTierOrder,onOpenTriage,setMode,onOpenDossier}) {
+  const [strategy,setStrategy]=useState('unified');
+  const [unifiedTier,setUnifiedTier]=useState(null);
   const e=React.createElement;
   const button=(label,onClick,extra={})=>e('button',{type:'button',className:'duel-action',onClick,...extra},label);
   const toolbar=(kind,tier,actions)=>e('header',{className:'duel-toolbar'},e('div',{className:'duel-title'},e('h2',{id:'duel-title'},'Duel'),tier&&e(DuelTier,{tier}),kind&&e('span',{className:'duel-kind'},kind)),e('div',{className:'duel-toolbar-actions'},actions));
@@ -6479,17 +6478,22 @@ function DuelScreen({assignments,tierOrders,compareState,quickRank,crossTier,due
   const error=crossTier?.error||quickRank?.error||compareState?.error;
   const exit=crossTier?stopCrossTier:quickRank?stopQuickRank:stopCompare;
   let content;
-  if(quartetSession&&window.TierOrganizer?.QuartetDuelPanel){
-    content=e(window.TierOrganizer.QuartetDuelPanel,{
-      tier:quartetSession.tier,
-      tierIds:quartetSession.ids,
-      spotlightN:quartetSession.spotlightN||0,
+  if(unifiedTier&&window.TierOrganizer?.UnifiedTierDuelPanel){
+    const liveIds=orderedTierEntries(assignments,tierOrders,unifiedTier).map(x=>x.id).filter(isRankableCharacter);
+    content=e(window.TierOrganizer.UnifiedTierDuelPanel,{
+      key:unifiedTier,
+      tier:unifiedTier,
+      tierIds:liveIds,
       tierInfo:TIER_INFO,
       charactersById:CHARACTER_BY_ID,
+      favorites,
+      iconicWeight:getCharacterIconicWeight,
       PortraitComponent:CharacterPortrait,
       getAffiliation:rosterAffiliation,
-      onApplyOrder:(t,ids)=>{onApplyDirectTierOrder?.(t,ids);},
-      onExit:()=>setQuartetSession(null)
+      onApplyOrder:(t,ids)=>{onApplyDirectTierOrder?.(t,ids,{fromUnified:true});},
+      onOpenDossier,
+      onLaunchPrecise:(t)=>{setUnifiedTier(null);startCompare(t);},
+      onExit:()=>setUnifiedTier(null)
     });
   } else if((duelPaused||compareState?.current&&duelHasRetired(compareState)&&!compareState.activeOnly||quickRank?.currentPair?.some(isRetiredCharacter)||crossTier&&!crossTier.suggestions&&duelHasRetired(crossTier)&&!crossTier.activeOnly)&&(compareState||quickRank||crossTier)){const label=compareState?'Precise':quickRank?'Quick Rank':'Boundary';content=e(React.Fragment,null,toolbar(label,null,null),e('section',{className:'duel-complete'},e('h3',null,'Duel paused'),e('p',null,'Resume your current comparison or discard this Duel.'),e('div',{className:'duel-complete-actions'},button('Resume Duel',resumeDuel,{className:'duel-action is-primary'}),button('Discard Duel',()=>{if(confirm('Discard this unfinished Duel? Your ranked tiers and applied order will stay.'))discardDuel();}))));}
   else if(error){content=e(React.Fragment,null,toolbar('',null,button('Back',exit)),e('p',{className:'duel-error',role:'alert'},error));}
@@ -6530,52 +6534,30 @@ function DuelScreen({assignments,tierOrders,compareState,quickRank,crossTier,due
         left:{char:CHARACTER_BY_ID[pair.upperId],subtitle:`Tier ${upper}`,tier:upper,onPick:()=>pickCrossTierWinner('upper')},right:{char:CHARACTER_BY_ID[pair.lowerId],subtitle:`Tier ${lower}`,tier:lower,onPick:()=>pickCrossTierWinner('lower')}}));
     }
   } else {
-    const requiredCount=(strategy==='quick'||strategy==='quartet'||strategy==='triage')?4:strategy==='spotlight'?6:2;
+    const requiredCount=2;
     const tierCounts=Object.fromEntries(COMPARE_TIERS.map(tier=>[tier,ACTIVE_CHARACTERS.filter(c=>assignments[c.id]===tier).length]));
     const boundaryPairs=[['S','A'],['A','B'],['B','C'],['C','D'],['D','F']];
     const canStart=strategy==='boundary'?boundaryPairs.some(([upper,lower])=>tierCounts[upper]>0&&tierCounts[lower]>0):COMPARE_TIERS.some(tier=>tierCounts[tier]>=requiredCount);
     const strategyDefs=[
-      ['quartet','4-Card Quartet'],
-      ['spotlight','Top-N Spotlight'],
-      ['triage','3-Bucket Triage'],
-      ['precise','Precise (1v1)'],
-      ['quick','Quick Rank'],
-      ['boundary','Boundary']
+      ['unified','Within-Tier Fine-Tuning'],
+      ['boundary','Cross-Tier Boundary']
     ];
     const prerequisite=strategy==='boundary'
-      ?'Boundary needs at least 1 character in each of two neighboring tiers.'
-      :strategy==='quartet'
-        ?'4-Card Quartet ranks 4 characters per round (6 pairwise Elo updates at once — ~4× faster than 1v1). Needs 4+ characters in a tier.'
-        :strategy==='spotlight'
-          ?`Top-${spotlightSize} Spotlight focuses 4-card heats on locking in your exact Top ${spotlightSize} in a tier. Needs 6+ characters.`
-          :strategy==='triage'
-            ?'3-Bucket Triage splits a large tier into High / Mid / Low in seconds using keys 1, 2, 3 (with recursive Top Band re-split). Needs 4+ characters.'
-            :`${strategy==='quick'?'Quick Rank':'Precise'} needs at least ${requiredCount} characters in the same tier.`;
+      ?'Cross-Tier Boundary tests whether characters near the edge of neighboring tiers (e.g. S vs A) should swap tiers.'
+      :'Pick a tier to fine-tune. 4-Card Quartet, 1v1 Head-to-Head, 3-Bucket Triage, Quick Order, and Top-10/20 Focus all share ONE live ranking & Elo model — switch freely anytime without losing progress.';
     content=e(React.Fragment,null,toolbar('',null,null),
-      e('div',{className:'duel-strategies',role:'tablist','aria-label':'Duel method',style:{flexWrap:'wrap'}},strategyDefs.map(([id,label])=>e('button',{type:'button',role:'tab',key:id,id:'duel-method-'+id,'aria-selected':strategy===id,'aria-controls':'duel-options',tabIndex:strategy===id?0:-1,onKeyDown:event=>{const methods=strategyDefs.map(x=>x[0]);const index=methods.indexOf(id);const next=event.key==='ArrowRight'?(index+1)%methods.length:event.key==='ArrowLeft'?(index+methods.length-1)%methods.length:event.key==='Home'?0:event.key==='End'?methods.length-1:null;if(next!==null){event.preventDefault();setStrategy(methods[next]);event.currentTarget.parentElement.querySelectorAll('[role=tab]')[next].focus();}},onClick:()=>setStrategy(id)},label))),
+      e('div',{className:'duel-strategies',role:'tablist','aria-label':'Duel mode'},strategyDefs.map(([id,label])=>e('button',{type:'button',role:'tab',key:id,id:'duel-method-'+id,'aria-selected':strategy===id,'aria-controls':'duel-options',tabIndex:strategy===id?0:-1,onKeyDown:event=>{const methods=strategyDefs.map(x=>x[0]);const index=methods.indexOf(id);const next=event.key==='ArrowRight'?(index+1)%methods.length:event.key==='ArrowLeft'?(index+methods.length-1)%methods.length:event.key==='Home'?0:event.key==='End'?methods.length-1:null;if(next!==null){event.preventDefault();setStrategy(methods[next]);event.currentTarget.parentElement.querySelectorAll('[role=tab]')[next].focus();}},onClick:()=>setStrategy(id)},label))),
       e('div',{className:'duel-options',id:'duel-options',role:'tabpanel','aria-labelledby':'duel-method-'+strategy,'aria-describedby':'duel-prerequisite'},
         e('div',{className:'duel-prerequisite'},
-          e('p',{id:'duel-prerequisite'},prerequisite,
-            strategy==='spotlight'&&e('span',{className:'to-spotlight-picker'},
-              e('button',{type:'button','aria-pressed':spotlightSize===10,onClick:()=>setSpotlightSize(10)},'Top 10'),
-              e('button',{type:'button','aria-pressed':spotlightSize===20,onClick:()=>setSpotlightSize(20)},'Top 20')
-            )
-          ),
+          e('p',{id:'duel-prerequisite'},prerequisite),
           !canStart&&button('Judge characters',()=>setMode('rank'))
         ),strategy!=='boundary'?
         e('div',{className:'duel-tier-options'},COMPARE_TIERS.map(tier=>{
           const chars=ACTIVE_CHARACTERS.filter(c=>assignments[c.id]===tier);
           const orderedIds=orderedTierEntries(assignments,tierOrders,tier).map(x=>x.id).filter(isRankableCharacter);
-          const placed=tierEvidence[tier]?.kind==='precise'?(tierOrders[tier]||[]).filter(isRankableCharacter).length:0;
+          const stats=window.TierOrganizer?.getTierUnifiedStats?.(tier,orderedIds)||{comparisons:0,seen:0,total:orderedIds.length};
           const disabled=chars.length<requiredCount;
-          const onPickTier=()=>{
-            if(strategy==='quartet')setQuartetSession({tier,ids:orderedIds,spotlightN:0});
-            else if(strategy==='spotlight')setQuartetSession({tier,ids:orderedIds,spotlightN:spotlightSize});
-            else if(strategy==='triage')onOpenTriage?.(tier,orderedIds);
-            else if(strategy==='quick')startQuickRank(tier);
-            else startCompare(tier);
-          };
-          return e('button',{key:tier,type:'button',className:`duel-tier-option tier-${tier}`,disabled,'aria-label':`${strategy} tier ${tier}: ${chars.length} characters`,'aria-describedby':disabled?'duel-prerequisite':undefined,onClick:onPickTier},e('span',{className:'duel-option-letter'},tier),e('span',{className:'duel-option-count'},chars.length),e('div',{className:'duel-option-portraits','aria-hidden':true},chars.slice(0,3).map(c=>e(CharacterPortrait,{key:c.id,char:c,size:44,rounded:0}))),disabled?e('span',{className:'duel-option-requirement'},'Add ',requiredCount-chars.length,' more'):strategy==='precise'&&e('span',{className:'duel-option-order'},placed,' / ',chars.length,' compared'));
+          return e('button',{key:tier,type:'button',className:`duel-tier-option tier-${tier}`,disabled,'aria-label':`Fine-tune tier ${tier}: ${chars.length} characters`,'aria-describedby':disabled?'duel-prerequisite':undefined,onClick:()=>setUnifiedTier(tier)},e('span',{className:'duel-option-letter'},tier),e('span',{className:'duel-option-count'},chars.length),e('div',{className:'duel-option-portraits','aria-hidden':true},chars.slice(0,3).map(c=>e(CharacterPortrait,{key:c.id,char:c,size:44,rounded:0}))),disabled?e('span',{className:'duel-option-requirement'},'Add ',requiredCount-chars.length,' more'):e('span',{className:'duel-option-order'},stats.comparisons>0?`${stats.comparisons} checks · ${stats.seen}/${stats.total} seen`:'Ready to fine-tune'));
         })):
         e('div',{className:'duel-boundary-options'},boundaryPairs.map(([upper,lower])=>{
           const uc=ACTIVE_CHARACTERS.filter(c=>assignments[c.id]===upper).length;const lc=ACTIVE_CHARACTERS.filter(c=>assignments[c.id]===lower).length;
@@ -7247,12 +7229,16 @@ function App() {
     window.TierOrganizer?.writeQuickPlacePref?.(enabled);
   }, []);
 
-  const applyDirectTierOrder = useCallback((tier, orderedIds) => {
+  const applyDirectTierOrder = useCallback((tier, orderedIds, opts) => {
     if (!TIERS.includes(tier) || !Array.isArray(orderedIds)) return;
+    const cleaned = orderedIds.filter(id => assignments[id] === tier);
     setTierOrders(prev => ({
       ...prev,
-      [tier]: orderedIds.filter(id => assignments[id] === tier)
+      [tier]: cleaned
     }));
+    if (!opts?.fromUnified && cleaned.length >= 2) {
+      window.TierOrganizer?.syncOrderIntoUnifiedState?.(tier, cleaned);
+    }
   }, [assignments]);
 
   const batchChangeCharacterTier = useCallback((ids, targetTier) => {
@@ -8793,7 +8779,7 @@ function App() {
                 if(confirm(`Remove ${c.name} from tier ${t}?`)){setCharacterTier(c.id,null);}
               }},React.createElement(JournalIcon,{name:'X',size:14}),'Remove')))))));
   })),
-  React.createElement('div',{className:'board-status'},(totalChars-totalActiveRanked).toLocaleString(),' active unranked',totalSkipped>0?` · ${totalSkipped} skipped`:'')), mode === 'battle' && /*#__PURE__*/React.createElement(BattleMode, {assignments,tierOrders,favorites}), mode === 'arcs' && typeof window!=='undefined' && window.ArcRanker && React.createElement(window.ArcRanker.View,{arcAssignments,arcTierOrders,onChangeArcs:(nextA,nextO)=>{setArcAssignments(nextA);setArcTierOrders(nextO);},charactersById:CHARACTER_BY_ID,tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait}), mode === 'community' && typeof window!=='undefined' && window.CommunityRanker && React.createElement(window.CommunityRanker.View,{assignments,tierOrders,arcAssignments,arcTierOrders,characters:CHARACTERS,charactersById:CHARACTER_BY_ID,bountyLabel:formatBounty(bounty.total),tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait,trophyCount:unlockedAchievements.size,hasSPlus:Boolean(currentSPlusEntry),onOpenDossier:openDossier}), mode === 'compare' && React.createElement(DuelScreen,{assignments,tierOrders,compareState,quickRank,crossTier,duelPaused,duelNotice,tierEvidence,duelUndo,undoDuelChoice,deferPrecisePair,deferQuickPair,pauseDuel,resumeDuel,discardDuel,startCompare,startQuickRank,startCrossTier,stopCompare,stopQuickRank,stopCrossTier,pickCompareWinner,pickQuickRankWinner,pickCrossTierWinner,restartTierOrder,applyQuickRank,applyCrossTierMovements,onApplyDirectTierOrder:applyDirectTierOrder,onOpenTriage:(t,ids)=>setTriageSession({tier:t,ids}),setMode,onOpenDossier:openDossier}), mode === 'results' && React.createElement(LedgerScreen,{progress,rankedList,assignments,tierOrders,ledgerSnapshots,setLedgerSnapshots,saveBlocked,saveError,tierEvidence,skipped,logInitialScope,logKeepsakeOpen,sessionStats,shareLimit,setShareLimit,shareFavorites,setShareFavorites,sharePreview,shareText,copySummary,downloadSummary,shareNotice,setMode}), mode === 'trophies' && React.createElement(TrophiesScreen,{unlockedAchievements,trophyPins,setTrophyPins,hasSPlus:Boolean(currentSPlusEntry)}), mode === 'report' && totalRanked >= 400 && reportData && React.createElement(ReportScreen,{reportData,bounty,totalRanked,totalChars,unlockedAchievements,sessionStats,assignments,tierOrders,bountyTitle}), sagaCelebrate && /*#__PURE__*/React.createElement("div", {
+  React.createElement('div',{className:'board-status'},(totalChars-totalActiveRanked).toLocaleString(),' active unranked',totalSkipped>0?` · ${totalSkipped} skipped`:'')), mode === 'battle' && /*#__PURE__*/React.createElement(BattleMode, {assignments,tierOrders,favorites}), mode === 'arcs' && typeof window!=='undefined' && window.ArcRanker && React.createElement(window.ArcRanker.View,{arcAssignments,arcTierOrders,onChangeArcs:(nextA,nextO)=>{setArcAssignments(nextA);setArcTierOrders(nextO);},charactersById:CHARACTER_BY_ID,tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait}), mode === 'community' && typeof window!=='undefined' && window.CommunityRanker && React.createElement(window.CommunityRanker.View,{assignments,tierOrders,arcAssignments,arcTierOrders,characters:CHARACTERS,charactersById:CHARACTER_BY_ID,bountyLabel:formatBounty(bounty.total),tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait,trophyCount:unlockedAchievements.size,hasSPlus:Boolean(currentSPlusEntry),onOpenDossier:openDossier}), mode === 'compare' && React.createElement(DuelScreen,{assignments,tierOrders,favorites,compareState,quickRank,crossTier,duelPaused,duelNotice,tierEvidence,duelUndo,undoDuelChoice,deferPrecisePair,deferQuickPair,pauseDuel,resumeDuel,discardDuel,startCompare,startQuickRank,startCrossTier,stopCompare,stopQuickRank,stopCrossTier,pickCompareWinner,pickQuickRankWinner,pickCrossTierWinner,restartTierOrder,applyQuickRank,applyCrossTierMovements,onApplyDirectTierOrder:applyDirectTierOrder,onOpenTriage:(t,ids)=>setTriageSession({tier:t,ids}),setMode,onOpenDossier:openDossier}), mode === 'results' && React.createElement(LedgerScreen,{progress,rankedList,assignments,tierOrders,ledgerSnapshots,setLedgerSnapshots,saveBlocked,saveError,tierEvidence,skipped,logInitialScope,logKeepsakeOpen,sessionStats,shareLimit,setShareLimit,shareFavorites,setShareFavorites,sharePreview,shareText,copySummary,downloadSummary,shareNotice,setMode}), mode === 'trophies' && React.createElement(TrophiesScreen,{unlockedAchievements,trophyPins,setTrophyPins,hasSPlus:Boolean(currentSPlusEntry)}), mode === 'report' && totalRanked >= 400 && reportData && React.createElement(ReportScreen,{reportData,bounty,totalRanked,totalChars,unlockedAchievements,sessionStats,assignments,tierOrders,bountyTitle}), sagaCelebrate && /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'fixed',
       inset: 0,

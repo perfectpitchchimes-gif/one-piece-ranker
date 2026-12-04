@@ -935,8 +935,7 @@
     const renderScopeBar = () => e('div', {
       className: 'gl-arc-scope-bar',
       role: 'group',
-      'aria-label': 'Filter main arcs and canon mini-arcs',
-      style: { display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14, alignItems: 'center' }
+      'aria-label': 'Filter main arcs and canon mini-arcs'
     },
       [
         ['all', `All Canon (${ARCS.length})`],
@@ -945,18 +944,9 @@
       ].map(([val, label]) => e('button', {
         key: val,
         type: 'button',
+        className: 'gl-arc-scope-btn' + (arcScope === val ? ' is-active' : ''),
         'aria-pressed': arcScope === val,
-        onClick: () => { setArcScope(val); setJudgeCursor(0); },
-        style: {
-          minHeight: 32,
-          padding: '4px 11px',
-          borderRadius: 99,
-          fontSize: 12,
-          fontWeight: 600,
-          border: '1px solid var(--gl-rule, rgba(145,114,64,0.45))',
-          background: arcScope === val ? '#b34636' : 'transparent',
-          color: arcScope === val ? '#fff5de' : 'inherit'
-        }
+        onClick: () => { setArcScope(val); setJudgeCursor(0); }
       }, label))
     );
 

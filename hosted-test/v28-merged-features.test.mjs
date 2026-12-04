@@ -1315,3 +1315,56 @@ test('Secret Battle Agenda enforces Supreme Conqueror Gaimon always wins and Sab
   const gVsSabo = await engine.analyzeBattle({ leftFighter: gaimon, rightFighter: sabo });
   assert.equal(gVsSabo.verdict, 'left', 'Gaimon beats Sabo with double override');
 });
+
+test('Unified Duel fine-tuning combines Quartet, 1v1 Head-to-Head, 3-Bucket Triage, and Quick Order onto one shared Elo model', async () => {
+  const storageMap = new Map();
+  const ctx = vm.createContext({
+    window: {},
+    localStorage: {
+      getItem: k => (storageMap.has(k) ? storageMap.get(k) : null),
+      setItem: (k, v) => storageMap.set(k, String(v))
+    }
+  });
+  ctx.window = ctx;
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/tier-organizer.js'), 'utf8'), ctx);
+
+  const TO = ctx.TierOrganizer;
+  assert.equal(typeof TO.UnifiedTierDuelPanel, 'function');
+  assert.equal(typeof TO.reconcileUnifiedState, 'function');
+
+  const ids = [10, 20, 30, 40, 50, 60];
+  let st = TO.reconcileUnifiedState(null, ids);
+  // 1) Quartet round ranks [40, 20, 60, 10]
+  st.ratings = TO.applyQuartetRound(st.ratings, [40, 20, 60, 10], 22);
+  for (const id of [40, 20, 60, 10]) st.counts[id] = (st.counts[id] || 0) + 1;
+  st.comparisons += 6;
+  assert.ok(st.ratings[40] > st.ratings[10], 'Quartet raises 1st above 4th');
+
+  // 2) Switch to 1v1 Head-to-Head on SAME ratings: 50 beats 40
+  const pair = TO.pickNextPair(ids, st.ratings, st.counts, 0, []);
+  assert.equal(pair.length, 2);
+  assert.notEqual(pair[0], pair[1]);
+  const rBefore50 = st.ratings[50];
+  st.ratings = TO.applyPairwiseMatch(st.ratings, 50, 40, false, 26);
+  st.counts[50] += 1;
+  st.counts[40] += 1;
+  st.comparisons += 1;
+  assert.ok(st.ratings[50] > rBefore50, '1v1 win raises shared Elo rating');
+
+  // 3) Switch to 3-Bucket Triage on SAME ratings: High=[30, 50], Mid=[40, 20], Low=[60, 10]
+  const tri = TO.applyTriagePassToRatings(st.ratings, ids, [30, 50], [40, 20], [60, 10]);
+  assert.deepEqual([...tri.order.slice(0, 2)].sort((a, b) => a - b), [30, 50], 'High band sits at top');
+  assert.deepEqual([...tri.order.slice(4)].sort((a, b) => a - b), [10, 60], 'Low band sits at bottom');
+  assert.ok(tri.ratings[30] > tri.ratings[40] && tri.ratings[40] > tri.ratings[60]);
+
+  // 4) Switch to Quick Order manual pin (60 to #1) and verify syncOrderIntoUnifiedState persists & preserves counts
+  const pinned = TO.moveIdToPosition(tri.order, 60, 1);
+  assert.equal(pinned[0], 60);
+  TO.writeUnifiedDuelStore({ S: { ratings: tri.ratings, counts: st.counts, comparisons: st.comparisons } });
+  TO.syncOrderIntoUnifiedState('S', pinned);
+  const reloaded = TO.reconcileUnifiedState(TO.readUnifiedDuelStore().S, [...pinned, 99]);
+  const orderAfterReload = TO.sortedFromRatings([...pinned, 99], reloaded.ratings);
+  assert.equal(orderAfterReload[0], 60, 'Manual Quick Order pin persists into shared ratings');
+  assert.equal(reloaded.comparisons, 7, 'Shared comparison count preserved across modes and new additions');
+  assert.equal(reloaded.counts[99], 0, 'Newly added character starts cleanly at 0 comparisons');
+});

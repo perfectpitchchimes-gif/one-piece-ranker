@@ -9,6 +9,7 @@
   'use strict';
 
   const QUICK_PLACE_KEY = 'op-judge-quick-place-v1';
+  const UNIFIED_DUEL_KEY = 'op-duel-unified-v1';
   const STANDARD_TIERS = ['S', 'A', 'B', 'C', 'D', 'F'];
 
   function readQuickPlacePref() {
@@ -169,6 +170,209 @@
     // Light deterministic display shuffle so highest-rated isn't always slot #1
     const rot = (appearanceCounts[anchor] || 0) % 4;
     return [...group.slice(rot), ...group.slice(0, rot)];
+  }
+
+  // ==================== UNIFIED WITHIN-TIER FINE-TUNING ENGINE ====================
+  // All ranking methods (4-Card Quartet, 1v1 Head-to-Head, 3-Bucket Triage, Quick Order,
+  // and Top-N Spotlight focus) read and update the SAME per-tier ratings, counts, and order.
+
+  function readUnifiedDuelStore() {
+    try {
+      const raw = global.localStorage?.getItem(UNIFIED_DUEL_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function writeUnifiedDuelStore(store) {
+    try {
+      global.localStorage?.setItem(UNIFIED_DUEL_KEY, JSON.stringify(store || {}));
+    } catch {}
+  }
+
+  // Pure helper: sort tierIds descending by shared ratings (stable tie-break by prior order)
+  function sortedFromRatings(tierIds, ratingsMap) {
+    const idxMap = new Map(tierIds.map((id, i) => [id, i]));
+    return [...tierIds].sort((a, b) => {
+      const ra = typeof ratingsMap[a] === 'number' ? ratingsMap[a] : 1500;
+      const rb = typeof ratingsMap[b] === 'number' ? ratingsMap[b] : 1500;
+      if (Math.abs(rb - ra) > 1e-6) return rb - ra;
+      return (idxMap.get(a) ?? 0) - (idxMap.get(b) ?? 0);
+    });
+  }
+
+  // Pure helper: reconcile persisted tier duel state with current tierIds without wiping ratings
+  function reconcileUnifiedState(storedTier, tierIds) {
+    const ids = Array.isArray(tierIds) ? [...tierIds] : [];
+    const ratings = {};
+    const counts = {};
+    const prevRatings = (storedTier && storedTier.ratings && typeof storedTier.ratings === 'object') ? storedTier.ratings : {};
+    const prevCounts = (storedTier && storedTier.counts && typeof storedTier.counts === 'object') ? storedTier.counts : {};
+    const comparisons = Math.max(0, Number(storedTier?.comparisons) || 0);
+
+    const existingVals = ids
+      .map(id => prevRatings[id] ?? prevRatings[String(id)])
+      .filter(v => typeof v === 'number' && Number.isFinite(v));
+
+    const maxR = existingVals.length ? Math.max(...existingVals) : 1540;
+    const minR = existingVals.length ? Math.min(...existingVals) : 1460;
+    const span = Math.max(24, Math.min(260, maxR - minR));
+    const midR = existingVals.length ? (maxR + minR) / 2 : 1500;
+    const denom = Math.max(1, ids.length - 1);
+
+    ids.forEach((id, i) => {
+      const existingR = prevRatings[id] ?? prevRatings[String(id)];
+      if (typeof existingR === 'number' && Number.isFinite(existingR)) {
+        ratings[id] = existingR;
+      } else {
+        // Gentle prior from current Board position so new additions start near where they sit
+        const frac = 0.5 - i / denom; // +0.5 at top, -0.5 at bottom
+        ratings[id] = midR + frac * Math.min(80, span);
+      }
+      const existingC = prevCounts[id] ?? prevCounts[String(id)];
+      counts[id] = Math.max(0, Number(existingC) || 0);
+    });
+
+    return { ratings, counts, comparisons };
+  }
+
+  // Pure helper: 1v1 Head-to-Head Elo update (supports winner or equal-preference tie)
+  function applyPairwiseMatch(ratingsMap, winnerId, loserId, isTie = false, kFactor = 26) {
+    const next = { ...ratingsMap };
+    const rw = typeof next[winnerId] === 'number' ? next[winnerId] : 1500;
+    const rl = typeof next[loserId] === 'number' ? next[loserId] : 1500;
+    const expectedW = 1 / (1 + Math.pow(10, (rl - rw) / 400));
+    const scoreW = isTie ? 0.5 : 1;
+    const delta = kFactor * (scoreW - expectedW);
+    next[winnerId] = rw + delta;
+    next[loserId] = rl - delta;
+    return next;
+  }
+
+  // Pure helper: re-anchor shared ratings monotonically to match a manual/auto-seeded order
+  // Keeps meaningful spread so Quartet & 1v1 immediately continue from the new order cleanly.
+  function reanchorRatingsToOrder(ratingsMap, newOrder) {
+    const ids = Array.isArray(newOrder) ? newOrder : [];
+    const next = { ...ratingsMap };
+    const n = ids.length;
+    if (n === 0) return next;
+    if (n === 1) {
+      next[ids[0]] = typeof next[ids[0]] === 'number' ? next[ids[0]] : 1500;
+      return next;
+    }
+    // Sort existing rating values descending and reassign along newOrder, guaranteeing strict separation
+    const vals = ids.map(id => (typeof next[id] === 'number' && Number.isFinite(next[id]) ? next[id] : 1500));
+    const sortedVals = [...vals].sort((a, b) => b - a);
+    const minSpan = Math.min(280, Math.max(48, (n - 1) * 6));
+    const rawSpan = sortedVals[0] - sortedVals[n - 1];
+    const useSynthetic = rawSpan < 16;
+    const topVal = useSynthetic ? 1500 + minSpan / 2 : sortedVals[0];
+    const step = useSynthetic ? minSpan / Math.max(1, n - 1) : 0;
+
+    for (let i = 0; i < n; i++) {
+      let target = useSynthetic ? (topVal - i * step) : sortedVals[i];
+      if (i > 0 && target >= next[ids[i - 1]] - 0.5) {
+        target = next[ids[i - 1]] - Math.max(0.5, minSpan / (n * 4));
+      }
+      next[ids[i]] = target;
+    }
+    return next;
+  }
+
+  // Pure helper: integrate a 3-Bucket Triage pass (high / mid / low) into shared Elo ratings
+  // Guarantees High > Mid > Low while preserving internal rating order within each band!
+  function applyTriagePassToRatings(ratingsMap, orderedIds, highIds, midIds, lowIds) {
+    const combined = combineTriageBuckets(
+      [...(highIds || [])].sort((a, b) => (ratingsMap[b] ?? 1500) - (ratingsMap[a] ?? 1500)),
+      [...(midIds || [])].sort((a, b) => (ratingsMap[b] ?? 1500) - (ratingsMap[a] ?? 1500)),
+      [...(lowIds || [])].sort((a, b) => (ratingsMap[b] ?? 1500) - (ratingsMap[a] ?? 1500)),
+      (orderedIds || []).filter(id => !(highIds || []).includes(id) && !(midIds || []).includes(id) && !(lowIds || []).includes(id))
+    );
+    const next = reanchorRatingsToOrder(ratingsMap, combined);
+    // Add crisp band separation gaps so Quartet/1v1 focus within-band first
+    const highSet = new Set(highIds || []);
+    const lowSet = new Set(lowIds || []);
+    for (const id of combined) {
+      if (highSet.has(id)) next[id] = (next[id] ?? 1500) + 32;
+      else if (lowSet.has(id)) next[id] = (next[id] ?? 1500) - 32;
+    }
+    return { ratings: next, order: sortedFromRatings(combined, next) };
+  }
+
+  // Pure helper: pick the next 1v1 Head-to-Head pair sharing ratings, counts, and spotlightN focus
+  function pickNextPair(memberIds, ratingsMap, countsMap, spotlightN = 0, lastPair = []) {
+    const members = [...memberIds];
+    if (members.length < 2) return null;
+    const sorted = sortedFromRatings(members, ratingsMap);
+    const lastSet = new Set(lastPair || []);
+    const unseen = members.filter(id => (countsMap[id] || 0) === 0);
+
+    let pool = sorted;
+    if (spotlightN > 0 && unseen.length === 0 && sorted.length > spotlightN * 2) {
+      const focusSize = Math.min(sorted.length, Math.max(spotlightN + 4, Math.round(spotlightN * 1.7)));
+      pool = sorted.slice(0, focusSize);
+    }
+
+    if (unseen.length >= 2) {
+      return [unseen[0], unseen[1]];
+    }
+
+    const poolByNeed = [...pool].sort((a, b) => {
+      const ca = countsMap[a] || 0;
+      const cb = countsMap[b] || 0;
+      if (ca !== cb) return ca - cb;
+      const la = lastSet.has(a) ? 1 : 0;
+      const lb = lastSet.has(b) ? 1 : 0;
+      if (la !== lb) return la - lb;
+      return (ratingsMap[b] || 1500) - (ratingsMap[a] || 1500);
+    });
+
+    const anchor = poolByNeed[0];
+    const anchorR = ratingsMap[anchor] || 1500;
+    const opponent = pool
+      .filter(id => id !== anchor)
+      .sort((a, b) => {
+        const samePairA = lastSet.has(anchor) && lastSet.has(a) ? 260 : 0;
+        const samePairB = lastSet.has(anchor) && lastSet.has(b) ? 260 : 0;
+        const da = Math.abs((ratingsMap[a] || 1500) - anchorR) + (countsMap[a] || 0) * 18 + samePairA;
+        const db = Math.abs((ratingsMap[b] || 1500) - anchorR) + (countsMap[b] || 0) * 18 + samePairB;
+        return da - db;
+      })[0];
+
+    if (opponent === undefined) return null;
+    return ((countsMap[anchor] || 0) % 2 === 1) ? [opponent, anchor] : [anchor, opponent];
+  }
+
+  // Sync a manual order change (e.g. from Board Quick Order / Triage / Quick-Place) into shared Duel state
+  function syncOrderIntoUnifiedState(tier, orderedIds) {
+    if (!tier || !Array.isArray(orderedIds) || orderedIds.length < 2) return;
+    const store = readUnifiedDuelStore();
+    const rec = reconcileUnifiedState(store[tier], orderedIds);
+    const nextRatings = reanchorRatingsToOrder(rec.ratings, orderedIds);
+    store[tier] = {
+      ratings: nextRatings,
+      counts: rec.counts,
+      comparisons: rec.comparisons,
+      updatedAt: Date.now()
+    };
+    writeUnifiedDuelStore(store);
+  }
+
+  function getTierUnifiedStats(tier, tierIds) {
+    const ids = Array.isArray(tierIds) ? tierIds : [];
+    const store = readUnifiedDuelStore();
+    const entry = store[tier];
+    if (!entry) return { comparisons: 0, seen: 0, total: ids.length };
+    const counts = entry.counts || {};
+    const seen = ids.filter(id => (counts[id] || counts[String(id)] || 0) > 0).length;
+    return {
+      comparisons: Math.max(0, Number(entry.comparisons) || 0),
+      seen,
+      total: ids.length
+    };
   }
 
   // Cached community scores for Auto-Seed -> Crew Consensus
@@ -847,6 +1051,763 @@
     );
   }
 
+  // ==================== UNIFIED WITHIN-TIER FINE-TUNING STUDIO ====================
+  // Combines 4-Card Quartet, 1v1 Head-to-Head, 3-Bucket Triage, Quick Order, and
+  // Full / Top-10 / Top-20 Spotlight focus onto ONE shared persistent Elo & order model.
+  function UnifiedTierDuelPanel({
+    tier,
+    tierIds,
+    tierInfo,
+    charactersById,
+    favorites,
+    iconicWeight,
+    PortraitComponent,
+    getAffiliation,
+    onApplyOrder,
+    onOpenDossier,
+    onLaunchPrecise,
+    onExit
+  }) {
+    const React = global.React;
+    const e = React.createElement;
+    const { useState, useEffect, useCallback, useMemo, useRef } = React;
+
+    const canQuartet = tierIds.length >= 4;
+    const canTriage = tierIds.length >= 4;
+    const canSpotlight = tierIds.length >= 6;
+    const [method, setMethod] = useState(() => (canQuartet ? 'quartet' : 'h2h'));
+    const [spotlightN, setSpotlightN] = useState(0);
+
+    // Load & reconcile shared persistent Elo state for this tier
+    const [shared, setShared] = useState(() => {
+      const store = readUnifiedDuelStore();
+      const rec = reconcileUnifiedState(store[tier], tierIds);
+      const q = canQuartet ? pickNextQuartet(tierIds, rec.ratings, rec.counts, 0, []) : null;
+      const p = tierIds.length >= 2 ? pickNextPair(tierIds, rec.ratings, rec.counts, 0, []) : null;
+      return {
+        ratings: rec.ratings,
+        counts: rec.counts,
+        comparisons: rec.comparisons,
+        quartet: q,
+        picks: [],
+        pair: p,
+        history: [],
+        lastActionNote: ''
+      };
+    });
+
+    // Inline 3-Bucket Triage working state
+    const [triage, setTriage] = useState(null);
+    // Inline Quick Order working UI state
+    const [qoQuery, setQoQuery] = useState('');
+    const [qoEditingId, setQoEditingId] = useState(null);
+    const [qoRankDraft, setQoRankDraft] = useState('');
+    const [qoDragId, setQoDragId] = useState(null);
+    const [qoSeedBusy, setQoSeedBusy] = useState(false);
+
+    const tInfo = tierInfo?.[tier] || { bg: '#b34636', text: '#fff4d9' };
+    const tierIdsRef = useRef(tierIds);
+    tierIdsRef.current = tierIds;
+
+    const sortedStanding = useMemo(
+      () => sortedFromRatings(tierIds, shared.ratings),
+      [tierIds, shared.ratings]
+    );
+
+    const seenCount = useMemo(
+      () => tierIds.filter(id => (shared.counts[id] || 0) > 0).length,
+      [tierIds, shared.counts]
+    );
+
+    // Persist shared state + live-sync order to Board & Ledger
+    const persistAndSync = useCallback((nextRatings, nextCounts, nextComparisons, explicitOrder) => {
+      const ids = tierIdsRef.current;
+      const nextOrder = explicitOrder || sortedFromRatings(ids, nextRatings);
+      const store = readUnifiedDuelStore();
+      store[tier] = {
+        ratings: nextRatings,
+        counts: nextCounts,
+        comparisons: nextComparisons,
+        updatedAt: Date.now()
+      };
+      writeUnifiedDuelStore(store);
+      onApplyOrder?.(tier, nextOrder);
+      return nextOrder;
+    }, [tier, onApplyOrder]);
+
+    // When focus scope (Full / Top 10 / Top 20) changes, refresh upcoming matchup without touching ratings
+    const changeSpotlight = useCallback(nextN => {
+      setSpotlightN(nextN);
+      setShared(prev => ({
+        ...prev,
+        quartet: canQuartet ? pickNextQuartet(tierIdsRef.current, prev.ratings, prev.counts, nextN, []) : null,
+        picks: [],
+        pair: tierIdsRef.current.length >= 2 ? pickNextPair(tierIdsRef.current, prev.ratings, prev.counts, nextN, []) : null
+      }));
+    }, [canQuartet]);
+
+    // ---- 4-CARD QUARTET ACTIONS ----
+    const commitQuartet = useCallback((finalFour, prev) => {
+      const nextRatings = applyQuartetRound(prev.ratings, finalFour, 22);
+      const nextCounts = { ...prev.counts };
+      for (const cid of finalFour) nextCounts[cid] = (nextCounts[cid] || 0) + 1;
+      const nextComparisons = prev.comparisons + 6;
+      const ids = tierIdsRef.current;
+      persistAndSync(nextRatings, nextCounts, nextComparisons);
+      global.GrandLineSFX?.play?.('stamp');
+      return {
+        ...prev,
+        ratings: nextRatings,
+        counts: nextCounts,
+        comparisons: nextComparisons,
+        quartet: pickNextQuartet(ids, nextRatings, nextCounts, spotlightN, finalFour),
+        pair: pickNextPair(ids, nextRatings, nextCounts, spotlightN, prev.pair || []),
+        picks: [],
+        lastActionNote: `Quartet settled (+6 checks) · live order updated`,
+        history: [...prev.history.slice(-29), {
+          ratings: prev.ratings,
+          counts: prev.counts,
+          comparisons: prev.comparisons,
+          quartet: prev.quartet,
+          pair: prev.pair
+        }]
+      };
+    }, [persistAndSync, spotlightN]);
+
+    const pickQuartetCard = useCallback(cid => {
+      setShared(prev => {
+        if (!prev.quartet || !prev.quartet.includes(cid)) return prev;
+        if (prev.picks.includes(cid)) {
+          return { ...prev, picks: prev.picks.slice(0, prev.picks.indexOf(cid)) };
+        }
+        const nextPicks = [...prev.picks, cid];
+        if (nextPicks.length >= 3) {
+          const fourth = prev.quartet.find(id => !nextPicks.includes(id));
+          return commitQuartet(fourth !== undefined ? [...nextPicks, fourth] : nextPicks, prev);
+        }
+        global.GrandLineSFX?.play?.('page-flip');
+        return { ...prev, picks: nextPicks };
+      });
+    }, [commitQuartet]);
+
+    const shuffleQuartet = useCallback(() => {
+      setShared(prev => ({
+        ...prev,
+        quartet: pickNextQuartet(tierIdsRef.current, prev.ratings, prev.counts, spotlightN, prev.quartet || []),
+        picks: []
+      }));
+    }, [spotlightN]);
+
+    // ---- 1v1 HEAD-TO-HEAD ACTIONS ----
+    const pickH2H = useCallback((winnerId, loserId, isTie = false) => {
+      setShared(prev => {
+        const nextRatings = applyPairwiseMatch(prev.ratings, winnerId, loserId, isTie, 26);
+        const nextCounts = { ...prev.counts };
+        nextCounts[winnerId] = (nextCounts[winnerId] || 0) + 1;
+        nextCounts[loserId] = (nextCounts[loserId] || 0) + 1;
+        const nextComparisons = prev.comparisons + 1;
+        const ids = tierIdsRef.current;
+        persistAndSync(nextRatings, nextCounts, nextComparisons);
+        global.GrandLineSFX?.play?.('stamp');
+        const wName = charactersById[winnerId]?.name?.split(' / ')[0] || 'Winner';
+        return {
+          ...prev,
+          ratings: nextRatings,
+          counts: nextCounts,
+          comparisons: nextComparisons,
+          pair: pickNextPair(ids, nextRatings, nextCounts, spotlightN, [winnerId, loserId]),
+          quartet: canQuartet ? pickNextQuartet(ids, nextRatings, nextCounts, spotlightN, prev.quartet || []) : null,
+          picks: [],
+          lastActionNote: isTie ? 'Recorded equal preference · live order updated' : `${wName} moved up · live order updated`,
+          history: [...prev.history.slice(-29), {
+            ratings: prev.ratings,
+            counts: prev.counts,
+            comparisons: prev.comparisons,
+            quartet: prev.quartet,
+            pair: prev.pair
+          }]
+        };
+      });
+    }, [persistAndSync, spotlightN, canQuartet, charactersById]);
+
+    const skipH2H = useCallback(() => {
+      setShared(prev => ({
+        ...prev,
+        pair: pickNextPair(tierIdsRef.current, prev.ratings, prev.counts, spotlightN, prev.pair || [])
+      }));
+    }, [spotlightN]);
+
+    // ---- INLINE 3-BUCKET TRIAGE ACTIONS ----
+    const startInlineTriage = useCallback((subsetIds, prefixIds = [], suffixIds = [], passNum = 1) => {
+      const work = subsetIds || sortedFromRatings(tierIdsRef.current, shared.ratings);
+      setTriage({
+        workingIds: [...work],
+        prefixIds: [...prefixIds],
+        suffixIds: [...suffixIds],
+        idx: 0,
+        high: [],
+        mid: [],
+        low: [],
+        undo: [],
+        passNumber: passNum
+      });
+    }, [shared.ratings]);
+
+    const chooseTriageBucket = useCallback(bucket => {
+      setTriage(prev => {
+        if (!prev || prev.idx >= prev.workingIds.length) return prev;
+        const cid = prev.workingIds[prev.idx];
+        global.GrandLineSFX?.play?.('page-flip');
+        return {
+          ...prev,
+          idx: prev.idx + 1,
+          high: bucket === 'high' ? [...prev.high, cid] : prev.high,
+          mid: bucket === 'mid' ? [...prev.mid, cid] : prev.mid,
+          low: bucket === 'low' ? [...prev.low, cid] : prev.low,
+          undo: [...prev.undo, { bucket, cid, prevIdx: prev.idx }]
+        };
+      });
+    }, []);
+
+    const undoTriageStep = useCallback(() => {
+      setTriage(prev => {
+        if (!prev || !prev.undo.length) return prev;
+        const last = prev.undo[prev.undo.length - 1];
+        return {
+          ...prev,
+          idx: last.prevIdx,
+          high: last.bucket === 'high' ? prev.high.slice(0, -1) : prev.high,
+          mid: last.bucket === 'mid' ? prev.mid.slice(0, -1) : prev.mid,
+          low: last.bucket === 'low' ? prev.low.slice(0, -1) : prev.low,
+          undo: prev.undo.slice(0, -1)
+        };
+      });
+    }, []);
+
+    const applyInlineTriage = useCallback((switchToMode = null) => {
+      if (!triage) return;
+      const remaining = triage.workingIds.slice(triage.idx);
+      const triagedCount = triage.high.length + triage.mid.length + triage.low.length;
+      if (triagedCount === 0) return;
+
+      setShared(prev => {
+        // Compute updated ratings across the full tier respecting prefix/suffix if recursive pass
+        const fullHigh = [...triage.prefixIds, ...triage.high];
+        const fullMid = [...triage.mid, ...remaining];
+        const fullLow = [...triage.low, ...triage.suffixIds];
+        const { ratings: nextRatings, order: nextOrder } = applyTriagePassToRatings(
+          prev.ratings,
+          tierIdsRef.current,
+          fullHigh,
+          fullMid,
+          fullLow
+        );
+        const nextCounts = { ...prev.counts };
+        for (const cid of [...triage.high, ...triage.mid, ...triage.low]) {
+          nextCounts[cid] = (nextCounts[cid] || 0) + 1;
+        }
+        const nextComparisons = prev.comparisons + triagedCount;
+        persistAndSync(nextRatings, nextCounts, nextComparisons, nextOrder);
+        global.GrandLineSFX?.play?.('stamp');
+        return {
+          ...prev,
+          ratings: nextRatings,
+          counts: nextCounts,
+          comparisons: nextComparisons,
+          quartet: canQuartet ? pickNextQuartet(tierIdsRef.current, nextRatings, nextCounts, spotlightN, []) : null,
+          pair: pickNextPair(tierIdsRef.current, nextRatings, nextCounts, spotlightN, []),
+          picks: [],
+          lastActionNote: `3-Bucket Triage merged (${triage.high.length} High · ${triage.mid.length} Mid · ${triage.low.length} Low) into shared standings`,
+          history: [...prev.history.slice(-29), {
+            ratings: prev.ratings,
+            counts: prev.counts,
+            comparisons: prev.comparisons,
+            quartet: prev.quartet,
+            pair: prev.pair
+          }]
+        };
+      });
+      setTriage(null);
+      if (switchToMode) setMethod(switchToMode);
+    }, [triage, persistAndSync, canQuartet, spotlightN]);
+
+    // ---- INLINE QUICK ORDER ACTIONS ----
+    const commitQuickOrder = useCallback((nextOrder, note) => {
+      setShared(prev => {
+        const nextRatings = reanchorRatingsToOrder(prev.ratings, nextOrder);
+        persistAndSync(nextRatings, prev.counts, prev.comparisons, nextOrder);
+        global.GrandLineSFX?.play?.('page-flip');
+        return {
+          ...prev,
+          ratings: nextRatings,
+          quartet: canQuartet ? pickNextQuartet(tierIdsRef.current, nextRatings, prev.counts, spotlightN, prev.quartet || []) : null,
+          pair: pickNextPair(tierIdsRef.current, nextRatings, prev.counts, spotlightN, prev.pair || []),
+          lastActionNote: note || 'Order updated & synced to shared Elo ratings',
+          history: [...prev.history.slice(-29), {
+            ratings: prev.ratings,
+            counts: prev.counts,
+            comparisons: prev.comparisons,
+            quartet: prev.quartet,
+            pair: prev.pair
+          }]
+        };
+      });
+    }, [persistAndSync, canQuartet, spotlightN]);
+
+    const handleQuickSeed = useCallback(async seedMode => {
+      if (!seedMode) return;
+      setQoSeedBusy(true);
+      try {
+        let communityScores = {};
+        if (seedMode === 'consensus') communityScores = await loadCommunityScoreMap();
+        const seeded = computeSeedOrder(sortedStanding, seedMode, {
+          charactersById,
+          favorites,
+          iconicWeight,
+          communityScores
+        });
+        const labels = {
+          consensus: 'Crew Consensus',
+          iconic: 'Major & Iconic First',
+          favorites: 'Favorites First',
+          chrono: 'Chronological Debut',
+          reverse: 'Reversed'
+        };
+        commitQuickOrder(seeded, `Auto-seeded Tier ${tier} by ${labels[seedMode] || seedMode}.`);
+      } finally {
+        setQoSeedBusy(false);
+      }
+    }, [sortedStanding, charactersById, favorites, iconicWeight, tier, commitQuickOrder]);
+
+    // ---- SHARED CROSS-MODE UNDO ----
+    const undoUnified = useCallback(() => {
+      if (method === 'triage' && triage && triage.undo.length > 0) {
+        undoTriageStep();
+        return;
+      }
+      setShared(prev => {
+        if (method === 'quartet' && prev.picks.length > 0) {
+          return { ...prev, picks: prev.picks.slice(0, -1) };
+        }
+        if (!prev.history.length) return prev;
+        const last = prev.history[prev.history.length - 1];
+        persistAndSync(last.ratings, last.counts, last.comparisons);
+        return {
+          ...prev,
+          ratings: last.ratings,
+          counts: last.counts,
+          comparisons: last.comparisons,
+          quartet: last.quartet,
+          pair: last.pair,
+          picks: [],
+          lastActionNote: 'Undid last change',
+          history: prev.history.slice(0, -1)
+        };
+      });
+    }, [method, triage, undoTriageStep, persistAndSync]);
+
+    // Auto-start triage pass when switching to Triage tab
+    useEffect(() => {
+      if (method === 'triage' && !triage && canTriage) {
+        startInlineTriage();
+      }
+    }, [method, triage, canTriage, startInlineTriage]);
+
+    // Keyboard shortcuts per active method
+    useEffect(() => {
+      const onKey = ev => {
+        if (ev.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ev.target.tagName)) return;
+        if (ev.key === 'z' || ev.key === 'Z' || ev.key === 'Backspace') {
+          ev.preventDefault();
+          undoUnified();
+          return;
+        }
+        if (method === 'quartet' && shared.quartet) {
+          if (['1', '2', '3', '4'].includes(ev.key)) {
+            const cid = shared.quartet[Number(ev.key) - 1];
+            if (cid !== undefined) { ev.preventDefault(); pickQuartetCard(cid); }
+          }
+        } else if (method === 'h2h' && shared.pair) {
+          const [aId, bId] = shared.pair;
+          if (ev.key === '1' || ev.key === 'ArrowLeft') { ev.preventDefault(); pickH2H(aId, bId, false); }
+          else if (ev.key === '2' || ev.key === 'ArrowRight') { ev.preventDefault(); pickH2H(bId, aId, false); }
+          else if (ev.key === 't' || ev.key === 'T') { ev.preventDefault(); pickH2H(aId, bId, true); }
+          else if (ev.key === 's' || ev.key === 'S') { ev.preventDefault(); skipH2H(); }
+        } else if (method === 'triage' && triage && triage.idx < triage.workingIds.length) {
+          if (ev.key === '1' || ev.key === 'ArrowUp') { ev.preventDefault(); chooseTriageBucket('high'); }
+          else if (ev.key === '2' || ev.key === 'ArrowRight') { ev.preventDefault(); chooseTriageBucket('mid'); }
+          else if (ev.key === '3' || ev.key === 'ArrowDown') { ev.preventDefault(); chooseTriageBucket('low'); }
+        }
+      };
+      global.addEventListener('keydown', onKey);
+      return () => global.removeEventListener('keydown', onKey);
+    }, [method, shared.quartet, shared.pair, triage, pickQuartetCard, pickH2H, skipH2H, chooseTriageBucket, undoUnified]);
+
+    const visibleQoItems = useMemo(() => {
+      const q = qoQuery.trim().toLowerCase();
+      return sortedStanding
+        .map((id, idx) => ({ id, rank: idx + 1, char: charactersById[id] }))
+        .filter(item => {
+          if (!item.char) return false;
+          if (!q) return true;
+          return `${item.char.name} ${getAffiliation?.(item.char) || ''} ${item.char.saga || ''}`.toLowerCase().includes(q);
+        });
+    }, [sortedStanding, qoQuery, charactersById, getAffiliation]);
+
+    const canUndoNow = (method === 'triage' && triage && triage.undo.length > 0)
+      || (method === 'quartet' && shared.picks.length > 0)
+      || shared.history.length > 0;
+
+    const modeTabs = [
+      { id: 'quartet', label: '4-Card Quartet', disabled: !canQuartet, hint: '4+ needed' },
+      { id: 'h2h', label: '1v1 Head-to-Head', disabled: tierIds.length < 2 },
+      { id: 'triage', label: '3-Bucket Triage', disabled: !canTriage, hint: '4+ needed' },
+      { id: 'quickorder', label: 'Quick Order', disabled: tierIds.length < 2 }
+    ];
+
+    const nextQuartetPrompt = shared.picks.length === 0
+      ? 'Pick 1st (Best of 4)'
+      : shared.picks.length === 1 ? 'Pick 2nd' : 'Pick 3rd (4th auto-fills)';
+
+    return e('div', { className: 'to-unified-wrap' },
+      e('header', { className: 'duel-toolbar' },
+        e('div', { className: 'duel-title' },
+          e('h2', { id: 'duel-title' }, 'Duel'),
+          e('span', { className: 'to-tier-pill', style: { background: tInfo.bg, color: tInfo.text } }, tier),
+          e('span', { className: 'duel-kind' }, 'Unified Fine-Tuning')
+        ),
+        e('div', { className: 'duel-toolbar-actions' },
+          e('button', { type: 'button', className: 'duel-action', disabled: !canUndoNow, onClick: undoUnified }, 'Undo'),
+          e('button', { type: 'button', className: 'duel-action is-primary', onClick: onExit }, 'Done')
+        )
+      ),
+
+      e('div', { className: 'to-unified-controls' },
+        e('div', { className: 'to-unified-modes', role: 'tablist', 'aria-label': 'Fine-tuning method (shared progress)' },
+          modeTabs.map(tab => e('button', {
+            key: tab.id,
+            type: 'button',
+            role: 'tab',
+            disabled: tab.disabled,
+            'aria-selected': method === tab.id,
+            onClick: () => {
+              setMethod(tab.id);
+              if (tab.id === 'triage' && !triage && canTriage) startInlineTriage();
+            }
+          }, tab.label))
+        ),
+        (method === 'quartet' || method === 'h2h') && canSpotlight && e('div', { className: 'to-unified-scope', role: 'group', 'aria-label': 'Focus scope' },
+          e('span', { className: 'to-scope-label' }, 'Focus:'),
+          [
+            { n: 0, label: 'Full Tier' },
+            { n: 10, label: 'Top 10' },
+            { n: 20, label: 'Top 20' }
+          ].map(opt => e('button', {
+            key: opt.n,
+            type: 'button',
+            'aria-pressed': spotlightN === opt.n,
+            onClick: () => changeSpotlight(opt.n)
+          }, opt.label))
+        )
+      ),
+
+      e('div', { className: 'duel-progress' },
+        e('span', { role: 'status', 'aria-live': 'polite' },
+          `${shared.comparisons} shared checks · ${seenCount}/${tierIds.length} compared · All methods sync live`
+        ),
+        e('div', { className: 'duel-progress-track' },
+          e('span', { style: { width: `${Math.min(100, (seenCount / Math.max(1, tierIds.length)) * 100)}%` } })
+        )
+      ),
+
+      shared.lastActionNote && e('div', { className: 'to-unified-toast', role: 'status' }, shared.lastActionNote),
+
+      // ---- MODE 1: 4-CARD QUARTET ----
+      method === 'quartet' && shared.quartet && e('div', { className: 'to-method-panel' },
+        e('div', { className: 'to-quartet-prompt' },
+          e('strong', null, nextQuartetPrompt),
+          e('span', null, spotlightN > 0
+            ? `Locking in your Top ${spotlightN} of Tier ${tier}. Tap cards or press 1–4.`
+            : 'Each 4-card heat settles 6 pairwise duels at once. Tap cards in order or press 1–4.')
+        ),
+        e('div', { className: 'to-quartet-grid' },
+          shared.quartet.map((cid, slotIdx) => {
+            const ch = charactersById[cid];
+            if (!ch) return null;
+            const pickPos = shared.picks.indexOf(cid);
+            const estRank = sortedStanding.indexOf(cid) + 1;
+            return e('button', {
+              key: cid,
+              type: 'button',
+              className: `to-q-card${pickPos >= 0 ? ' is-picked' : ''}`,
+              onClick: () => pickQuartetCard(cid)
+            },
+              e('span', { className: 'to-q-key' }, String(slotIdx + 1)),
+              pickPos >= 0 && e('span', { className: 'to-q-order-badge' }, `#${pickPos + 1}`),
+              e('div', { className: 'to-q-portrait' },
+                e(PortraitComponent, { char: ch, size: 132, rounded: 4 })
+              ),
+              e('strong', null, ch.name),
+              e('span', { className: 'to-q-sub' }, `${getAffiliation?.(ch) || ch.saga} · #${estRank}`)
+            );
+          })
+        ),
+        e('div', { className: 'to-quartet-subbar' },
+          e('button', { type: 'button', className: 'duel-tie', onClick: shuffleQuartet }, 'Shuffle New 4')
+        )
+      ),
+
+      // ---- MODE 2: 1v1 HEAD-TO-HEAD ----
+      method === 'h2h' && shared.pair && (() => {
+        const [aId, bId] = shared.pair;
+        const leftChar = charactersById[aId];
+        const rightChar = charactersById[bId];
+        if (!leftChar || !rightChar) return null;
+        const leftRank = sortedStanding.indexOf(aId) + 1;
+        const rightRank = sortedStanding.indexOf(bId) + 1;
+        return e('div', { className: 'to-method-panel' },
+          e('div', { className: 'to-quartet-prompt' },
+            e('strong', null, 'Who ranks higher?'),
+            e('span', null, spotlightN > 0
+              ? `1v1 Spotlight on Top ${spotlightN}. Keys: 1 / 2 · T = Equal · S = Skip`
+              : 'Updates the exact same ratings & standings as Quartet, Triage, and Quick Order. Keys: 1 / 2 · T = Equal')
+          ),
+          e('div', { className: 'to-h2h-grid' },
+            [
+              { char: leftChar, id: aId, opp: bId, rank: leftRank, key: '1' },
+              { char: rightChar, id: bId, opp: aId, rank: rightRank, key: '2' }
+            ].map((side, idx) => e(React.Fragment, { key: side.id },
+              idx === 1 && e('span', { className: 'to-h2h-vs', 'aria-hidden': true }, 'VS'),
+              e('div', { className: 'to-h2h-col' },
+                e('button', {
+                  type: 'button',
+                  className: `to-h2h-card tier-${tier}`,
+                  'aria-label': `Rank ${side.char.name} higher`,
+                  onClick: () => pickH2H(side.id, side.opp, false)
+                },
+                  e('span', { className: 'to-q-key' }, side.key),
+                  e('span', { className: 'to-h2h-rank' }, `Current #${side.rank}`),
+                  e('div', { className: 'to-h2h-portrait' },
+                    e(PortraitComponent, { char: side.char, size: 200, rounded: 4 })
+                  ),
+                  e('strong', null, side.char.name),
+                  e('span', { className: 'to-q-sub' }, getAffiliation?.(side.char) || side.char.saga),
+                  e('span', { className: 'to-h2h-cta' }, 'Choose →')
+                ),
+                onOpenDossier && e('button', {
+                  type: 'button',
+                  className: 'duel-dossier-open',
+                  onClick: ev => onOpenDossier(side.id, ev)
+                }, 'View dossier')
+              )
+            ))
+          ),
+          e('div', { className: 'duel-tie-row' },
+            e('button', { type: 'button', className: 'duel-tie', onClick: () => pickH2H(aId, bId, true) }, 'Equal preference (T)'),
+            e('button', { type: 'button', className: 'duel-tie', onClick: skipH2H }, 'Not sure yet (S)')
+          )
+        );
+      })(),
+
+      // ---- MODE 3: INLINE 3-BUCKET TRIAGE ----
+      method === 'triage' && triage && (() => {
+        const done = triage.idx >= triage.workingIds.length;
+        const currentId = !done ? triage.workingIds[triage.idx] : null;
+        const currentChar = currentId != null ? charactersById[currentId] : null;
+        return e('div', { className: 'to-method-panel to-inline-triage' },
+          e('div', { className: 'to-triage-progress' },
+            e('div', { className: 'to-triage-counts' },
+              e('span', { className: 'to-pill-high' }, `High: ${triage.high.length}`),
+              e('span', { className: 'to-pill-mid' }, `Mid: ${triage.mid.length}`),
+              e('span', { className: 'to-pill-low' }, `Low: ${triage.low.length}`),
+              e('span', { className: 'to-pill-rem' }, `${Math.min(triage.idx, triage.workingIds.length)} / ${triage.workingIds.length} sorted`)
+            ),
+            e('div', { className: 'to-progress-bar' },
+              e('span', { style: { width: `${(triage.idx / Math.max(1, triage.workingIds.length)) * 100}%` } })
+            )
+          ),
+          !done && currentChar
+            ? e('div', { className: 'to-triage-stage' },
+                e('div', { className: 'to-triage-card' },
+                  e('div', { className: 'to-triage-portrait' },
+                    e(PortraitComponent, { char: currentChar, size: 150, rounded: 4 })
+                  ),
+                  e('h4', null, currentChar.name),
+                  e('p', { className: 'to-triage-meta' }, [getAffiliation?.(currentChar), currentChar.saga].filter(Boolean).join(' · '))
+                ),
+                e('div', { className: 'to-bucket-actions' },
+                  e('button', { type: 'button', className: 'to-bucket-btn is-high', onClick: () => chooseTriageBucket('high') },
+                    e('kbd', null, '1'), e('strong', null, `High ${tier}`), e('span', null, 'Top of tier')
+                  ),
+                  e('button', { type: 'button', className: 'to-bucket-btn is-mid', onClick: () => chooseTriageBucket('mid') },
+                    e('kbd', null, '2'), e('strong', null, `Mid ${tier}`), e('span', null, 'Heart of tier')
+                  ),
+                  e('button', { type: 'button', className: 'to-bucket-btn is-low', onClick: () => chooseTriageBucket('low') },
+                    e('kbd', null, '3'), e('strong', null, `Low ${tier}`), e('span', null, 'Bottom of tier')
+                  )
+                ),
+                e('div', { className: 'to-triage-foot' },
+                  e('button', { type: 'button', className: 'to-btn', disabled: triage.undo.length === 0, onClick: undoTriageStep }, '↶ Undo (Z)'),
+                  e('button', {
+                    type: 'button',
+                    className: 'to-btn is-primary',
+                    disabled: triage.high.length + triage.mid.length + triage.low.length === 0,
+                    onClick: () => applyInlineTriage('quartet')
+                  }, 'Merge Progress & Continue →')
+                )
+              )
+            : e('div', { className: 'to-triage-done' },
+                e('h4', null, `Pass ${triage.passNumber} Ready to Merge!`),
+                e('p', null, `${triage.high.length} High · ${triage.mid.length} Mid · ${triage.low.length} Low — merging updates the shared Elo bands so Quartet & 1v1 immediately refine inside each band.`),
+                e('div', { className: 'to-done-actions' },
+                  e('button', { type: 'button', className: 'to-btn is-primary', onClick: () => applyInlineTriage('quartet') }, 'Merge & Refine in Quartet'),
+                  e('button', { type: 'button', className: 'to-btn is-accent', onClick: () => applyInlineTriage('h2h') }, 'Merge & Refine in 1v1'),
+                  triage.high.length >= 6 && e('button', {
+                    type: 'button',
+                    className: 'to-btn',
+                    onClick: () => startInlineTriage(
+                      triage.high,
+                      triage.prefixIds,
+                      [...triage.mid, ...triage.low, ...triage.suffixIds],
+                      triage.passNumber + 1
+                    )
+                  }, `Split Top Band (${triage.high.length}) Again →`)
+                )
+              )
+        );
+      })(),
+
+      // ---- MODE 4: INLINE QUICK ORDER ----
+      method === 'quickorder' && e('div', { className: 'to-method-panel to-inline-quickorder' },
+        e('div', { className: 'to-toolbar' },
+          e('input', {
+            type: 'search',
+            className: 'to-search',
+            value: qoQuery,
+            placeholder: `Filter ${sortedStanding.length} characters in Tier ${tier}…`,
+            'aria-label': `Filter Tier ${tier} characters`,
+            onChange: ev => setQoQuery(ev.target.value)
+          }),
+          e('select', {
+            className: 'to-seed-select',
+            value: '',
+            disabled: qoSeedBusy,
+            'aria-label': 'Auto-seed tier order',
+            onChange: ev => { const v = ev.target.value; ev.target.value = ''; if (v) handleQuickSeed(v); }
+          },
+            e('option', { value: '' }, qoSeedBusy ? 'Seeding…' : '⚡ Auto-Seed…'),
+            e('option', { value: 'consensus' }, 'Crew Consensus (Highest First)'),
+            e('option', { value: 'iconic' }, 'Major & Iconic Characters First'),
+            e('option', { value: 'favorites' }, 'My ★ Favorites First'),
+            e('option', { value: 'chrono' }, 'Chronological Debut Order'),
+            e('option', { value: 'reverse' }, 'Reverse Current Order')
+          )
+        ),
+        e('div', { className: 'to-studio-list to-studio-list--inline', role: 'list' },
+          visibleQoItems.map(({ id, rank, char }) => {
+            const isEditing = qoEditingId === id;
+            const applyJump = () => {
+              const parsed = Number(qoRankDraft);
+              setQoEditingId(null);
+              setQoRankDraft('');
+              if (!Number.isFinite(parsed) || parsed < 1) return;
+              const next = moveIdToPosition(sortedStanding, id, parsed);
+              commitQuickOrder(next, `Pinned ${char.name.split(' / ')[0]} to #${Math.min(next.length, Math.max(1, Math.floor(parsed)))}.`);
+            };
+            return e('div', {
+              key: id,
+              role: 'listitem',
+              draggable: true,
+              className: `to-item${qoDragId === id ? ' is-dragging' : ''}`,
+              onDragStart: ev => { setQoDragId(id); ev.dataTransfer?.setData('text/plain', String(id)); },
+              onDragOver: ev => ev.preventDefault(),
+              onDrop: ev => {
+                ev.preventDefault();
+                const raw = ev.dataTransfer?.getData('text/plain');
+                const srcId = raw ? Number(raw) : qoDragId;
+                setQoDragId(null);
+                if (!Number.isInteger(srcId) || srcId === id) return;
+                const targetRank = sortedStanding.indexOf(id) + 1;
+                if (targetRank >= 1) commitQuickOrder(moveIdToPosition(sortedStanding, srcId, targetRank));
+              },
+              onDragEnd: () => setQoDragId(null)
+            },
+              isEditing
+                ? e('input', {
+                    type: 'number',
+                    className: 'to-rank-input',
+                    min: 1,
+                    max: sortedStanding.length,
+                    autoFocus: true,
+                    value: qoRankDraft,
+                    'aria-label': `Exact rank for ${char.name}`,
+                    onChange: ev => setQoRankDraft(ev.target.value),
+                    onBlur: applyJump,
+                    onKeyDown: ev => {
+                      if (ev.key === 'Enter') { ev.preventDefault(); applyJump(); }
+                      else if (ev.key === 'Escape') { ev.preventDefault(); setQoEditingId(null); }
+                    }
+                  })
+                : e('button', {
+                    type: 'button',
+                    className: 'to-rank-badge',
+                    title: 'Click to type an exact rank #',
+                    onClick: () => { setQoEditingId(id); setQoRankDraft(String(rank)); }
+                  }, `#${rank}`),
+              e('div', { className: 'to-item-portrait' },
+                e(PortraitComponent, { char, size: 38, rounded: 3 })
+              ),
+              e('div', { className: 'to-item-copy' },
+                e('strong', null, char.name),
+                e('span', null, `${getAffiliation?.(char) || char.saga} · Elo ${Math.round(shared.ratings[id] || 1500)}`)
+              ),
+              e('div', { className: 'to-item-btns' },
+                e('button', {
+                  type: 'button',
+                  className: 'to-mini-btn',
+                  disabled: rank === 1,
+                  onClick: () => commitQuickOrder(moveIdToPosition(sortedStanding, id, 1), `Pinned ${char.name.split(' / ')[0]} to #1.`)
+                }, '↑ Top'),
+                e('button', {
+                  type: 'button',
+                  className: 'to-mini-btn',
+                  disabled: rank === sortedStanding.length,
+                  onClick: () => commitQuickOrder(moveIdToPosition(sortedStanding, id, sortedStanding.length), `Sent ${char.name.split(' / ')[0]} to bottom.`)
+                }, '↓ End')
+              )
+            );
+          })
+        )
+      ),
+
+      // ---- LIVE SHARED STANDINGS DRAWER ----
+      e('details', { className: 'duel-standings', open: shared.comparisons >= 6 || undefined },
+        e('summary', null,
+          spotlightN > 0 ? `Live Tier ${tier} Top-${spotlightN} Standings` : `Live Tier ${tier} Standings`,
+          e('span', null, sortedStanding.length)
+        ),
+        e('ol', null,
+          sortedStanding.slice(0, Math.max(15, spotlightN || 15)).map((id, i) => {
+            const inActive = (method === 'quartet' && shared.quartet?.includes(id))
+              || (method === 'h2h' && shared.pair?.includes(id));
+            return e('li', { key: id, className: inActive ? 'is-current' : undefined },
+              e('span', { className: 'duel-standing-position' }, `#${i + 1}`),
+              e('span', null, charactersById[id]?.name),
+              e('span', { className: 'duel-rating' }, `${Math.round(shared.ratings[id] || 1500)}${(shared.counts[id] || 0) > 0 ? ` · ${shared.counts[id]}×` : ''}`)
+            );
+          })
+        ),
+        onLaunchPrecise && e('div', { className: 'to-standings-foot' },
+          e('button', {
+            type: 'button',
+            className: 'to-mini-btn is-muted',
+            onClick: () => onLaunchPrecise(tier)
+          }, 'Run Exact 1v1 Binary Pass instead →')
+        )
+      )
+    );
+  }
+
   // ==================== OPT-IN JUDGE QUICK-PLACE ANCHOR BAR ====================
   function JudgeQuickPlaceBar({ pending, charactersById, tierInfo, onPlace, onDismiss }) {
     const React = global.React;
@@ -1115,11 +2076,22 @@
     combineTriageBuckets,
     applyQuartetRound,
     pickNextQuartet,
+    readUnifiedDuelStore,
+    writeUnifiedDuelStore,
+    reconcileUnifiedState,
+    sortedFromRatings,
+    applyPairwiseMatch,
+    reanchorRatingsToOrder,
+    applyTriagePassToRatings,
+    pickNextPair,
+    syncOrderIntoUnifiedState,
+    getTierUnifiedStats,
     computeBoardExportLayout,
     exportBoardImage,
     QuickOrderTierModal,
     BucketTriageModal,
     QuartetDuelPanel,
+    UnifiedTierDuelPanel,
     JudgeQuickPlaceBar
   });
 })(typeof window !== 'undefined' ? window : globalThis);

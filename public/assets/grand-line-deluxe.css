@@ -1137,12 +1137,17 @@ html[data-theme="egghead"] .board-tier {
   justify-content: center;
   min-width: 28px;
   height: 24px;
+  padding: 0 10px;
   border-radius: 99px;
   background: var(--gl-header-bot);
+  border: 1px solid rgba(235, 203, 130, 0.42);
   color: var(--gl-brass-hi);
   font-family: var(--gl-engraved);
   font-size: 11px;
   font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .opx-chapter-bar {
@@ -1614,8 +1619,8 @@ html[data-wanted-posters="on"] .board-portrait[data-poster-frame][data-tier="S"]
 
 .gl-sea-meters {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
 }
 
 .gl-sea-meter {
@@ -2089,11 +2094,74 @@ html[data-theme="egghead"] .gl-arc-spotlight {
 
 .gl-arc-spotlight-art {
   width: 222px;
+  max-width: 100%;
+  aspect-ratio: 1;
   padding: 5px;
   border-radius: 6px;
   border: 2px solid var(--gl-brass);
   background: linear-gradient(148deg, #f8e5bd 0%, #e5c484 100%);
   box-shadow: inset 0 0 0 2px #f8e7c2, 0 10px 24px rgba(34, 21, 7, 0.24);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.gl-arc-spotlight-art > [role="img"],
+.gl-arc-spotlight-art img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  display: block;
+}
+
+.gl-arc-scope-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.gl-arc-scope-btn {
+  min-height: 32px !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--gl-rule, rgba(145, 114, 64, 0.45)) !important;
+  background: var(--gl-folio-hi, #fffaf0) !important;
+  color: var(--gl-ink, #192b33) !important;
+  font-family: var(--gl-engraved, Georgia, serif) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.gl-arc-scope-btn:hover {
+  border-color: var(--gl-brass, #b18944) !important;
+}
+
+.gl-arc-scope-btn.is-active,
+.gl-arc-scope-btn[aria-pressed="true"] {
+  background: #b34636 !important;
+  border-color: #7d2c20 !important;
+  color: #fff6e0 !important;
+}
+
+html[data-theme="dark"] .gl-arc-scope-btn,
+html[data-theme="egghead"] .gl-arc-scope-btn {
+  background: rgba(14, 34, 48, 0.72) !important;
+  color: var(--gl-ink) !important;
+  border-color: var(--gl-rule) !important;
+}
+
+html[data-theme="dark"] .gl-arc-scope-btn.is-active,
+html[data-theme="egghead"] .gl-arc-scope-btn.is-active {
+  background: #b34636 !important;
+  border-color: #e37b6b !important;
+  color: #fff6e0 !important;
 }
 
 .gl-arc-spotlight-badges {
@@ -4386,8 +4454,15 @@ html[data-theme="dark"] .roster-controls select,
 html[data-theme="dark"] .gl-board-filter-group select,
 html[data-theme="dark"] .battle-page select,
 html[data-theme="dark"] .opx-filters select,
-html[data-theme="dark"] .gl-flair-field select {
+html[data-theme="dark"] .gl-flair-field select,
+html[data-theme="dark"] .to-seed-select,
+html[data-theme="dark"] .gl-any-compare-pickers select {
+  background-color: var(--gl-folio-hi) !important;
   background-image: url("ui-icons/chevron-gold.svg") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px center !important;
+  background-size: 11px 7px !important;
+  padding-right: 32px !important;
 }
 
 html[data-theme="egghead"] .judge-toolbar-actions select,
@@ -4395,22 +4470,55 @@ html[data-theme="egghead"] .roster-controls select,
 html[data-theme="egghead"] .gl-board-filter-group select,
 html[data-theme="egghead"] .battle-page select,
 html[data-theme="egghead"] .opx-filters select,
-html[data-theme="egghead"] .gl-flair-field select {
+html[data-theme="egghead"] .gl-flair-field select,
+html[data-theme="egghead"] .to-seed-select,
+html[data-theme="egghead"] .gl-any-compare-pickers select {
+  background-color: var(--gl-folio-hi) !important;
   background-image: url("ui-icons/chevron-cyan.svg") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px center !important;
+  background-size: 11px 7px !important;
+  padding-right: 32px !important;
 }
 
-/* Refined Judge Fact Chips (title-case editorial pills instead of raw ALL-CAPS) */
+/* Refined Judge & Arc Editorial Fact Chips (preserves .is-egghead & .is-tier colors!) */
 .gl-fact-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
   font-family: var(--gl-serif) !important;
   font-size: 13.5px !important;
   font-weight: 600 !important;
+  line-height: 1.25 !important;
   letter-spacing: 0.01em !important;
   text-transform: none !important;
-  padding: 2px 10px !important;
+  padding: 3px 11px !important;
   border-radius: 999px !important;
+  white-space: nowrap;
+}
+
+.gl-fact-chip:not(.is-egghead):not(.is-tier) {
   background: var(--gl-folio-inset) !important;
   border: 1px solid var(--gl-rule) !important;
-  color: var(--gl-ink-soft) !important;
+  color: var(--gl-ink) !important;
+}
+
+.gl-fact-chip.is-egghead {
+  background: linear-gradient(90deg, #0d2b44, #144464) !important;
+  color: #82f0ff !important;
+  border: 1px solid #3ad4e6 !important;
+}
+
+.gl-fact-chip.is-tier {
+  font-weight: 800 !important;
+}
+
+.gl-saga-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 0 1px rgba(20, 14, 8, 0.25);
 }
 
 /* Soften Battle Arena heavy pure-black frame into unified Master Folio border */
@@ -5930,7 +6038,7 @@ html[data-theme="egghead"] .gl-delta-pill.is-neg { color: #f28478; }
 .battle-search-input {
   width: 100%; min-width: 0; min-height: 42px;
   border: 1px solid var(--gl-rule, rgba(145, 114, 64, 0.48));
-  border-radius: 4px; padding: 8px 34px 8px 34px;
+  border-radius: 4px; padding: 8px 34px 8px 36px !important;
   font-size: 14px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 .battle-search-clear {
@@ -5959,3 +6067,365 @@ html[data-theme="egghead"] .gl-delta-pill.is-neg { color: #f28478; }
 .battle-search-opt-copy small { font-size: 11.5px; opacity: 0.72; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .battle-search-opt-tier { flex: none; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, 0.22); }
 .battle-search-empty { padding: 12px 10px; font-size: 13px; opacity: 0.75; text-align: center; }
+
+/* ==================== DEEP MOBILE RESPONSIVE POLISH (<= 780px / <= 650px) ==================== */
+/* Ensure Judge Details disclosure is comfortably readable when expanded on desktop too */
+.judge-character:has(.character-notes[open]) {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+@media (max-width: 780px) {
+  .journal-header {
+    padding: 0 12px !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+
+  .journal-masthead {
+    padding-top: 8px !important;
+    min-height: 0 !important;
+    gap: 2px !important;
+  }
+
+  .journal-brand {
+    min-height: 36px !important;
+    padding: 2px 0 !important;
+  }
+
+  .journal-brand h1 {
+    font-size: 22px !important;
+  }
+
+  .journal-brand-mark {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  .journal-navigation {
+    width: calc(100% + 24px) !important;
+    max-width: calc(100% + 24px) !important;
+    margin-left: -12px !important;
+    margin-top: 4px !important;
+    min-height: 38px !important;
+    padding: 0 8px !important;
+  }
+
+  .journal-navigation button {
+    min-height: 38px !important;
+    padding: 0 10px !important;
+    font-size: 11px !important;
+  }
+
+  /* Prevent .gl-bounty-wrap / .journal-progress / .journal-preferences from overflowing 390px! */
+  .journal-utility {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    padding: 5px 0 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  .gl-bounty-wrap {
+    width: auto !important;
+    max-width: 100% !important;
+    flex: 0 0 auto !important;
+  }
+
+  .journal-bounty {
+    min-height: 32px !important;
+    font-size: 15px !important;
+    padding: 0 2px !important;
+  }
+
+  .journal-progress {
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    justify-content: flex-end !important;
+    font-size: 11px !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .journal-progress-track {
+    display: none !important;
+  }
+
+  .journal-preferences {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 5px 6px !important;
+    padding-top: 2px !important;
+    box-sizing: border-box !important;
+  }
+
+  .journal-preferences button,
+  .journal-preferences summary,
+  .journal-preferences .gl-quick-jump-btn,
+  .journal-preferences .gl-poster-toggle-btn,
+  .journal-preferences .gl-bgm-toggle,
+  .journal-preferences .gl-bgm-more,
+  .journal-preferences .journal-tools > summary {
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 0 9px !important;
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+  }
+
+  .gl-quick-jump-btn kbd,
+  .journal-preferences kbd {
+    display: none !important;
+  }
+
+  .journal-preferences .gl-bgm-wrap {
+    gap: 0 !important;
+  }
+
+  .journal-preferences .gl-bgm-more {
+    padding: 0 6px !important;
+  }
+
+  .journal-theme-options,
+  .journal-tools-panel {
+    position: fixed !important;
+    top: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px) !important;
+    z-index: 220 !important;
+  }
+
+  /* Judge mobile framing: compact centered square portrait so verdicts fit cleanly */
+  .judging-workspace {
+    margin: 12px 10px 16px !important;
+    padding: 16px 14px 48px !important;
+  }
+
+  .judge-stage {
+    gap: 14px !important;
+  }
+
+  .judge-portrait {
+    width: min(224px, 68vw) !important;
+    max-width: 224px !important;
+    margin: 0 auto !important;
+    padding: 5px !important;
+  }
+
+  .judge-portrait > [role="img"] {
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  .judge-character {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .judge-character h3 {
+    font-size: 32px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .judge-affiliation {
+    font-size: 16px !important;
+    line-height: 1.38 !important;
+  }
+
+  .gl-judge-facts {
+    margin: 4px 0 10px !important;
+    gap: 5px !important;
+  }
+
+  .judge-verdict {
+    margin-top: 6px !important;
+  }
+
+  .judge-stage .verdict-stamp {
+    min-height: 50px !important;
+    font-size: 22px !important;
+  }
+
+  /* Duel top tabs & tier picker on mobile */
+  .duel-workspace {
+    margin: 12px 10px 18px !important;
+    padding: 16px 14px 40px !important;
+  }
+
+  .duel-strategies {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  .duel-strategies button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  .duel-tier-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .duel-toolbar {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .duel-toolbar-actions {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  /* Battle Arena mobile: stack Fighter 1 / VS / Fighter 2 cleanly with zero overflow */
+  .battle-page {
+    margin: 12px 10px 18px !important;
+    padding: 16px 14px 40px !important;
+  }
+
+  .battle-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .battle-fighter {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .battle-portrait {
+    width: min(176px, 56vw) !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .battle-portrait svg,
+  .battle-portrait img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .battle-vs,
+  .battle-versus,
+  .battle-mid {
+    align-self: center !important;
+    margin: 0 auto !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  .battle-header,
+  .battle-toolbar {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  /* Board header & actions on mobile */
+  .board-workspace {
+    margin: 12px 10px 18px !important;
+    padding: 16px 12px 40px !important;
+  }
+
+  .board-heading {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .board-heading-actions,
+  .board-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .board-heading-actions button,
+  .board-actions button {
+    flex: 1 1 auto !important;
+    min-height: 36px !important;
+    font-size: 11px !important;
+    padding: 6px 10px !important;
+  }
+
+  /* Arcs mobile polish */
+  .opx-workspace {
+    margin: 12px 10px 18px !important;
+    padding: 16px 12px 40px !important;
+  }
+
+  .gl-arc-spotlight {
+    padding: 14px !important;
+    gap: 14px !important;
+  }
+
+  .gl-arc-spotlight-art {
+    width: min(184px, 60vw) !important;
+    margin: 0 auto !important;
+  }
+
+  .gl-arc-spotlight-title {
+    font-size: 30px !important;
+  }
+
+  .gl-arc-scope-btn {
+    font-size: 10.5px !important;
+    padding: 0 10px !important;
+  }
+
+  .opx-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    max-width: 100% !important;
+    scrollbar-width: none !important;
+    gap: 6px !important;
+  }
+
+  .opx-tabs::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .opx-tabs button {
+    flex: 0 0 auto !important;
+    min-height: 36px !important;
+    padding: 0 12px !important;
+    font-size: 11px !important;
+  }
+
+  /* Community, Ledger & Trophies mobile spacing */
+  .ledger-page,
+  .trophies-page {
+    margin: 12px 10px 18px !important;
+    padding: 16px 12px 40px !important;
+  }
+}
