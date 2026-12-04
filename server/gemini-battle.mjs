@@ -73,7 +73,7 @@ export const PANEL_STYLES = Object.freeze({
   manga: {
     label: '2-Page Shonen Manga Chapter Spread',
     aspectRatio: '3:2',
-    prompt: '100% FLAT 2D DIGITAL MANGA SCAN (like an official Manga Plus / VIZ digital double-page spread) drawn in Eiichiro Oda\'s unmistakable Weekly Shonen Jump ink style: crisp G-pen linework, solid jet-black ink fills, fine halftone screentone dots, dramatic speedlines, pure flat #FFFFFF digital white background and flat white panel gutters, a clean flat pure-white vertical margin gap down the exact center separating the left digital page from the right digital page, rectangular double-bordered Oda character nameplate boxes, clean uppercase English speech bubbles, bold hand-lettered Japanese katakana SFX (ゴゴゴ..., ドドン!!, ドゴォン!!, シーン...), and an authentic bottom-right ONE PIECE chapter-end footer badge. Pure monochrome black ink on flat #FFFFFF white — ZERO color, ZERO physical book, ZERO open comic book on a table, ZERO folded spine crease, ZERO curved pages, ZERO paper shadow or yellow tint.'
+    prompt: 'AUTHENTIC CLASSIC EIICHIRO ODA COMEDY-ACTION MANGA INK STYLE — 100% FLAT 2D DIGITAL MANGA SCAN (like an official Manga Plus / VIZ digital double-page spread): expressive, exaggerated Oda caricatures (popping eyeballs, wide screaming jaws, smug grins, sweat drops, jagged comedic shock-lines), dense background crowd gags and lively One Piece environments (zero bland empty white space!), crisp G-pen linework, rich crosshatching, solid jet-black ink fills, fine halftone screentones, and dramatic tonal whiplash between hilarious Oda gag faces and dead-serious high-impact action panels. Pure flat #FFFFFF digital white canvas with a clean flat pure-white vertical margin gap down the exact center. LETTERING: Tall condensed uppercase shonen manga font inside expressive wavy/spiky comic speech bubbles, chunky hand-brushed Japanese katakana SFX, classic Oda rectangular nameplate & narrator boxes, and bottom-right ONE PIECE chapter-end badge. STRICTLY 100% PURE MONOCHROME BLACK-AND-WHITE — ZERO color anywhere, ZERO yellow/gold/red/blue glow on Devil Fruit, light, fire, or Haki effects (render all energy purely with crisp white highlights, black ink rays, and halftone dots), ZERO physical book, ZERO table, ZERO folded spine shadow, ZERO curved pages or paper tint.'
   },
   color: {
     label: 'Anime Color Spread',
@@ -357,7 +357,7 @@ export function createGeminiBattleEngine({
       : `Set the battle in: ${stageSpec.label} — ${stageSpec.visual}.`;
 
     const directorPrompt = [
-      `You are Eiichiro Oda directing an unforgettable, wildly creative TWO-PAGE black-and-white One Piece manga chapter spread (6 to 8 dynamic panels total across LEFT PAGE and RIGHT PAGE) for ${leftFighter.name} vs. ${rightFighter.name}.`,
+      `You are Eiichiro Oda directing a peak, classic ONE PIECE TWO-PAGE black-and-white manga chapter spread (8 to 9 expressive, tightly-packed panels total across LEFT PAGE and RIGHT PAGE) for ${leftFighter.name} vs. ${rightFighter.name}.`,
       'Stay strictly spoiler-safe through Anime Episode 1138 / Manga Chapter 1104.',
       '',
       'FIGHTERS:',
@@ -373,12 +373,12 @@ export function createGeminiBattleEngine({
       'CRITICAL TASK 1 — PIXEL-LOCKED VISUAL MODEL SHEETS FROM ATTACHED PORTRAITS:',
       'Inspect REFERENCE IMAGE 1 and REFERENCE IMAGE 2 carefully. For fighter1VisualSheet and fighter2VisualSheet, write a razor-sharp 2-sentence visual blueprint capturing EACH fighter\'s EXACT drawing style, anatomy, silhouette, eyes, face, scars, markings, clothing, and weapons FROM THEIR PORTRAIT — PLUS an explicit "Strictly ban ..." anti-drift clause so the illustrator NEVER accidentally morphs them midway (for example, if a character is a crude thick-ink comic doodle with oversized googly eyes and blank white wings, explicitly ban realistic anatomy, detailed shading, or compound eyes; if a character is non-human/animal/cyborg/giant, ban turning them into a generic anime human!).',
       '',
-      'CRITICAL TASK 2 — CREATIVE, ZERO-CLICHÉ STORYBOARD:',
-      '- DO NOT reuse generic boilerplate (NO generic unnamed Marine shouting on a Den Den Mushi unless Marines actually fit this matchup, NO generic "Hmph..." or empty horizon!).',
-      '- Use real, lore-authentic One Piece character reactions & cameos that genuinely belong to these fighters\' worlds (crewmates, rivals, witnesses).',
-      '- Write 3 to 4 vivid panels for leftPagePanels (inciting clash, hilarious/epic escalation, signature power wind-up) and 3 to 4 vivid panels for rightPagePanels (massive climactic impact, environmental fallout, lore-authentic reactions, funny or dramatic aftermath).',
-      '- Include exact short, punchy in-character English dialogue quotes and authentic Japanese katakana SFX in each panel, AND repeat each fighter\'s core locked visual traits inside EVERY panel description where they appear!',
-      '- Write a punchy Oda narratorBox summarizing the unforgettable result (can include a classic Oda "(BREAK NEXT WEEK)" wink when fitting).'
+      'CRITICAL TASK 2 — CLASSIC EIICHIRO ODA COMEDY-MEETS-HYPE STORYBOARD (8–9 PACKED PANELS):',
+      '- Capture true One Piece heart & tonal whiplash: absurdly clever Devil Fruit / Haki / personality interactions, expressive exaggerated Oda faces (bug-eyed shock, wide screaming jaws, smug grins, deadpan reactions, sweat drops), lively packed One Piece settings (ships, piers, taverns, cheering/panicking crowds in the background — zero bland empty backdrops!), and punchy comedic + dramatic timing!',
+      '- DO NOT reuse generic boilerplate (NO generic unnamed Marine shouting on a Den Den Mushi unless Marines actually fit this matchup, NO generic "Hmph..." or empty horizon!). Use real, lore-authentic One Piece crewmates/witnesses reacting in the background!',
+      '- Write 4 escalating panels for leftPagePanels (cocky challenge in a lively One Piece setting, unexpected clever power/personality twist, expressive close-up reactions!) and 4 to 5 chaotic payoff panels for rightPagePanels (wild crowd reactions, frantic flurry / climactic impact explosion, deadpan winner + hilarious or dramatic bruised loser punchline!).',
+      '- Include exact short, punchy, in-character English dialogue quotes (with each character\'s signature laugh/catchphrase when canon!) and chunky Japanese katakana SFX in each panel, AND repeat each fighter\'s core locked visual traits inside EVERY panel description where they appear!',
+      '- Write a punchy, witty Oda narratorBox summarizing the unforgettable clash.'
     ].filter(Boolean).join('\n');
 
     const dirParts = [];
@@ -423,8 +423,8 @@ export function createGeminiBattleEngine({
           setting: plan.setting.trim().slice(0, 500),
           fighter1VisualSheet: plan.fighter1VisualSheet.trim().slice(0, 600),
           fighter2VisualSheet: plan.fighter2VisualSheet.trim().slice(0, 600),
-          leftPagePanels: plan.leftPagePanels.slice(0, 4).map(s => String(s).trim().slice(0, 420)),
-          rightPagePanels: plan.rightPagePanels.slice(0, 4).map(s => String(s).trim().slice(0, 420)),
+          leftPagePanels: plan.leftPagePanels.slice(0, 5).map(s => String(s).trim().slice(0, 420)),
+          rightPagePanels: plan.rightPagePanels.slice(0, 5).map(s => String(s).trim().slice(0, 420)),
           narratorBox: typeof plan.narratorBox === 'string' ? plan.narratorBox.trim().slice(0, 240) : ''
         };
       }
