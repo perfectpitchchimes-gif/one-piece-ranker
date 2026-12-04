@@ -1194,9 +1194,11 @@ test('Gemini Battle generates 2K 3:2 2-page manga chapter spreads with flat labe
   const req = calls[0];
   assert.equal(req.response_format.aspect_ratio, '3:2');
   assert.equal(req.response_format.image_size, '2K');
+  assert.equal(req.generation_config?.thinking_level, 'high');
   assert.ok(Array.isArray(req.input) && req.input.length === 1 && req.input[0].type === 'user_input', 'Interactions v1 input must wrap content parts in a user_input step');
   const parts = req.input[0].content;
   assert.ok(Array.isArray(parts), 'user_input.content should be an array of content parts');
+  assert.ok(parts.some(p => p.type === 'text' && /100% FLAT 2D DIGITAL MANGA SCAN/i.test(p.text)));
   assert.ok(parts.some(p => p.type === 'text' && /TWO-PAGE One Piece manga chapter spread/i.test(p.text)));
   assert.ok(parts.some(p => p.type === 'text' && /A fly that Fullbody placed in his soup/i.test(p.text)));
   assert.equal(parts.filter(p => p.type === 'image').length, 2);

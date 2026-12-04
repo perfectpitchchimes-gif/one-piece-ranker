@@ -68,7 +68,7 @@ export const PANEL_STYLES = Object.freeze({
   manga: {
     label: '2-Page Shonen Manga Chapter Spread',
     aspectRatio: '3:2',
-    prompt: 'Authentic printed black-and-white Weekly Shonen Jump TWO-PAGE One Piece manga chapter spread drawn in Eiichiro Oda\'s unmistakable ink style: crisp G-pen linework, solid jet-black ink fills, hand-inked crosshatching, halftone screentone dots, dramatic speedlines, crisp white panel gutters, a visible vertical book-fold center spine gutter separating the left page and right page, rectangular double-bordered Oda character nameplate boxes, clean uppercase English speech bubbles, bold hand-lettered Japanese katakana SFX (ゴゴゴ..., ドドン!!, ドゴォン!!, シーン...), and an authentic bottom-right ONE PIECE chapter-end footer badge. Pure monochrome black ink on white manga paper — ZERO color, ZERO airbrushed grey digital blur.'
+    prompt: '100% FLAT 2D DIGITAL MANGA SCAN (like an official Manga Plus / VIZ digital double-page spread) drawn in Eiichiro Oda\'s unmistakable Weekly Shonen Jump ink style: crisp G-pen linework, solid jet-black ink fills, fine halftone screentone dots, dramatic speedlines, pure flat #FFFFFF digital white background and flat white panel gutters, a clean flat pure-white vertical margin gap down the exact center separating the left digital page from the right digital page, rectangular double-bordered Oda character nameplate boxes, clean uppercase English speech bubbles, bold hand-lettered Japanese katakana SFX (ゴゴゴ..., ドドン!!, ドゴォン!!, シーン...), and an authentic bottom-right ONE PIECE chapter-end footer badge. Pure monochrome black ink on flat #FFFFFF white — ZERO color, ZERO physical book, ZERO open comic book on a table, ZERO folded spine crease, ZERO curved pages, ZERO paper shadow or yellow tint.'
   },
   color: {
     label: 'Anime Color Spread',
@@ -365,12 +365,12 @@ export function createGeminiBattleEngine({
     const rightProfileLine = describeFighterForArt(rightFighter);
 
     const fidelityBlock = [
-      'CRITICAL CHARACTER ART FIDELITY (NON-NEGOTIABLE):',
+      'STRICT CROSS-PANEL CHARACTER CONSISTENCY (NON-NEGOTIABLE):',
       `- Fighter 1 (${leftFighter.name}): ${leftProfileLine}.`,
       `- Fighter 2 (${rightFighter.name}): ${rightProfileLine}.`,
       leftImg || rightImg
-        ? 'You MUST draw both fighters faithfully from their attached reference portraits below. Preserve their EXACT species, anatomy, proportions, eyes, facial features, scars, costume, weapons, and Eiichiro Oda drawing style in EVERY SINGLE PANEL. If a character is a tiny goofy cartoon fly/insect, animal, sea beast, giant, cyborg, skeleton, or eccentric Oda caricature in their reference portrait, keep that exact authentic design and hilarious/dramatic scale contrast — NEVER turn a non-human or gag character into a generic anime human!'
-        : 'Preserve each character\'s exact canonical Eiichiro Oda species, scale, costume, and weapons.'
+        ? 'Study REFERENCE IMAGE 1 and REFERENCE IMAGE 2 above before drawing a single panel. Reproduce BOTH fighters\' EXACT species, silhouette, anatomy, eyes, face, markings, scars, costume, weapons, and Eiichiro Oda drawing style IDENTICALLY in EVERY SINGLE PANEL from panel 1 to the final panel — NEVER let a character drift, morph, switch styles, or turn into a different creature/human midway through the spread! Preserve exact canonical scale contrast (e.g. a tiny goofy cartoon fly/animal stays that exact tiny goofy Oda doodle next to a 666cm Emperor in every panel).'
+        : 'Preserve each character\'s exact canonical Eiichiro Oda species, scale, costume, and weapons consistently in every panel.'
     ].join('\n');
 
     let promptText;
@@ -383,21 +383,27 @@ export function createGeminiBattleEngine({
       ].filter(Boolean).join('\n');
 
       promptText = [
-        `Create a full authentic TWO-PAGE One Piece manga chapter spread (LEFT PAGE + RIGHT PAGE side-by-side separated by a crisp vertical center spine gutter) depicting ${leftFighter.name} vs. ${rightFighter.name}!`,
+        `Create an authentic 100% FLAT 2D DIGITAL MANGA SCAN of a TWO-PAGE One Piece manga chapter spread (LEFT PAGE + RIGHT PAGE side-by-side) depicting ${leftFighter.name} vs. ${rightFighter.name}!`,
+        '',
+        'FLAT DIGITAL SCAN FORMAT (CRITICAL — NO PHYSICAL BOOK OR TABLE):',
+        '- Output MUST be a completely FLAT, edge-to-edge 2D digital manga scan (like an official Manga Plus / VIZ digital chapter spread) on a pure flat #FFFFFF white background.',
+        '- Separate the left digital page and right digital page ONLY with a clean, flat, pure-white vertical margin gap down the exact center.',
+        '- ABSOLUTELY NO physical book, NO open comic book on a desk/table, NO folded spine shadow, NO curved pages, NO paper texture, NO beige/yellow tint, NO camera perspective, NO drop shadows.',
+        '',
         fidelityBlock,
         `Battlefield setting: ${stageSpec.label} — ${stageSpec.visual}.`,
         `Tone / Ruleset: ${modeSpec.label}.`,
         storyDirective,
         '',
-        'REQUIRED TWO-PAGE MANGA CHAPTER STORYBOARD (8 to 10 crisp bordered panels total, matching an official printed Weekly Shonen Jump One Piece chapter spread):',
-        'LEFT PAGE (4–5 panels — Face-Off, Battlefield Standoff & Explosive Climax):',
-        `  • Top Row (2 intense close-up panels): Left close-up of ${leftFighter.name} and right close-up of ${rightFighter.name} glaring across the gutter, EACH with an authentic rectangular double-bordered Eiichiro Oda character nameplate box (affiliation/epithet on top line, bold character name below) and punchy in-character English dialogue in clean white speech bubbles.`,
-        `  • Middle Row (1 wide panoramic panel): Dramatic wide establishing shot of both fighters squaring off across ${stageSpec.visual} with billowing One Piece clouds/smoke, true canonical size contrast, dramatic dialogue bubbles, and hand-inked Japanese katakana SFX (ゴゴゴ... or ドドン!!).`,
-        '  • Bottom Row (2 panels): High-tension technique wind-up close-up + massive explosive clash impact panel bursting with black ink speedlines, Haki lightning/shockwaves, katakana SFX (ドゴォン!!), and bold hand-lettered attack callout!',
-        'RIGHT PAGE (5–6 panels — Decisive Aftermath, Shocked Reactions & Chapter Ending):',
-        `  • Top Row (2 panels): Dramatic aftermath of the decisive blow — ${winnerName && loserName ? `${loserName} defeated/collapsed/blown back in dust & rubble (with quiet katakana SFX シーン...) while ${winnerName} stands/pants victorious` : 'both fighters reeling in heavy battle smoke after the decisive exchange'}.`,
-        '  • Middle Rows (3–4 panels): Iconic One Piece dramatic reaction panels — shocked bystanders/crewmates/a Marine officer reporting the unbelievable result on a Den Den Mushi ("REPORT TO NAVY HEADQUARTERS...!!"), plus final words between the combatants.',
-        '  • Bottom Strip: Authentic rectangular Eiichiro Oda narrator caption boxes summarizing the earth-shaking result over a dramatic vista/flag panel, plus the classic bottom-right ONE PIECE manga chapter end logo badge ("ONE PIECE · ...CH. 1138 / END").',
+        'REQUIRED TWO-PAGE DIGITAL MANGA STORYBOARD (8 to 9 crisp bordered panels total, matching an official digital Weekly Shonen Jump One Piece chapter spread):',
+        'LEFT PAGE (4 panels — Face-Off, Battlefield Standoff & Explosive Climax):',
+        `  • Top Row (2 intense close-up panels): Left close-up of ${leftFighter.name} (exact Reference Image 1 design) and right close-up of ${rightFighter.name} (exact Reference Image 2 design) facing off, EACH with an authentic rectangular double-bordered Eiichiro Oda character nameplate box (affiliation/epithet on top line, bold character name below) and punchy in-character English dialogue in clean white speech bubbles.`,
+        `  • Middle Row (1 wide panoramic panel): Dramatic wide establishing shot of both fighters squaring off across ${stageSpec.visual} with billowing One Piece clouds/smoke, exact canonical size contrast, dramatic dialogue bubbles, and hand-inked Japanese katakana SFX (ゴゴゴ... or ドドン!!).`,
+        '  • Bottom Row (1–2 panels): Explosive decisive clash impact panel bursting with black ink speedlines, Haki lightning/shockwaves, katakana SFX (ドゴォン!!), and bold hand-lettered attack callout — keeping BOTH characters 100% faithful to their Reference Images!',
+        'RIGHT PAGE (4–5 panels — Decisive Aftermath, Shocked Reactions & Chapter Ending):',
+        `  • Top Row (2 panels): Dramatic aftermath of the decisive blow — ${winnerName && loserName ? `${loserName} (STILL 100% faithful to their Reference Image, never morphed or replaced!) defeated/collapsed/blown back in dust & rubble (with quiet katakana SFX シーン...) while ${winnerName} (100% faithful to their Reference Image) stands/pants victorious` : 'both fighters (100% faithful to their Reference Images) reeling in heavy battle smoke after the decisive exchange'}.`,
+        '  • Middle Row (2 panels): Iconic One Piece dramatic reaction panels — a panicked Marine officer shouting the unbelievable result into a Den Den Mushi ("REPORT TO NAVY HEADQUARTERS...!!") plus shocked onlookers/crewmates reacting.',
+        '  • Bottom Strip: Clean rectangular Eiichiro Oda narrator caption boxes summarizing the earth-shaking result over a dramatic vista/silhouette panel, plus the classic bottom-right ONE PIECE manga chapter end footer badge ("ONE PIECE · ...CH. 1138 / END").',
         '',
         `ART & LETTERING RULES: ${styleSpec.prompt}`,
         'Make all English dialogue inside speech bubbles and nameplate boxes short, punchy, dramatic, and 100% cleanly spelled with legible uppercase comic manga lettering (zero garbled text).'
@@ -414,35 +420,42 @@ export function createGeminiBattleEngine({
       ].filter(Boolean).join('\n');
     }
 
-    const contentParts = [{ type: 'text', text: promptText }];
+    // Place locked reference portraits FIRST so the model anchors both designs before planning panels
+    const contentParts = [];
     if (leftImg) {
       contentParts.push({
         type: 'text',
-        text: `REFERENCE IMAGE 1 — EXACT AUTHENTIC ART FOR FIGHTER 1 (${leftFighter.name}). Match this character design faithfully in every panel:`
+        text: `REFERENCE IMAGE 1 — LOCKED AUTHENTIC DESIGN FOR FIGHTER 1 (${leftFighter.name}). Keep this EXACT appearance identically in every single panel:`
       });
       contentParts.push({ type: 'image', data: leftImg.buffer.toString('base64'), mime_type: leftImg.mimeType });
     }
     if (rightImg) {
       contentParts.push({
         type: 'text',
-        text: `REFERENCE IMAGE 2 — EXACT AUTHENTIC ART FOR FIGHTER 2 (${rightFighter.name}). Match this character design faithfully in every panel:`
+        text: `REFERENCE IMAGE 2 — LOCKED AUTHENTIC DESIGN FOR FIGHTER 2 (${rightFighter.name}). Keep this EXACT appearance identically in every single panel:`
       });
       contentParts.push({ type: 'image', data: rightImg.buffer.toString('base64'), mime_type: rightImg.mimeType });
+    }
+    contentParts.push({ type: 'text', text: promptText });
+
+    const supportsThinkingLevel = /(?:nano-banana-2|3\.1-flash(?:-lite)?-image)/i.test(imageModel);
+    const requestBody = {
+      model: imageModel,
+      store: false,
+      input: [{ type: 'user_input', content: contentParts }],
+      response_format: {
+        type: 'image',
+        aspect_ratio: styleSpec.aspectRatio || '16:9',
+        image_size: '2K'
+      }
+    };
+    if (supportsThinkingLevel) {
+      requestBody.generation_config = { thinking_level: 'high' };
     }
 
     try {
       const interaction = await withTimeout(
-        () =>
-          ai.interactions.create({
-            model: imageModel,
-            store: false,
-            input: [{ type: 'user_input', content: contentParts }],
-            response_format: {
-              type: 'image',
-              aspect_ratio: styleSpec.aspectRatio || '16:9',
-              image_size: '2K'
-            }
-          }),
+        () => ai.interactions.create(requestBody),
         signal,
         imageTimeoutMs
       );
