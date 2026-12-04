@@ -505,7 +505,7 @@
       ),
       e('p', { className: 'opx-gemini-lead' },
         enabled
-          ? `Choose a Grand Line battlefield & ruleset for ${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}, narrate the clash spoiler-safe through Ep. 1138 (Ch. 1104), and illustrate a 16:9 manga spread.`
+          ? `Choose a Grand Line battlefield & ruleset for ${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}, narrate the clash spoiler-safe through Ep. 1138 (Ch. 1104), and illustrate an authentic 2-page One Piece manga chapter spread (2K).`
           : 'Configure a server API key to unlock live battle narration, illustrated 16:9 manga clash spreads, and the shared Hall of Clashes.'
       ),
 

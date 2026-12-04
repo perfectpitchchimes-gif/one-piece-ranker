@@ -74,12 +74,15 @@ html[data-theme="egghead"] {
 .trophies-page .trophies-collection.is-earned-overview {
   display: flex !important;
   flex-direction: column !important;
+  align-items: stretch !important;
   gap: 28px !important;
+  width: 100% !important;
 }
 
 /* Physical wooden display cabinet bay */
 .trophies-page .trophies-group {
   position: relative;
+  width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   border-radius: 7px !important;

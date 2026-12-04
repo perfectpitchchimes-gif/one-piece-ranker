@@ -567,6 +567,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       const mapA = subVoteMap.get(a.id);
       for (let j = i + 1; j < activeSubs.length; j++) {
         const b = activeSubs[j];
+        if (a.displayName.trim().toLowerCase() === b.displayName.trim().toLowerCase()) continue;
         const mapB = subVoteMap.get(b.id);
         const [smaller, larger] = mapA.size <= mapB.size ? [mapA, mapB] : [mapB, mapA];
         let shared = 0;
@@ -600,7 +601,11 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
         }
       }
     }
-    const minSharedForPair = rawPairs.some(p => p.shared >= 5) ? 5 : 2;
+    const minSharedForPair = rawPairs.some(p => p.shared >= 20)
+      ? 20
+      : rawPairs.some(p => p.shared >= 5)
+        ? 5
+        : 2;
     const crewPairs = rawPairs
       .filter(p => p.shared >= minSharedForPair)
       .sort((a, b) => b.compatibilityPct - a.compatibilityPct || b.shared - a.shared);
