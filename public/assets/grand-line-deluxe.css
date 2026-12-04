@@ -6078,57 +6078,58 @@ html[data-theme="egghead"] .gl-delta-pill.is-neg { color: #f28478; }
 
 @media (max-width: 780px) {
   .journal-header {
+    position: static !important;
     padding: 0 12px !important;
     max-width: 100vw !important;
     box-sizing: border-box !important;
   }
 
   .journal-masthead {
-    padding-top: 8px !important;
+    padding-top: 6px !important;
     min-height: 0 !important;
-    gap: 2px !important;
+    gap: 0 !important;
   }
 
   .journal-brand {
-    min-height: 36px !important;
+    min-height: 32px !important;
     padding: 2px 0 !important;
   }
 
   .journal-brand h1 {
-    font-size: 22px !important;
+    font-size: 21px !important;
   }
 
   .journal-brand-mark {
-    width: 30px !important;
-    height: 30px !important;
+    width: 28px !important;
+    height: 28px !important;
   }
 
   .journal-navigation {
     width: calc(100% + 24px) !important;
     max-width: calc(100% + 24px) !important;
     margin-left: -12px !important;
-    margin-top: 4px !important;
-    min-height: 38px !important;
+    margin-top: 2px !important;
+    min-height: 36px !important;
     padding: 0 8px !important;
   }
 
-  .journal-navigation button {
-    min-height: 38px !important;
+  .journal-shell .journal-navigation button {
+    min-height: 36px !important;
     padding: 0 10px !important;
     font-size: 11px !important;
   }
 
-  /* Prevent .gl-bounty-wrap / .journal-progress / .journal-preferences from overflowing 390px! */
+  /* Compact single-bar mobile utility strip: zero overflow & ~140px total header height */
   .journal-utility {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: 6px 10px !important;
+    gap: 4px 8px !important;
     width: 100% !important;
     max-width: 100% !important;
     min-height: 0 !important;
-    padding: 5px 0 8px !important;
+    padding: 4px 0 6px !important;
     box-sizing: border-box !important;
   }
 
@@ -6138,8 +6139,9 @@ html[data-theme="egghead"] .gl-delta-pill.is-neg { color: #f28478; }
     flex: 0 0 auto !important;
   }
 
-  .journal-bounty {
-    min-height: 32px !important;
+  .journal-shell .journal-bounty {
+    min-height: 28px !important;
+    height: 28px !important;
     font-size: 15px !important;
     padding: 0 2px !important;
   }
@@ -6167,50 +6169,65 @@ html[data-theme="egghead"] .gl-delta-pill.is-neg { color: #f28478; }
     min-width: 0 !important;
     flex: 1 1 100% !important;
     display: flex !important;
-    flex-wrap: wrap !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    gap: 5px 6px !important;
-    padding-top: 2px !important;
+    gap: 6px !important;
+    padding: 2px 0 !important;
     box-sizing: border-box !important;
   }
 
-  .journal-preferences button,
-  .journal-preferences summary,
-  .journal-preferences .gl-quick-jump-btn,
-  .journal-preferences .gl-poster-toggle-btn,
-  .journal-preferences .gl-bgm-toggle,
-  .journal-preferences .gl-bgm-more,
-  .journal-preferences .journal-tools > summary {
+  .journal-preferences::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .journal-shell .journal-utility :is(button, summary, .gl-utility-pill, .journal-sound, .gl-bgm-toggle, .gl-bgm-more, .journal-tools > summary) {
     min-height: 30px !important;
     height: 30px !important;
     padding: 0 9px !important;
     font-size: 10.5px !important;
     white-space: nowrap !important;
+    flex: 0 0 auto !important;
   }
 
+  .journal-shell .journal-utility .gl-bgm-wrap {
+    height: 30px !important;
+    min-height: 30px !important;
+    flex: 0 0 auto !important;
+  }
+
+  .journal-shell .journal-utility .gl-bgm-more {
+    padding: 0 6px !important;
+    min-width: 24px !important;
+  }
+
+  .journal-shell .journal-tools {
+    flex: 0 0 auto !important;
+  }
+
+  .gl-utility-pill kbd,
   .gl-quick-jump-btn kbd,
   .journal-preferences kbd {
     display: none !important;
   }
 
-  .journal-preferences .gl-bgm-wrap {
-    gap: 0 !important;
-  }
-
-  .journal-preferences .gl-bgm-more {
-    padding: 0 6px !important;
-  }
-
-  .journal-theme-options,
-  .journal-tools-panel {
+  .journal-theme[open] .journal-theme-options,
+  .journal-tools[open] .journal-tools-panel {
     position: fixed !important;
-    top: auto !important;
+    top: 126px !important;
     left: 12px !important;
     right: 12px !important;
     width: auto !important;
     max-width: calc(100vw - 24px) !important;
     z-index: 220 !important;
+  }
+
+  .journal-theme:not([open]) .journal-theme-options,
+  .journal-tools:not([open]) .journal-tools-panel {
+    display: none !important;
   }
 
   /* Judge mobile framing: compact centered square portrait so verdicts fit cleanly */
