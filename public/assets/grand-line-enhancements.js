@@ -138,11 +138,15 @@
     const race = rawRace && rawRace !== 'Unknown' && !/^not verified$/i.test(rawRace) ? rawRace : null;
     const isEggheadNew = Number(char.id) >= 1258;
     const tInfo = currentTier && tierInfo && tierInfo[currentTier];
+    const dbMeta = global.CharacterDBIndex?.getMeta?.(char.id);
+    const eraLabel = dbMeta?.era
+      ? (dbMeta.ch != null && dbMeta.ch > 0 ? `${dbMeta.era} · Ch. ${dbMeta.ch}` : dbMeta.era)
+      : (char.saga ? char.saga + ' Saga' : null);
 
     return e('div', { className: 'gl-judge-facts', 'aria-label': 'Character tags' },
-      char.saga && e('span', { className: 'gl-fact-chip' },
+      eraLabel && e('span', { className: 'gl-fact-chip' },
         e('span', { className: 'gl-saga-dot', style: { background: dotBg }, 'aria-hidden': true }),
-        e('span', null, char.saga + ' Saga')
+        e('span', null, eraLabel)
       ),
       race && e('span', { className: 'gl-fact-chip' }, race),
       isEggheadNew && e('span', { className: 'gl-fact-chip is-egghead' }, 'Egghead · Ep. 1138'),
@@ -735,7 +739,7 @@
   /* ---------- Ctrl+K Command Palette ---------- */
   const SECTIONS = [
     { id: 'rank', label: 'Judge', desc: 'Grade characters one by one at the Bounty Desk' },
-    { id: 'roster', label: 'Roster', desc: 'Browse all 1,318+ characters (Spoiler-Safe · Ep. 1138)' },
+    { id: 'roster', label: 'Database', desc: 'Interactive Vivre Card database for all 1,318+ characters (Ep. 1138)' },
     { id: 'board', label: 'Board', desc: 'View your Grand Line Tier Chart & export PNG' },
     { id: 'compare', label: 'Duel', desc: 'Refine rankings with Precise, Quick & Boundary Duels' },
     { id: 'battle', label: 'Battle', desc: 'Manga Clash Spread, Stages & Gemini Hall of Clashes' },

@@ -10,6 +10,7 @@ import { createRateLimiter } from './server/rate-limit.mjs';
 import { createCommunityStore, CommunityError } from './server/community.mjs';
 import { createGeminiBattleEngine, GeminiBattleError } from './server/gemini-battle.mjs';
 import { ARC_IDS } from './server/arcs.mjs';
+import { EGGHEAD_VITALS } from './server/egghead-vitals.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 
@@ -677,41 +678,85 @@ export function createPortableHandler({
         return sendError(res, 405, 'METHOD_NOT_ALLOWED', 'Method not allowed.');
       }
 
-      // Existing v28 Dossier Reference Catalog routes
+      // Existing v28 Dossier Reference Catalog routes (+ Egghead 1258-1320 Vivre Card support)
       if (path === '/api/catalog/status' || path === '/api/catalog/character') {
         if (!catalog) return sendError(res, 503, 'CATALOG_UNAVAILABLE', 'Reference catalog is missing from the local copy.');
         if (path.endsWith('/status') && !url.search) {
-          return sendJson(res, 200, { version: catalog.version, ...catalog.metadata });
+          return sendJson(res, 200, { version: catalog.version, ...catalog.metadata, eggheadVitalsCount: Object.keys(EGGHEAD_VITALS).length });
         }
         const raw = url.searchParams.get('id');
         if (
           !path.endsWith('/character') ||
           !/^(0|[1-9]\d{0,3})$/.test(raw || '') ||
-          [...url.searchParams.keys()].length !== 1 ||
-          !Object.hasOwn(catalog.characters, raw)
+          [...url.searchParams.keys()].length !== 1
         ) {
           return sendError(res, 400, 'BAD_CHARACTER', 'Unknown character.');
         }
-        const { id, name, identityStatus, facts: references } = catalog.characters[raw];
-        const facts = references.filter(
-          f =>
-            f.status === 'reviewed' &&
-            ['in_scope', 'not_applied'].includes(f.cutoffStatus) &&
-            (catalog.cutoffChapter == null || f.cutoffChapter == null || f.cutoffChapter <= catalog.cutoffChapter)
-        );
-        const sources = [...new Set(facts.flatMap(f => f.sources))]
-          .filter(sid => Object.hasOwn(catalog.sources, sid))
-          .map(sid => ({ id: sid, ...catalog.sources[sid] }));
-        facts.sort((a, b) => (a.field < b.field ? -1 : a.field > b.field ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-        return sendJson(res, 200, {
-          version: catalog.version,
-          cutoffChapter: catalog.cutoffChapter,
-          id,
-          name,
-          identityStatus,
-          facts,
-          sources
-        });
+        if (Object.hasOwn(catalog.characters, raw)) {
+          const { id, name, identityStatus, facts: references } = catalog.characters[raw];
+          const facts = references.filter(
+            f =>
+              f.status === 'reviewed' &&
+              ['in_scope', 'not_applied'].includes(f.cutoffStatus) &&
+              (catalog.cutoffChapter == null || f.cutoffChapter == null || f.cutoffChapter <= catalog.cutoffChapter)
+          );
+          const sources = [...new Set(facts.flatMap(f => f.sources))]
+            .filter(sid => Object.hasOwn(catalog.sources, sid))
+            .map(sid => ({ id: sid, ...catalog.sources[sid] }));
+          facts.sort((a, b) => (a.field < b.field ? -1 : a.field > b.field ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+          return sendJson(res, 200, {
+            version: catalog.version,
+            cutoffChapter: catalog.cutoffChapter,
+            id,
+            name,
+            identityStatus,
+            facts,
+            sources
+          });
+        }
+        const numId = Number(raw);
+        if (Object.hasOwn(EGGHEAD_VITALS, numId)) {
+          const vit = EGGHEAD_VITALS[numId];
+          const fighter = fighterLookup?.get?.(numId) || null;
+          const srcId = `egghead-canon-ch${vit.ch || 1104}`;
+          const facts = [];
+          const pushFact = (field, value, idx = 0) => {
+            if (!value) return;
+            facts.push({
+              id: `egghead-${numId}-${field}-${idx}`,
+              characterId: numId,
+              field,
+              value,
+              status: 'reviewed',
+              cutoffStatus: 'in_scope',
+              cutoffChapter: vit.ch || 1104,
+              sources: [srcId]
+            });
+          };
+          if (fighter?.affiliation) pushFact('affiliation', fighter.affiliation);
+          if (fighter?.species) pushFact('race', fighter.species);
+          if (vit.ch) pushFact('firstAppearance', `Manga Chapter ${vit.ch}`);
+          if (vit.o) pushFact('ocean_of_origin', vit.o);
+          if (vit.pl) pushFact('place_of_origin', vit.pl);
+          if (vit.note) pushFact('identityNotes', vit.note);
+          (vit.ab || []).forEach((v, i) => pushFact('abilities', v, i));
+          (vit.eq || []).forEach((v, i) => pushFact('equipment', v, i));
+          return sendJson(res, 200, {
+            version: 'v28-egghead-1104',
+            cutoffChapter: 1104,
+            id: numId,
+            name: fighter?.name || `Character #${numId}`,
+            identityStatus: 'established',
+            facts,
+            sources: [{
+              id: srcId,
+              title: `One Piece Manga (Egghead Arc, Chapter ${vit.ch || 1104})`,
+              kind: 'primary_manga',
+              reviewStatus: 'reviewed'
+            }]
+          });
+        }
+        return sendError(res, 400, 'BAD_CHARACTER', 'Unknown character.');
       }
 
       if (

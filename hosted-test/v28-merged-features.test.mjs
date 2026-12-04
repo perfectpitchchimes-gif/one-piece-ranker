@@ -934,3 +934,59 @@ test('GrandLineSecrets tracks Pandaman, Agenda Piece, Sanji sketch, birthdays, a
   assert.equal(gls.hasSecret('sanji-sketch'), true);
   assert.equal(storage.has('op-tier-v5'), false);
 });
+
+test('CharacterDBIndex fixes Whole Cake chronology and serves Egghead Vivre Card catalog records', async () => {
+  const ctx = vm.createContext({
+    console, Math, Date, Object, Array, Number, String, Boolean, JSON, Set, Map,
+    localStorage: { getItem: () => null, setItem() { throw new Error('Unexpected save write'); } }
+  });
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/character-db-index.js'), 'utf8'), ctx);
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/character-database.js'), 'utf8'), ctx);
+
+  const db = ctx.CharacterDBIndex;
+  assert.ok(db && typeof db.compareChrono === 'function');
+  assert.ok(Object.keys(db.BY_ID).length >= 1318);
+  assert.ok(ctx.CharacterDatabase?.CharacterDatabaseWorkspace);
+  assert.ok(ctx.CharacterDatabase?.VivreCardPanel);
+  assert.ok(ctx.CharacterDatabase?.CompareTrayAndModal);
+
+  // Strict chronological ordering through Dressrosa -> Zou -> Whole Cake (Reiju Ch.826 -> Pudding Ch.828 -> Myukuru Ch.846 -> Katakuri Ch.860) -> Levely -> Wano -> Egghead -> Recurring
+  const orderedIds = [0, 67, 129, 163, 228, 236, 344, 386, 495, 480, 531, 544, 656, 553, 606, 496, 1258, 489];
+  const sorted = [...orderedIds].reverse().sort((a, b) => db.compareChrono({ id: a }, { id: b }));
+  assert.deepEqual(sorted, orderedIds);
+
+  // Verify Whole Cake characters are placed in Whole Cake Island (not Wano or Fishman Island)
+  for (const id of [531, 544, 553, 656, 659, 914, 1010]) {
+    assert.equal(db.getMeta(id).era, 'Whole Cake Island', `Expected #${id} in Whole Cake Island`);
+  }
+  assert.equal(db.getMeta(0).h, 174);
+  assert.equal(db.formatHeight(174), `174 cm (5'9")`);
+
+  // Verify portable server serves both classic (#850 Agyo) and Egghead (#1262 Lilith) via /api/catalog/character
+  const catalog = JSON.parse(await readFile(resolve(ROOT, 'worker/data/catalog.json'), 'utf8'));
+  const fighterLookup = new Map([
+    [1262, { id: 1262, name: 'Lilith', affiliation: 'Vegapunk Satellites', species: 'Human (Satellite)' }]
+  ]);
+  const handler = createPortableHandler({ publicRoot: PUBLIC, catalog, fighterLookup, allowPublicHost: true });
+  const srv = http.createServer(handler);
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const { port } = srv.address();
+  const base = `http://127.0.0.1:${port}`;
+  try {
+    const rAgyo = await fetch(`${base}/api/catalog/character?id=850`);
+    assert.equal(rAgyo.status, 200);
+    const agyo = await rAgyo.json();
+    assert.equal(agyo.name, 'Agyo');
+    assert.ok(agyo.facts.length > 0);
+
+    const rLilith = await fetch(`${base}/api/catalog/character?id=1262`);
+    assert.equal(rLilith.status, 200);
+    const lilith = await rLilith.json();
+    assert.equal(lilith.name, 'Lilith');
+    assert.ok(lilith.facts.some(f => f.field === 'abilities'));
+  } finally {
+    srv.close();
+  }
+});
