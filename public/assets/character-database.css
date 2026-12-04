@@ -115,11 +115,10 @@
 /* ── Story Era Ribbon ──────────────────────────────────────────────── */
 .db-era-ribbon {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  overflow-x: auto;
-  padding: 4px 2px 8px;
-  scrollbar-width: thin;
+  padding: 2px 0;
 }
 
 .db-era-pill {
@@ -484,6 +483,12 @@
   gap: 3px;
 }
 
+.db-card-vital + .db-card-vital::before {
+  content: '·';
+  margin-right: 4px;
+  opacity: 0.55;
+}
+
 .db-card-crew-avg {
   margin-top: auto;
   padding-top: 5px;
@@ -793,7 +798,7 @@
 
 .vc-lore-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -1189,12 +1194,20 @@
 }
 
 @media (max-width: 680px) {
+  .db-era-ribbon {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
   .db-filter-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .db-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+  .vc-lore-grid {
+    grid-template-columns: 1fr;
   }
   .vc-compare-heroes {
     grid-template-columns: 1fr;

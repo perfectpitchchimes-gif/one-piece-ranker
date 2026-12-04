@@ -55,14 +55,19 @@
   function fetchCommunityStats() {
     if (communityCache) return Promise.resolve(communityCache);
     if (communityPromise) return communityPromise;
-    communityPromise = fetch('/api/community/aggregate', { credentials: 'same-origin' })
+    communityPromise = fetch('/api/community/summary', { credentials: 'same-origin' })
       .then(r => (r.ok ? r.json() : null))
       .then(data => {
         if (data && Array.isArray(data.characters)) {
           const map = new Map();
           for (const row of data.characters) {
-            if (row && Number.isInteger(row.characterId)) {
-              map.set(row.characterId, row);
+            const cid = Number.isInteger(row?.id) ? row.id : row?.characterId;
+            if (row && Number.isInteger(cid)) {
+              map.set(cid, {
+                ...row,
+                characterId: cid,
+                votes: Number.isFinite(row.voteCount) ? row.voteCount : (row.votes || 0)
+              });
             }
           }
           communityCache = map;
