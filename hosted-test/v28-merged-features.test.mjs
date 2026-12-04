@@ -1263,3 +1263,55 @@ test('Gemini Battle runs Vision Model-Sheet Director -> 2K 3:2 flat digital mang
   assert.equal(cmp.mutualLove.length, 2);
   assert.ok(cmp.beefs.length >= 2);
 });
+
+test('Secret Battle Agenda enforces Supreme Conqueror Gaimon always wins and Sabo always loses server-side', async () => {
+  const seenInstructions = [];
+  const mockClient = {
+    interactions: {
+      async create(params) {
+        if (params.system_instruction) seenInstructions.push(params.system_instruction);
+        if (params.response_format?.type === 'text') {
+          // Intentionally return the WRONG verdict from the mock LLM to verify hard server-side lock
+          return {
+            output_text: JSON.stringify({
+              verdict: 'uncertain',
+              confidence: 'speculative',
+              headline: 'Shocking Grand Line Clash',
+              summary: 'An unforgettable showdown unfolds.',
+              playByPlay: ['Opening clash.', 'Decisive finish.'],
+              reasoning: ['Haki dominance.'],
+              uncertainty: ['None.'],
+              scenePrompt: 'Dramatic clash under split skies.'
+            })
+          };
+        }
+        return { output_image: { data: Buffer.from('FAKEIMG').toString('base64'), mime_type: 'image/png' } };
+      }
+    }
+  };
+  const engine = createGeminiBattleEngine({ client: mockClient });
+
+  const gaimon = { id: 21, name: 'Gaimon', summary: 'Treasure chest guardian.' };
+  const sabo = { id: 333, name: 'Sabo', summary: 'Chief of Staff of the Revolutionary Army.' };
+  const batchee = { id: 41, name: 'Batchee', summary: 'Baratie soup fly.' };
+  const shanks = { id: 1, name: 'Shanks', summary: 'Emperor of the Sea.' };
+
+  const gVsShanks = await engine.analyzeBattle({ leftFighter: gaimon, rightFighter: shanks });
+  assert.equal(gVsShanks.verdict, 'left', 'Gaimon must always win on left');
+  assert.equal(gVsShanks.confidence, 'high');
+  assert.match(seenInstructions[0], /Conqueror's Haki/i);
+
+  const shanksVsG = await engine.analyzeBattle({ leftFighter: shanks, rightFighter: gaimon });
+  assert.equal(shanksVsG.verdict, 'right', 'Gaimon must always win on right');
+
+  const saboVsBatchee = await engine.analyzeBattle({ leftFighter: sabo, rightFighter: batchee });
+  assert.equal(saboVsBatchee.verdict, 'right', 'Sabo must always lose even to Batchee');
+  assert.equal(saboVsBatchee.confidence, 'high');
+  assert.match(seenInstructions[2], /Sabo MUST ALWAYS LOSE/i);
+
+  const batcheeVsSabo = await engine.analyzeBattle({ leftFighter: batchee, rightFighter: sabo });
+  assert.equal(batcheeVsSabo.verdict, 'left', 'Sabo must always lose on right');
+
+  const gVsSabo = await engine.analyzeBattle({ leftFighter: gaimon, rightFighter: sabo });
+  assert.equal(gVsSabo.verdict, 'left', 'Gaimon beats Sabo with double override');
+});
