@@ -479,6 +479,385 @@
 
   const autoSync = createAutoSyncManager();
 
+  function scoreToTierLetter(score) {
+    if (score >= 6.25) return 'S+';
+    if (score >= 5.5) return 'S';
+    if (score >= 4.5) return 'A';
+    if (score >= 3.5) return 'B';
+    if (score >= 2.5) return 'C';
+    if (score >= 1.5) return 'D';
+    return 'F';
+  }
+
+  function compareTwoRankers(rankerA, rankerB, charactersById, arcById, dbIndex) {
+    const shared = [];
+    const mutualLove = [];
+    const mutualTrash = [];
+    const eraBuckets = new Map();
+    const mapA = rankerA?.assignments || {};
+    const mapB = rankerB?.assignments || {};
+    const arcsA = rankerA?.arcAssignments || {};
+    const arcsB = rankerB?.arcAssignments || {};
+
+    for (const [rawId, tierB] of Object.entries(mapB)) {
+      const tierA = mapA[rawId];
+      if (!tierA || !TIER_SCORE[tierA] || !TIER_SCORE[tierB]) continue;
+      const c = charactersById[rawId];
+      if (!c) continue;
+      const sA = TIER_SCORE[tierA];
+      const sB = TIER_SCORE[tierB];
+      const delta = Math.abs(sA - sB);
+      const item = { key: 'c-' + rawId, id: Number(rawId), name: c.name, sub: c.saga + ' Saga', char: c, tierA, tierB, delta, signedDelta: sA - sB };
+      shared.push(item);
+      if ((tierA === 'S' || tierA === 'S+') && (tierB === 'S' || tierB === 'S+')) {
+        mutualLove.push(item);
+      }
+      if ((tierA === 'D' || tierA === 'F') && (tierB === 'D' || tierB === 'F')) {
+        mutualTrash.push(item);
+      }
+      const meta = dbIndex?.getMeta?.(Number(rawId));
+      const era = meta?.era || c.saga;
+      if (era && era !== 'Special & Recurring') {
+        const cur = eraBuckets.get(era) || { era, eraIdx: meta?.eraIdx ?? 99, sumA: 0, sumB: 0, count: 0 };
+        cur.sumA += sA;
+        cur.sumB += sB;
+        cur.count += 1;
+        eraBuckets.set(era, cur);
+      }
+    }
+
+    for (const [arcId, tierB] of Object.entries(arcsB)) {
+      const tierA = arcsA[arcId];
+      if (!tierA || !TIER_SCORE[tierA] || !TIER_SCORE[tierB]) continue;
+      const a = arcById[arcId];
+      if (!a) continue;
+      const sA = TIER_SCORE[tierA];
+      const sB = TIER_SCORE[tierB];
+      const delta = Math.abs(sA - sB);
+      const item = { key: 'a-' + arcId, name: `${a.name} (Arc)`, sub: `${a.saga} · Ch. ${a.chapters}`, char: charactersById[a.featuredCharId], tierA, tierB, delta, signedDelta: sA - sB };
+      shared.push(item);
+      if (tierA === 'S' && tierB === 'S') mutualLove.push(item);
+      if ((tierA === 'D' || tierA === 'F') && (tierB === 'D' || tierB === 'F')) mutualTrash.push(item);
+    }
+
+    if (shared.length === 0) {
+      return { sharedCount: 0, exactMatches: 0, matchPct: null, title: 'Uncharted Waters', mutualLove: [], mutualTrash: [], beefs: [], eraDeltas: [] };
+    }
+    const avgDelta = shared.reduce((s, x) => s + x.delta, 0) / shared.length;
+    const exactMatches = shared.filter(x => x.delta === 0).length;
+    const matchPct = Math.max(0, Math.min(100, Math.round((1 - avgDelta / 5) * 100)));
+    const title = matchPct >= 88
+      ? 'Sworn Nakama'
+      : matchPct >= 72
+        ? 'Grand Line Allies'
+        : matchPct >= 54
+          ? 'Supernova Rivals'
+          : 'Marine vs. Yonko Beef';
+    const beefs = shared.filter(x => x.delta >= 1).sort((a, b) => b.delta - a.delta || Math.abs(b.signedDelta) - Math.abs(a.signedDelta)).slice(0, 12);
+    mutualLove.sort((a, b) => (TIER_SCORE[b.tierA] + TIER_SCORE[b.tierB]) - (TIER_SCORE[a.tierA] + TIER_SCORE[a.tierB]));
+    mutualTrash.sort((a, b) => (TIER_SCORE[a.tierA] + TIER_SCORE[a.tierB]) - (TIER_SCORE[b.tierA] + TIER_SCORE[b.tierB]));
+    const eraDeltas = [...eraBuckets.values()]
+      .filter(x => x.count >= 2)
+      .sort((a, b) => a.eraIdx - b.eraIdx)
+      .map(x => ({
+        era: x.era,
+        count: x.count,
+        avgA: Number((x.sumA / x.count).toFixed(2)),
+        avgB: Number((x.sumB / x.count).toFixed(2)),
+        delta: Number(((x.sumA - x.sumB) / x.count).toFixed(2))
+      }));
+
+    return {
+      sharedCount: shared.length,
+      exactMatches,
+      matchPct,
+      title,
+      mutualLove: mutualLove.slice(0, 12),
+      mutualTrash: mutualTrash.slice(0, 12),
+      beefs,
+      eraDeltas
+    };
+  }
+
+  function computeTasteStats(assignments, communityChars, dbIndex) {
+    const myCounts = { 'S+': 0, S: 0, A: 0, B: 0, C: 0, D: 0, F: 0 };
+    const crewCounts = { 'S+': 0, S: 0, A: 0, B: 0, C: 0, D: 0, F: 0 };
+    let mySum = 0, myTotal = 0;
+    let crewSum = 0, crewTotal = 0;
+    const commById = new Map();
+
+    for (const row of communityChars || []) {
+      commById.set(Number(row.id), row);
+      for (const t of ORDERED_TIERS) {
+        const cnt = row.tierCounts?.[t] || 0;
+        crewCounts[t] += cnt;
+        crewSum += cnt * (TIER_SCORE[t] || 0);
+        crewTotal += cnt;
+      }
+    }
+
+    const groupAccum = () => new Map();
+    const factions = groupAccum();
+    const eras = groupAccum();
+    const species = groupAccum();
+    const origins = groupAccum();
+
+    const addBucket = (map, key, mySc, crewSc, orderIdx = 99) => {
+      if (!key) return;
+      const cur = map.get(key) || { key, orderIdx, mySum: 0, myCount: 0, crewSum: 0, crewCount: 0 };
+      cur.mySum += mySc;
+      cur.myCount += 1;
+      if (crewSc != null) {
+        cur.crewSum += crewSc;
+        cur.crewCount += 1;
+      }
+      map.set(key, cur);
+    };
+
+    for (const [rawId, tier] of Object.entries(assignments || {})) {
+      const sc = TIER_SCORE[tier];
+      if (!sc) continue;
+      myCounts[tier] = (myCounts[tier] || 0) + 1;
+      mySum += sc;
+      myTotal += 1;
+      const id = Number(rawId);
+      const comm = commById.get(id);
+      const crewSc = comm ? comm.avgScore : null;
+      const meta = dbIndex?.getMeta?.(id);
+      if (!meta) continue;
+      if (meta.fc && meta.fc !== 'Other / Independent') addBucket(factions, meta.fc, sc, crewSc);
+      if (meta.era && meta.era !== 'Special & Recurring') addBucket(eras, meta.era, sc, crewSc, meta.eraIdx ?? 99);
+      if (meta.spCat) addBucket(species, meta.spCat, sc, crewSc);
+      if (meta.o && !/^(Unknown|—|-)$/i.test(meta.o)) {
+        const sea = meta.o.split('(')[0].split(',')[0].trim();
+        if (sea) addBucket(origins, sea, sc, crewSc);
+      }
+    }
+
+    const finalize = (map, minCount = 2) => [...map.values()]
+      .filter(x => x.myCount >= minCount)
+      .map(x => {
+        const myAvg = Number((x.mySum / x.myCount).toFixed(2));
+        const crewAvg = x.crewCount > 0 ? Number((x.crewSum / x.crewCount).toFixed(2)) : null;
+        return {
+          key: x.key,
+          orderIdx: x.orderIdx,
+          count: x.myCount,
+          myAvg,
+          myTier: scoreToTierLetter(myAvg),
+          crewAvg,
+          delta: crewAvg !== null ? Number((myAvg - crewAvg).toFixed(2)) : null
+        };
+      });
+
+    const factionList = finalize(factions, 2).sort((a, b) => b.myAvg - a.myAvg || b.count - a.count);
+    const eraList = finalize(eras, 2).sort((a, b) => a.orderIdx - b.orderIdx);
+    const speciesList = finalize(species, 2).sort((a, b) => b.myAvg - a.myAvg || b.count - a.count);
+    const originList = finalize(origins, 2).sort((a, b) => b.myAvg - a.myAvg || b.count - a.count);
+
+    return {
+      myTotal,
+      myAvg: myTotal ? Number((mySum / myTotal).toFixed(2)) : null,
+      crewTotal,
+      crewAvg: crewTotal ? Number((crewSum / crewTotal).toFixed(2)) : null,
+      distribution: ORDERED_TIERS.map(t => ({
+        tier: t,
+        myCount: myCounts[t] || 0,
+        myPct: myTotal ? Number(((myCounts[t] / myTotal) * 100).toFixed(1)) : 0,
+        crewPct: crewTotal ? Number(((crewCounts[t] / crewTotal) * 100).toFixed(1)) : 0
+      })),
+      topFactions: factionList.slice(0, 6),
+      bottomFactions: factionList.length > 4 ? [...factionList].reverse().slice(0, 4) : [],
+      eras: eraList,
+      species: speciesList.slice(0, 8),
+      origins: originList.slice(0, 8)
+    };
+  }
+
+  async function loadPortraitImageForCanvas(charId) {
+    const rec = typeof global.getEmbeddedPortrait === 'function' ? global.getEmbeddedPortrait(charId) : null;
+    if (!rec?.src) return null;
+    return new Promise(resolve => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      const t = setTimeout(() => resolve(null), 3000);
+      img.onload = () => { clearTimeout(t); resolve(img.naturalWidth > 0 ? { img, rec } : null); };
+      img.onerror = () => { clearTimeout(t); resolve(null); };
+      img.src = rec.src;
+    });
+  }
+
+  async function exportBeefCardPNG({ nameA, nameB, summary, tierInfo }) {
+    const W = 1200, H = 630;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d', { alpha: false }) || canvas.getContext('2d');
+
+    // Deep maritime parchment & navy spread
+    ctx.fillStyle = '#0d2230';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#d4ae62';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(14, 14, W - 28, H - 28);
+    ctx.strokeStyle = 'rgba(212,174,98,0.35)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(24, 24, W - 48, H - 48);
+
+    // Header
+    ctx.fillStyle = '#d4ae62';
+    ctx.font = 'bold 14px "Cinzel", Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('WORLD ECONOMIC JOURNAL · CREW RIVALRY DISPATCH', W / 2, 56);
+
+    ctx.fillStyle = '#f8ecd1';
+    ctx.font = 'bold 44px "Pirata One", Georgia, serif';
+    ctx.fillText(`${nameA}  vs.  ${nameB}`, W / 2, 108);
+
+    ctx.fillStyle = '#e8c15a';
+    ctx.font = 'bold 24px "Cinzel", Georgia, serif';
+    const matchText = summary.matchPct !== null
+      ? `${summary.matchPct}% MATCH  ·  ${summary.title.toUpperCase()}  ·  ${summary.sharedCount} SHARED`
+      : 'UNCHARTED WATERS';
+    ctx.fillText(matchText, W / 2, 148);
+
+    ctx.fillStyle = 'rgba(212,174,98,0.4)';
+    ctx.fillRect(54, 172, W - 108, 2);
+
+    const love = (summary.mutualLove || []).slice(0, 3);
+    const beef = (summary.beefs || []).slice(0, 3);
+    const neededIds = [...new Set([...love, ...beef].map(x => x.char?.id).filter(Number.isInteger))];
+    const loaded = await Promise.all(neededIds.map(async id => [id, await loadPortraitImageForCanvas(id)]));
+    const imgMap = new Map(loaded);
+
+    const drawPortrait = (charId, x, y, size) => {
+      ctx.fillStyle = '#1b384a';
+      ctx.fillRect(x, y, size, size);
+      const entry = imgMap.get(charId);
+      if (entry?.img) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, size, size);
+        ctx.clip();
+        if (typeof global.drawPortraitDisplay === 'function') {
+          global.drawPortraitDisplay(ctx, entry.img, entry.rec, charId, x, y, size, '#1b384a');
+        } else {
+          ctx.drawImage(entry.img, x, y, size, size);
+        }
+        ctx.restore();
+      }
+      ctx.strokeStyle = '#d4ae62';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, size, size);
+    };
+
+    const drawTierPill = (tier, x, y) => {
+      const info = tierInfo?.[tier] || { bg: '#666', text: '#fff' };
+      ctx.fillStyle = info.bg;
+      ctx.fillRect(x, y, 42, 26);
+      ctx.fillStyle = info.text;
+      ctx.font = 'bold 14px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(tier, x + 21, y + 13);
+    };
+
+    // Left column: Mutual S-Tier Love
+    const leftX = 56;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#7de2a7';
+    ctx.font = 'bold 15px "Cinzel", Georgia, serif';
+    ctx.fillText('MUTUAL S-TIER FAVORITES', leftX, 212);
+
+    if (love.length === 0) {
+      ctx.fillStyle = '#9db4bd';
+      ctx.font = 'italic 18px "EB Garamond", Georgia, serif';
+      ctx.fillText('No shared S-tier legends yet.', leftX, 265);
+    } else {
+      love.forEach((item, i) => {
+        const y = 230 + i * 110;
+        ctx.fillStyle = '#132d3d';
+        ctx.fillRect(leftX, y, 520, 94);
+        ctx.strokeStyle = 'rgba(125,226,167,0.35)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(leftX, y, 520, 94);
+        if (item.char) drawPortrait(item.char.id, leftX + 12, y + 12, 70);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#f6ebd2';
+        ctx.font = 'bold 22px "EB Garamond", Georgia, serif';
+        ctx.fillText(item.name.split(' / ')[0].slice(0, 26), leftX + 98, y + 40);
+        ctx.fillStyle = '#9db4bd';
+        ctx.font = '14px "EB Garamond", Georgia, serif';
+        ctx.fillText(item.sub || '', leftX + 98, y + 64);
+        drawTierPill(item.tierA, leftX + 412, y + 34);
+        drawTierPill(item.tierB, leftX + 462, y + 34);
+      });
+    }
+
+    // Right column: Biggest Beef
+    const rightX = 624;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#f28478';
+    ctx.font = 'bold 15px "Cinzel", Georgia, serif';
+    ctx.fillText('BIGGEST CREW BEEFS', rightX, 212);
+
+    if (beef.length === 0) {
+      ctx.fillStyle = '#9db4bd';
+      ctx.font = 'italic 18px "EB Garamond", Georgia, serif';
+      ctx.fillText('Zero beef — total crew harmony!', rightX, 265);
+    } else {
+      beef.forEach((item, i) => {
+        const y = 230 + i * 110;
+        ctx.fillStyle = '#1b2430';
+        ctx.fillRect(rightX, y, 520, 94);
+        ctx.strokeStyle = 'rgba(242,132,120,0.4)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(rightX, y, 520, 94);
+        if (item.char) drawPortrait(item.char.id, rightX + 12, y + 12, 70);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#f6ebd2';
+        ctx.font = 'bold 22px "EB Garamond", Georgia, serif';
+        ctx.fillText(item.name.split(' / ')[0].slice(0, 24), rightX + 98, y + 38);
+        ctx.fillStyle = '#f2a298';
+        ctx.font = 'bold 13px "Cinzel", Georgia, serif';
+        ctx.fillText(`${item.delta}-TIER CLASH`, rightX + 98, y + 64);
+        drawTierPill(item.tierA, rightX + 408, y + 34);
+        ctx.fillStyle = '#d4ae62';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('vs', rightX + 458, y + 47);
+        drawTierPill(item.tierB, rightX + 468, y + 34);
+      });
+    }
+
+    // Footer
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#a8bec7';
+    ctx.font = 'italic 14px "EB Garamond", Georgia, serif';
+    ctx.fillText('One Piece Ranker · Egghead Edition (Ep. 1138 / Ch. 1104)', W / 2, H - 34);
+
+    return new Promise(resolve => {
+      canvas.toBlob(blob => {
+        if (!blob) return resolve(null);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `one-piece-crew-beef-${nameA.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-vs-${nameB.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        resolve(blob);
+      }, 'image/png');
+    });
+  }
+
   function CommunityView({
     assignments,
     tierOrders,
@@ -515,7 +894,11 @@
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [rivalLoading, setRivalLoading] = useState('');
-    const [rivalData, setRivalData] = useState(null);
+    const [rankerCache, setRankerCache] = useState(() => ({}));
+    const [compareLeftId, setCompareLeftId] = useState('__LOCAL__');
+    const [compareRightId, setCompareRightId] = useState('');
+    const [compareFilter, setCompareFilter] = useState('beef'); // 'beef' | 'love' | 'trash'
+    const [beefExportBusy, setBeefExportBusy] = useState(false);
     const [rivalError, setRivalError] = useState('');
 
     const [syncInfo, setSyncInfo] = useState(() => autoSync.getState());
@@ -694,62 +1077,79 @@
       return items.slice(0, 30);
     }, [data, assignments, arcAssignments, charactersById, arcById]);
 
-    const handleCompareFriend = async contributor => {
-      if (!contributor?.id) return;
-      setRivalLoading(contributor.id);
+    const loadRankerById = useCallback(async id => {
+      if (!id || id === '__LOCAL__') return null;
+      if (rankerCache[id]) return rankerCache[id];
+      const res = await fetch(`/api/community/ranker?id=${encodeURIComponent(id)}`, {
+        credentials: 'same-origin',
+        cache: 'no-store'
+      });
+      const body = await res.json();
+      if (!res.ok) throw new Error(body.error || 'Could not load ranker.');
+      setRankerCache(prev => ({ ...prev, [id]: body }));
+      return body;
+    }, [rankerCache]);
+
+    const openComparePair = useCallback(async (leftId, rightId) => {
+      if (!rightId) return;
+      setRivalLoading(rightId);
       setRivalError('');
       try {
-        const res = await fetch(`/api/community/ranker?id=${encodeURIComponent(contributor.id)}`, {
-          credentials: 'same-origin',
-          cache: 'no-store'
-        });
-        const body = await res.json();
-        if (!res.ok) throw new Error(body.error || 'Could not load ranker.');
-        setRivalData(body);
+        await Promise.all([
+          leftId && leftId !== '__LOCAL__' ? loadRankerById(leftId) : null,
+          rightId && rightId !== '__LOCAL__' ? loadRankerById(rightId) : null
+        ]);
+        setCompareLeftId(leftId || '__LOCAL__');
+        setCompareRightId(rightId);
         global.GrandLineUI?.audio?.playPageFlip?.();
       } catch (err) {
         setRivalError(err.message || 'Could not compare rankings.');
       } finally {
         setRivalLoading('');
       }
+    }, [loadRankerById]);
+
+    const handleCompareFriend = async contributor => {
+      if (!contributor?.id) return;
+      await openComparePair('__LOCAL__', contributor.id);
     };
 
+    const localRankerObj = useMemo(() => ({
+      id: '__LOCAL__',
+      displayName: autoSync.getResolvedName(),
+      flairBadge: syncInfo.flairBadge || '',
+      flairTitle: syncInfo.flairTitle || '',
+      assignments,
+      arcAssignments
+    }), [syncInfo.displayName, syncInfo.flairBadge, syncInfo.flairTitle, assignments, arcAssignments]);
+
+    const leftCompareObj = compareLeftId === '__LOCAL__' ? localRankerObj : (rankerCache[compareLeftId] || null);
+    const rightCompareObj = compareRightId === '__LOCAL__' ? localRankerObj : (rankerCache[compareRightId] || null);
+
     const rivalrySummary = useMemo(() => {
-      if (!rivalData) return null;
-      const shared = [];
-      const sharedS = [];
-      for (const [rawId, theirTier] of Object.entries(rivalData.assignments || {})) {
-        const myTier = assignments[rawId];
-        if (!myTier || !TIER_SCORE[myTier] || !TIER_SCORE[theirTier]) continue;
-        const c = charactersById[rawId];
-        if (!c) continue;
-        const delta = Math.abs(TIER_SCORE[myTier] - TIER_SCORE[theirTier]);
-        shared.push({ key: 'c-' + rawId, name: c.name, sub: c.saga + ' Saga', char: c, myTier, theirTier, delta });
-        if ((myTier === 'S' || myTier === 'S+') && (theirTier === 'S' || theirTier === 'S+')) sharedS.push(c);
-      }
-      for (const [arcId, theirTier] of Object.entries(rivalData.arcAssignments || {})) {
-        const myTier = arcAssignments[arcId];
-        if (!myTier || !TIER_SCORE[myTier] || !TIER_SCORE[theirTier]) continue;
-        const a = arcById[arcId];
-        if (!a) continue;
-        const delta = Math.abs(TIER_SCORE[myTier] - TIER_SCORE[theirTier]);
-        shared.push({ key: 'a-' + arcId, name: `${a.name} (Arc)`, sub: `${a.saga} · Ch. ${a.chapters}`, char: charactersById[a.featuredCharId], myTier, theirTier, delta });
-      }
-      if (shared.length === 0) {
-        return { sharedCount: 0, matchPct: null, title: 'Uncharted Waters', sharedS: [], clashes: [] };
-      }
-      const avgDelta = shared.reduce((s, x) => s + x.delta, 0) / shared.length;
-      const matchPct = Math.max(0, Math.min(100, Math.round((1 - avgDelta / 5) * 100)));
-      const title = matchPct >= 88
-        ? 'Sworn Nakama!'
-        : matchPct >= 72
-          ? 'Grand Line Allies'
-          : matchPct >= 54
-            ? 'Friendly Supernova Rivals'
-            : 'Marine vs. Yonko Beef!';
-      const clashes = shared.filter(x => x.delta >= 1).sort((a, b) => b.delta - a.delta).slice(0, 6);
-      return { sharedCount: shared.length, matchPct, title, sharedS: sharedS.slice(0, 8), clashes };
-    }, [rivalData, assignments, arcAssignments, charactersById, arcById]);
+      if (!leftCompareObj || !rightCompareObj || leftCompareObj.id === rightCompareObj.id) return null;
+      return compareTwoRankers(leftCompareObj, rightCompareObj, charactersById, arcById, global.CharacterDBIndex);
+    }, [leftCompareObj, rightCompareObj, charactersById, arcById]);
+
+    const tasteStats = useMemo(() => {
+      if (!data) return null;
+      return computeTasteStats(assignments, data.characters || [], global.CharacterDBIndex);
+    }, [data, assignments]);
+
+    const renderMiniSparkbar = tierCounts => {
+      if (!tierCounts) return null;
+      const total = ORDERED_TIERS.reduce((s, t) => s + (tierCounts[t] || 0), 0);
+      if (!total) return null;
+      return e('div', {
+        className: 'gl-mini-sparkbar',
+        title: ORDERED_TIERS.map(t => `${t}: ${tierCounts[t] || 0}`).join(' · ')
+      }, ORDERED_TIERS.map(t => {
+        const cnt = tierCounts[t] || 0;
+        if (!cnt) return null;
+        const info = tierInfo[t] || { bg: '#666' };
+        return e('span', { key: t, style: { width: `${(cnt / total) * 100}%`, background: info.bg } });
+      }));
+    };
 
     const renderBar = row => {
       const total = Math.max(1, row.voteCount);
@@ -929,6 +1329,7 @@
             e('img', { src: 'assets/ui-icons/hot-flame.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 15, height: 15 } }),
             e('span', null, `Hot Takes (${(data?.crewHotTakes?.length || 0) + hotTakes.length})`)
           )],
+          ['tastestats', 'Taste Stats'],
           ['contributors', `Rankers & Compare (${data?.contributors?.length || 0})`]
         ].map(([k, lbl]) => e('button', {
           key: k,
@@ -1076,6 +1477,40 @@
             })
           )
         ),
+        ((data.unanimousPicks || []).length > 0 || (data.civilWars || []).length > 0) && e('div', { className: 'gl-locks-wars-grid' },
+          (data.unanimousPicks || []).length > 0 && e('section', { className: 'gl-subcard' },
+            e('h4', { className: 'gl-section-subhead' }, 'Unanimous Crew Locks'),
+            e('div', { className: 'gl-mini-pick-list' },
+              data.unanimousPicks.slice(0, 6).map(row => {
+                const ch = charactersById[row.id];
+                if (!ch) return null;
+                const info = tierInfo[row.consensusTier] || { bg: '#666', text: '#fff' };
+                return e('button', { key: row.id, type: 'button', className: 'gl-mini-pick-row', onClick: ev => onOpenDossier && onOpenDossier(ch.id, ev) },
+                  e(PortraitComponent, { char: ch, size: 34, rounded: 4 }),
+                  e('span', { className: 'gl-mini-pick-name' }, ch.name),
+                  e('span', { className: 'gl-mini-tier', style: { background: info.bg, color: info.text } }, row.consensusTier),
+                  e('small', null, `σ ${row.stdDev.toFixed(2)} · ${row.voteCount}v`)
+                );
+              })
+            )
+          ),
+          (data.civilWars || []).length > 0 && e('section', { className: 'gl-subcard' },
+            e('h4', { className: 'gl-section-subhead' }, 'Biggest Crew Civil Wars'),
+            e('div', { className: 'gl-mini-pick-list' },
+              data.civilWars.slice(0, 6).map(row => {
+                const ch = charactersById[row.id];
+                if (!ch) return null;
+                const info = tierInfo[row.consensusTier] || { bg: '#666', text: '#fff' };
+                return e('button', { key: row.id, type: 'button', className: 'gl-mini-pick-row', onClick: ev => onOpenDossier && onOpenDossier(ch.id, ev) },
+                  e(PortraitComponent, { char: ch, size: 34, rounded: 4 }),
+                  e('span', { className: 'gl-mini-pick-name' }, ch.name),
+                  e('span', { className: 'gl-mini-tier', style: { background: info.bg, color: info.text } }, row.consensusTier),
+                  e('small', { className: 'is-hot' }, `σ ${row.stdDev.toFixed(2)} · ${row.voteCount}v`)
+                );
+              })
+            )
+          )
+        ),
         e('section', { className: 'gl-crew-takes-box' },
           e('h4', { className: 'gl-section-subhead gl-inline-icon-label' },
             e('img', { src: 'assets/ui-icons/hot-flame.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 17, height: 17 } }),
@@ -1170,66 +1605,316 @@
             )
       ),
 
+      !loading && data && subTab === 'tastestats' && tasteStats && (
+        tasteStats.myTotal === 0
+          ? e('div', { className: 'opx-empty' }, 'Judge a few characters first to unlock your Vivre Card Taste Stats compared against the Crew Average!')
+          : e('div', { className: 'gl-taste-wrap' },
+              e('section', { className: 'gl-subcard' },
+                e('div', { className: 'gl-taste-head' },
+                  e('div', null,
+                    e('div', { className: 'opx-folio-kicker' }, 'VIVRE CARD BIAS PROFILE'),
+                    e('h3', { style: { margin: '2px 0 0', fontFamily: 'var(--gl-display)', fontSize: 28, fontWeight: 400 } }, 'Your Tier Curve vs. Crew Average')
+                  ),
+                  e('div', { className: 'gl-taste-avgs' },
+                    e('span', null, `Your Avg: `, e('strong', null, `${tasteStats.myAvg}/6 (${scoreToTierLetter(tasteStats.myAvg)})`)),
+                    tasteStats.crewAvg !== null && e('span', null, `Crew Avg: `, e('strong', null, `${tasteStats.crewAvg}/6 (${scoreToTierLetter(tasteStats.crewAvg)})`))
+                  )
+                ),
+                e('div', { className: 'gl-curve-rows' },
+                  tasteStats.distribution.map(row => {
+                    const info = tierInfo[row.tier] || { bg: '#666', text: '#fff' };
+                    return e('div', { key: row.tier, className: 'gl-curve-row' },
+                      e('span', { className: 'gl-mini-tier', style: { background: info.bg, color: info.text, minWidth: 32, textAlign: 'center' } }, row.tier),
+                      e('div', { className: 'gl-curve-bars' },
+                        e('div', { className: 'gl-curve-bar is-mine', title: `You: ${row.myPct}% (${row.myCount})` },
+                          e('span', { style: { width: `${Math.min(100, row.myPct * 2.2)}%`, background: info.bg } }),
+                          e('small', null, `You ${row.myPct}%`)
+                        ),
+                        e('div', { className: 'gl-curve-bar is-crew', title: `Crew: ${row.crewPct}%` },
+                          e('span', { style: { width: `${Math.min(100, row.crewPct * 2.2)}%` } }),
+                          e('small', null, `Crew ${row.crewPct}%`)
+                        )
+                      )
+                    );
+                  })
+                )
+              ),
+
+              e('div', { className: 'gl-taste-grid' },
+                tasteStats.topFactions.length > 0 && e('section', { className: 'gl-subcard' },
+                  e('h4', { className: 'gl-section-subhead' }, 'Top Loved Factions'),
+                  e('div', { className: 'gl-bias-list' },
+                    tasteStats.topFactions.map(f => {
+                      const info = tierInfo[f.myTier] || { bg: '#666', text: '#fff' };
+                      return e('div', { key: f.key, className: 'gl-bias-row' },
+                        e('div', { className: 'gl-bias-name' }, e('strong', null, f.key), e('small', null, `${f.count} ranked`)),
+                        e('span', { className: 'gl-mini-tier', style: { background: info.bg, color: info.text } }, `${f.myTier} · ${f.myAvg}`),
+                        f.delta !== null && e('span', { className: 'gl-delta-pill ' + (f.delta >= 0 ? 'is-pos' : 'is-neg') }, `${f.delta >= 0 ? '+' : ''}${f.delta} vs crew`)
+                      );
+                    })
+                  )
+                ),
+                tasteStats.bottomFactions.length > 0 && e('section', { className: 'gl-subcard' },
+                  e('h4', { className: 'gl-section-subhead' }, 'Harshly Judged Factions'),
+                  e('div', { className: 'gl-bias-list' },
+                    tasteStats.bottomFactions.map(f => {
+                      const info = tierInfo[f.myTier] || { bg: '#666', text: '#fff' };
+                      return e('div', { key: f.key, className: 'gl-bias-row' },
+                        e('div', { className: 'gl-bias-name' }, e('strong', null, f.key), e('small', null, `${f.count} ranked`)),
+                        e('span', { className: 'gl-mini-tier', style: { background: info.bg, color: info.text } }, `${f.myTier} · ${f.myAvg}`),
+                        f.delta !== null && e('span', { className: 'gl-delta-pill ' + (f.delta >= 0 ? 'is-pos' : 'is-neg') }, `${f.delta >= 0 ? '+' : ''}${f.delta} vs crew`)
+                      );
+                    })
+                  )
+                )
+              ),
+
+              tasteStats.eras.length > 0 && e('section', { className: 'gl-subcard' },
+                e('h4', { className: 'gl-section-subhead' }, 'Story Era Taste (Chronological)'),
+                e('div', { className: 'gl-era-grid' },
+                  tasteStats.eras.map(er => {
+                    const info = tierInfo[er.myTier] || { bg: '#666', text: '#fff' };
+                    return e('div', { key: er.key, className: 'gl-era-pill' },
+                      e('div', { className: 'gl-era-pill-top' },
+                        e('strong', null, er.key),
+                        e('span', { className: 'gl-mini-tier', style: { background: info.bg, color: info.text } }, er.myTier)
+                      ),
+                      e('small', null, `${er.myAvg}/6 (${er.count})${er.delta !== null ? ` · ${er.delta >= 0 ? '+' : ''}${er.delta} vs crew` : ''}`)
+                    );
+                  })
+                )
+              ),
+
+              (tasteStats.species.length > 0 || tasteStats.origins.length > 0) && e('div', { className: 'gl-taste-grid' },
+                tasteStats.species.length > 0 && e('section', { className: 'gl-subcard' },
+                  e('h4', { className: 'gl-section-subhead' }, 'Species Affinity'),
+                  e('div', { className: 'gl-bias-list' },
+                    tasteStats.species.map(sp => {
+                      const info = tierInfo[sp.myTier] || { bg: '#666', text: '#fff' };
+                      return e('div', { key: sp.key, className: 'gl-bias-row' },
+                        e('div', { className: 'gl-bias-name' }, e('strong', null, sp.key), e('small', null, `${sp.count} ranked`)),
+                        e('span', { className: 'gl-mini-tier', style: { background: info.bg, color: info.text } }, `${sp.myTier} · ${sp.myAvg}`),
+                        sp.delta !== null && e('span', { className: 'gl-delta-pill ' + (sp.delta >= 0 ? 'is-pos' : 'is-neg') }, `${sp.delta >= 0 ? '+' : ''}${sp.delta}`)
+                      );
+                    })
+                  )
+                ),
+                tasteStats.origins.length > 0 && e('section', { className: 'gl-subcard' },
+                  e('h4', { className: 'gl-section-subhead' }, 'Origin Sea Affinity'),
+                  e('div', { className: 'gl-bias-list' },
+                    tasteStats.origins.map(or => {
+                      const info = tierInfo[or.myTier] || { bg: '#666', text: '#fff' };
+                      return e('div', { key: or.key, className: 'gl-bias-row' },
+                        e('div', { className: 'gl-bias-name' }, e('strong', null, or.key), e('small', null, `${or.count} ranked`)),
+                        e('span', { className: 'gl-mini-tier', style: { background: info.bg, color: info.text } }, `${or.myTier} · ${or.myAvg}`),
+                        or.delta !== null && e('span', { className: 'gl-delta-pill ' + (or.delta >= 0 ? 'is-pos' : 'is-neg') }, `${or.delta >= 0 ? '+' : ''}${or.delta}`)
+                      );
+                    })
+                  )
+                )
+              )
+            )
+      ),
+
       !loading && data && subTab === 'contributors' && (
         data.contributors.length === 0
           ? e('div', { className: 'opx-empty' }, 'No submissions yet. Publish your ranking above, then invite friends to compare crews!')
           : e('div', { className: 'gl-rivalry-wrap' },
+              /* Crew Chemistry & Superlatives Strip */
+              data.superlatives && Object.values(data.superlatives).some(Boolean) && e('section', { className: 'gl-superlatives-strip', 'aria-label': 'Crew Chemistry and Superlatives' },
+                data.superlatives.closestNakama && e('button', {
+                  type: 'button',
+                  className: 'gl-sup-card is-clickable',
+                  onClick: () => openComparePair(data.superlatives.closestNakama.aId, data.superlatives.closestNakama.bId)
+                },
+                  e('small', null, 'CLOSEST NAKAMA'),
+                  e('strong', null, `${data.superlatives.closestNakama.aName} & ${data.superlatives.closestNakama.bName}`),
+                  e('span', null, `${data.superlatives.closestNakama.compatibilityPct}% match (${data.superlatives.closestNakama.shared} shared)`)
+                ),
+                data.superlatives.swornRivals && e('button', {
+                  type: 'button',
+                  className: 'gl-sup-card is-clickable is-hot',
+                  onClick: () => openComparePair(data.superlatives.swornRivals.aId, data.superlatives.swornRivals.bId)
+                },
+                  e('small', null, 'SWORN RIVALS'),
+                  e('strong', null, `${data.superlatives.swornRivals.aName} vs. ${data.superlatives.swornRivals.bName}`),
+                  e('span', null, `${data.superlatives.swornRivals.compatibilityPct}% match (${data.superlatives.swornRivals.shared} shared)`)
+                ),
+                data.superlatives.generousCaptain && e('div', { className: 'gl-sup-card' },
+                  e('small', null, 'GENEROUS CAPTAIN'),
+                  e('strong', null, data.superlatives.generousCaptain.displayName),
+                  e('span', null, `Avg ${data.superlatives.generousCaptain.avgTier} (${data.superlatives.generousCaptain.avgScore}/6)`)
+                ),
+                data.superlatives.harshCritic && e('div', { className: 'gl-sup-card' },
+                  e('small', null, 'HARSH CRITIC'),
+                  e('strong', null, data.superlatives.harshCritic.displayName),
+                  e('span', null, `Avg ${data.superlatives.harshCritic.avgTier} (${data.superlatives.harshCritic.avgScore}/6)`)
+                ),
+                data.superlatives.mostContrarian && e('div', { className: 'gl-sup-card' },
+                  e('small', null, 'MOST CONTRARIAN'),
+                  e('strong', null, data.superlatives.mostContrarian.displayName),
+                  e('span', null, `±${data.superlatives.mostContrarian.contrarianScore} tiers from crew`)
+                )
+              ),
+
+              /* Any-vs-Any Crew Compare Selector Bar */
+              e('div', { className: 'gl-any-compare-bar' },
+                e('strong', null, 'Compare Any Two Crews'),
+                e('div', { className: 'gl-any-compare-pickers' },
+                  e('select', {
+                    'aria-label': 'Ranker A',
+                    value: compareLeftId,
+                    onChange: ev => {
+                      const v = ev.target.value;
+                      if (compareRightId) openComparePair(v, compareRightId);
+                      else setCompareLeftId(v);
+                    }
+                  },
+                    e('option', { value: '__LOCAL__' }, `You (${autoSync.getResolvedName()})`),
+                    data.contributors.map(c => e('option', { key: c.id, value: c.id }, `${c.displayName} (${c.characterCount})`))
+                  ),
+                  e('span', { className: 'gl-any-vs' }, 'vs.'),
+                  e('select', {
+                    'aria-label': 'Ranker B',
+                    value: compareRightId,
+                    onChange: ev => {
+                      const v = ev.target.value;
+                      if (v) openComparePair(compareLeftId, v);
+                      else setCompareRightId('');
+                    }
+                  },
+                    e('option', { value: '' }, 'Choose a crew member…'),
+                    data.contributors.map(c => e('option', { key: c.id, value: c.id }, `${c.displayName} (${c.characterCount})`))
+                  )
+                )
+              ),
+
               rivalError && e('div', { className: 'opx-error', role: 'alert' }, rivalError),
-              rivalData && rivalrySummary && e('section', { className: 'gl-rivalry-card', 'aria-label': `Crew Comparison with ${rivalData.displayName}` },
+
+              leftCompareObj && rightCompareObj && rivalrySummary && e('section', { className: 'gl-rivalry-card', 'aria-label': `Crew Comparison ${leftCompareObj.displayName} vs ${rightCompareObj.displayName}` },
                 e('div', { className: 'gl-rivalry-head' },
                   e('div', null,
                     e('div', { className: 'opx-folio-kicker' }, 'HEAD-TO-HEAD PIRATE RIVALRY'),
-                    e('h3', null, `You vs. ${rivalData.displayName}`, renderFlair(rivalData.flairBadge, rivalData.flairTitle))
+                    e('h3', null,
+                      `${leftCompareObj.displayName} vs. ${rightCompareObj.displayName}`,
+                      renderFlair(rightCompareObj.flairBadge, rightCompareObj.flairTitle)
+                    )
                   ),
                   e('div', { className: 'gl-rivalry-score' },
                     rivalrySummary.matchPct !== null
                       ? e(React.Fragment, null,
                           e('strong', null, `${rivalrySummary.matchPct}%`),
-                          e('span', null, `${rivalrySummary.title} · ${rivalrySummary.sharedCount} shared`)
+                          e('span', null, `${rivalrySummary.title} · ${rivalrySummary.sharedCount} shared · ${rivalrySummary.exactMatches} exact`)
                         )
                       : e('span', null, 'Rank some of the same characters or arcs to calculate match %!'),
-                    e('button', { type: 'button', className: 'opx-comm-btn', style: { padding: '6px 10px', fontSize: 11 }, onClick: () => setRivalData(null) }, 'Close')
+                    e('div', { style: { display: 'flex', gap: 6, flexWrap: 'wrap' } },
+                      rivalrySummary.sharedCount > 0 && e('button', {
+                        type: 'button',
+                        className: 'opx-comm-btn',
+                        style: { padding: '6px 10px', fontSize: 11 },
+                        disabled: beefExportBusy,
+                        onClick: async () => {
+                          setBeefExportBusy(true);
+                          try {
+                            await exportBeefCardPNG({
+                              nameA: leftCompareObj.displayName,
+                              nameB: rightCompareObj.displayName,
+                              summary: rivalrySummary,
+                              tierInfo
+                            });
+                          } finally { setBeefExportBusy(false); }
+                        }
+                      }, beefExportBusy ? 'Rendering…' : 'Export Beef Card PNG'),
+                      e('button', { type: 'button', className: 'opx-comm-btn', style: { padding: '6px 10px', fontSize: 11 }, onClick: () => setCompareRightId('') }, 'Close')
+                    )
                   )
                 ),
-                rivalrySummary.sharedS.length > 0 && e('div', { className: 'gl-rivalry-section' },
-                  e('h4', null, `Shared S-Tier Legends (${rivalrySummary.sharedS.length})`),
-                  e('div', { className: 'gl-rivalry-shared-s' },
-                    rivalrySummary.sharedS.map(c => e('div', { key: c.id, className: 'gl-rivalry-chip' },
-                      e(PortraitComponent, { char: c, size: 36, rounded: 4 }),
-                      e('span', null, c.name)
-                    ))
-                  )
-                ),
-                rivalrySummary.clashes.length > 0 && e('div', { className: 'gl-rivalry-section' },
-                  e('h4', null, 'Biggest Disagreements & Beef'),
-                  e('div', { className: 'gl-rivalry-clashes' },
-                    rivalrySummary.clashes.map(cl => e('div', { key: cl.key, className: 'gl-clash-item' },
-                      cl.char && e(PortraitComponent, { char: cl.char, size: 42, rounded: 4 }),
-                      e('div', { style: { flex: 1, minWidth: 0 } },
-                        e('strong', null, cl.name),
-                        e('small', { style: { display: 'block', opacity: 0.78 } }, cl.sub)
-                      ),
-                      e('span', { className: 'gl-clash-delta' }, `You: ${cl.myTier} vs. ${rivalData.displayName}: ${cl.theirTier}`),
-                      e('span', { className: 'opx-hot-stamp' }, `${cl.delta}-TIER CLASH`)
-                    ))
+
+                rivalrySummary.sharedCount > 0 && e(React.Fragment, null,
+                  e('div', { className: 'gl-compare-tabs', role: 'tablist' },
+                    [
+                      ['beef', `Biggest Beef (${rivalrySummary.beefs.length})`],
+                      ['love', `Mutual S-Tier Love (${rivalrySummary.mutualLove.length})`],
+                      ['trash', `Mutual D/F Trash (${rivalrySummary.mutualTrash.length})`]
+                    ].map(([k, lbl]) => e('button', {
+                      key: k,
+                      type: 'button',
+                      role: 'tab',
+                      'aria-selected': compareFilter === k,
+                      onClick: () => setCompareFilter(k)
+                    }, lbl))
+                  ),
+
+                  compareFilter === 'beef' && (
+                    rivalrySummary.beefs.length === 0
+                      ? e('p', { className: 'gl-compare-empty' }, 'No disagreements on shared picks yet — total crew harmony!')
+                      : e('div', { className: 'gl-rivalry-clashes' },
+                          rivalrySummary.beefs.map(cl => e('div', { key: cl.key, className: 'gl-clash-item' },
+                            cl.char && e(PortraitComponent, { char: cl.char, size: 42, rounded: 4 }),
+                            e('div', { style: { flex: 1, minWidth: 0 } },
+                              e('strong', null, cl.name),
+                              e('small', { style: { display: 'block', opacity: 0.78 } }, cl.sub)
+                            ),
+                            e('span', { className: 'gl-clash-delta' }, `${leftCompareObj.displayName}: ${cl.tierA} vs. ${rightCompareObj.displayName}: ${cl.tierB}`),
+                            e('span', { className: 'opx-hot-stamp' }, `${cl.delta}-TIER CLASH`)
+                          ))
+                        )
+                  ),
+
+                  compareFilter === 'love' && (
+                    rivalrySummary.mutualLove.length === 0
+                      ? e('p', { className: 'gl-compare-empty' }, 'No shared S / S+ legends yet.')
+                      : e('div', { className: 'gl-rivalry-shared-s' },
+                          rivalrySummary.mutualLove.map(item => e('div', { key: item.key, className: 'gl-rivalry-chip' },
+                            item.char && e(PortraitComponent, { char: item.char, size: 36, rounded: 4 }),
+                            e('span', null, item.name)
+                          ))
+                        )
+                  ),
+
+                  compareFilter === 'trash' && (
+                    rivalrySummary.mutualTrash.length === 0
+                      ? e('p', { className: 'gl-compare-empty' }, 'No shared D/F-tier picks yet.')
+                      : e('div', { className: 'gl-rivalry-shared-s' },
+                          rivalrySummary.mutualTrash.map(item => e('div', { key: item.key, className: 'gl-rivalry-chip' },
+                            item.char && e(PortraitComponent, { char: item.char, size: 36, rounded: 4 }),
+                            e('span', null, `${item.name} (${item.tierA}/${item.tierB})`)
+                          ))
+                        )
+                  ),
+
+                  rivalrySummary.eraDeltas.length > 0 && e('div', { className: 'gl-rivalry-section' },
+                    e('h4', null, `Era-by-Era Taste Delta (${leftCompareObj.displayName} vs. ${rightCompareObj.displayName})`),
+                    e('div', { className: 'gl-era-delta-list' },
+                      rivalrySummary.eraDeltas.map(er => e('div', { key: er.era, className: 'gl-era-delta-chip' },
+                        e('strong', null, er.era),
+                        e('span', null, `${er.avgA} vs ${er.avgB}`),
+                        e('small', { className: er.delta > 0.2 ? 'is-pos' : er.delta < -0.2 ? 'is-neg' : '' },
+                          Math.abs(er.delta) < 0.15 ? 'Even' : er.delta > 0 ? `${leftCompareObj.displayName} +${er.delta}` : `${rightCompareObj.displayName} +${Math.abs(er.delta)}`
+                        )
+                      ))
+                    )
                   )
                 )
               ),
+
               e('div', { className: 'opx-list' },
                 data.contributors.map(c => e('div', { key: c.id, className: 'opx-row' },
                   e('div', { className: 'opx-row-main' },
                     e('div', { className: 'opx-row-name', style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
                       e('span', null, c.displayName),
-                      renderFlair(c.flairBadge, c.flairTitle)
+                      renderFlair(c.flairBadge, c.flairTitle),
+                      c.avgTier && e('span', { className: 'gl-avg-pill' }, `Avg ${c.avgTier} (${c.avgScore})`)
                     ),
-                    e('div', { className: 'opx-row-sub' }, `${c.characterCount} characters · ${c.arcCount} arcs · Updated ${new Date(c.updatedAt).toLocaleString()}`)
+                    e('div', { className: 'opx-row-sub' }, `${c.characterCount} characters · ${c.arcCount} arcs · Updated ${new Date(c.updatedAt).toLocaleString()}`),
+                    renderMiniSparkbar(c.tierCounts)
                   ),
                   e('button', {
                     type: 'button',
                     className: 'opx-comm-btn',
                     disabled: rivalLoading === c.id,
                     onClick: () => handleCompareFriend(c)
-                  }, rivalLoading === c.id ? 'Loading…' : rivalData?.id === c.id ? '✓ Comparing' : '⚔ Compare Crews')
+                  }, rivalLoading === c.id ? 'Loading…' : compareRightId === c.id && compareLeftId === '__LOCAL__' ? '✓ Comparing' : '⚔ Compare Crews')
                 ))
               )
             )
@@ -1449,5 +2134,5 @@
     );
   }
 
-  global.CommunityRanker = Object.freeze({ View: CommunityView, TopBarSyncBox, WelcomeModal, PasscodePanel, autoSync, CREW_BADGES, CREW_TITLES, isFlairUnlocked });
+  global.CommunityRanker = Object.freeze({ View: CommunityView, TopBarSyncBox, WelcomeModal, PasscodePanel, autoSync, CREW_BADGES, CREW_TITLES, isFlairUnlocked, compareTwoRankers, computeTasteStats, exportBeefCardPNG });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -30,11 +30,19 @@ test('v28 frontend add-ons and End-of-Egghead expansion parse cleanly and verify
   vm.runInContext(await readFile(resolve(PUBLIC, 'assets/egghead-expansion.js'), 'utf8'), ctx);
   vm.runInContext(await readFile(resolve(PUBLIC, 'assets/arc-ranker.js'), 'utf8'), ctx);
 
-  // Verify 32 canonical arcs through Egghead Island (Spoiler-Safe Ep. 1138 / Ch. 1104)
-  assert.equal(ctx.ArcRanker.ARCS.length, 32);
-  assert.equal(ctx.ArcRanker.ARC_IDS.size, 32);
+  // Verify 32 main canonical arcs + 20 canon mini-arcs & cover stories (52 total, Spoiler-Safe Ep. 1138 / Ch. 1104)
+  assert.equal(ctx.ArcRanker.MAIN_ARCS.length, 32);
+  assert.equal(ctx.ArcRanker.MINI_ARCS.length, 20);
+  assert.equal(ctx.ArcRanker.ARCS.length, 52);
+  assert.equal(ctx.ArcRanker.ARC_IDS.size, 52);
+  assert.equal(ARC_IDS.size, 52);
   assert.ok(ARC_IDS.has('egghead-island'));
+  assert.ok(ARC_IDS.has('gaimon-island'));
+  assert.ok(ARC_IDS.has('buggy-crew-adventure'));
+  assert.ok(ARC_IDS.has('germa-66-excursion'));
   assert.equal(ctx.ArcRanker.ARC_BY_ID['egghead-island'].chapters, '1058–1104 (Ep. 1138)');
+  assert.equal(ctx.ArcRanker.ARC_BY_ID['gaimon-island'].kind, 'mini');
+  assert.equal(ctx.ArcRanker.ARC_BY_ID['buggy-crew-adventure'].badge, 'Cover Story');
 
   // Verify all 63 Egghead additions & portraits exist on disk and contain zero post-Ep 1138 / Ch 1104 spoilers
   assert.equal(ctx.EGGHEAD_ROSTER_ADDITIONS.length, 63);
@@ -1048,4 +1056,189 @@ test('GrandLineBGM streams grand-line-bgm.mp3 with HTTP 206 byte ranges and pers
   bgm.setEnabled(false);
   assert.equal(bgm.getState().enabled, false);
   assert.equal(store.has('op-tier-v5'), false);
+});
+
+
+test('Adaptive Board Export layout keeps full 1,318-character roster compact and below canvas/size caps', async () => {
+  const ctx = vm.createContext({ window: {}, Math, Number, Boolean, String, JSON, Set, Map, Array, Object });
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/tier-organizer.js'), 'utf8'), ctx);
+  const fn = ctx.TierOrganizer.computeBoardExportLayout;
+  assert.equal(typeof fn, 'function');
+
+  const small = fn(120);
+  const full = fn(1318);
+  assert.equal(small.COLS, 10);
+  assert.equal(full.COLS, 26);
+  assert.ok(full.CHIP < small.CHIP);
+  // Worst-case 1,318 height stays well below 6,000px (and way under Chromium's 16,384px limit)
+  const worstRows = Math.ceil(1318 / full.COLS) + 7;
+  const worstH = full.HEADER_H + full.FOOTER_H + full.PAGE_PAD * 2 + worstRows * (full.CHIP + full.NAME_H + full.ROW_GAP) + 8 * (full.TIER_PAD * 2 + 8);
+  assert.ok(worstH < 6000, `Expected full 1,318 board height < 6000px, got ${worstH}`);
+});
+
+test('TierOrganizer handles auto-seed, exact jump, batch move, 3-bucket triage, and 4-card Quartet Elo without touching op-tier-v5', async () => {
+  const store = new Map();
+  const ctx = vm.createContext({
+    window: {}, Math, Number, Boolean, String, JSON, Set, Map, Array, Object,
+    localStorage: {
+      getItem: k => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v))
+    }
+  });
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/character-db-index.js'), 'utf8'), ctx);
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/tier-organizer.js'), 'utf8'), ctx);
+  const TO = ctx.TierOrganizer;
+  assert.ok(TO);
+
+  // Auto-seed presets
+  const ids = [496, 0, 9, 553];
+  const byChrono = Array.from(TO.computeSeedOrder(ids, 'chrono', { dbIndex: ctx.CharacterDBIndex }));
+  assert.deepEqual(byChrono, [0, 9, 553, 496]);
+
+  const byFavs = Array.from(TO.computeSeedOrder([9, 553, 0, 496], 'favorites', { favorites: new Set([496, 0]) }));
+  assert.deepEqual(byFavs.slice(0, 2), [0, 496]);
+
+  const byConsensus = Array.from(TO.computeSeedOrder([0, 9, 496, 553], 'consensus', { communityScores: { 553: 5.9, 9: 5.7, 0: 5.5, 496: 5.1 } }));
+  assert.deepEqual(byConsensus, [553, 9, 0, 496]);
+
+  // Exact jump + batch move + 3-bucket triage
+  assert.deepEqual(Array.from(TO.moveIdToPosition([10, 20, 30, 40], 40, 2)), [10, 40, 20, 30]);
+  assert.deepEqual(Array.from(TO.batchMoveIds([1, 2, 3, 4, 5], new Set([2, 5]), 'top')), [2, 5, 1, 3, 4]);
+  assert.deepEqual(Array.from(TO.combineTriageBuckets([9], [0, 36], [15], [41])), [9, 0, 36, 41, 15]);
+
+  // 4-Card Quartet Elo updates (1st > 2nd > 3rd > 4th -> strictly ordered ratings)
+  const r1 = TO.applyQuartetRound({ 0: 1500, 9: 1500, 36: 1500, 24: 1500 }, [9, 0, 24, 36], 20);
+  assert.ok(r1[9] > r1[0] && r1[0] > r1[24] && r1[24] > r1[36]);
+  const nextQ = TO.pickNextQuartet([0, 9, 24, 36, 25, 87], r1, { 0: 1, 9: 1, 24: 1, 36: 1, 25: 0, 87: 0 }, 4, [9, 0, 24, 36]);
+  assert.equal(nextQ.length, 4);
+  assert.equal(new Set(nextQ).size, 4);
+
+  TO.writeQuickPlacePref(true);
+  assert.equal(TO.readQuickPlacePref(), true);
+  assert.equal(store.has('op-tier-v5'), false);
+});
+
+test('Community store computes Crew Chemistry pairs, Superlatives, Unanimous Locks, Civil Wars, and accepts canon mini-arcs', () => {
+  const community = createCommunityStore({
+    dbPath: ':memory:',
+    validCharacterIds: new Set([0, 1, 9, 15, 24, 36, 41]),
+    validArcIds: ARC_IDS
+  });
+  try {
+    community.submitRanking({
+      displayName: 'LuffyFan',
+      assignments: { 0: 'S+', 9: 'S', 36: 'S', 24: 'A', 1: 'S', 15: 'B', 41: 'F' },
+      arcAssignments: { 'enies-lobby': 'S', 'gaimon-island': 'A', 'buggy-crew-adventure': 'S' }
+    });
+    community.submitRanking({
+      displayName: 'ZoroNakama',
+      assignments: { 0: 'S', 9: 'S+', 36: 'S', 24: 'A', 1: 'S', 15: 'B', 41: 'F' },
+      arcAssignments: { 'enies-lobby': 'S', 'gaimon-island': 'B' }
+    });
+    community.submitRanking({
+      displayName: 'HotTakeChaos',
+      assignments: { 0: 'D', 9: 'F', 36: 'D', 24: 'F', 1: 'C', 15: 'S', 41: 'S+' },
+      arcAssignments: { 'gaimon-island': 'S' }
+    });
+
+    const agg = community.getAggregate();
+    assert.ok(agg.superlatives.closestNakama);
+    assert.ok(agg.superlatives.swornRivals);
+    assert.ok(agg.superlatives.closestNakama.compatibilityPct > agg.superlatives.swornRivals.compatibilityPct);
+    assert.equal(agg.superlatives.mostContrarian.displayName, 'HotTakeChaos');
+    assert.ok(agg.superlatives.generousCaptain);
+    assert.ok(agg.superlatives.harshCritic);
+    assert.ok(agg.contributors.every(c => c.tierCounts && typeof c.avgScore === 'number'));
+    assert.ok(agg.civilWars.some(c => c.id === 41), 'Expected Batchee (S+ vs F) in crew civilWars');
+    assert.ok(agg.arcs.some(a => a.id === 'gaimon-island'));
+    assert.ok(agg.arcs.some(a => a.id === 'buggy-crew-adventure'));
+  } finally {
+    community.close();
+  }
+});
+
+test('Gemini Battle generates 2K 3:2 2-page manga chapter spreads with flat labeled reference portraits and smart suggestions', async () => {
+  const calls = [];
+  const mockClient = {
+    interactions: {
+      async create(params) {
+        calls.push(params);
+        return { output_image: { data: Buffer.from('FAKE2KSPREAD').toString('base64'), mime_type: 'image/png' } };
+      }
+    }
+  };
+  const engine = createGeminiBattleEngine({
+    client: mockClient,
+    loadPortraitBytes: async id => ({ buffer: Buffer.from(`IMG-${id}`), mimeType: 'image/webp' })
+  });
+
+  const panel = await engine.generateBattlePanel({
+    leftFighter: { id: 41, name: 'Batchee', affiliation: 'Baratie', species: 'Animal (Fly)', summary: 'A fly that Fullbody placed in his soup at the Baratie to embarrass Sanji.' },
+    rightFighter: { id: 287, name: 'Edward Newgate / Whitebeard', affiliation: 'Whitebeard Pirates', species: 'Human', summary: 'Captain of the Whitebeard Pirates and strongest man in the world.' },
+    verdict: 'left',
+    headline: 'Batchee Ruins Whitebeard’s Sake Bowl!',
+    summary: 'Batchee dives straight into Whitebeard’s bowl, triggering an instant Oda gag victory.',
+    playByPlay: ['Batchee buzzes furiously over the deck.', 'Whitebeard swings Murakumogiri and misses the tiny fly.'],
+    mode: 'comedy',
+    style: 'manga',
+    stage: 'marineford'
+  });
+
+  assert.equal(panel.usedReferences.left, true);
+  assert.equal(panel.usedReferences.right, true);
+  assert.equal(calls.length, 1);
+  const req = calls[0];
+  assert.equal(req.response_format.aspect_ratio, '3:2');
+  assert.equal(req.response_format.image_size, '2K');
+  assert.ok(Array.isArray(req.input), 'Interactions input should be a flat content parts array');
+  assert.ok(req.input.some(p => p.type === 'text' && /TWO-PAGE One Piece manga chapter spread/i.test(p.text)));
+  assert.ok(req.input.some(p => p.type === 'text' && /A fly that Fullbody placed in his soup/i.test(p.text)));
+  assert.equal(req.input.filter(p => p.type === 'image').length, 2);
+
+  // Verify smart battle suggestions & Community compareTwoRankers / computeTasteStats
+  const ctx = vm.createContext({ window: {}, Math, Number, Boolean, String, JSON, Set, Map, Array, Object });
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/character-db-index.js'), 'utf8'), ctx);
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/gemini-battle.js'), 'utf8'), ctx);
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/community-ranker.js'), 'utf8'), ctx);
+
+  const chars = {
+    0: { id: 0, name: 'Monkey D. Luffy', saga: 'East Blue' },
+    9: { id: 9, name: 'Roronoa Zoro', saga: 'East Blue' },
+    41: { id: 41, name: 'Batchee', saga: 'East Blue' },
+    287: { id: 287, name: 'Edward Newgate / Whitebeard', saga: 'Summit War' },
+    553: { id: 553, name: 'Charlotte Katakuri', saga: 'Four Emperors' }
+  };
+  const smart = ctx.GeminiBattle.buildSmartBattleSuggestions({
+    assignments: { 0: 'S+', 9: 'S', 41: 'S', 553: 'S', 287: 'F' },
+    tierOrders: { 'S+': [0], S: [9, 41, 553], F: [287] },
+    favorites: new Set([0, 41]),
+    charactersById: chars,
+    communitySummary: {
+      characters: [
+        { id: 0, avgScore: 5.8, consensusTier: 'S', stdDev: 0.4, voteCount: 4, tierCounts: { 'S+': 1, S: 3, A: 0, B: 0, C: 0, D: 0, F: 0 } },
+        { id: 41, avgScore: 1.5, consensusTier: 'D', stdDev: 2.1, voteCount: 4, tierCounts: { 'S+': 0, S: 1, A: 0, B: 0, C: 0, D: 1, F: 2 } },
+        { id: 287, avgScore: 5.6, consensusTier: 'S', stdDev: 1.7, voteCount: 4, tierCounts: { 'S+': 0, S: 3, A: 0, B: 0, C: 0, D: 0, F: 1 } }
+      ]
+    }
+  });
+  assert.ok(smart.length >= 3);
+  assert.ok(smart.some(s => /Crown Defense/i.test(s.tag)));
+  assert.ok(smart.some(s => /Hot Take/i.test(s.tag)));
+
+  const cmp = ctx.CommunityRanker.compareTwoRankers(
+    { assignments: { 0: 'S+', 9: 'S', 41: 'S', 287: 'F' } },
+    { assignments: { 0: 'S', 9: 'S', 41: 'F', 287: 'S' } },
+    chars,
+    {},
+    ctx.CharacterDBIndex
+  );
+  assert.equal(cmp.sharedCount, 4);
+  assert.equal(cmp.mutualLove.length, 2);
+  assert.ok(cmp.beefs.length >= 2);
 });

@@ -320,9 +320,192 @@
         'Bartholomew Kuma & Ginny’s devastating life story — culminating in Kuma racing across the sea to save Bonney.',
         'Gear 5 Luffy vs. Rob Lucci and Admiral Kizaru, Saint Saturn’s ominous arrival on Egghead, and Kuma’s unforgettable punch.'
       ]
+    },
+    /* ---------- CANON MINI-ARCS & MANGA COVER STORY SERIALS (SPOILER-SAFE THROUGH CH. 1104) ---------- */
+    {
+      id: 'gaimon-island', order: 33, kind: 'mini', badge: 'Mini-Arc', name: 'Island of Rare Animals (Gaimon)', saga: 'East Blue', chapters: '22', chapterCount: 1, featuredCharId: 21,
+      summary: 'Between Orange Town and Syrup Village, the crew lands on an island of bizarre creatures and meets Gaimon, a pirate stuck inside a treasure chest.',
+      highlights: [
+        'Gaimon has guarded five treasure chests atop a cliff for twenty years after getting wedged inside an empty chest.',
+        'Luffy climbs up, discovers the chests are empty, and offers Gaimon a place on his crew.',
+        'Gaimon declines to stay behind and protect the island’s rare animals, parting as Luffy’s friend.'
+      ]
+    },
+    {
+      id: 'buggy-crew-adventure', order: 34, kind: 'mini', badge: 'Cover Story', name: "Buggy's Crew Adventure Chronicles", saga: 'East Blue', chapters: '35–75', chapterCount: 28, featuredCharId: 15,
+      summary: 'After Luffy sends Buggy flying, a shrunken Buggy wanders the East Blue, befriends Gaimon, allies with Alvida, and reclaims his crew.',
+      highlights: [
+        'Buggy washes up on the Island of Rare Animals and shares a drink with Gaimon.',
+        'Richie accidentally becomes captain while Mohji and Cabaji duel over leadership of the crew.',
+        'Buggy teams up with a Slip-Slip-transformed Alvida and rescues his crew from the Kumate Tribe.'
+      ]
+    },
+    {
+      id: 'diary-of-koby-meppo', order: 35, kind: 'mini', badge: 'Cover Story', name: 'Diary of Koby-Meppo', saga: 'East Blue', chapters: '83–119', chapterCount: 30, featuredCharId: 10,
+      summary: 'Chore boys Koby and Helmeppo stand up to an escaping Axe-Hand Morgan and earn brutal personal training under Vice Admiral Garp.',
+      highlights: [
+        'Morgan slashes Vice Admiral Garp in his sleep and takes his own son Helmeppo hostage.',
+        'Koby blocks a Marine cannon to save Helmeppo, prompting Garp to recruit both boys to Marine HQ.',
+        'Rigorous day-and-night training transforms Koby and Helmeppo from chore boys into true Marines.'
+      ]
+    },
+    {
+      id: 'jango-dance-paradise', order: 36, kind: 'mini', badge: 'Cover Story', name: "Jango's Dance Paradise", saga: 'Alabasta', chapters: '126–172', chapterCount: 37, featuredCharId: 28,
+      summary: 'Left behind after Syrup Village, hypnotist Jango enters a dance contest, befriends Marine Fullbody, and enlists under Captain Hina.',
+      highlights: [
+        'Jango and Fullbody bond at Mirrorball Island’s dance competition before realizing they are pirate and Marine.',
+        'Together they drive off the Tulip Pirates, and Fullbody takes a demotion to spare Jango from execution.',
+        'Both fall head over heels for Captain Hina and join her Marine division.'
+      ]
+    },
+    {
+      id: 'hatchan-sea-floor-stroll', order: 37, kind: 'mini', badge: 'Cover Story', name: "Hatchan's Sea-Floor Stroll", saga: 'Alabasta', chapters: '182–228', chapterCount: 40, featuredCharId: 49,
+      summary: 'Escaping Marine custody, Hatchan crosses the sea floor, rescues mermaid Camie and Pappag, and opens his floating takoyaki stand.',
+      highlights: [
+        'Hatchan gives away food and treasure to hungry sea creatures along his underwater journey.',
+        'He rescues Camie and Pappag from the Macro Pirates and earns the respect of a starving catfish village.',
+        'With Octopako’s rejection behind him, Hatchan launches his dream business: Takoyaki 8.'
+      ]
+    },
+    {
+      id: 'wapol-omnivorous-hurrah', order: 38, kind: 'mini', badge: 'Cover Story', name: "Wapol's Omnivorous Hurrah", saga: 'Sky Island', chapters: '236–262', chapterCount: 23, featuredCharId: 84,
+      summary: 'Exiled and broke after Drum Island, Wapol eats street junk, invents Wapometal toys, and builds a new kingdom from scratch.',
+      highlights: [
+        'A homeless Wapol turns garbage into toys for local kids using his Munch-Munch Fruit.',
+        'His toys accidentally forge the miraculous shape-memory alloy Wapometal, making him a tycoon.',
+        'Wapol marries Miss Universe and is later recognized by the World Government as King of Evil Black Drum.'
+      ]
+    },
+    {
+      id: 'ace-blackbeard-search', order: 39, kind: 'mini', badge: 'Cover Story', name: "Ace's Great Blackbeard Search", saga: 'Sky Island', chapters: '272–305', chapterCount: 29, featuredCharId: 279,
+      summary: 'Hunting Teach across Paradise, Ace mistakes a lookalike doctor for Blackbeard, helps milkmaid Moda, and infiltrates Marine Base G-2.',
+      highlights: [
+        'Ace punches Dr. Blackbeard by mistake and gets thrown into a river before Moda rescues him.',
+        'Disguised as a Marine officer, Ace sneaks into G-2, eats their cafeteria dry, and steals Blackbeard intel.',
+        'Before escaping, Ace delivers Moda’s letter to Vice Admiral Comil and secures milk supplies for her family.'
+      ]
+    },
+    {
+      id: 'gedatsu-blue-sea-life', order: 40, kind: 'mini', badge: 'Cover Story', name: "Gedatsu's Accidental Blue-Sea Life", saga: 'Water 7', chapters: '314–348', chapterCount: 32, featuredCharId: 149,
+      summary: 'Surviving a 10,000-meter fall from Skypiea, absent-minded former Priest Gedatsu digs a hot-spring resort connected straight to Alabasta.',
+      highlights: [
+        'Gedatsu teams up with Goro, Kohza’s uncle, to search for hot springs on Ukkari Island.',
+        'After befriending the Earth Boss mole and Forest Boss monkey, their tunnel pops out in Alabasta’s Yuba.',
+        'King Cobra, Vivi, and Kohza become the first royal guests at Ukkari Hot-Spring Island.'
+      ]
+    },
+    {
+      id: 'goldenweek-baroque-works', order: 41, kind: 'mini', badge: 'Cover Story', name: 'Miss Goldenweek’s "Operation: Meet Baroque Works"', saga: 'Water 7', chapters: '359–413', chapterCount: 42, featuredCharId: 82,
+      summary: 'Miss Goldenweek, Mr. 5, and Miss Valentine break into a Marine prison to rescue their Baroque Works partners and start a new life.',
+      highlights: [
+        'Miss Goldenweek uses Colors Trap on Marines and even forces Crocodile to show his dream of being Pirate King.',
+        'Crocodile and Mr. 1 refuse to escape and stay behind, while Mr. 2 and Mr. 3 are recaptured and sent to Impel Down.',
+        'The freed officer agents reunite with Paula and open the New Spiders Cafe together.'
+      ]
+    },
+    {
+      id: 'enel-space-operations', order: 42, kind: 'mini', badge: 'Cover Story', name: "Enel's Great Space Operations", saga: 'Thriller Bark', chapters: '428–474', chapterCount: 38, featuredCharId: 144,
+      summary: 'Enel reaches the Moon aboard the Maxim, defeats Space Pirates, recharges ancient Automata, and uncovers the lost origin of the Sky Peoples.',
+      highlights: [
+        'Enel zaps Spacey and his fellow Automata back to life while casually obliterating the Space Pirates.',
+        'Deep beneath the lunar surface lies Bilca, an ancient underground city powered by Enel’s lightning.',
+        'Ancient wall murals reveal winged ancestors of Skypieans, Shandians, and Birkans originally flew from the Moon to the Blue Planet.'
+      ]
+    },
+    {
+      id: 'cp9-independent-report', order: 43, kind: 'mini', badge: 'Cover Story', name: "CP9's Independent Report", saga: 'Summit War', chapters: '491–528', chapterCount: 33, featuredCharId: 181,
+      summary: 'Fleeing Enies Lobby as fugitives, CP9 busks in St. Poplar to pay for Rob Lucci’s medical care, returns home, and vows revenge on Spandam.',
+      highlights: [
+        'Blueno pulls the unconscious agents out through an Air Door and they walk the sea train tracks to St. Poplar.',
+        'Kaku, Jabra, Kumadori, and Kalifa put on street shows and clean streets to pay for Lucci’s hospital bill.',
+        'After smashing Captain Very Good’s pursuit squad on their home island, Lucci calls Spandam promising they will return.'
+      ]
+    },
+    {
+      id: 'straw-hat-separation', order: 44, kind: 'mini', badge: 'Cover Story', name: "Straw Hat's Separation Serial", saga: 'Summit War', chapters: '543–560', chapterCount: 16, featuredCharId: 217,
+      summary: 'Tracks each scattered Straw Hat across the globe after Bartholomew Kuma sends them flying from Sabaody Archipelago.',
+      highlights: [
+        'Sanji flees Kamabakka Kingdom, Robin endures Tequila Wolf before Revolutionary liberation, and Franky lands in Karakuri’s winter lab.',
+        'Usopp battles giant insects on the Boin Archipelago, Chopper mediates on Torino Kingdom, and Nami studies weather on Weatheria.',
+        'Brook is worshipped as Satan on Namakura Island while Zoro recovers with Perona on Mihawk’s Kuraigana Island.'
+      ]
+    },
+    {
+      id: 'chapter-zero-strong-world', order: 45, kind: 'mini', badge: 'Canon Special', name: 'Chapter 0: Strong World (20 Years Ago)', saga: 'Summit War', chapters: '0', chapterCount: 1, featuredCharId: 161,
+      summary: 'Oda’s canonical historical prologue chronicling the Edd War, Roger’s execution era, and Golden Lion Shiki’s breakout from Impel Down.',
+      highlights: [
+        'Gol D. Roger refuses Shiki’s alliance at the Edd War, where a sudden freak storm sinks half of Shiki’s armada.',
+        'Enraged by Roger’s capture, Shiki raids Marineford solo and fights both Garp and Sengoku, leveling half the base.',
+        'Shiki severs his own legs to become the first prisoner in history to escape Impel Down, glimpsing young Shanks, Mihawk, Crocodile, and Dragon.'
+      ]
+    },
+    {
+      id: 'decks-of-the-world', order: 46, kind: 'mini', badge: 'Cover Story', name: 'From the Decks of the World', saga: 'Fishman Island', chapters: '613–668', chapterCount: 48, featuredCharId: 6,
+      summary: 'Two years after the Summit War, every friend and rival from Foosha Village to Twin Cape reacts to news of the Straw Hats’ return.',
+      highlights: [
+        'Makino cradles a baby in Foosha Village; Kaya studies medicine; Zeff and the Baratie expand with sister ships.',
+        'Vivi, Dalton, Gan Fall, Iceburg, and Galley-La celebrate the news while Crocus shares a drink with a mysterious cloaked visitor.',
+        'Reveals Ace and Whitebeard’s graves in the New World with three sake cups resting at Ace’s stone.'
+      ]
+    },
+    {
+      id: 'caribou-new-world', order: 47, kind: 'mini', badge: 'Cover Story', name: "Caribou's Kehihihihi in the New World", saga: 'Dressrosa', chapters: '674–731', chapterCount: 46, featuredCharId: 345,
+      summary: 'Washed up on one of Kaidou’s winter islands, Caribou is mistaken for revolutionary Gaburu, wrecks a weapons factory, and is captured by X Drake.',
+      highlights: [
+        'An elderly woman nurses Caribou back to health believing he is her late rebel grandson, Gaburu.',
+        'Caribou unintentionally leads a workers’ uprising and swallows Iron Boy Scotch’s weapons factory whole.',
+        'X Drake arrives in his Allosaurus form, defeats Caribou, and hauls him straight toward Wano.'
+      ]
+    },
+    {
+      id: 'jinbe-solo-journey', order: 48, kind: 'mini', badge: 'Cover Story', name: 'Solo Journey of Jinbe, Knight of the Sea', saga: 'Dressrosa', chapters: '751–785', chapterCount: 28, featuredCharId: 280,
+      summary: 'Sailing back toward Luffy, Jinbe helps a lost Sea Kitten, confronts Wadatsumi over sunken ruins, and recovers a Poneglyph.',
+      highlights: [
+        'Jinbe tracks down the culprit throwing ruined buildings onto a coastal town — a remorseful Wadatsumi.',
+        'Jinbe scolds Wadatsumi, returns the ruins to the Sea Beasts, and recruits Wadatsumi as a traveling companion.',
+        'Among the sunken ruins, Jinbe uncovers a Poneglyph and carries it with him toward Whole Cake Island.'
+      ]
+    },
+    {
+      id: 'decks-500-million-man', order: 49, kind: 'mini', badge: 'Cover Story', name: 'From the Decks of the World: The 500,000,000 Man Arc', saga: 'Four Emperors', chapters: '805–838', chapterCount: 25, featuredCharId: 1,
+      summary: 'Across the Four Seas and Grand Line, allies react to the Straw Hats’ skyrocketing post-Dressrosa bounties — including God Usopp and Sanji’s "Only Alive" poster.',
+      highlights: [
+        'Foosha Village, Syrup Village, Cocoyasi Village, and Baratie toast the crew’s massive new bounties.',
+        'Boa Hancock drapes an enormous Luffy poster across Amazon Lily while Dressrosa unveils statues of Luffy, Usopp, and Kyros.',
+        'Shanks reads the newspaper smiling at a wedding on a ruined island.'
+      ]
+    },
+    {
+      id: 'straw-hat-grand-fleet', order: 50, kind: 'mini', badge: 'Cover Story', name: 'The Stories of the Self-Proclaimed Straw Hat Grand Fleet', saga: 'Four Emperors', chapters: '864–919', chapterCount: 45, featuredCharId: 420,
+      summary: 'Checks in on all seven Grand Fleet captains after Dressrosa as they make waves across the New World in Luffy’s name.',
+      highlights: [
+        'Bartolomeo peddles Straw Hat merch on an island under Shanks’s protection and brazenly burns the Red-Hair flag.',
+        'Cavendish boasts of his past, Sai breaks off his arranged marriage for Baby 5, and Ideo ends a thousand-year war.',
+        'Leo guards King Riku to the Levely, Hajrudin leaves Buggy’s Delivery with the New Giant Warrior Pirates, and Orlumbus quits the Standing Kingdom.'
+      ]
+    },
+    {
+      id: 'bege-oh-my-family', order: 51, kind: 'mini', badge: 'Cover Story', name: '"Gang" Bege\'s Oh My Family', saga: 'Four Emperors', chapters: '948–994', chapterCount: 37, featuredCharId: 247,
+      summary: 'After escaping Whole Cake Island, Capone Bege and Chiffon sail to Dressrosa to reunite Chiffon with Lola and discover Pound survived.',
+      highlights: [
+        'The Fire Tank Pirates liberate Dressrosa from the Germ Pirates and rescue Lola from Marines.',
+        'Lola marries Gotti while Pound washes ashore and finally proves to both twin daughters that he is their father.',
+        'The reunited family sails away safely from the Marines aboard the Nostra Castello.'
+      ]
+    },
+    {
+      id: 'germa-66-excursion', order: 52, kind: 'mini', badge: 'Cover Story', name: "Germa 66's Ahh... An Emotionless Excursion", saga: 'Final Saga', chapters: '1035–1078', chapterCount: 34, featuredCharId: 531,
+      summary: 'Germa 66 raids Whole Cake Island to free Niji and Yonji, crossing paths with Caesar Clown and Blackbeard’s invasion of Totto Land.',
+      highlights: [
+        'Ichiji and Reiju storm Chocolat Town, clash with Oven and Katakuri, and break Niji and Yonji out of Mont-d’Or’s book.',
+        'Kuzan and Van Augur freeze Cracker, invade Totto Land, and abduct Charlotte Pudding.',
+        'Caesar Clown escapes with Germa, triggering a flashback to MADS and a new alliance with Judge: NEO MADS.'
+      ]
     }
   ]);
 
+  const MAIN_ARCS = Object.freeze(ARCS.filter(a => a.kind !== 'mini'));
+  const MINI_ARCS = Object.freeze(ARCS.filter(a => a.kind === 'mini'));
   const ARC_BY_ID = Object.fromEntries(ARCS.map(a => [a.id, a]));
   const ARC_IDS = new Set(ARCS.map(a => a.id));
   const TIERS = ['S', 'A', 'B', 'C', 'D', 'F', '?'];
@@ -523,6 +706,7 @@
 
     const rankedCount = Object.keys(arcAssignments).length;
     const [subView, setSubView] = useState(() => (rankedCount < ARCS.length ? 'judge' : 'board'));
+    const [arcScope, setArcScope] = useState('all'); // 'all' | 'main' | 'mini'
     const [sagaFilter, setSagaFilter] = useState('All');
     const [dragId, setDragId] = useState(null);
     const [dragOverTier, setDragOverTier] = useState(null);
@@ -539,6 +723,16 @@
     const [judgeCursor, setJudgeCursor] = useState(0);
     const [skippedArcIds, setSkippedArcIds] = useState(() => new Set());
     const [verdictFlash, setVerdictFlash] = useState(null);
+
+    const scopedArcs = useMemo(() => {
+      if (arcScope === 'main') return MAIN_ARCS;
+      if (arcScope === 'mini') return MINI_ARCS;
+      return ARCS;
+    }, [arcScope]);
+    const scopedRankedCount = useMemo(
+      () => scopedArcs.filter(a => Boolean(arcAssignments[a.id])).length,
+      [scopedArcs, arcAssignments]
+    );
 
     const addArcNoteItem = useCallback((arcId, kind, rawText) => {
       const text = String(rawText || '').trim().slice(0, 140);
@@ -566,15 +760,15 @@
 
     const sagas = useMemo(() => ['All', ...new Set(ARCS.map(a => a.saga))], []);
     const unrankedArcs = useMemo(
-      () => ARCS.filter(a => !arcAssignments[a.id] && (sagaFilter === 'All' || a.saga === sagaFilter)),
-      [arcAssignments, sagaFilter]
+      () => scopedArcs.filter(a => !arcAssignments[a.id] && (sagaFilter === 'All' || a.saga === sagaFilter)),
+      [scopedArcs, arcAssignments, sagaFilter]
     );
 
     const judgeQueue = useMemo(() => {
-      const pending = ARCS.filter(a => !arcAssignments[a.id] && !skippedArcIds.has(a.id));
+      const pending = scopedArcs.filter(a => !arcAssignments[a.id] && !skippedArcIds.has(a.id));
       if (pending.length > 0) return pending;
-      return ARCS.filter(a => !arcAssignments[a.id]);
-    }, [arcAssignments, skippedArcIds]);
+      return scopedArcs.filter(a => !arcAssignments[a.id]);
+    }, [scopedArcs, arcAssignments, skippedArcIds]);
 
     const currentJudgeArc = judgeQueue.length > 0 ? judgeQueue[judgeCursor % judgeQueue.length] : null;
 
@@ -719,12 +913,59 @@
       );
     };
 
+    const renderKindBadge = arc => {
+      if (arc.kind !== 'mini') return null;
+      return e('span', {
+        className: 'opx-mini-badge',
+        style: {
+          display: 'inline-block',
+          padding: '2px 7px',
+          borderRadius: 3,
+          fontSize: 10,
+          fontWeight: 700,
+          letterSpacing: '0.07em',
+          textTransform: 'uppercase',
+          background: '#6e4e1f',
+          color: '#fff4d6',
+          border: '1px solid rgba(255, 232, 175, 0.35)'
+        }
+      }, arc.badge || 'Mini-Arc');
+    };
+
+    const renderScopeBar = () => e('div', {
+      className: 'gl-arc-scope-bar',
+      role: 'group',
+      'aria-label': 'Filter main arcs and canon mini-arcs',
+      style: { display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14, alignItems: 'center' }
+    },
+      [
+        ['all', `All Canon (${ARCS.length})`],
+        ['main', `Main Arcs (${MAIN_ARCS.length})`],
+        ['mini', `Mini-Arcs & Cover Stories (${MINI_ARCS.length})`]
+      ].map(([val, label]) => e('button', {
+        key: val,
+        type: 'button',
+        'aria-pressed': arcScope === val,
+        onClick: () => { setArcScope(val); setJudgeCursor(0); },
+        style: {
+          minHeight: 32,
+          padding: '4px 11px',
+          borderRadius: 99,
+          fontSize: 12,
+          fontWeight: 600,
+          border: '1px solid var(--gl-rule, rgba(145,114,64,0.45))',
+          background: arcScope === val ? '#b34636' : 'transparent',
+          color: arcScope === val ? '#fff5de' : 'inherit'
+        }
+      }, label))
+    );
+
     return e('section', { className: 'opx-workspace opx-workspace--arcs', 'aria-label': 'Story Arc Ranker' },
       e('header', { className: 'opx-header' },
         e('div', null,
           e('div', { className: 'opx-folio-kicker' }, 'LOG POSE VOYAGE CHART · EP. 1138 / CH. 1104'),
           e('h2', null, 'Story Arcs'),
-          e('p', { className: 'opx-sub' }, `Grade all ${ARCS.length} canonical One Piece arcs through Egghead Island, log your Pros & Cons, and chart your Grand Line voyage. ${rankedCount}/${ARCS.length} charted.`)
+          e('p', { className: 'opx-sub' }, `Grade all ${MAIN_ARCS.length} canonical story arcs plus ${MINI_ARCS.length} canon mini-arcs & cover stories through Egghead Island, log your Pros & Cons, and chart your Grand Line voyage. ${rankedCount}/${ARCS.length} charted.`)
         ),
         e('div', { className: 'opx-tabs', role: 'tablist', 'aria-label': 'Arc ranker views' },
           [['judge', 'Arc Judge'], ['board', 'Tier Board'], ['map', 'Voyage Map'], ['duel', 'Arc Duel'], ['share', 'Summary']].map(([k, lbl]) =>
@@ -739,15 +980,17 @@
         )
       ),
 
+      (subView === 'judge' || subView === 'board' || subView === 'map') && renderScopeBar(),
+
       /* ---------- 1. INTERACTIVE ARC JUDGE SPOTLIGHT MODE ---------- */
       subView === 'judge' && e('div', { className: 'gl-arc-judge' },
         e('div', { className: 'gl-arc-judge-progress' },
           e('div', { className: 'gl-arc-judge-progress-copy' },
-            e('strong', null, `${rankedCount} / ${ARCS.length} Story Arcs Judged`),
-            e('span', null, currentJudgeArc ? `Up next: #${currentJudgeArc.order} ${currentJudgeArc.name}` : 'Every canonical arc through Egghead charted!')
+            e('strong', null, `${scopedRankedCount} / ${scopedArcs.length} ${arcScope === 'mini' ? 'Mini-Arcs & Cover Stories' : arcScope === 'main' ? 'Main Story Arcs' : 'Story Arcs & Mini-Arcs'} Judged`),
+            e('span', null, currentJudgeArc ? `Up next: #${currentJudgeArc.order} ${currentJudgeArc.name}` : 'Every arc in this filter is charted!')
           ),
           e('div', { className: 'gl-sea-meter-bar' },
-            e('span', { style: { width: `${Math.round((rankedCount / ARCS.length) * 100)}%` } })
+            e('span', { style: { width: `${Math.round((scopedRankedCount / Math.max(1, scopedArcs.length)) * 100)}%` } })
           )
         ),
 
@@ -759,8 +1002,8 @@
 
         !currentJudgeArc
           ? e('div', { className: 'opx-card', style: { textAlign: 'center', padding: 32 } },
-              e('h3', { style: { fontFamily: 'var(--gl-display)', fontSize: 34, margin: '0 0 8px' } }, 'All 32 Canonical Arcs Charted!'),
-              e('p', { style: { margin: '0 0 18px', fontSize: 16 } }, 'Your Log Pose has charted every arc from Romance Dawn to Egghead Island. Refine head-to-head standings in Arc Duel or share your Pros & Cons Summary!'),
+              e('h3', { style: { fontFamily: 'var(--gl-display)', fontSize: 34, margin: '0 0 8px' } }, `All ${scopedArcs.length} ${arcScope === 'mini' ? 'Mini-Arcs' : arcScope === 'main' ? 'Main Arcs' : 'Canonical Arcs & Mini-Arcs'} Charted!`),
+              e('p', { style: { margin: '0 0 18px', fontSize: 16 } }, 'Your Log Pose has charted every arc in this filter. Refine head-to-head standings in Arc Duel or share your Pros & Cons Summary!'),
               e('div', { style: { display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap' } },
                 e('button', { type: 'button', className: 'opx-comm-btn', onClick: () => setSubView('board') }, 'Open Tier Board'),
                 e('button', { type: 'button', className: 'opx-comm-btn', onClick: () => setSubView('duel') }, 'Start Arc Duel'),
@@ -778,9 +1021,10 @@
                   ),
                   e('div', { className: 'gl-arc-spotlight-info' },
                     e('div', { className: 'gl-arc-spotlight-badges' },
-                      e('span', { className: 'opx-route-order' }, `ARC #${arc.order} OF ${ARCS.length}`),
+                      e('span', { className: 'opx-route-order' }, arc.kind === 'mini' ? `MINI-ARC #${arc.order - MAIN_ARCS.length}` : `ARC #${arc.order} OF ${MAIN_ARCS.length}`),
+                      renderKindBadge(arc),
                       e('span', { className: 'opx-pill', style: { background: getSagaBg(arc.saga) } }, `${arc.saga} Saga`),
-                      e('span', { className: 'gl-fact-chip' }, `Ch. ${arc.chapters} · ${arc.chapterCount} chapters`)
+                      e('span', { className: 'gl-fact-chip' }, arc.badge === 'Cover Story' ? `Covers Ch. ${arc.chapters} · ${arc.chapterCount} parts` : `Ch. ${arc.chapters} · ${arc.chapterCount} ch.`)
                     ),
                     e('h3', { className: 'gl-arc-spotlight-title' }, arc.name),
                     e('p', { className: 'gl-arc-spotlight-lead' }, arc.summary),
@@ -869,17 +1113,18 @@
         const avgToLetter = v => (v >= 5.5 ? 'S' : v >= 4.5 ? 'A' : v >= 3.5 ? 'B' : v >= 2.5 ? 'C' : v >= 1.5 ? 'D' : 'F');
 
         const ERAS = [
-          { title: 'East Blue Sea', sub: 'Chapters 1–100 · Where the Straw Hat crew sets sail', sagas: ['East Blue'] },
-          { title: 'Grand Line · Paradise', sub: 'Chapters 101–597 · Alabasta through the Summit War', sagas: ['Alabasta', 'Sky Island', 'Water 7', 'Thriller Bark', 'Summit War'] },
-          { title: 'Grand Line · New World', sub: 'Chapters 598–1057 · Fish-Man Island through Wano Country', sagas: ['Fishman Island', 'Dressrosa', 'Four Emperors'] },
-          { title: 'Final Saga · Egghead', sub: 'Ep. 1138 / Ch. 1104 · Future Island, Kuma’s Past & Saint Saturn’s Arrival', sagas: ['Final Saga'] }
-        ];
+          { title: 'East Blue Sea', sub: 'Chapters 1–100 · Where the Straw Hat crew sets sail', filter: a => a.kind !== 'mini' && ['East Blue'].includes(a.saga) },
+          { title: 'Grand Line · Paradise', sub: 'Chapters 101–597 · Alabasta through the Summit War', filter: a => a.kind !== 'mini' && ['Alabasta', 'Sky Island', 'Water 7', 'Thriller Bark', 'Summit War'].includes(a.saga) },
+          { title: 'Grand Line · New World', sub: 'Chapters 598–1057 · Fish-Man Island through Wano Country', filter: a => a.kind !== 'mini' && ['Fishman Island', 'Dressrosa', 'Four Emperors'].includes(a.saga) },
+          { title: 'Final Saga · Egghead', sub: 'Ep. 1138 / Ch. 1104 · Future Island, Kuma’s Past & Saint Saturn’s Arrival', filter: a => a.kind !== 'mini' && ['Final Saga'].includes(a.saga) },
+          { title: 'Canon Mini-Arcs & Cover Stories', sub: 'Gaimon, Chapter 0 & all 18 canonical Manga Cover Page Serials through Ch. 1078', filter: a => a.kind === 'mini' }
+        ].filter(era => scopedArcs.some(era.filter));
 
         return e('div', { className: 'opx-voyage-map' },
           e('div', { className: 'gl-voyage-summary' },
             e('div', { className: 'gl-sea-meters' },
               ERAS.map(era => {
-                const eraArcs = ARCS.filter(a => era.sagas.includes(a.saga));
+                const eraArcs = scopedArcs.filter(era.filter);
                 const done = eraArcs.filter(a => Boolean(arcAssignments[a.id])).length;
                 const pct = eraArcs.length ? Math.round((done / eraArcs.length) * 100) : 0;
                 return e('div', { key: era.title, className: 'gl-sea-meter' },
@@ -903,7 +1148,7 @@
             )
           ),
           ERAS.map(era => {
-            const eraArcs = ARCS.filter(a => era.sagas.includes(a.saga));
+            const eraArcs = scopedArcs.filter(era.filter);
             const doneCount = eraArcs.filter(a => Boolean(arcAssignments[a.id])).length;
             const maxCh = 149;
             return e('section', { key: era.title, className: 'opx-voyage-era' },
@@ -924,7 +1169,8 @@
                       fc && e(PortraitComponent, { char: fc, size: 52, rounded: 4 }),
                       e('div', { style: { flex: 1, minWidth: 0 } },
                         e('div', { style: { display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 3 } },
-                          e('span', { className: 'opx-route-order' }, '#' + arc.order),
+                          e('span', { className: 'opx-route-order' }, arc.kind === 'mini' ? `M${arc.order - MAIN_ARCS.length}` : '#' + arc.order),
+                          renderKindBadge(arc),
                           e('span', { className: 'opx-pill', style: { background: getSagaBg(arc.saga) } }, arc.saga),
                           curTier && e('span', { className: 'opx-tier-badge', style: { background: tInfo?.bg || '#555', color: tInfo?.text || '#fff', fontSize: 11, padding: '1px 7px', minWidth: 22 } }, curTier),
                           renderNoteBadge(arc.id)
@@ -1049,11 +1295,12 @@
                       fc && e(PortraitComponent, { char: fc, size: 58, rounded: 4 }),
                       e('div', { style: { flex: 1, minWidth: 0 } },
                         e('div', { style: { display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' } },
+                          renderKindBadge(arc),
                           e('span', { className: 'opx-pill', style: { background: getSagaBg(arc.saga) } }, arc.saga),
                           renderNoteBadge(arc.id)
                         ),
-                        e('h4', null, `${arc.order}. ${arc.name}`),
-                        e('small', null, `Chapters ${arc.chapters} (${arc.chapterCount} ch.)`)
+                        e('h4', null, `${arc.kind === 'mini' ? `M${arc.order - MAIN_ARCS.length}` : arc.order}. ${arc.name}`),
+                        e('small', null, arc.badge === 'Cover Story' ? `Covers Ch. ${arc.chapters} (${arc.chapterCount} parts)` : `Chapters ${arc.chapters} (${arc.chapterCount} ch.)`)
                       )
                     ),
                     renderHighlights(arc),
@@ -1188,6 +1435,8 @@
 
   global.ArcRanker = Object.freeze({
     ARCS,
+    MAIN_ARCS,
+    MINI_ARCS,
     ARC_BY_ID,
     ARC_IDS,
     validate,

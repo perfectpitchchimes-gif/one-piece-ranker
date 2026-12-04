@@ -66,16 +66,19 @@ export const BATTLE_MODES = Object.freeze({
 
 export const PANEL_STYLES = Object.freeze({
   manga: {
-    label: 'Shonen Manga Ink',
-    prompt: 'High-contrast Japanese shonen manga double-page action panel, crisp ink linework, dramatic speed lines, halftone screentones, dynamic impact frames, zero speech bubbles or text overlays.'
+    label: '2-Page Shonen Manga Chapter Spread',
+    aspectRatio: '3:2',
+    prompt: 'Authentic printed black-and-white Weekly Shonen Jump TWO-PAGE One Piece manga chapter spread drawn in Eiichiro Oda\'s unmistakable ink style: crisp G-pen linework, solid jet-black ink fills, hand-inked crosshatching, halftone screentone dots, dramatic speedlines, crisp white panel gutters, a visible vertical book-fold center spine gutter separating the left page and right page, rectangular double-bordered Oda character nameplate boxes, clean uppercase English speech bubbles, bold hand-lettered Japanese katakana SFX (ゴゴゴ..., ドドン!!, ドゴォン!!, シーン...), and an authentic bottom-right ONE PIECE chapter-end footer badge. Pure monochrome black ink on white manga paper — ZERO color, ZERO airbrushed grey digital blur.'
   },
   color: {
     label: 'Anime Color Spread',
-    prompt: 'Vibrant One Piece style anime key visual color spread, bold cel shading, glowing haki lightning and elemental clash effects, cinematic composition, zero text overlays.'
+    aspectRatio: '16:9',
+    prompt: 'Vibrant One Piece style anime key visual double-page color spread, bold hand-inked outlines, rich cel shading, glowing Conqueror Haki lightning and elemental clash effects, cinematic Eiichiro Oda composition, zero speech bubbles.'
   },
   poster: {
     label: 'Epic Clash Illustration',
-    prompt: 'Dramatic painterly pirate fantasy battle illustration with dynamic low-angle lighting, sea spray, dramatic clouds, and intense visual storytelling, zero text overlays.'
+    aspectRatio: '16:9',
+    prompt: 'Dramatic painterly Eiichiro Oda pirate fantasy battle illustration with dynamic low-angle lighting, roaring sea spray, billowing clouds, and intense visual storytelling, zero text overlays.'
   }
 });
 
@@ -223,7 +226,7 @@ export function createGeminiBattleEngine({
   imageModel = process.env.GEMINI_IMAGE_MODEL || DEFAULT_IMAGE_MODEL,
   loadPortraitBytes = async () => null,
   timeoutMs = 45000,
-  imageTimeoutMs = 60000
+  imageTimeoutMs = 95000
 } = {}) {
   const ai = client || (apiKey ? new GoogleGenAI({ apiKey }) : null);
   if (!ai) {
@@ -296,42 +299,130 @@ export function createGeminiBattleEngine({
     }
   }
 
-  async function generateBattlePanel({ leftFighter, rightFighter, scenePrompt, style = 'manga', stage = 'neutral', signal } = {}) {
+  function describeFighterForArt(fighter) {
+    const bits = [fighter.name];
+    if (fighter.affiliation) bits.push(`Affiliation/Epithet: ${fighter.affiliation}`);
+    if (fighter.species) bits.push(`Species: ${fighter.species}`);
+    if (fighter.summary) bits.push(`Canon identity: ${fighter.summary}`);
+    if (fighter.abilities) bits.push(`Abilities: ${fighter.abilities}`);
+    if (fighter.equipment) bits.push(`Equipment: ${fighter.equipment}`);
+    const appearanceFact = (fighter.reviewedFacts || []).find(f => f.field === 'appearance');
+    if (appearanceFact?.value) bits.push(`Appearance: ${appearanceFact.value}`);
+    return bits.join(' | ');
+  }
+
+  async function generateBattlePanel({
+    leftFighter,
+    rightFighter,
+    scenePrompt,
+    verdict = '',
+    headline = '',
+    summary = '',
+    playByPlay = [],
+    mode = 'canon',
+    style = 'manga',
+    stage = 'neutral',
+    signal
+  } = {}) {
     const chosenStyle = Object.hasOwn(PANEL_STYLES, style) ? style : 'manga';
     const styleSpec = PANEL_STYLES[chosenStyle];
     const stageKey = Object.hasOwn(BATTLE_STAGES, stage) ? stage : 'neutral';
     const stageSpec = BATTLE_STAGES[stageKey];
+    const modeKey = Object.hasOwn(BATTLE_MODES, mode) ? mode : 'canon';
+    const modeSpec = BATTLE_MODES[modeKey];
 
     const [leftImg, rightImg] = await Promise.all([
       loadPortraitBytes(leftFighter.id).catch(() => null),
       loadPortraitBytes(rightFighter.id).catch(() => null)
     ]);
 
-    const refNotes = [];
-    const inputParts = [];
-    if (leftImg) refNotes.push(`Reference image 1 shows ${leftFighter.name} (left fighter).`);
-    if (rightImg) refNotes.push(`Reference image ${leftImg ? 2 : 1} shows ${rightFighter.name} (right fighter).`);
-
     const cleanScene = typeof scenePrompt === 'string' && scenePrompt.trim()
       ? scenePrompt.trim().slice(0, 900)
       : `${leftFighter.name} clashes head-to-head against ${rightFighter.name} in ${stageSpec.visual} with dramatic One Piece impact energy.`;
 
-    const promptText = [
-      `Illustrate a dramatic 16:9 action scene of ${leftFighter.name} fighting ${rightFighter.name} from One Piece.`,
-      refNotes.join(' '),
-      'Preserve each fighter\'s recognizable costume, silhouette, hair, and weapons from the reference portraits.',
-      `Environment: ${stageSpec.visual}.`,
-      `Scene action: ${cleanScene}`,
-      `Art style: ${styleSpec.prompt}`
-    ]
-      .filter(Boolean)
-      .join('\n');
+    const beats = Array.isArray(playByPlay)
+      ? playByPlay.filter(b => typeof b === 'string' && b.trim()).map(b => b.trim().slice(0, 260)).slice(0, 5)
+      : [];
+
+    const winnerName = verdict === 'left'
+      ? leftFighter.name
+      : verdict === 'right'
+        ? rightFighter.name
+        : verdict === 'draw'
+          ? 'A shocking mutual knockdown / draw'
+          : '';
+    const loserName = verdict === 'left'
+      ? rightFighter.name
+      : verdict === 'right'
+        ? leftFighter.name
+        : '';
+
+    const leftProfileLine = describeFighterForArt(leftFighter);
+    const rightProfileLine = describeFighterForArt(rightFighter);
+
+    const fidelityBlock = [
+      'CRITICAL CHARACTER ART FIDELITY (NON-NEGOTIABLE):',
+      `- Fighter 1 (${leftFighter.name}): ${leftProfileLine}.`,
+      `- Fighter 2 (${rightFighter.name}): ${rightProfileLine}.`,
+      leftImg || rightImg
+        ? 'You MUST draw both fighters faithfully from their attached reference portraits below. Preserve their EXACT species, anatomy, proportions, eyes, facial features, scars, costume, weapons, and Eiichiro Oda drawing style in EVERY SINGLE PANEL. If a character is a tiny goofy cartoon fly/insect, animal, sea beast, giant, cyborg, skeleton, or eccentric Oda caricature in their reference portrait, keep that exact authentic design and hilarious/dramatic scale contrast — NEVER turn a non-human or gag character into a generic anime human!'
+        : 'Preserve each character\'s exact canonical Eiichiro Oda species, scale, costume, and weapons.'
+    ].join('\n');
+
+    let promptText;
+    if (chosenStyle === 'manga') {
+      const storyDirective = [
+        headline ? `Chapter headline: "${headline.trim().slice(0, 180)}"` : '',
+        winnerName ? `Decisive battle outcome: ${winnerName}${loserName ? ` defeats ${loserName}` : ''}.` : '',
+        summary ? `Outcome summary: ${summary.trim().slice(0, 420)}` : '',
+        beats.length ? `Fight sequence beats to adapt across the panels:\n${beats.map((b, i) => `  ${i + 1}. ${b}`).join('\n')}` : `Key clash moment: ${cleanScene}`
+      ].filter(Boolean).join('\n');
+
+      promptText = [
+        `Create a full authentic TWO-PAGE One Piece manga chapter spread (LEFT PAGE + RIGHT PAGE side-by-side separated by a crisp vertical center spine gutter) depicting ${leftFighter.name} vs. ${rightFighter.name}!`,
+        fidelityBlock,
+        `Battlefield setting: ${stageSpec.label} — ${stageSpec.visual}.`,
+        `Tone / Ruleset: ${modeSpec.label}.`,
+        storyDirective,
+        '',
+        'REQUIRED TWO-PAGE MANGA CHAPTER STORYBOARD (8 to 10 crisp bordered panels total, matching an official printed Weekly Shonen Jump One Piece chapter spread):',
+        'LEFT PAGE (4–5 panels — Face-Off, Battlefield Standoff & Explosive Climax):',
+        `  • Top Row (2 intense close-up panels): Left close-up of ${leftFighter.name} and right close-up of ${rightFighter.name} glaring across the gutter, EACH with an authentic rectangular double-bordered Eiichiro Oda character nameplate box (affiliation/epithet on top line, bold character name below) and punchy in-character English dialogue in clean white speech bubbles.`,
+        `  • Middle Row (1 wide panoramic panel): Dramatic wide establishing shot of both fighters squaring off across ${stageSpec.visual} with billowing One Piece clouds/smoke, true canonical size contrast, dramatic dialogue bubbles, and hand-inked Japanese katakana SFX (ゴゴゴ... or ドドン!!).`,
+        '  • Bottom Row (2 panels): High-tension technique wind-up close-up + massive explosive clash impact panel bursting with black ink speedlines, Haki lightning/shockwaves, katakana SFX (ドゴォン!!), and bold hand-lettered attack callout!',
+        'RIGHT PAGE (5–6 panels — Decisive Aftermath, Shocked Reactions & Chapter Ending):',
+        `  • Top Row (2 panels): Dramatic aftermath of the decisive blow — ${winnerName && loserName ? `${loserName} defeated/collapsed/blown back in dust & rubble (with quiet katakana SFX シーン...) while ${winnerName} stands/pants victorious` : 'both fighters reeling in heavy battle smoke after the decisive exchange'}.`,
+        '  • Middle Rows (3–4 panels): Iconic One Piece dramatic reaction panels — shocked bystanders/crewmates/a Marine officer reporting the unbelievable result on a Den Den Mushi ("REPORT TO NAVY HEADQUARTERS...!!"), plus final words between the combatants.',
+        '  • Bottom Strip: Authentic rectangular Eiichiro Oda narrator caption boxes summarizing the earth-shaking result over a dramatic vista/flag panel, plus the classic bottom-right ONE PIECE manga chapter end logo badge ("ONE PIECE · ...CH. 1138 / END").',
+        '',
+        `ART & LETTERING RULES: ${styleSpec.prompt}`,
+        'Make all English dialogue inside speech bubbles and nameplate boxes short, punchy, dramatic, and 100% cleanly spelled with legible uppercase comic manga lettering (zero garbled text).'
+      ].join('\n');
+    } else {
+      promptText = [
+        `Illustrate a dramatic 16:9 One Piece battle spread of ${leftFighter.name} fighting ${rightFighter.name}.`,
+        fidelityBlock,
+        `Environment: ${stageSpec.visual}.`,
+        `Mode: ${modeSpec.label}.`,
+        winnerName ? `Momentum favors: ${winnerName}.` : '',
+        `Scene action: ${cleanScene}`,
+        `Art style: ${styleSpec.prompt}`
+      ].filter(Boolean).join('\n');
+    }
 
     const contentParts = [{ type: 'text', text: promptText }];
     if (leftImg) {
+      contentParts.push({
+        type: 'text',
+        text: `REFERENCE IMAGE 1 — EXACT AUTHENTIC ART FOR FIGHTER 1 (${leftFighter.name}). Match this character design faithfully in every panel:`
+      });
       contentParts.push({ type: 'image', data: leftImg.buffer.toString('base64'), mime_type: leftImg.mimeType });
     }
     if (rightImg) {
+      contentParts.push({
+        type: 'text',
+        text: `REFERENCE IMAGE 2 — EXACT AUTHENTIC ART FOR FIGHTER 2 (${rightFighter.name}). Match this character design faithfully in every panel:`
+      });
       contentParts.push({ type: 'image', data: rightImg.buffer.toString('base64'), mime_type: rightImg.mimeType });
     }
 
@@ -341,11 +432,11 @@ export function createGeminiBattleEngine({
           ai.interactions.create({
             model: imageModel,
             store: false,
-            input: [{ type: 'user_input', content: contentParts }],
+            input: contentParts,
             response_format: {
               type: 'image',
-              aspect_ratio: '16:9',
-              image_size: '1K'
+              aspect_ratio: styleSpec.aspectRatio || '16:9',
+              image_size: '2K'
             }
           }),
         signal,

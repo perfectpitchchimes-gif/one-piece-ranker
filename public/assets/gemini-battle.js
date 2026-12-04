@@ -34,6 +34,223 @@
     { label: 'Blackbeard vs. Law', left: 131, right: 244, stage: 'neutral' }
   ];
 
+  const TIER_SCORE = { 'S+': 7, S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 };
+
+  function stageForPair(a, b) {
+    const sagas = [a?.saga, b?.saga].filter(Boolean);
+    if (sagas.includes('Final Saga')) return 'egghead';
+    if (sagas.includes('Four Emperors')) return 'onigashima';
+    if (sagas.includes('Summit War')) return 'marineford';
+    if (sagas.includes('Water 7')) return 'enieslobby';
+    if (sagas.includes('Dressrosa') || sagas.includes('Fishman Island')) return 'sabaody';
+    return 'neutral';
+  }
+
+  function shortName(c) {
+    return (c?.name || '').split(' / ')[0];
+  }
+
+  function buildSmartBattleSuggestions({ assignments = {}, tierOrders = {}, favorites = new Set(), charactersById = {}, communitySummary = null, seed = 0 }) {
+    const suggestions = [];
+    const seenPairs = new Set();
+    const validChar = id => {
+      const n = Number(id);
+      return Number.isInteger(n) && charactersById[n] ? charactersById[n] : null;
+    };
+    const add = (tag, leftId, rightId, reason, extra = {}) => {
+      const a = validChar(leftId);
+      const b = validChar(rightId);
+      if (!a || !b || a.id === b.id) return false;
+      const key = `${Math.min(a.id, b.id)}-${Math.max(a.id, b.id)}`;
+      if (seenPairs.has(key)) return false;
+      seenPairs.add(key);
+      suggestions.push({
+        key,
+        tag,
+        left: a.id,
+        right: b.id,
+        label: `${shortName(a)} vs. ${shortName(b)}`,
+        reason,
+        stage: extra.stage || stageForPair(a, b),
+        mode: extra.mode || 'canon'
+      });
+      return true;
+    };
+
+    const pickBySeed = (arr, offset = 0) => {
+      if (!arr.length) return null;
+      return arr[(Math.abs(seed + offset)) % arr.length];
+    };
+
+    const getOrderedTier = t => {
+      const inTier = Object.keys(assignments).map(Number).filter(id => assignments[id] === t && validChar(id));
+      const ord = Array.isArray(tierOrders[t]) ? tierOrders[t].filter(id => assignments[id] === t && validChar(id)) : [];
+      const set = new Set(ord);
+      return [...ord, ...inTier.filter(id => !set.has(id))];
+    };
+
+    const sPlus = getOrderedTier('S+');
+    const sTier = getOrderedTier('S');
+    const aTier = getOrderedTier('A');
+    const bTier = getOrderedTier('B');
+    const lowTier = [...getOrderedTier('F'), ...getOrderedTier('D')];
+    const topPool = [...sPlus, ...sTier, ...aTier];
+
+    // 1. Crown Defense: #1 vs #2..#4
+    if (topPool.length >= 2) {
+      const champ = topPool[0];
+      const challengers = topPool.slice(1, Math.min(6, topPool.length));
+      const rival = pickBySeed(challengers, 0);
+      if (rival != null) {
+        const champTier = assignments[champ];
+        add(
+          champTier === 'S+' ? 'Crown Defense' : 'Your Top Clash',
+          champ,
+          rival,
+          champTier === 'S+'
+            ? `Your S+ #1 defends the crown vs. ${assignments[rival]}-tier contender`
+            : `Your top ${champTier}-tier picks head-to-head`
+        );
+      }
+    }
+
+    // Community-backed suggestions (Hot Take, Civil War, Upset Alert)
+    const commChars = Array.isArray(communitySummary?.characters) ? communitySummary.characters : [];
+    const commById = new Map(commChars.map(r => [Number(r.id), r]));
+    const consensusTop = commChars.filter(r => r.voteCount >= 1 && validChar(r.id)).slice(0, 20);
+
+    // 2. Prove Your Hot Take (your biggest glaze vs. crew consensus top dog)
+    const myGlazes = [];
+    const mySnubs = [];
+    for (const [rawId, myTier] of Object.entries(assignments)) {
+      const sc = TIER_SCORE[myTier];
+      if (!sc) continue;
+      const row = commById.get(Number(rawId));
+      if (!row || !validChar(rawId)) continue;
+      const diff = sc - row.avgScore;
+      if (diff >= 1.15) myGlazes.push({ id: Number(rawId), myTier, row, diff });
+      else if (diff <= -1.15 && row.avgScore >= 4.2) mySnubs.push({ id: Number(rawId), myTier, row, diff });
+    }
+    myGlazes.sort((a, b) => b.diff - a.diff);
+    mySnubs.sort((a, b) => a.diff - b.diff);
+
+    if (myGlazes.length > 0 && consensusTop.length > 0) {
+      const glaze = pickBySeed(myGlazes.slice(0, 5), 1);
+      const bosses = consensusTop.filter(r => Number(r.id) !== glaze.id);
+      const boss = pickBySeed(bosses.slice(0, 8), 2);
+      if (glaze && boss) {
+        add(
+          `Hot Take +${glaze.diff.toFixed(1)}`,
+          glaze.id,
+          Number(boss.id),
+          `You put ${shortName(charactersById[glaze.id])} in ${glaze.myTier} (Crew ${glaze.row.consensusTier}) — test them vs. ${shortName(charactersById[boss.id])}`
+        );
+      }
+    }
+
+    // 3. Crew Civil War (most divisive crew picks)
+    const civilPool = (Array.isArray(communitySummary?.civilWars) && communitySummary.civilWars.length
+      ? communitySummary.civilWars
+      : commChars.filter(r => r.voteCount >= 2 && r.stdDev >= 0.9).sort((a, b) => b.stdDev - a.stdDev)
+    ).filter(r => validChar(r.id));
+    if (civilPool.length >= 2) {
+      const c1 = pickBySeed(civilPool.slice(0, 6), 0);
+      const others = civilPool.filter(r => Number(r.id) !== Number(c1.id));
+      const c2 = pickBySeed(others.slice(0, 6), 1);
+      if (c1 && c2) {
+        add(
+          'Crew Civil War',
+          Number(c1.id),
+          Number(c2.id),
+          `Two of the crew’s most divisive picks (σ ${c1.stdDev.toFixed(1)} & σ ${c2.stdDev.toFixed(1)})`
+        );
+      }
+    }
+
+    // 4. Upset Alert (your cult/favorite high pick vs. your biggest D/F snub)
+    if (mySnubs.length > 0 && (sTier.length > 0 || aTier.length > 0)) {
+      const snub = pickBySeed(mySnubs.slice(0, 5), 0);
+      const cultPool = myGlazes.length > 0
+        ? myGlazes.map(g => g.id)
+        : [...sTier, ...aTier].filter(id => id !== snub.id);
+      const cultId = pickBySeed(cultPool.slice(0, 8), 2);
+      if (snub && cultId != null && cultId !== snub.id) {
+        add(
+          'Upset Alert',
+          cultId,
+          snub.id,
+          `Your ${assignments[cultId]}-tier pick vs. your ${snub.myTier}-tier snub (Crew avg ${snub.row.consensusTier})`
+        );
+      }
+    } else if (lowTier.length > 0 && topPool.length > 0) {
+      const hero = pickBySeed(topPool.slice(0, 10), 3);
+      const villain = pickBySeed(lowTier.slice(0, 10), 1);
+      if (hero != null && villain != null) {
+        add(
+          'Grudge Match',
+          hero,
+          villain,
+          `Your ${assignments[hero]}-tier favorite vs. your ${assignments[villain]}-tier drop`
+        );
+      }
+    }
+
+    // 5. Same-Tier Grudge Match inside your S or A tier
+    const derbyTier = sTier.length >= 3 ? 'S' : aTier.length >= 3 ? 'A' : bTier.length >= 3 ? 'B' : null;
+    if (derbyTier) {
+      const list = derbyTier === 'S' ? sTier : derbyTier === 'A' ? aTier : bTier;
+      const idxA = Math.abs(seed * 3 + 1) % list.length;
+      const idxB = (idxA + 1 + (Math.abs(seed) % Math.max(1, list.length - 1))) % list.length;
+      if (list[idxA] !== list[idxB]) {
+        add(
+          `Tier ${derbyTier} Tiebreaker`,
+          list[idxA],
+          list[idxB],
+          `Both sit in your ${derbyTier} Tier — settle who takes the upper spot`
+        );
+      }
+    }
+
+    // 6. Same-Faction / Same-Crew Derby (powered by CharacterDBIndex)
+    const db = global.CharacterDBIndex;
+    if (db && typeof db.getMeta === 'function' && topPool.length >= 4) {
+      const byFaction = new Map();
+      for (const id of topPool.slice(0, 60)) {
+        const m = db.getMeta(id);
+        const fc = m?.fc;
+        if (!fc || fc === 'Other / Independent' || fc === 'Civilians & Royalty') continue;
+        if (!byFaction.has(fc)) byFaction.set(fc, []);
+        byFaction.get(fc).push(id);
+      }
+      const factions = [...byFaction.entries()].filter(([, arr]) => arr.length >= 2);
+      if (factions.length > 0) {
+        const [fName, members] = pickBySeed(factions, 2);
+        const m1 = members[Math.abs(seed) % members.length];
+        const m2 = members[(Math.abs(seed) + 1) % members.length];
+        add(
+          `${fName} Derby`,
+          m1,
+          m2,
+          `Two of your top-ranked ${fName} fighters colliding`
+        );
+      }
+    }
+
+    // 7. Starred Favorites Dream Match (if user starred 2+)
+    const favArr = favorites && typeof favorites[Symbol.iterator] === 'function'
+      ? [...favorites].map(Number).filter(id => validChar(id))
+      : [];
+    if (favArr.length >= 2 && suggestions.length < 6) {
+      const f1 = pickBySeed(favArr, 0);
+      const f2 = pickBySeed(favArr.filter(x => x !== f1), 1);
+      if (f1 != null && f2 != null) {
+        add('Favorites Clash', f1, f2, 'Two of your starred ★ favorites face off');
+      }
+    }
+
+    return suggestions.slice(0, 6);
+  }
+
   function formatWait(sec) {
     const s = Math.max(1, Math.ceil(Number(sec) || 1));
     if (s < 60) return `${s}s`;
@@ -44,13 +261,15 @@
     return rem > 0 ? `${hrs}h ${rem}m` : `${hrs}h`;
   }
 
-  function GeminiBattlePanel({ left, right, charactersById, PortraitComponent, onSelectMatchup }) {
+  function GeminiBattlePanel({ left, right, assignments = {}, tierOrders = {}, favorites = new Set(), charactersById, PortraitComponent, onSelectMatchup }) {
     const React = global.React;
     const e = React.createElement;
-    const { useState, useEffect, useRef, useCallback } = React;
+    const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
     const [status, setStatus] = useState(null);
     const [quota, setQuota] = useState(null);
+    const [communitySummary, setCommunitySummary] = useState(null);
+    const [suggestSeed, setSuggestSeed] = useState(0);
     const [busy, setBusy] = useState(false);
     const [analysis, setAnalysis] = useState(null);
     const [revealedBeats, setRevealedBeats] = useState(0);
@@ -103,6 +322,12 @@
             setStatus(d);
             if (d?.quota) setQuota(d.quota);
           } else if (alive) setStatus({ enabled: false });
+          try {
+            const cres = await fetch('/api/community/summary', { credentials: 'same-origin' });
+            if (alive && cres.ok) setCommunitySummary(await cres.json());
+          } catch {
+            // Optional crew hot-take enrichment
+          }
         } catch {
           if (alive) setStatus({ enabled: false });
         }
@@ -199,8 +424,13 @@
             right,
             style,
             stage,
+            mode,
             battleId: analysis?.battleId || undefined,
-            scenePrompt: analysis?.scenePrompt || ''
+            scenePrompt: analysis?.scenePrompt || '',
+            verdict: analysis?.verdict || '',
+            headline: analysis?.headline || '',
+            summary: analysis?.summary || '',
+            playByPlay: Array.isArray(analysis?.playByPlay) ? analysis.playByPlay : []
           })
         });
         const body = await res.json();
@@ -279,6 +509,58 @@
           : 'Configure a server API key to unlock live battle narration, illustrated 16:9 manga clash spreads, and the shared Hall of Clashes.'
       ),
 
+      (() => {
+        if (!onSelectMatchup) return null;
+        const smart = buildSmartBattleSuggestions({
+          assignments,
+          tierOrders,
+          favorites,
+          charactersById,
+          communitySummary,
+          seed: suggestSeed
+        });
+        if (!smart.length) return null;
+        return e('div', { className: 'gl-smart-suggest', role: 'region', 'aria-label': 'Matchups suggested from your rankings and hot takes' },
+          e('div', { className: 'gl-smart-suggest-head' },
+            e('span', { className: 'gl-battle-presets-label' }, 'Suggested From Your Rankings & Hot Takes'),
+            e('button', {
+              type: 'button',
+              className: 'gl-preset-chip',
+              disabled: busy || panelBusy,
+              onClick: () => setSuggestSeed(s => s + 1)
+            }, '↻ Shuffle Ideas')
+          ),
+          e('div', { className: 'gl-smart-suggest-grid' },
+            smart.map(s => {
+              const lc = charactersById[s.left];
+              const rc = charactersById[s.right];
+              const active = (left === s.left && right === s.right) || (left === s.right && right === s.left);
+              return e('button', {
+                key: s.key,
+                type: 'button',
+                className: 'gl-smart-card' + (active ? ' is-active' : ''),
+                disabled: busy || panelBusy,
+                onClick: () => {
+                  setStage(s.stage);
+                  onSelectMatchup(s.left, s.right);
+                }
+              },
+                e('div', { className: 'gl-smart-card-top' },
+                  e('span', { className: 'gl-smart-tag' }, s.tag),
+                  e('span', { className: 'gl-smart-portraits', 'aria-hidden': true },
+                    lc && e(PortraitComponent, { char: lc, size: 28, rounded: 3 }),
+                    e('span', { className: 'gl-smart-vs' }, 'vs'),
+                    rc && e(PortraitComponent, { char: rc, size: 28, rounded: 3 })
+                  )
+                ),
+                e('strong', null, s.label),
+                e('small', null, s.reason)
+              );
+            })
+          )
+        );
+      })(),
+
       onSelectMatchup && e('div', { className: 'gl-battle-presets', role: 'group', 'aria-label': 'Iconic matchup presets' },
         e('span', { className: 'gl-battle-presets-label' }, 'Iconic Clashes:'),
         ICONIC_MATCHUPS.filter(m => charactersById[m.left] && charactersById[m.right]).map(m => e('button', {
@@ -312,9 +594,9 @@
           disabled: panelBusy,
           onChange: ev => setStyle(ev.target.value)
         },
-          e('option', { value: 'manga' }, 'Art: Shonen Manga Ink'),
-          e('option', { value: 'color' }, 'Art: Anime Color Spread'),
-          e('option', { value: 'poster' }, 'Art: Epic Clash Illustration')
+          e('option', { value: 'manga' }, 'Art: 2-Page Manga Chapter Spread (2K)'),
+          e('option', { value: 'color' }, 'Art: Anime Color Spread (2K)'),
+          e('option', { value: 'poster' }, 'Art: Epic Clash Illustration (2K)')
         )
       ),
 
@@ -357,7 +639,7 @@
           onClick: runPanel
         },
           e('img', { src: 'assets/ui-icons/wanted-scroll.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 18, height: 18 } }),
-          e('span', null, panelBusy ? 'Drawing manga spread…' : quota?.panel?.remaining === 0 ? `Panel cap · ${formatWait(quota.panel.retryAfterSec)}` : 'Illustrate 16:9 Battle Spread')
+          e('span', null, panelBusy ? 'Drawing 2-page manga spread…' : quota?.panel?.remaining === 0 ? `Panel cap · ${formatWait(quota.panel.retryAfterSec)}` : style === 'manga' ? 'Illustrate 2-Page Manga Spread' : 'Illustrate 2K Battle Spread')
         ),
         panelBusy && e('button', {
           type: 'button',
@@ -530,5 +812,5 @@
     );
   }
 
-  global.GeminiBattle = Object.freeze({ Panel: GeminiBattlePanel, STAGES, MODES });
+  global.GeminiBattle = Object.freeze({ Panel: GeminiBattlePanel, STAGES, MODES, buildSmartBattleSuggestions });
 })(typeof window !== 'undefined' ? window : globalThis);

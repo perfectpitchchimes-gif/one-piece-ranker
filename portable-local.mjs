@@ -141,13 +141,30 @@ async function buildFighterLookup(rootDir, catalog) {
     const rawSummaries = JSON.parse(
       await readFile(resolve(rootDir, 'public', 'assets', 'character-summaries.json'), 'utf8')
     );
-    if (Array.isArray(rawSummaries?.entries)) {
-      for (const e of rawSummaries.entries) summaries[e.id] = e;
+    const list = Array.isArray(rawSummaries?.profiles)
+      ? rawSummaries.profiles
+      : Array.isArray(rawSummaries?.entries)
+        ? rawSummaries.entries
+        : null;
+    if (list) {
+      for (const e of list) summaries[e.id] = e;
     } else if (rawSummaries && typeof rawSummaries === 'object') {
       summaries = rawSummaries;
     }
   } catch {
     // Optional
+  }
+
+  // Also read character-db-index.js so affiliation/species/era/abilities enrich Gemini grounding
+  let dbMetaById = {};
+  try {
+    const dbSrc = await readFile(resolve(rootDir, 'public', 'assets', 'character-db-index.js'), 'utf8');
+    const dbCtx = vm.createContext({ window: {} });
+    dbCtx.globalThis = dbCtx;
+    vm.runInContext(dbSrc, dbCtx);
+    dbMetaById = dbCtx.window?.CharacterDBIndex?.BY_ID || dbCtx.CharacterDBIndex?.BY_ID || {};
+  } catch {
+    // Optional DB index
   }
 
   // Merge Egghead expansion roster (IDs 1258..1320) & Egghead-era profile summaries
@@ -181,10 +198,16 @@ async function buildFighterLookup(rootDir, catalog) {
     const summaryEntry = summaries[id] || summaries[String(id)];
     const summaryText = typeof summaryEntry === 'string'
       ? summaryEntry
-      : summaryEntry?.summary || summaryEntry?.text || '';
+      : summaryEntry?.description || summaryEntry?.summary || summaryEntry?.text || '';
+    const meta = dbMetaById[id] || dbMetaById[String(id)] || null;
     return {
       id: base.id,
       name: catChar?.name || base.name,
+      affiliation: meta?.aff || base.aff || undefined,
+      species: meta?.sp || base.race || undefined,
+      era: meta?.era || base.saga || undefined,
+      abilities: meta?.ab || undefined,
+      equipment: meta?.eq || undefined,
       summary: summaryText || undefined,
       reviewedFacts: facts.length ? facts : undefined
     };
@@ -511,7 +534,7 @@ export function createPortableHandler({
           return sendError(res, 503, 'GEMINI_UNCONFIGURED', 'Set GEMINI_API_KEY in .env.local (or host env vars) to enable Battle Panel generation.');
         }
         try {
-          const body = await readJsonBody(req, 4096);
+          const body = await readJsonBody(req, 16384);
           const leftId = body?.left;
           const rightId = body?.right;
           if (!Number.isInteger(leftId) || !Number.isInteger(rightId) || leftId === rightId) {
@@ -548,6 +571,11 @@ export function createPortableHandler({
             leftFighter,
             rightFighter,
             scenePrompt: typeof body?.scenePrompt === 'string' ? body.scenePrompt : '',
+            verdict: typeof body?.verdict === 'string' ? body.verdict : '',
+            headline: typeof body?.headline === 'string' ? body.headline : '',
+            summary: typeof body?.summary === 'string' ? body.summary : '',
+            playByPlay: Array.isArray(body?.playByPlay) ? body.playByPlay : [],
+            mode: typeof body?.mode === 'string' ? body.mode : 'canon',
             style: typeof body?.style === 'string' ? body.style : 'manga',
             stage: typeof body?.stage === 'string' ? body.stage : 'neutral',
             signal: ac.signal

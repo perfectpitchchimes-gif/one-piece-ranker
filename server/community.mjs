@@ -464,6 +464,19 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     const arcs = aggregateVotes(arcVotes, 'arc_id');
 
     const subById = new Map(submissions.map(s => [s.id, s]));
+    const subStats = new Map();
+    const subVoteMap = new Map();
+    for (const s of submissions) {
+      subStats.set(s.id, {
+        tierCounts: { 'S+': 0, S: 0, A: 0, B: 0, C: 0, D: 0, F: 0 },
+        sum: 0,
+        count: 0,
+        devSum: 0,
+        devCount: 0
+      });
+      subVoteMap.set(s.id, new Map());
+    }
+
     const votesByChar = new Map();
     const sPlusCrowns = [];
     for (const v of charVotes) {
@@ -479,12 +492,19 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       }
       const sc = TIER_SCORE[v.tier];
       if (sc === undefined) continue;
+      const st = subStats.get(v.submission_id);
+      if (st) {
+        st.tierCounts[v.tier] = (st.tierCounts[v.tier] || 0) + 1;
+        st.sum += sc;
+        st.count += 1;
+        subVoteMap.get(v.submission_id).set(v.character_id, sc);
+      }
       let list = votesByChar.get(v.character_id);
       if (!list) { list = []; votesByChar.set(v.character_id, list); }
       list.push({ submissionId: v.submission_id, tier: v.tier, score: sc });
     }
 
-    // Crew-wide Biggest Hot Takes (largest single-ranker deviations from rest-of-crew consensus)
+    // Crew-wide Biggest Hot Takes + per-ranker contrarian deviation score
     const crewHotTakes = [];
     for (const [characterId, vlist] of votesByChar.entries()) {
       if (vlist.length < 2) continue;
@@ -493,6 +513,11 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       for (const item of vlist) {
         const othersAvg = (totalSum - item.score) / (vlist.length - 1);
         const diff = item.score - othersAvg;
+        const st = subStats.get(item.submissionId);
+        if (st) {
+          st.devSum += Math.abs(diff);
+          st.devCount += 1;
+        }
         if (Math.abs(diff) >= 1.25 && (!best || Math.abs(diff) > Math.abs(best.diff) || (Math.abs(diff) === Math.abs(best.diff) && diff > best.diff))) {
           const sub = subById.get(item.submissionId);
           if (!sub) continue;
@@ -514,6 +539,102 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     }
     crewHotTakes.sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff) || b.totalVotes - a.totalVotes);
 
+    const enrichedContributors = submissions.slice(0, 50).map(s => {
+      const st = subStats.get(s.id);
+      const avgScore = st && st.count > 0 ? Number((st.sum / st.count).toFixed(2)) : null;
+      const contrarianScore = st && st.devCount > 0 ? Number((st.devSum / st.devCount).toFixed(2)) : null;
+      return {
+        id: s.id,
+        displayName: s.display_name,
+        flairBadge: s.flair_badge || '',
+        flairTitle: s.flair_title || '',
+        characterCount: s.character_count,
+        arcCount: s.arc_count,
+        updatedAt: s.updated_at,
+        avgScore,
+        avgTier: avgScore !== null ? scoreToTier(avgScore) : null,
+        tierCounts: st ? st.tierCounts : { 'S+': 0, S: 0, A: 0, B: 0, C: 0, D: 0, F: 0 },
+        contrarianScore,
+        sharedWithCrewCount: st ? st.devCount : 0
+      };
+    });
+
+    // Pairwise Crew Chemistry across top 40 active contributors
+    const activeSubs = enrichedContributors.slice(0, 40).filter(c => (subVoteMap.get(c.id)?.size || 0) >= 2);
+    const rawPairs = [];
+    for (let i = 0; i < activeSubs.length; i++) {
+      const a = activeSubs[i];
+      const mapA = subVoteMap.get(a.id);
+      for (let j = i + 1; j < activeSubs.length; j++) {
+        const b = activeSubs[j];
+        const mapB = subVoteMap.get(b.id);
+        const [smaller, larger] = mapA.size <= mapB.size ? [mapA, mapB] : [mapB, mapA];
+        let shared = 0;
+        let diffSum = 0;
+        let exactMatches = 0;
+        for (const [cid, sc1] of smaller.entries()) {
+          const sc2 = larger.get(cid);
+          if (sc2 === undefined) continue;
+          shared += 1;
+          const d = Math.abs(sc1 - sc2);
+          diffSum += d;
+          if (d === 0) exactMatches += 1;
+        }
+        if (shared >= 2) {
+          const avgDiff = diffSum / shared;
+          const compatibilityPct = Math.max(0, Math.min(100, Math.round((1 - avgDiff / 5) * 100)));
+          rawPairs.push({
+            aId: a.id,
+            aName: a.displayName,
+            aFlairBadge: a.flairBadge,
+            aFlairTitle: a.flairTitle,
+            bId: b.id,
+            bName: b.displayName,
+            bFlairBadge: b.flairBadge,
+            bFlairTitle: b.flairTitle,
+            shared,
+            exactMatches,
+            avgDiff: Number(avgDiff.toFixed(2)),
+            compatibilityPct
+          });
+        }
+      }
+    }
+    const minSharedForPair = rawPairs.some(p => p.shared >= 5) ? 5 : 2;
+    const crewPairs = rawPairs
+      .filter(p => p.shared >= minSharedForPair)
+      .sort((a, b) => b.compatibilityPct - a.compatibilityPct || b.shared - a.shared);
+
+    // Crew Superlatives
+    const minCharsForAvg = enrichedContributors.some(c => c.characterCount >= 5) ? 5 : 1;
+    const avgPool = enrichedContributors.filter(c => c.avgScore !== null && c.characterCount >= minCharsForAvg);
+    const generousCaptain = avgPool.length
+      ? [...avgPool].sort((a, b) => b.avgScore - a.avgScore || b.characterCount - a.characterCount)[0]
+      : null;
+    const harshCandidates = avgPool.filter(c => !generousCaptain || c.id !== generousCaptain.id);
+    const harshCritic = harshCandidates.length
+      ? [...harshCandidates].sort((a, b) => a.avgScore - b.avgScore || b.characterCount - a.characterCount)[0]
+      : null;
+    const minSharedForContrarian = enrichedContributors.some(c => c.sharedWithCrewCount >= 5) ? 5 : 2;
+    const contrarianPool = enrichedContributors.filter(c => c.contrarianScore !== null && c.sharedWithCrewCount >= minSharedForContrarian);
+    const mostContrarian = contrarianPool.length
+      ? [...contrarianPool].sort((a, b) => b.contrarianScore - a.contrarianScore || b.sharedWithCrewCount - a.sharedWithCrewCount)[0]
+      : null;
+
+    const closestNakama = crewPairs.length ? crewPairs[0] : null;
+    const swornRivals = crewPairs.length >= 2
+      ? [...crewPairs].sort((a, b) => a.compatibilityPct - b.compatibilityPct || b.shared - a.shared)[0]
+      : null;
+
+    const unanimousPicks = characters
+      .filter(c => c.voteCount >= 2 && c.stdDev <= 0.65)
+      .sort((a, b) => a.stdDev - b.stdDev || b.avgScore - a.avgScore || b.voteCount - a.voteCount)
+      .slice(0, 8);
+    const civilWars = characters
+      .filter(c => c.voteCount >= 2 && c.stdDev > 0)
+      .sort((a, b) => b.stdDev - a.stdDev || b.voteCount - a.voteCount)
+      .slice(0, 8);
+
     return {
       stats: {
         totalSubmissions: submissions.length,
@@ -522,15 +643,17 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
         uniqueCharactersRanked: characters.length,
         uniqueArcsRanked: arcs.length
       },
-      contributors: submissions.slice(0, 50).map(s => ({
-        id: s.id,
-        displayName: s.display_name,
-        flairBadge: s.flair_badge || '',
-        flairTitle: s.flair_title || '',
-        characterCount: s.character_count,
-        arcCount: s.arc_count,
-        updatedAt: s.updated_at
-      })),
+      contributors: enrichedContributors,
+      crewPairs: crewPairs.slice(0, 24),
+      superlatives: {
+        closestNakama,
+        swornRivals,
+        generousCaptain: generousCaptain ? { id: generousCaptain.id, displayName: generousCaptain.displayName, flairBadge: generousCaptain.flairBadge, flairTitle: generousCaptain.flairTitle, avgScore: generousCaptain.avgScore, avgTier: generousCaptain.avgTier, characterCount: generousCaptain.characterCount } : null,
+        harshCritic: harshCritic ? { id: harshCritic.id, displayName: harshCritic.displayName, flairBadge: harshCritic.flairBadge, flairTitle: harshCritic.flairTitle, avgScore: harshCritic.avgScore, avgTier: harshCritic.avgTier, characterCount: harshCritic.characterCount } : null,
+        mostContrarian: mostContrarian ? { id: mostContrarian.id, displayName: mostContrarian.displayName, flairBadge: mostContrarian.flairBadge, flairTitle: mostContrarian.flairTitle, contrarianScore: mostContrarian.contrarianScore, sharedWithCrewCount: mostContrarian.sharedWithCrewCount } : null
+      },
+      unanimousPicks,
+      civilWars,
       sPlusCrowns: sPlusCrowns.slice(0, 24),
       crewHotTakes: crewHotTakes.slice(0, 18),
       characters,
