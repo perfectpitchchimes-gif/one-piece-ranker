@@ -709,7 +709,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     const now = new Date().toISOString();
     const cleanStr = (v, max = 500) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
     const cleanList = v => JSON.stringify(Array.isArray(v) ? v.slice(0, 10).map(s => String(s).slice(0, 1200)) : []);
-    const panelUrl = typeof record.panelDataUrl === 'string' && /^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(record.panelDataUrl) && record.panelDataUrl.length <= 4_500_000
+    const panelUrl = typeof record.panelDataUrl === 'string' && /^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(record.panelDataUrl) && record.panelDataUrl.length <= 9_000_000
       ? record.panelDataUrl
       : null;
 
@@ -752,7 +752,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
 
   function attachBattlePanel(battleId, { style = 'manga', dataUrl = null } = {}) {
     if (typeof battleId !== 'string' || !/^[a-f0-9-]{36}$/i.test(battleId)) return { updated: false };
-    if (typeof dataUrl !== 'string' || !/^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(dataUrl) || dataUrl.length > 4_500_000) {
+    if (typeof dataUrl !== 'string' || !/^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(dataUrl) || dataUrl.length > 9_000_000) {
       return { updated: false };
     }
     const res = db

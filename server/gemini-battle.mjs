@@ -295,6 +295,9 @@ export function createGeminiBattleEngine({
         modeLabel: modeSpec.label
       };
     } catch (error) {
+      if (!(error instanceof GeminiBattleError)) {
+        console.error('[gemini-battle] analyzeBattle upstream error:', error?.status || error?.statusCode || '', error?.message || error);
+      }
       throw mapGeminiError(error);
     }
   }
@@ -303,9 +306,10 @@ export function createGeminiBattleEngine({
     const bits = [fighter.name];
     if (fighter.affiliation) bits.push(`Affiliation/Epithet: ${fighter.affiliation}`);
     if (fighter.species) bits.push(`Species: ${fighter.species}`);
+    if (Number.isFinite(fighter.heightCm)) bits.push(`Height: ${fighter.heightCm} cm`);
     if (fighter.summary) bits.push(`Canon identity: ${fighter.summary}`);
-    if (fighter.abilities) bits.push(`Abilities: ${fighter.abilities}`);
-    if (fighter.equipment) bits.push(`Equipment: ${fighter.equipment}`);
+    if (typeof fighter.abilities === 'string' && fighter.abilities.trim()) bits.push(`Abilities: ${fighter.abilities}`);
+    if (typeof fighter.equipment === 'string' && fighter.equipment.trim()) bits.push(`Equipment: ${fighter.equipment}`);
     const appearanceFact = (fighter.reviewedFacts || []).find(f => f.field === 'appearance');
     if (appearanceFact?.value) bits.push(`Appearance: ${appearanceFact.value}`);
     return bits.join(' | ');
@@ -432,7 +436,7 @@ export function createGeminiBattleEngine({
           ai.interactions.create({
             model: imageModel,
             store: false,
-            input: contentParts,
+            input: [{ type: 'user_input', content: contentParts }],
             response_format: {
               type: 'image',
               aspect_ratio: styleSpec.aspectRatio || '16:9',
@@ -457,6 +461,9 @@ export function createGeminiBattleEngine({
         usedReferences: { left: Boolean(leftImg), right: Boolean(rightImg) }
       };
     } catch (error) {
+      if (!(error instanceof GeminiBattleError)) {
+        console.error('[gemini-battle] generateBattlePanel upstream error:', error?.status || error?.statusCode || '', error?.message || error);
+      }
       throw mapGeminiError(error);
     }
   }

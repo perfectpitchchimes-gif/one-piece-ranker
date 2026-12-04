@@ -205,9 +205,8 @@ async function buildFighterLookup(rootDir, catalog) {
       name: catChar?.name || base.name,
       affiliation: meta?.aff || base.aff || undefined,
       species: meta?.sp || base.race || undefined,
+      heightCm: Number.isFinite(meta?.h) ? meta.h : undefined,
       era: meta?.era || base.saga || undefined,
-      abilities: meta?.ab || undefined,
-      equipment: meta?.eq || undefined,
       summary: summaryText || undefined,
       reviewedFacts: facts.length ? facts : undefined
     };
