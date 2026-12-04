@@ -1355,6 +1355,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <script src="assets/gemini-battle.js"></script>
 <script src="assets/grand-line-enhancements.js"></script>
 <script src="assets/grand-line-sfx.js"></script>
+<script src="assets/grand-line-bgm.js"></script>
 <script src="assets/trophy-cosmetics.js"></script>
 <script id="ranker-app">function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 //// === STORAGE SHIM (use localStorage in place of artifact's window.storage) ===
@@ -8534,6 +8535,7 @@ function App() {
       window.GrandLineUI&&React.createElement(window.GrandLineUI.QuickJumpButton,{onOpen:()=>setCmdOpen(true)}),
       window.GrandLineUI&&React.createElement(window.GrandLineUI.PosterFramesButton),
       window.JournalAppearance&&React.createElement(window.JournalAppearance.Picker),
+      window.GrandLineBGM&&React.createElement(window.GrandLineBGM.HeaderControl),
       React.createElement('button',{className:'journal-sound',type:'button','aria-pressed':soundEnabled,'aria-label':soundEnabled?'Sound on. Mute effects':'Sound off. Enable effects',title:'Optional effects · remembered in this browser',onClick:toggleSound},React.createElement(JournalIcon,{name:soundEnabled?'Volume2':'VolumeX',size:15}),React.createElement('span',null,soundEnabled?'Sound on':'Sound off'))),
     React.createElement('details',{className:'journal-tools'},
       React.createElement('summary',null,React.createElement(JournalIcon,{name:saveError?'CircleHelp':'CircleCheck',size:15}),saveError?'Save issue':syncState.phase==='conflict'?'Review saves':syncState.phase==='synced'?'Backed up':communitySync.phase==='syncing'?'Syncing…':communitySync.phase==='synced'?(communitySync.displayName?.trim()?`${communitySync.displayName.trim()} · Synced`:'Community synced'):communitySync.displayName?.trim()?`${communitySync.displayName.trim()} · Local`:saveStatus==='Saving…'?'Saving…':'Saved locally',React.createElement(JournalIcon,{name:'ChevronDown',size:13})),

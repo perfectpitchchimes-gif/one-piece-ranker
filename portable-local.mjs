@@ -781,10 +781,36 @@ export function createPortableHandler({
       }
       const type = TYPES[extname(file).toLowerCase()];
       if (!type) return sendError(res, 404, 'NOT_FOUND', 'Not found.');
-      const isImmutableImage = /^\/assets\/(portraits|trophies|brand|journal)\//.test(path);
-      const cacheControl = isImmutableImage ? 'public, max-age=31536000, immutable' : 'no-store';
+      const isImmutableAsset = /^\/assets\/(portraits|trophies|brand|journal|audio)\//.test(path);
+      const cacheControl = isImmutableAsset ? 'public, max-age=31536000, immutable' : 'no-store';
+      const rangeHeader = typeof req.headers.range === 'string' ? req.headers.range.trim() : '';
+      if (rangeHeader && /^bytes=\d*-\d*$/.test(rangeHeader) && info.size > 0) {
+        const [rawStart, rawEnd] = rangeHeader.slice(6).split('-');
+        let start = rawStart === '' ? Math.max(0, info.size - Number(rawEnd || 0)) : Number(rawStart);
+        let end = rawEnd === '' ? info.size - 1 : Number(rawEnd);
+        if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || start >= info.size || end < start) {
+          res.writeHead(416, { ...BASE_HEADERS, 'Content-Range': `bytes */${info.size}` });
+          return res.end();
+        }
+        end = Math.min(end, info.size - 1);
+        const chunkLen = end - start + 1;
+        res.writeHead(206, {
+          ...BASE_HEADERS,
+          'Accept-Ranges': 'bytes',
+          'Cache-Control': cacheControl,
+          'Content-Type': type,
+          'Content-Range': `bytes ${start}-${end}/${info.size}`,
+          'Content-Length': chunkLen
+        });
+        if (req.method === 'HEAD') return res.end();
+        const stream = createReadStream(file, { start, end });
+        stream.on('error', () => res.destroy());
+        res.on('close', () => stream.destroy());
+        return stream.pipe(res);
+      }
       res.writeHead(200, {
         ...BASE_HEADERS,
+        'Accept-Ranges': 'bytes',
         'Cache-Control': cacheControl,
         'Content-Type': type,
         'Content-Length': info.size

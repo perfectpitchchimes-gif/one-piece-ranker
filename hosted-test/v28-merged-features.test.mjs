@@ -990,3 +990,62 @@ test('CharacterDBIndex fixes Whole Cake chronology and serves Egghead Vivre Card
     srv.close();
   }
 });
+
+test('GrandLineBGM streams grand-line-bgm.mp3 with HTTP 206 byte ranges and persists preferences safely', async () => {
+  const info = await stat(resolve(PUBLIC, 'assets/audio/grand-line-bgm.mp3'));
+  assert.ok(info.size > 1000000, 'Expected trimmed BGM MP3 asset on disk');
+
+  // Verify HTTP 206 Partial Content byte-range streaming on portable server
+  const handler = createPortableHandler({ publicRoot: PUBLIC, allowPublicHost: true });
+  const srv = http.createServer(handler);
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const { port } = srv.address();
+  const base = `http://127.0.0.1:${port}`;
+  try {
+    const rHead = await fetch(`${base}/assets/audio/grand-line-bgm.mp3`, { method: 'HEAD' });
+    assert.equal(rHead.status, 200);
+    assert.equal(rHead.headers.get('accept-ranges'), 'bytes');
+    assert.equal(rHead.headers.get('content-type'), 'audio/mpeg');
+
+    const rPart = await fetch(`${base}/assets/audio/grand-line-bgm.mp3`, { headers: { Range: 'bytes=0-1023' } });
+    assert.equal(rPart.status, 206);
+    assert.equal(rPart.headers.get('content-range'), `bytes 0-1023/${info.size}`);
+    const chunk = new Uint8Array(await rPart.arrayBuffer());
+    assert.equal(chunk.length, 1024);
+  } finally {
+    srv.close();
+  }
+
+  // Verify GrandLineBGM module state, volume clamping, and zero op-tier-v5 mutation
+  const store = new Map();
+  let lastAudio = null;
+  class MockAudio {
+    constructor(src) { this.src = src; this.loop = false; this.volume = 1; this.currentTime = 0; this.paused = true; lastAudio = this; }
+    addEventListener() {}
+    play() { this.paused = false; return Promise.resolve(); }
+    pause() { this.paused = true; }
+  }
+  const ctx = vm.createContext({
+    console, Math, Number, Boolean, String, JSON, Set, Promise,
+    Audio: MockAudio,
+    localStorage: {
+      getItem: k => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+    }
+  });
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/grand-line-bgm.js'), 'utf8'), ctx);
+  const bgm = ctx.GrandLineBGM;
+  assert.equal(bgm.getState().enabled, false);
+  bgm.setVolume(0.5);
+  assert.equal(bgm.getState().volume, 0.5);
+  bgm.setEnabled(true);
+  await Promise.resolve();
+  assert.equal(bgm.getState().enabled, true);
+  assert.equal(lastAudio.loop, true);
+  assert.equal(lastAudio.src, 'assets/audio/grand-line-bgm.mp3');
+  bgm.setEnabled(false);
+  assert.equal(bgm.getState().enabled, false);
+  assert.equal(store.has('op-tier-v5'), false);
+});
