@@ -1161,12 +1161,24 @@ test('Community store computes Crew Chemistry pairs, Superlatives, Unanimous Loc
   }
 });
 
-test('Gemini Battle generates 2K 3:2 2-page manga chapter spreads with flat labeled reference portraits and smart suggestions', async () => {
+test('Gemini Battle runs Vision Model-Sheet Director -> 2K 3:2 flat digital manga spread with locked references and creative open-world default', async () => {
   const calls = [];
   const mockClient = {
     interactions: {
       async create(params) {
         calls.push(params);
+        if (params.response_format?.type === 'text') {
+          return {
+            output_text: JSON.stringify({
+              setting: 'The Baratie floating restaurant dining hall over a giant cauldron of soup.',
+              fighter1VisualSheet: 'Batchee: crude thick-ink comic doodle fly with oversized round white googly eyes and blank white petal wings. Strictly ban realistic insect anatomy.',
+              fighter2VisualSheet: 'Whitebeard: towering 666 cm muscular Emperor with black bandana, white crescent mustache, and scarred bare chest.',
+              leftPagePanels: ['Panel L1: Batchee buzzes into the soup.', 'Panel L2: Sanji panics from the kitchen.', 'Panel L3: Whitebeard coats his fist in a quake sphere.'],
+              rightPagePanels: ['Panel R1: Gura Gura punch shatters the air above the bowl.', 'Panel R2: Zeff screams as the Baratie tilts.', 'Panel R3: Whitebeard drinks soup while Marco sighs.'],
+              narratorBox: 'WINNER: WHITEBEARD — BARATIE SURVIVES... BARELY!'
+            })
+          };
+        }
         return { output_image: { data: Buffer.from('FAKE2KSPREAD').toString('base64'), mime_type: 'image/png' } };
       }
     }
@@ -1178,29 +1190,34 @@ test('Gemini Battle generates 2K 3:2 2-page manga chapter spreads with flat labe
 
   const panel = await engine.generateBattlePanel({
     leftFighter: { id: 41, name: 'Batchee', affiliation: 'Baratie', species: 'Animal (Fly)', summary: 'A fly that Fullbody placed in his soup at the Baratie to embarrass Sanji.' },
-    rightFighter: { id: 287, name: 'Edward Newgate / Whitebeard', affiliation: 'Whitebeard Pirates', species: 'Human', summary: 'Captain of the Whitebeard Pirates and strongest man in the world.' },
+    rightFighter: { id: 287, name: 'Edward Newgate / Whitebeard', affiliation: 'Whitebeard Pirates', species: 'Human', heightCm: 666, summary: 'Captain of the Whitebeard Pirates and strongest man in the world.' },
     verdict: 'left',
     headline: 'Batchee Ruins Whitebeard’s Sake Bowl!',
     summary: 'Batchee dives straight into Whitebeard’s bowl, triggering an instant Oda gag victory.',
     playByPlay: ['Batchee buzzes furiously over the deck.', 'Whitebeard swings Murakumogiri and misses the tiny fly.'],
     mode: 'comedy',
     style: 'manga',
-    stage: 'marineford'
+    stage: 'dynamic'
   });
 
   assert.equal(panel.usedReferences.left, true);
   assert.equal(panel.usedReferences.right, true);
-  assert.equal(calls.length, 1);
-  const req = calls[0];
-  assert.equal(req.response_format.aspect_ratio, '3:2');
-  assert.equal(req.response_format.image_size, '2K');
-  assert.equal(req.generation_config?.thinking_level, 'high');
-  assert.ok(Array.isArray(req.input) && req.input.length === 1 && req.input[0].type === 'user_input', 'Interactions v1 input must wrap content parts in a user_input step');
-  const parts = req.input[0].content;
+  assert.equal(calls.length, 2, 'Should run Vision Director call then 2K Image Render call');
+  const dirReq = calls[0];
+  assert.equal(dirReq.response_format.type, 'text');
+  assert.equal(dirReq.input[0].type, 'user_input');
+  assert.equal(dirReq.input[0].content.filter(p => p.type === 'image').length, 2, 'Director should inspect both reference portraits');
+
+  const imgReq = calls[1];
+  assert.equal(imgReq.response_format.aspect_ratio, '3:2');
+  assert.equal(imgReq.response_format.image_size, '2K');
+  assert.equal(imgReq.generation_config?.thinking_level, 'high');
+  assert.ok(Array.isArray(imgReq.input) && imgReq.input.length === 1 && imgReq.input[0].type === 'user_input', 'Interactions v1 input must wrap content parts in a user_input step');
+  const parts = imgReq.input[0].content;
   assert.ok(Array.isArray(parts), 'user_input.content should be an array of content parts');
   assert.ok(parts.some(p => p.type === 'text' && /100% FLAT 2D DIGITAL MANGA SCAN/i.test(p.text)));
-  assert.ok(parts.some(p => p.type === 'text' && /TWO-PAGE One Piece manga chapter spread/i.test(p.text)));
-  assert.ok(parts.some(p => p.type === 'text' && /A fly that Fullbody placed in his soup/i.test(p.text)));
+  assert.ok(parts.some(p => p.type === 'text' && /Baratie floating restaurant/i.test(p.text)));
+  assert.ok(parts.some(p => p.type === 'text' && /oversized round white googly eyes/i.test(p.text)));
   assert.equal(parts.filter(p => p.type === 'image').length, 2);
 
   // Verify smart battle suggestions & Community compareTwoRankers / computeTasteStats

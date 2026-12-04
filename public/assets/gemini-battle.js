@@ -8,6 +8,7 @@
   'use strict';
 
   const STAGES = [
+    ['dynamic', "Stage: Creative / Open World (Oda's Pick)"],
     ['neutral', 'Stage: Neutral Dry Ground'],
     ['egghead', 'Stage: Egghead Labophase'],
     ['onigashima', 'Stage: Onigashima Skull Rooftop'],
@@ -29,21 +30,15 @@
     { label: 'Luffy vs. Kizaru', left: 0, right: 254, stage: 'egghead' },
     { label: 'Zoro vs. S-Hawk', left: 9, right: 1258, stage: 'egghead' },
     { label: 'Luffy vs. Saturn', left: 0, right: 1305, stage: 'egghead' },
-    { label: 'Shanks vs. Kid', left: 1, right: 245, stage: 'neutral' },
-    { label: 'Garp vs. Kuzan', left: 202, right: 122, stage: 'marineford' },
-    { label: 'Blackbeard vs. Law', left: 131, right: 244, stage: 'neutral' }
+    { label: 'Shanks vs. Kid', left: 1, right: 245, stage: 'dynamic' },
+    { label: 'Garp vs. Kuzan', left: 202, right: 122, stage: 'dynamic' },
+    { label: 'Blackbeard vs. Law', left: 131, right: 244, stage: 'dynamic' }
   ];
 
   const TIER_SCORE = { 'S+': 7, S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 };
 
-  function stageForPair(a, b) {
-    const sagas = [a?.saga, b?.saga].filter(Boolean);
-    if (sagas.includes('Final Saga')) return 'egghead';
-    if (sagas.includes('Four Emperors')) return 'onigashima';
-    if (sagas.includes('Summit War')) return 'marineford';
-    if (sagas.includes('Water 7')) return 'enieslobby';
-    if (sagas.includes('Dressrosa') || sagas.includes('Fishman Island')) return 'sabaody';
-    return 'neutral';
+  function stageForPair() {
+    return 'dynamic';
   }
 
   function shortName(c) {
@@ -275,7 +270,7 @@
     const [revealedBeats, setRevealedBeats] = useState(0);
     const [error, setError] = useState('');
 
-    const [stage, setStage] = useState('egghead');
+    const [stage, setStage] = useState('dynamic');
     const [mode, setMode] = useState('canon');
     const [style, setStyle] = useState('manga');
     const [panelBusy, setPanelBusy] = useState(false);
@@ -639,7 +634,7 @@
           onClick: runPanel
         },
           e('img', { src: 'assets/ui-icons/wanted-scroll.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 18, height: 18 } }),
-          e('span', null, panelBusy ? 'Drawing 2-page manga spread…' : quota?.panel?.remaining === 0 ? `Panel cap · ${formatWait(quota.panel.retryAfterSec)}` : style === 'manga' ? 'Illustrate 2-Page Manga Spread' : 'Illustrate 2K Battle Spread')
+          e('span', null, panelBusy ? (style === 'manga' ? 'Directing storyboard & inking 2-page scan…' : 'Illustrating 2K battle spread…') : quota?.panel?.remaining === 0 ? `Panel cap · ${formatWait(quota.panel.retryAfterSec)}` : style === 'manga' ? 'Illustrate 2-Page Manga Spread' : 'Illustrate 2K Battle Spread')
         ),
         panelBusy && e('button', {
           type: 'button',

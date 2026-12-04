@@ -488,7 +488,7 @@ export function createPortableHandler({
             leftFighter,
             rightFighter,
             curatedEvidence: evidence,
-            stage: typeof body?.stage === 'string' ? body.stage : 'neutral',
+            stage: typeof body?.stage === 'string' ? body.stage : 'dynamic',
             mode: typeof body?.mode === 'string' ? body.mode : 'canon',
             signal: ac.signal
           });
@@ -576,7 +576,7 @@ export function createPortableHandler({
             playByPlay: Array.isArray(body?.playByPlay) ? body.playByPlay : [],
             mode: typeof body?.mode === 'string' ? body.mode : 'canon',
             style: typeof body?.style === 'string' ? body.style : 'manga',
-            stage: typeof body?.stage === 'string' ? body.stage : 'neutral',
+            stage: typeof body?.stage === 'string' ? body.stage : 'dynamic',
             signal: ac.signal
           });
           if (community && typeof body?.battleId === 'string') {
