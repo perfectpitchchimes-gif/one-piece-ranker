@@ -272,12 +272,12 @@ export function createPortableHandler({
   allowPublicHost = false
 }) {
   const limits = {
-    battleHourly: geminiLimits?.battleHourly ?? envPositiveInt('GEMINI_BATTLE_HOURLY_LIMIT', 6),
-    battleDaily: geminiLimits?.battleDaily ?? envPositiveInt('GEMINI_BATTLE_DAILY_LIMIT', 15),
-    panelHourly: geminiLimits?.panelHourly ?? envPositiveInt('GEMINI_PANEL_HOURLY_LIMIT', 3),
-    panelDaily: geminiLimits?.panelDaily ?? envPositiveInt('GEMINI_PANEL_DAILY_LIMIT', 8),
-    globalBattleDaily: geminiLimits?.globalBattleDaily ?? envPositiveInt('GEMINI_GLOBAL_DAILY_BATTLE_LIMIT', 100),
-    globalPanelDaily: geminiLimits?.globalPanelDaily ?? envPositiveInt('GEMINI_GLOBAL_DAILY_PANEL_LIMIT', 40)
+    battleHourly: geminiLimits?.battleHourly ?? envPositiveInt('GEMINI_BATTLE_HOURLY_LIMIT', 18),
+    battleDaily: geminiLimits?.battleDaily ?? envPositiveInt('GEMINI_BATTLE_DAILY_LIMIT', 45),
+    panelHourly: geminiLimits?.panelHourly ?? envPositiveInt('GEMINI_PANEL_HOURLY_LIMIT', 18),
+    panelDaily: geminiLimits?.panelDaily ?? envPositiveInt('GEMINI_PANEL_DAILY_LIMIT', 45),
+    globalBattleDaily: geminiLimits?.globalBattleDaily ?? envPositiveInt('GEMINI_GLOBAL_DAILY_BATTLE_LIMIT', 300),
+    globalPanelDaily: geminiLimits?.globalPanelDaily ?? envPositiveInt('GEMINI_GLOBAL_DAILY_PANEL_LIMIT', 300)
   };
   const localAddress = `http://${host}:${port}`;
   const isAllowedHost = raw => {

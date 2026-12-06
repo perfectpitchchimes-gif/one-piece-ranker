@@ -1368,3 +1368,68 @@ test('Unified Duel fine-tuning combines Quartet, 1v1 Head-to-Head, 3-Bucket Tria
   assert.equal(reloaded.comparisons, 7, 'Shared comparison count preserved across modes and new additions');
   assert.equal(reloaded.counts[99], 0, 'Newly added character starts cleanly at 0 comparisons');
 });
+
+test('Battle Arena removes stage picker, triples matched caps (18/hr, 45/day, 300 global), defaults to text+image, and enforces realistic reasoning while preserving Gaimon/Sabo rules', async () => {
+  const gbSrc = await readFile(resolve(PUBLIC, 'assets/gemini-battle.js'), 'utf8');
+  assert.doesNotMatch(gbSrc, /aria-label':\s*'Battlefield stage'/);
+  assert.match(gbSrc, /Generate Clash & Manga Spread/);
+  assert.match(gbSrc, /runNarration\(\{\s*withImage:\s*true\s*\}\)/);
+  assert.match(gbSrc, /Text Only/);
+  assert.match(gbSrc, /Re-Illustrate Spread/);
+
+  const seenInstructions = [];
+  const mockClient = {
+    interactions: {
+      async create(params) {
+        if (params.system_instruction) seenInstructions.push(params.system_instruction);
+        return {
+          output_text: JSON.stringify({
+            verdict: 'left',
+            confidence: 'high',
+            headline: 'Haki & Speed Clash',
+            summary: 'Detailed canonical breakdown of Haki, Devil Fruit interactions, and endurance.',
+            playByPlay: ['Opening clash.', 'Mid-fight counter.', 'Decisive finish.'],
+            reasoning: ['Superior Observation and Armament Haki.', 'Decisive stamina and AP advantage.'],
+            uncertainty: ['An early ambush could shift momentum.'],
+            scenePrompt: 'Dynamic One Piece clash on a stormy pirate ship deck.'
+          })
+        };
+      }
+    }
+  };
+  const engine = createGeminiBattleEngine({ client: mockClient });
+  await engine.analyzeBattle({
+    leftFighter: { id: 9, name: 'Roronoa Zoro', summary: 'Swordsman.' },
+    rightFighter: { id: 496, name: 'King', summary: 'All-Star.' }
+  });
+  assert.match(seenInstructions[0], /DETAILED, REALISTIC MATCHUP REASONING IS MANDATORY/);
+  assert.match(seenInstructions[0], /Haki depth & type/i);
+
+  // Verify default matched 3x caps in portable handler (18/hr, 45/day, 300/day global for BOTH battles and panels)
+  const rateLimiter = createRateLimiter();
+  const handler = createPortableHandler({
+    publicRoot: PUBLIC,
+    fighterLookup: {
+      validCharacterIds: new Set([0, 9]),
+      curatedEvidence: [],
+      getFighterProfile: id => ({ id, name: id === 0 ? 'Luffy' : 'Zoro' })
+    },
+    gemini: { textModel: 'gemini-4-hydrogen', imageModel: 'gemini-nano-banana-2.1', analyzeBattle: async () => ({}), generateBattlePanel: async () => ({}) },
+    rateLimiter,
+    allowPublicHost: true
+  });
+  const server = http.createServer(handler);
+  await new Promise(res => server.listen(0, '127.0.0.1', res));
+  const { port } = server.address();
+  try {
+    const status = await (await fetch(`http://127.0.0.1:${port}/api/gemini-battle/status`)).json();
+    assert.equal(status.quota.battle.hourlyLimit, 18);
+    assert.equal(status.quota.battle.dailyLimit, 45);
+    assert.equal(status.quota.battle.globalDailyLimit, 300);
+    assert.equal(status.quota.panel.hourlyLimit, 18);
+    assert.equal(status.quota.panel.dailyLimit, 45);
+    assert.equal(status.quota.panel.globalDailyLimit, 300);
+  } finally {
+    server.close();
+  }
+});

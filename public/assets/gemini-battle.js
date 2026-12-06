@@ -1,5 +1,6 @@
 /* Gemini Live Battle Arena add-on:
-   - Stage & Fight Mode selectors (Egghead Labophase, Onigashima Rooftop, Marineford, Enies Lobby, Sabaody; Canon/Prime/Awakening/Banquet Chaos)
+   - Fight Mode & Art Style selectors (Canon/Prime/Awakening/Banquet Chaos; 2-Page Manga Spread / Color Spread / Illustration)
+   - Default combined Clash Narration + 2K Manga Spread generation (with Text Only & Re-Illustrate options)
    - Copyable Matchup Deep Link (#battle?a=X&b=Y)
    - Staggered Manga Beat-by-Beat Reveal + Fullscreen Lightbox
    - Shared SQLite "Hall of Clashes" Archive with live Cheers!
@@ -7,16 +8,15 @@
 (function (global) {
   'use strict';
 
-  const STAGES = [
-    ['dynamic', "Stage: Creative / Open World (Oda's Pick)"],
-    ['neutral', 'Stage: Neutral Dry Ground'],
-    ['egghead', 'Stage: Egghead Labophase'],
-    ['onigashima', 'Stage: Onigashima Skull Rooftop'],
-    ['marineford', 'Stage: Marineford Crescent Bay'],
-    ['enieslobby', 'Stage: Enies Lobby Bridge'],
-    ['sabaody', 'Stage: Sabaody Mangrove Grove']
-  ];
-  const STAGE_LABEL = Object.fromEntries(STAGES.map(([k, v]) => [k, v.replace(/^Stage:\s*/, '')]));
+  const STAGE_LABEL = {
+    dynamic: "Oda's Pick",
+    neutral: 'Neutral Dry Ground',
+    egghead: 'Egghead Labophase',
+    onigashima: 'Onigashima Skull Rooftop',
+    marineford: 'Marineford Crescent Bay',
+    enieslobby: 'Enies Lobby Bridge',
+    sabaody: 'Sabaody Mangrove Grove'
+  };
 
   const MODES = [
     ['canon', 'Mode: Canon (Ep. 1138 / Ch. 1104)'],
@@ -27,12 +27,12 @@
   const MODE_LABEL = Object.fromEntries(MODES.map(([k, v]) => [k, v.replace(/^Mode:\s*/, '')]));
 
   const ICONIC_MATCHUPS = [
-    { label: 'Luffy vs. Kizaru', left: 0, right: 254, stage: 'egghead' },
-    { label: 'Zoro vs. S-Hawk', left: 9, right: 1258, stage: 'egghead' },
-    { label: 'Luffy vs. Saturn', left: 0, right: 1305, stage: 'egghead' },
-    { label: 'Shanks vs. Kid', left: 1, right: 245, stage: 'dynamic' },
-    { label: 'Garp vs. Kuzan', left: 202, right: 122, stage: 'dynamic' },
-    { label: 'Blackbeard vs. Law', left: 131, right: 244, stage: 'dynamic' }
+    { label: 'Luffy vs. Kizaru', left: 0, right: 254 },
+    { label: 'Zoro vs. S-Hawk', left: 9, right: 1258 },
+    { label: 'Luffy vs. Saturn', left: 0, right: 1305 },
+    { label: 'Shanks vs. Kid', left: 1, right: 245 },
+    { label: 'Garp vs. Kuzan', left: 202, right: 122 },
+    { label: 'Blackbeard vs. Law', left: 131, right: 244 }
   ];
 
   const TIER_SCORE = { 'S+': 7, S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 };
@@ -270,7 +270,6 @@
     const [revealedBeats, setRevealedBeats] = useState(0);
     const [error, setError] = useState('');
 
-    const [stage, setStage] = useState('dynamic');
     const [mode, setMode] = useState('canon');
     const [style, setStyle] = useState('manga');
     const [panelBusy, setPanelBusy] = useState(false);
@@ -363,46 +362,11 @@
       setPanelError('');
     }, [left, right]);
 
-    const runNarration = async () => {
-      if (busy || left === right) return;
-      reqRef.current?.abort();
-      const ac = new AbortController();
-      reqRef.current = ac;
-      setBusy(true);
-      setError('');
-      setAnalysis(null);
-      setPanel(null);
-      setPanelError('');
-      global.GrandLineUI?.audio?.playClashImpact?.();
-      try {
-        const res = await fetch('/api/gemini-battle/analyze', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'same-origin',
-          signal: ac.signal,
-          body: JSON.stringify({ left, right, stage, mode })
-        });
-        const body = await res.json();
-        if (reqRef.current !== ac) return;
-        if (body?.quota) setQuota(body.quota);
-        if (!res.ok) {
-          setError(body.error || 'Gemini battle narration failed.');
-          return;
-        }
-        setAnalysis(body);
-        fetchArchive();
-      } catch {
-        if (reqRef.current === ac) setError('Battle request cancelled or unreachable.');
-      } finally {
-        if (reqRef.current === ac) {
-          reqRef.current = null;
-          setBusy(false);
-        }
-      }
-    };
-
-    const runPanel = async () => {
-      if (panelBusy || left === right) return;
+    const runPanel = async (analysisOverride = null) => {
+      if (panelBusy || left === right) return null;
+      const src = analysisOverride && typeof analysisOverride === 'object' && !('nativeEvent' in analysisOverride)
+        ? analysisOverride
+        : analysis;
       panelReqRef.current?.abort();
       const ac = new AbortController();
       panelReqRef.current = ac;
@@ -418,33 +382,92 @@
             left,
             right,
             style,
-            stage,
+            stage: 'dynamic',
             mode,
-            battleId: analysis?.battleId || undefined,
-            scenePrompt: analysis?.scenePrompt || '',
-            verdict: analysis?.verdict || '',
-            headline: analysis?.headline || '',
-            summary: analysis?.summary || '',
-            playByPlay: Array.isArray(analysis?.playByPlay) ? analysis.playByPlay : []
+            battleId: src?.battleId || undefined,
+            scenePrompt: src?.scenePrompt || '',
+            verdict: src?.verdict || '',
+            headline: src?.headline || '',
+            summary: src?.summary || '',
+            playByPlay: Array.isArray(src?.playByPlay) ? src.playByPlay : []
           })
         });
         const body = await res.json();
-        if (panelReqRef.current !== ac) return;
+        if (panelReqRef.current !== ac) return null;
         if (body?.quota) setQuota(body.quota);
         if (!res.ok) {
           setPanelError(body.error || 'Battle panel generation failed.');
-          return;
+          return null;
         }
         setPanel(body);
-        if (analysis?.battleId) fetchArchive();
+        if (src?.battleId) fetchArchive();
+        return body;
       } catch {
         if (panelReqRef.current === ac) setPanelError('Battle panel generation cancelled or unreachable.');
+        return null;
       } finally {
         if (panelReqRef.current === ac) {
           panelReqRef.current = null;
           setPanelBusy(false);
         }
       }
+    };
+
+    const runNarration = async ({ withImage = false } = {}) => {
+      if (busy || (withImage && panelBusy) || left === right) return;
+      reqRef.current?.abort();
+      panelReqRef.current?.abort();
+      const ac = new AbortController();
+      reqRef.current = ac;
+      setBusy(true);
+      setError('');
+      setAnalysis(null);
+      setPanel(null);
+      setPanelError('');
+      global.GrandLineUI?.audio?.playClashImpact?.();
+      let generated = null;
+      try {
+        const res = await fetch('/api/gemini-battle/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          signal: ac.signal,
+          body: JSON.stringify({ left, right, stage: 'dynamic', mode })
+        });
+        const body = await res.json();
+        if (reqRef.current !== ac) return;
+        if (body?.quota) setQuota(body.quota);
+        if (!res.ok) {
+          setError(body.error || 'Gemini battle narration failed.');
+          return;
+        }
+        generated = body;
+        setAnalysis(body);
+        fetchArchive();
+      } catch {
+        if (reqRef.current === ac) setError('Battle request cancelled or unreachable.');
+      } finally {
+        if (reqRef.current === ac) {
+          reqRef.current = null;
+          setBusy(false);
+        }
+      }
+      if (withImage && generated && !ac.signal.aborted) {
+        if (generated?.quota?.panel?.remaining === 0) {
+          setPanelError(`Panel cap reached. Resets in ${formatWait(generated.quota.panel.retryAfterSec)}.`);
+          return;
+        }
+        await runPanel(generated);
+      }
+    };
+
+    const cancelAll = () => {
+      reqRef.current?.abort();
+      reqRef.current = null;
+      panelReqRef.current?.abort();
+      panelReqRef.current = null;
+      setBusy(false);
+      setPanelBusy(false);
     };
 
     const handleCheer = async battleId => {
@@ -500,8 +523,8 @@
       ),
       e('p', { className: 'opx-gemini-lead' },
         enabled
-          ? `Choose a Grand Line battlefield & ruleset for ${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}, narrate the clash spoiler-safe through Ep. 1138 (Ch. 1104), and illustrate an authentic 2-page One Piece manga chapter spread (2K).`
-          : 'Configure a server API key to unlock live battle narration, illustrated 16:9 manga clash spreads, and the shared Hall of Clashes.'
+          ? `Generate a detailed canon clash breakdown & authentic 2-page One Piece manga chapter spread (2K) for ${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}, spoiler-safe through Ep. 1138 (Ch. 1104) with an Oda-crafted One Piece setting.`
+          : 'Configure a server API key to unlock live battle narration, illustrated 2-page manga clash spreads, and the shared Hall of Clashes.'
       ),
 
       (() => {
@@ -536,7 +559,6 @@
                 className: 'gl-smart-card' + (active ? ' is-active' : ''),
                 disabled: busy || panelBusy,
                 onClick: () => {
-                  setStage(s.stage);
                   onSelectMatchup(s.left, s.right);
                 }
               },
@@ -564,29 +586,22 @@
           className: 'gl-preset-chip' + ((left === m.left && right === m.right) ? ' is-active' : ''),
           disabled: busy || panelBusy,
           onClick: () => {
-            setStage(m.stage);
             onSelectMatchup(m.left, m.right);
           }
         }, m.label))
       ),
 
-      e('div', { className: 'gl-battle-staging', role: 'group', 'aria-label': 'Battle stage and rules' },
-        e('select', {
-          'aria-label': 'Battlefield stage',
-          value: stage,
-          disabled: busy || panelBusy,
-          onChange: ev => setStage(ev.target.value)
-        }, STAGES.map(([k, lbl]) => e('option', { key: k, value: k }, lbl))),
+      e('div', { className: 'gl-battle-staging', role: 'group', 'aria-label': 'Battle rules and art style' },
         e('select', {
           'aria-label': 'Battle ruleset mode',
           value: mode,
-          disabled: busy,
+          disabled: busy || panelBusy,
           onChange: ev => setMode(ev.target.value)
         }, MODES.map(([k, lbl]) => e('option', { key: k, value: k }, lbl))),
         e('select', {
           'aria-label': 'Battle panel art style',
           value: style,
-          disabled: panelBusy,
+          disabled: busy || panelBusy,
           onChange: ev => setStyle(ev.target.value)
         },
           e('option', { value: 'manga' }, 'Art: 2-Page Manga Chapter Spread (2K)'),
@@ -614,32 +629,50 @@
         e('button', {
           type: 'button',
           className: 'opx-comm-btn gl-btn-with-icon',
-          disabled: !enabled || busy || left === right || quota?.battle?.remaining === 0,
-          title: quota?.battle?.remaining === 0 ? `Hourly/daily battle cap reached. Resets in ${formatWait(quota.battle.retryAfterSec)}.` : undefined,
-          onClick: runNarration
+          disabled: !enabled || busy || panelBusy || left === right || quota?.battle?.remaining === 0,
+          title: quota?.battle?.remaining === 0
+            ? `Hourly/daily battle cap reached. Resets in ${formatWait(quota.battle.retryAfterSec)}.`
+            : 'Generates detailed battle analysis and 2K illustrated spread together',
+          onClick: () => runNarration({ withImage: true })
         },
           e('img', { src: 'assets/ui-icons/crossed-swords.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 18, height: 18 } }),
-          e('span', null, busy ? 'Narrating clash…' : quota?.battle?.remaining === 0 ? `Battle cap · ${formatWait(quota.battle.retryAfterSec)}` : 'Narrate & Decide Clash')
+          e('span', null,
+            busy
+              ? 'Narrating detailed clash…'
+              : panelBusy
+                ? (style === 'manga' ? 'Inking 2-page manga spread…' : 'Illustrating 2K battle spread…')
+                : quota?.battle?.remaining === 0
+                  ? `Battle cap · ${formatWait(quota.battle.retryAfterSec)}`
+                  : style === 'manga'
+                    ? 'Generate Clash & Manga Spread'
+                    : 'Generate Clash & 2K Spread'
+          )
         ),
-        busy && e('button', {
-          type: 'button',
-          className: 'opx-comm-btn is-danger',
-          onClick: () => { reqRef.current?.abort(); setBusy(false); }
-        }, 'Cancel'),
         e('button', {
           type: 'button',
-          className: 'opx-comm-btn gl-btn-with-icon',
-          disabled: !enabled || panelBusy || left === right || quota?.panel?.remaining === 0,
-          title: quota?.panel?.remaining === 0 ? `Hourly/daily panel cap reached. Resets in ${formatWait(quota.panel.retryAfterSec)}.` : undefined,
-          onClick: runPanel
+          className: 'opx-comm-btn gl-btn-with-icon is-secondary',
+          disabled: !enabled || busy || panelBusy || left === right || quota?.battle?.remaining === 0,
+          title: 'Generate detailed written breakdown only (no image)',
+          onClick: () => runNarration({ withImage: false })
         },
-          e('img', { src: 'assets/ui-icons/wanted-scroll.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 18, height: 18 } }),
-          e('span', null, panelBusy ? (style === 'manga' ? 'Directing storyboard & inking 2-page scan…' : 'Illustrating 2K battle spread…') : quota?.panel?.remaining === 0 ? `Panel cap · ${formatWait(quota.panel.retryAfterSec)}` : style === 'manga' ? 'Illustrate 2-Page Manga Spread' : 'Illustrate 2K Battle Spread')
+          e('span', null, 'Text Only')
         ),
-        panelBusy && e('button', {
+        (analysis || panel) && e('button', {
+          type: 'button',
+          className: 'opx-comm-btn gl-btn-with-icon is-secondary',
+          disabled: !enabled || busy || panelBusy || left === right || quota?.panel?.remaining === 0,
+          title: quota?.panel?.remaining === 0
+            ? `Hourly/daily panel cap reached. Resets in ${formatWait(quota.panel.retryAfterSec)}.`
+            : 'Re-roll or illustrate the 2K spread using this battle breakdown',
+          onClick: () => runPanel()
+        },
+          e('img', { src: 'assets/ui-icons/wanted-scroll.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 16, height: 16 } }),
+          e('span', null, panel ? 'Re-Illustrate Spread' : 'Illustrate Spread')
+        ),
+        (busy || panelBusy) && e('button', {
           type: 'button',
           className: 'opx-comm-btn is-danger',
-          onClick: () => { panelReqRef.current?.abort(); setPanelBusy(false); }
+          onClick: cancelAll
         }, 'Cancel')
       ),
 
@@ -655,7 +688,6 @@
                 : `${charactersById[analysis.verdict === 'left' ? left : right]?.name} favored`
           ),
           e('span', { className: 'opx-pill', style: { background: '#1f3c40', textTransform: 'uppercase' } }, `${analysis.confidence} confidence`),
-          analysis.stageLabel && e('span', { className: 'opx-pill', style: { background: '#7b4f1d' } }, analysis.stageLabel),
           analysis.modeLabel && e('span', { className: 'opx-pill', style: { background: '#6e2121' } }, analysis.modeLabel)
         ),
         e('div', { className: 'opx-gemini-headline' }, analysis.headline),
@@ -742,7 +774,11 @@
                     PortraitComponent && rc && e(PortraitComponent, { char: rc, size: 40, rounded: 4 }),
                     e('div', { style: { flex: 1, minWidth: 0 } },
                       e('strong', { style: { display: 'block', fontSize: 16, lineHeight: 1.15 } }, `${b.leftName} vs. ${b.rightName}`),
-                      e('small', { style: { opacity: 0.78, fontSize: 11.5 } }, `${winnerText} · ${STAGE_LABEL[b.stage] || b.stage} · ${MODE_LABEL[b.mode] || b.mode}`)
+                      e('small', { style: { opacity: 0.78, fontSize: 11.5 } },
+                        b.stage && b.stage !== 'dynamic' && STAGE_LABEL[b.stage]
+                          ? `${winnerText} · ${STAGE_LABEL[b.stage]} · ${MODE_LABEL[b.mode] || b.mode}`
+                          : `${winnerText} · ${MODE_LABEL[b.mode] || b.mode}`
+                      )
                     )
                   ),
                   e('div', { className: 'gl-hall-headline' }, b.headline),
@@ -807,5 +843,5 @@
     );
   }
 
-  global.GeminiBattle = Object.freeze({ Panel: GeminiBattlePanel, STAGES, MODES, buildSmartBattleSuggestions });
+  global.GeminiBattle = Object.freeze({ Panel: GeminiBattlePanel, MODES, buildSmartBattleSuggestions });
 })(typeof window !== 'undefined' ? window : globalThis);

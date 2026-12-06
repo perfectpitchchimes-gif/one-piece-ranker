@@ -1836,12 +1836,24 @@ html[data-theme="egghead"] .gl-rivalry-section h4 {
   color: var(--gl-ink);
 }
 
-/* Battle Stage/Mode Selectors, Staggered Reveal & Hall of Clashes */
+/* Battle Mode & Art Selectors, Staggered Reveal & Hall of Clashes */
 .gl-battle-staging {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin: 12px 0;
+}
+
+.opx-comm-btn.is-secondary {
+  background: var(--gl-folio-hi) !important;
+  color: var(--gl-ink) !important;
+  border: 1.5px solid var(--gl-rule) !important;
+  box-shadow: none !important;
+}
+
+.opx-comm-btn.is-secondary:hover:not(:disabled) {
+  border-color: var(--gl-brass) !important;
+  background: var(--gl-folio-inset) !important;
 }
 
 .gl-battle-staging select {
