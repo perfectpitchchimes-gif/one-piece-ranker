@@ -6825,14 +6825,18 @@ html[data-theme="egghead"] .gl-portrait-shell.is-loading {
   min-width: 0 !important;
   padding: 6px 4px !important;
   border-radius: 7px !important;
-  border: 1.5px solid var(--gl-rule) !important;
-  background: var(--gl-folio-inset) !important;
-  color: var(--gl-ink) !important;
+  border: 1.5px solid var(--gl-rule);
+  background: var(--gl-folio-inset);
+  color: var(--gl-ink);
   font-family: var(--gl-engraved) !important;
   font-size: 13px !important;
   font-weight: 900 !important;
   cursor: pointer;
   transition: transform 0.12s, border-color 0.12s;
+}
+
+.gl-sheet-tier-btn.is-current {
+  box-shadow: 0 0 0 2px rgba(245, 210, 118, 0.75);
 }
 
 .gl-sheet-tier-btn:hover {
