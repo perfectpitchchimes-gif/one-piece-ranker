@@ -1849,6 +1849,7 @@ html[data-theme="egghead"] .gl-rivalry-section h4 {
   margin: 0 !important;
 }
 
+.journal-shell .battle-fighter .battle-side-roll,
 .battle-side-roll {
   display: inline-flex !important;
   align-items: center;
@@ -1857,6 +1858,7 @@ html[data-theme="egghead"] .gl-rivalry-section h4 {
   height: 28px !important;
   min-width: 28px !important;
   min-height: 28px !important;
+  max-height: 28px !important;
   padding: 0 !important;
   border-radius: 6px !important;
   border: 1px solid var(--gl-rule, rgba(145, 114, 64, 0.45)) !important;
@@ -6879,13 +6881,14 @@ html[data-theme="egghead"] .gl-delta-pill.is-neg { color: #f28478; }
     grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) !important;
     align-items: start !important;
     gap: 6px !important;
+    padding: 8px 6px !important;
   }
 
   .battle-fighter {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    padding: 8px !important;
+    padding: 6px 6px 4px !important;
     box-sizing: border-box !important;
   }
 
@@ -6898,11 +6901,13 @@ html[data-theme="egghead"] .gl-delta-pill.is-neg { color: #f28478; }
     letter-spacing: 0.06em !important;
   }
 
+  .journal-shell .battle-fighter .battle-side-roll,
   .battle-side-roll {
     width: 24px !important;
     height: 24px !important;
     min-width: 24px !important;
     min-height: 24px !important;
+    max-height: 24px !important;
   }
 
   .battle-search-input {

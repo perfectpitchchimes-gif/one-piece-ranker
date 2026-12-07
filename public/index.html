@@ -6382,7 +6382,7 @@ function BattleMode({assignments={},tierOrders={},favorites=new Set()}={}) {
     };
     tick();
   };
-  const useGeminiOnly=liveStatus?.disabledReason==='use-gemini-arena';
+  const useGeminiOnly=liveStatus===null?Boolean(typeof window!=='undefined'&&window.GeminiBattle):liveStatus?.disabledReason==='use-gemini-arena';
   return e('section',{className:'battle-page','aria-labelledby':'battle-heading'},
     e('div',{className:'battle-header'},e('header',{className:'battle-toolbar'},e('h2',{id:'battle-heading'},'Battle'),
       e('div',{className:'battle-toolbar-actions'},
