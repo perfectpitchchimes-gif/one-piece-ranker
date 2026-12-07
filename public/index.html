@@ -6224,8 +6224,11 @@ function BattleMode({assignments={},tierOrders={},favorites=new Set()}={}) {
  const [queries,setQueries]=useState({left:'',right:''});
  const [searchOpen,setSearchOpen]=useState({left:false,right:false});
  const [hiIdx,setHiIdx]=useState({left:0,right:0});
+ const [rollingSide,setRollingSide]=useState(null);
+ const rollTimerRef=useRef(null);
  const [sigOnly,setSigOnly]=useState(()=>{try{return globalThis.localStorage?.getItem('op-battle-sig-only-v1')==='1';}catch{return false;}});
  const toggleSigOnly=()=>{setSigOnly(prev=>{const next=!prev;try{globalThis.localStorage?.setItem('op-battle-sig-only-v1',next?'1':'0');}catch{}return next;});};
+ useEffect(()=>()=>{if(rollTimerRef.current)clearTimeout(rollTimerRef.current);},[]);
  const selectionInputs=useRef({});
  const closeSearch=side=>{setSearchOpen(previous=>({...previous,[side]:false}));setQueries(previous=>({...previous,[side]:''}));setHiIdx(previous=>({...previous,[side]:0}));};
  const choices=useMemo(()=>{const pool=sigOnly&&window.CharacterDBIndex?.isSignificant?ACTIVE_CHARACTERS.filter(c=>window.CharacterDBIndex.isSignificant(c)):ACTIVE_CHARACTERS;return [...pool].sort((a,b)=>a.name.localeCompare(b.name));},[sigOnly]);
@@ -6251,8 +6254,13 @@ function BattleMode({assignments={},tierOrders={},favorites=new Set()}={}) {
         }).slice(0, 16)
       : matches.slice(0, 24);
     const activeIndex = Math.max(0, Math.min(hiIdx[side] || 0, Math.max(0, rankedMatches.length - 1)));
-    return e('div', {className:'battle-fighter'+(isOpen?' is-picker-open':'')},
-      e('label', {className:'battle-fighter-label',htmlFor:'battle-search-'+side},'Fighter ',side==='left'?'1':'2'),
+    const isRolling = rollingSide === 'both' || rollingSide === side;
+    return e('div', {className:'battle-fighter'+(isOpen?' is-picker-open':'')+(isRolling?' is-rolling':'')},
+      e('div',{className:'battle-fighter-head'},
+        e('label', {className:'battle-fighter-label',htmlFor:'battle-search-'+side},'Fighter ',side==='left'?'1':'2'),
+        e('button',{type:'button',className:'battle-side-roll',onClick:()=>randomize(side),title:`Roll random Fighter ${side==='left'?'1':'2'}`,'aria-label':`Roll random Fighter ${side==='left'?'1':'2'}`},
+          e('img',{src:'assets/ui-icons/dice.png',alt:'','aria-hidden':true,className:'gl-ui-icon',style:{width:14,height:14}}))
+      ),
       e('div',{className:'battle-selection'},
         e('div',{className:'battle-selection-row'},
           e('span',{className:'battle-search-icon','aria-hidden':true},
@@ -6329,30 +6337,57 @@ function BattleMode({assignments={},tierOrders={},favorites=new Set()}={}) {
   };
   const probability=result?.probability;
   const oddsKnown=probability&&[probability.left,probability.right].every(value=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=100)&&Math.abs(probability.left+probability.right-100)<0.01&&['low','medium','high'].includes(probability.confidence);
-  const swap = () => {recoveryRef.current=false;selectionRef.current=[right,left];rememberPair(selectionRef.current);setRawResult(null);setZoomed(false);setLeft(right);setRight(left);setQueries({left:'',right:''});setSearchOpen({left:false,right:false});setResult(null);setPipelineError('');};
-  const randomize = () => {
-    const pool=choices.length>=2?choices:ACTIVE_CHARACTERS;
-    if(pool.length<2)return;
-    let a=pool[Math.floor(Math.random()*pool.length)].id;
-    let b=pool[Math.floor(Math.random()*pool.length)].id;
-    let tries=0;
-    while((b===a||(a===left&&b===right))&&tries<12){
-      a=pool[Math.floor(Math.random()*pool.length)].id;
-      b=pool[Math.floor(Math.random()*pool.length)].id;
-      tries++;
-    }
-    if(a===b)b=pool.find(c=>c.id!==a)?.id??right;
-    recoveryRef.current=false;selectionRef.current=[a,b];rememberPair([a,b]);setRawResult(null);setZoomed(false);setLeft(a);setRight(b);setQueries({left:'',right:''});setSearchOpen({left:false,right:false});setResult(null);setPipelineError('');
-    window.GrandLineSFX?.play?.('page-flip');
+  const swap = () => {recoveryRef.current=false;selectionRef.current=[right,left];rememberPair(selectionRef.current);setRawResult(null);setZoomed(false);setLeft(right);setRight(left);setQueries({left:'',right:''});setSearchOpen({left:false,right:false});setResult(null);setPipelineError('');window.GrandLineSFX?.play?.('page-flip');};
+  const pickDistinctFrom = (pool, avoidSet) => {
+    const filtered = pool.filter(c => !avoidSet.has(c.id));
+    const src = filtered.length ? filtered : pool;
+    return src[Math.floor(Math.random() * src.length)].id;
+  };
+  const randomize = (side = 'both') => {
+    const pool = choices.length >= 2 ? choices : ACTIVE_CHARACTERS;
+    if (pool.length < 2) return;
+    if (rollTimerRef.current) clearTimeout(rollTimerRef.current);
+    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const finalLeft = (side === 'right') ? left : pickDistinctFrom(pool, new Set(side === 'left' ? [left, right] : [left]));
+    const finalRight = (side === 'left') ? right : pickDistinctFrom(pool, new Set(side === 'right' ? [left, right] : [finalLeft, right]));
+    const commitPair = (a, b, done) => {
+      recoveryRef.current = false;
+      selectionRef.current = [a, b];
+      setLeft(a);
+      setRight(b);
+      if (done) {
+        rememberPair([a, b]);
+        setRawResult(null); setZoomed(false); setQueries({left:'',right:''}); setSearchOpen({left:false,right:false}); setResult(null); setPipelineError('');
+        setRollingSide(null);
+        window.GrandLineSFX?.play?.('stamp');
+      } else {
+        window.GrandLineSFX?.play?.('page-flip');
+      }
+    };
+    if (reduced) { commitPair(finalLeft, finalRight, true); return; }
+    setRollingSide(side);
+    let step = 0;
+    const totalSteps = 4;
+    const tick = () => {
+      step += 1;
+      if (step >= totalSteps) {
+        rollTimerRef.current = null;
+        commitPair(finalLeft, finalRight, true);
+        return;
+      }
+      const a = side === 'right' ? left : pool[Math.floor(Math.random() * pool.length)].id;
+      const b = side === 'left' ? right : pickDistinctFrom(pool, new Set([a]));
+      commitPair(a, b, false);
+      rollTimerRef.current = setTimeout(tick, 75);
+    };
+    tick();
   };
   const useGeminiOnly=liveStatus?.disabledReason==='use-gemini-arena';
   return e('section',{className:'battle-page','aria-labelledby':'battle-heading'},
     e('div',{className:'battle-header'},e('header',{className:'battle-toolbar'},e('h2',{id:'battle-heading'},'Battle'),
       e('div',{className:'battle-toolbar-actions'},
-        e('button',{type:'button',className:'battle-swap gl-battle-rand-btn',onClick:randomize,title:sigOnly?'Roll two random significant fighters':'Roll two random fighters'},e('img',{src:'assets/ui-icons/dice.png',alt:'','aria-hidden':true,className:'gl-ui-icon',style:{width:16,height:16}}),'Randomize'),
-        e('button',{type:'button',className:'gl-sig-toggle'+(sigOnly?' is-active':''),'aria-pressed':sigOnly,title:'Filter Randomize & fighter search to named anime characters with speaking roles',onClick:toggleSigOnly},sigOnly?'✓ Significant only':'Significant only'),
-        e('button',{type:'button',className:'battle-swap',onClick:swap},'Swap fighters'),
-        e('details',{className:'battle-rules'},e('summary',null,'Rules',e(JournalIcon,{name:'ChevronDown',size:14})),e('div',{className:'battle-rules-content'},e('p',null,'Spoiler-safe through Anime Ep. 1138 (Manga Ch. 1104). Healthy starts, canon abilities & equipment, Oda-crafted One Piece setting, win by incapacitation or surrender.'),e(RosterSourceDetails,{char:CHARACTER_BY_ID[left],title:CHARACTER_BY_ID[left].name+' sources'}),e(RosterSourceDetails,{char:CHARACTER_BY_ID[right],title:CHARACTER_BY_ID[right].name+' sources'}))))),
+        e('button',{type:'button',className:'battle-swap gl-battle-rand-btn',onClick:()=>randomize('both'),title:sigOnly?'Roll two random significant fighters':'Roll two random fighters'},e('img',{src:'assets/ui-icons/dice.png',alt:'','aria-hidden':true,className:'gl-ui-icon',style:{width:15,height:15}}),'Randomize'),
+        e('button',{type:'button',className:'battle-swap',onClick:swap,title:'Swap Fighter 1 and Fighter 2'},'⇄ Swap'))),
     !useGeminiOnly&&e(BattleHistory,null)),
     e('div',{className:'battle-grid'},fighter(left,setLeft,'left'),e('span',{className:'battle-versus','aria-hidden':true},'vs'),fighter(right,setRight,'right')),
     (!isRankableCharacter(left)||!isRankableCharacter(right))&&e('p',{role:'status'},'This saved battle includes an archived / unverified entry. Choose active fighters to start a new battle.'),
@@ -6386,7 +6421,7 @@ function BattleMode({assignments={},tierOrders={},favorites=new Set()}={}) {
       (result.evidence||[]).map((item,i)=>e('p',{key:'e'+i},item.fact,' ',item.feat,' Manga chapters ',(item.chapters||[]).join('–'),'. ',item.caveat))),
     result?.script&&e('details',{className:'battle-disclosure',open:!result.imageUrl},e('summary',null,'Battle story'),e('h3',null,result.script.title),(result.script.beats||[]).map((beat,i)=>e('div',{key:i,className:'battle-story-beat'},e('p',null,beat.action),beat.dialogue&&e('p',{className:'battle-dialogue'},beat.dialogue)))),
     rawResult&&e('details',{className:'battle-disclosure'},e('summary',null,'View result JSON'),e('pre',{className:'battle-manga-json'},JSON.stringify(rawResult,null,2))),
-    typeof window!=='undefined'&&window.GeminiBattle&&e(window.GeminiBattle.Panel,{left,right,assignments,tierOrders,favorites,charactersById:CHARACTER_BY_ID,PortraitComponent:CharacterPortrait,onRandomize:randomize,sigOnly,onSelectMatchup:(l,r)=>{if(CHARACTER_BY_ID[l]&&CHARACTER_BY_ID[r]&&l!==r){selectionRef.current=[l,r];rememberPair([l,r]);setLeft(l);setRight(r);window.scrollTo?.({top:0,behavior:'smooth'});}}}));
+    typeof window!=='undefined'&&window.GeminiBattle&&e(window.GeminiBattle.Panel,{left,right,assignments,tierOrders,favorites,charactersById:CHARACTER_BY_ID,PortraitComponent:CharacterPortrait,onRandomize:randomize,sigOnly,onToggleSigOnly:toggleSigOnly,onSelectMatchup:(l,r)=>{if(CHARACTER_BY_ID[l]&&CHARACTER_BY_ID[r]&&l!==r){selectionRef.current=[l,r];rememberPair([l,r]);setLeft(l);setRight(r);window.scrollTo?.({top:0,behavior:'smooth'});}}}));
 }
 // Archive browsing is read-only and never enters the live-run request path.
 function BattleHistory() {

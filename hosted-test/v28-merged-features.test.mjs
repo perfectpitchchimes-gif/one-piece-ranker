@@ -1455,8 +1455,21 @@ test('CharacterDBIndex.isSignificant filters 0-line extras broadly while Battle 
 
   const gbSrc = await readFile(resolve(PUBLIC, 'assets/gemini-battle.js'), 'utf8');
   assert.match(gbSrc, /gl-battle-hero-cta/);
-  assert.match(gbSrc, /BATTLE! Generate Clash & Manga Spread/);
+  assert.match(gbSrc, /'BATTLE!'/);
+  assert.match(gbSrc, /Generate Clash & Manga Spread/);
   assert.match(gbSrc, /onRandomize/);
+  assert.match(gbSrc, /gl-battle-options-drawer/);
+  assert.match(gbSrc, /gl-battle-meta-bar/);
+  assert.match(gbSrc, /gl-battle-steps/);
+  assert.match(gbSrc, /gl-panel-shimmer/);
+  assert.match(gbSrc, /gl-battle-shelf-tabs/);
+  assert.match(gbSrc, /'Matchup Ideas'/);
+  assert.doesNotMatch(gbSrc, /Play-by-Play Manga Beats/);
+  assert.doesNotMatch(gbSrc, /opx-gemini-beat-list/);
+
+  const idxSrc = await readFile(resolve(PUBLIC, 'index.html'), 'utf8');
+  assert.match(idxSrc, /battle-side-roll/);
+  assert.match(idxSrc, /onToggleSigOnly:\s*toggleSigOnly/);
 
   const dbUiSrc = await readFile(resolve(PUBLIC, 'assets/character-database.js'), 'utf8');
   assert.match(dbUiSrc, /Significant Only/);
