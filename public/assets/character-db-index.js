@@ -39,6 +39,36 @@
     return MONTH_NAMES[b[0]] + ' ' + b[1];
   }
 
+  // Broad "Significant Characters" filter (~950 of 1,318): keeps every named anime character
+  // with more than a couple lines plus canon legends/fighters/notables, filtering out
+  // 0-line SBS-only mentions, silent background Levely/crowd extras, list-only names, and generic wildlife.
+  const SIGNIFICANT_INCLUDE_IDS = new Set([
+    673, 674, 678, 679, 680, 681, 682, 683, 685, 692, 704, 712, 715, 716, 717, 720, 722, 723, 724, 725, 726,
+    731, 732, 734, 735, 736, 746, 747, 748, 749, 750, 757, 760, 764, 766, 767, 771, 774, 776, 777, 779, 780, 790,
+    791, 792, 794, 826, 827, 830, 840, 853, 868, 869, 870, 874, 909, 910, 917, 918, 1032, 1036, 1055, 1174,
+    1214, 1230, 1231, 1232, 1233
+  ]);
+  const SIGNIFICANT_EXCLUDE_IDS = new Set([
+    117, 118, 119, 120,
+    1263, 1267, 1270, 1274, 1275, 1276, 1277, 1281, 1282, 1283, 1284, 1286, 1302, 1303, 1304, 1314, 1315, 1320
+  ]);
+  const BACKGROUND_EXTRA_RE = /\b(introduced in the manga[’']s SBS|confirmed in SBS|prisoner list|identified by codename in the organization[’']s hierarchy|participant in the Levely|attends the Levely|represented among the rulers attending the Levely|used as a mount|archaeologist from Ohara who worked alongside Professor Clover|briefly possessed the Onigashima|whom Franky questioned|proposed as a match for Shirahoshi|tried to introduce to Shirahoshi|ran off with the arm of a living toy)\b/i;
+
+  function isSignificant(charOrId) {
+    const id = typeof charOrId === 'object' && charOrId !== null ? Number(charOrId.id) : Number(charOrId);
+    if (!Number.isInteger(id)) return false;
+    if (SIGNIFICANT_EXCLUDE_IDS.has(id)) return false;
+    if (SIGNIFICANT_INCLUDE_IDS.has(id)) return true;
+    if (id <= 672) return true;
+    if (id >= 1258) return true;
+    const notes = typeof charOrId === 'object' && charOrId !== null ? String(charOrId.notes || charOrId.description || '') : '';
+    if (notes && BACKGROUND_EXTRA_RE.test(notes)) return false;
+    const m = getMeta(id);
+    if (!m) return false;
+    if (m.h > 0 || m.a != null || m.ab === 1 || m.food || (m.vc || 0) >= 7) return true;
+    return false;
+  }
+
   global.CharacterDBIndex = Object.freeze({
     version: DATA.version,
     cutoffChapter: DATA.cutoffChapter,
@@ -49,5 +79,6 @@
     compareChrono,
     formatHeight,
     formatBirthday,
+    isSignificant,
   });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -256,7 +256,7 @@
     return rem > 0 ? `${hrs}h ${rem}m` : `${hrs}h`;
   }
 
-  function GeminiBattlePanel({ left, right, assignments = {}, tierOrders = {}, favorites = new Set(), charactersById, PortraitComponent, onSelectMatchup }) {
+  function GeminiBattlePanel({ left, right, assignments = {}, tierOrders = {}, favorites = new Set(), charactersById, PortraitComponent, onSelectMatchup, onRandomize, sigOnly = false }) {
     const React = global.React;
     const e = React.createElement;
     const { useState, useEffect, useRef, useCallback, useMemo } = React;
@@ -527,153 +527,103 @@
           : 'Configure a server API key to unlock live battle narration, illustrated 2-page manga clash spreads, and the shared Hall of Clashes.'
       ),
 
-      (() => {
-        if (!onSelectMatchup) return null;
-        const smart = buildSmartBattleSuggestions({
-          assignments,
-          tierOrders,
-          favorites,
-          charactersById,
-          communitySummary,
-          seed: suggestSeed
-        });
-        if (!smart.length) return null;
-        return e('div', { className: 'gl-smart-suggest', role: 'region', 'aria-label': 'Matchups suggested from your rankings and hot takes' },
-          e('div', { className: 'gl-smart-suggest-head' },
-            e('span', { className: 'gl-battle-presets-label' }, 'Suggested From Your Rankings & Hot Takes'),
+      e('div', { className: 'gl-battle-hero-box' },
+        e('div', { className: 'opx-gemini-actions gl-battle-hero-actions' },
+          e('button', {
+            type: 'button',
+            className: 'opx-comm-btn gl-btn-with-icon gl-battle-hero-cta',
+            disabled: !enabled || busy || panelBusy || left === right || quota?.battle?.remaining === 0,
+            title: quota?.battle?.remaining === 0
+              ? `Hourly/daily battle cap reached. Resets in ${formatWait(quota.battle.retryAfterSec)}.`
+              : 'Generates detailed realistic battle reasoning and 2K illustrated manga spread together',
+            onClick: () => runNarration({ withImage: true })
+          },
+            e('img', { src: 'assets/ui-icons/crossed-swords.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 22, height: 22 } }),
+            e('span', null,
+              busy
+                ? 'Narrating detailed clash…'
+                : panelBusy
+                  ? (style === 'manga' ? 'Inking 2-page manga spread…' : 'Illustrating 2K battle spread…')
+                  : quota?.battle?.remaining === 0
+                    ? `Battle cap · ${formatWait(quota.battle.retryAfterSec)}`
+                    : style === 'manga'
+                      ? 'BATTLE! Generate Clash & Manga Spread'
+                      : 'BATTLE! Generate Clash & 2K Spread'
+            )
+          ),
+          e('div', { className: 'gl-battle-secondary-row' },
+            onRandomize && e('button', {
+              type: 'button',
+              className: 'opx-comm-btn gl-btn-with-icon is-secondary',
+              disabled: busy || panelBusy,
+              title: sigOnly ? 'Roll two random significant fighters' : 'Roll two random fighters',
+              onClick: onRandomize
+            },
+              e('img', { src: 'assets/ui-icons/dice.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 16, height: 16 } }),
+              e('span', null, 'Randomize')
+            ),
             e('button', {
               type: 'button',
-              className: 'gl-preset-chip',
-              disabled: busy || panelBusy,
-              onClick: () => setSuggestSeed(s => s + 1)
-            }, '↻ Shuffle Ideas')
+              className: 'opx-comm-btn gl-btn-with-icon is-secondary',
+              disabled: !enabled || busy || panelBusy || left === right || quota?.battle?.remaining === 0,
+              title: 'Generate detailed written breakdown only (no image)',
+              onClick: () => runNarration({ withImage: false })
+            },
+              e('span', null, 'Text Only')
+            ),
+            (analysis || panel) && e('button', {
+              type: 'button',
+              className: 'opx-comm-btn gl-btn-with-icon is-secondary',
+              disabled: !enabled || busy || panelBusy || left === right || quota?.panel?.remaining === 0,
+              title: quota?.panel?.remaining === 0
+                ? `Hourly/daily panel cap reached. Resets in ${formatWait(quota.panel.retryAfterSec)}.`
+                : 'Re-roll or illustrate the 2K spread using this battle breakdown',
+              onClick: () => runPanel()
+            },
+              e('img', { src: 'assets/ui-icons/wanted-scroll.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 16, height: 16 } }),
+              e('span', null, panel ? 'Re-Illustrate Spread' : 'Illustrate Spread')
+            ),
+            (busy || panelBusy) && e('button', {
+              type: 'button',
+              className: 'opx-comm-btn is-danger',
+              onClick: cancelAll
+            }, 'Cancel')
+          )
+        ),
+
+        e('div', { className: 'gl-battle-staging', role: 'group', 'aria-label': 'Battle rules and art style' },
+          e('select', {
+            'aria-label': 'Battle ruleset mode',
+            value: mode,
+            disabled: busy || panelBusy,
+            onChange: ev => setMode(ev.target.value)
+          }, MODES.map(([k, lbl]) => e('option', { key: k, value: k }, lbl))),
+          e('select', {
+            'aria-label': 'Battle panel art style',
+            value: style,
+            disabled: busy || panelBusy,
+            onChange: ev => setStyle(ev.target.value)
+          },
+            e('option', { value: 'manga' }, 'Art: 2-Page Manga Chapter Spread (2K)'),
+            e('option', { value: 'color' }, 'Art: Anime Color Spread (2K)'),
+            e('option', { value: 'poster' }, 'Art: Epic Clash Illustration (2K)')
+          )
+        ),
+
+        enabled && quota && e('div', { className: 'gl-quota-bar', role: 'status', 'aria-live': 'polite' },
+          e('span', { className: 'gl-quota-pill' + (quota.battle?.remaining === 0 ? ' is-capped' : '') },
+            e('img', { src: 'assets/ui-icons/crossed-swords.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 15, height: 15 } }),
+            e('span', null, quota.battle?.remaining === 0
+              ? `Battles capped · resets in ${formatWait(quota.battle.retryAfterSec)}`
+              : `Battles left: ${quota.battle.hourlyRemaining}/${quota.battle.hourlyLimit} hr · ${quota.battle.dailyRemaining}/${quota.battle.dailyLimit} day`)
           ),
-          e('div', { className: 'gl-smart-suggest-grid' },
-            smart.map(s => {
-              const lc = charactersById[s.left];
-              const rc = charactersById[s.right];
-              const active = (left === s.left && right === s.right) || (left === s.right && right === s.left);
-              return e('button', {
-                key: s.key,
-                type: 'button',
-                className: 'gl-smart-card' + (active ? ' is-active' : ''),
-                disabled: busy || panelBusy,
-                onClick: () => {
-                  onSelectMatchup(s.left, s.right);
-                }
-              },
-                e('div', { className: 'gl-smart-card-top' },
-                  e('span', { className: 'gl-smart-tag' }, s.tag),
-                  e('span', { className: 'gl-smart-portraits', 'aria-hidden': true },
-                    lc && e(PortraitComponent, { char: lc, size: 28, rounded: 3 }),
-                    e('span', { className: 'gl-smart-vs' }, 'vs'),
-                    rc && e(PortraitComponent, { char: rc, size: 28, rounded: 3 })
-                  )
-                ),
-                e('strong', null, s.label),
-                e('small', null, s.reason)
-              );
-            })
+          e('span', { className: 'gl-quota-pill' + (quota.panel?.remaining === 0 ? ' is-capped' : '') },
+            e('img', { src: 'assets/ui-icons/wanted-scroll.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 15, height: 15 } }),
+            e('span', null, quota.panel?.remaining === 0
+              ? `Panels capped · resets in ${formatWait(quota.panel.retryAfterSec)}`
+              : `Panels left: ${quota.panel.hourlyRemaining}/${quota.panel.hourlyLimit} hr · ${quota.panel.dailyRemaining}/${quota.panel.dailyLimit} day`)
           )
-        );
-      })(),
-
-      onSelectMatchup && e('div', { className: 'gl-battle-presets', role: 'group', 'aria-label': 'Iconic matchup presets' },
-        e('span', { className: 'gl-battle-presets-label' }, 'Iconic Clashes:'),
-        ICONIC_MATCHUPS.filter(m => charactersById[m.left] && charactersById[m.right]).map(m => e('button', {
-          key: `${m.left}-${m.right}`,
-          type: 'button',
-          className: 'gl-preset-chip' + ((left === m.left && right === m.right) ? ' is-active' : ''),
-          disabled: busy || panelBusy,
-          onClick: () => {
-            onSelectMatchup(m.left, m.right);
-          }
-        }, m.label))
-      ),
-
-      e('div', { className: 'gl-battle-staging', role: 'group', 'aria-label': 'Battle rules and art style' },
-        e('select', {
-          'aria-label': 'Battle ruleset mode',
-          value: mode,
-          disabled: busy || panelBusy,
-          onChange: ev => setMode(ev.target.value)
-        }, MODES.map(([k, lbl]) => e('option', { key: k, value: k }, lbl))),
-        e('select', {
-          'aria-label': 'Battle panel art style',
-          value: style,
-          disabled: busy || panelBusy,
-          onChange: ev => setStyle(ev.target.value)
-        },
-          e('option', { value: 'manga' }, 'Art: 2-Page Manga Chapter Spread (2K)'),
-          e('option', { value: 'color' }, 'Art: Anime Color Spread (2K)'),
-          e('option', { value: 'poster' }, 'Art: Epic Clash Illustration (2K)')
         )
-      ),
-
-      enabled && quota && e('div', { className: 'gl-quota-bar', role: 'status', 'aria-live': 'polite' },
-        e('span', { className: 'gl-quota-pill' + (quota.battle?.remaining === 0 ? ' is-capped' : '') },
-          e('img', { src: 'assets/ui-icons/crossed-swords.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 15, height: 15 } }),
-          e('span', null, quota.battle?.remaining === 0
-            ? `Battles capped · resets in ${formatWait(quota.battle.retryAfterSec)}`
-            : `Battles left: ${quota.battle.hourlyRemaining}/${quota.battle.hourlyLimit} hr · ${quota.battle.dailyRemaining}/${quota.battle.dailyLimit} day`)
-        ),
-        e('span', { className: 'gl-quota-pill' + (quota.panel?.remaining === 0 ? ' is-capped' : '') },
-          e('img', { src: 'assets/ui-icons/wanted-scroll.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 15, height: 15 } }),
-          e('span', null, quota.panel?.remaining === 0
-            ? `Panels capped · resets in ${formatWait(quota.panel.retryAfterSec)}`
-            : `Panels left: ${quota.panel.hourlyRemaining}/${quota.panel.hourlyLimit} hr · ${quota.panel.dailyRemaining}/${quota.panel.dailyLimit} day`)
-        )
-      ),
-
-      e('div', { className: 'opx-gemini-actions' },
-        e('button', {
-          type: 'button',
-          className: 'opx-comm-btn gl-btn-with-icon',
-          disabled: !enabled || busy || panelBusy || left === right || quota?.battle?.remaining === 0,
-          title: quota?.battle?.remaining === 0
-            ? `Hourly/daily battle cap reached. Resets in ${formatWait(quota.battle.retryAfterSec)}.`
-            : 'Generates detailed battle analysis and 2K illustrated spread together',
-          onClick: () => runNarration({ withImage: true })
-        },
-          e('img', { src: 'assets/ui-icons/crossed-swords.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 18, height: 18 } }),
-          e('span', null,
-            busy
-              ? 'Narrating detailed clash…'
-              : panelBusy
-                ? (style === 'manga' ? 'Inking 2-page manga spread…' : 'Illustrating 2K battle spread…')
-                : quota?.battle?.remaining === 0
-                  ? `Battle cap · ${formatWait(quota.battle.retryAfterSec)}`
-                  : style === 'manga'
-                    ? 'Generate Clash & Manga Spread'
-                    : 'Generate Clash & 2K Spread'
-          )
-        ),
-        e('button', {
-          type: 'button',
-          className: 'opx-comm-btn gl-btn-with-icon is-secondary',
-          disabled: !enabled || busy || panelBusy || left === right || quota?.battle?.remaining === 0,
-          title: 'Generate detailed written breakdown only (no image)',
-          onClick: () => runNarration({ withImage: false })
-        },
-          e('span', null, 'Text Only')
-        ),
-        (analysis || panel) && e('button', {
-          type: 'button',
-          className: 'opx-comm-btn gl-btn-with-icon is-secondary',
-          disabled: !enabled || busy || panelBusy || left === right || quota?.panel?.remaining === 0,
-          title: quota?.panel?.remaining === 0
-            ? `Hourly/daily panel cap reached. Resets in ${formatWait(quota.panel.retryAfterSec)}.`
-            : 'Re-roll or illustrate the 2K spread using this battle breakdown',
-          onClick: () => runPanel()
-        },
-          e('img', { src: 'assets/ui-icons/wanted-scroll.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 16, height: 16 } }),
-          e('span', null, panel ? 'Re-Illustrate Spread' : 'Illustrate Spread')
-        ),
-        (busy || panelBusy) && e('button', {
-          type: 'button',
-          className: 'opx-comm-btn is-danger',
-          onClick: cancelAll
-        }, 'Cancel')
       ),
 
       error && e('div', { className: 'opx-error', role: 'alert' }, error),
@@ -738,6 +688,70 @@
             e('a', { href: panel.dataUrl, download: `one-piece-battle-${left}-vs-${right}.png` }, 'Download Panel')
           )
         )
+      ),
+
+      (() => {
+        if (!onSelectMatchup) return null;
+        const smart = buildSmartBattleSuggestions({
+          assignments,
+          tierOrders,
+          favorites,
+          charactersById,
+          communitySummary,
+          seed: suggestSeed
+        });
+        if (!smart.length) return null;
+        return e('div', { className: 'gl-smart-suggest', role: 'region', 'aria-label': 'Matchups suggested from your rankings and hot takes' },
+          e('div', { className: 'gl-smart-suggest-head' },
+            e('span', { className: 'gl-battle-presets-label' }, 'Suggested From Your Rankings & Hot Takes'),
+            e('button', {
+              type: 'button',
+              className: 'gl-preset-chip',
+              disabled: busy || panelBusy,
+              onClick: () => setSuggestSeed(s => s + 1)
+            }, '↻ Shuffle Ideas')
+          ),
+          e('div', { className: 'gl-smart-suggest-grid' },
+            smart.map(s => {
+              const lc = charactersById[s.left];
+              const rc = charactersById[s.right];
+              const active = (left === s.left && right === s.right) || (left === s.right && right === s.left);
+              return e('button', {
+                key: s.key,
+                type: 'button',
+                className: 'gl-smart-card' + (active ? ' is-active' : ''),
+                disabled: busy || panelBusy,
+                onClick: () => {
+                  onSelectMatchup(s.left, s.right);
+                }
+              },
+                e('div', { className: 'gl-smart-card-top' },
+                  e('span', { className: 'gl-smart-tag' }, s.tag),
+                  e('span', { className: 'gl-smart-portraits', 'aria-hidden': true },
+                    lc && e(PortraitComponent, { char: lc, size: 28, rounded: 3 }),
+                    e('span', { className: 'gl-smart-vs' }, 'vs'),
+                    rc && e(PortraitComponent, { char: rc, size: 28, rounded: 3 })
+                  )
+                ),
+                e('strong', null, s.label),
+                e('small', null, s.reason)
+              );
+            })
+          )
+        );
+      })(),
+
+      onSelectMatchup && e('div', { className: 'gl-battle-presets', role: 'group', 'aria-label': 'Iconic matchup presets' },
+        e('span', { className: 'gl-battle-presets-label' }, 'Iconic Clashes:'),
+        ICONIC_MATCHUPS.filter(m => charactersById[m.left] && charactersById[m.right]).map(m => e('button', {
+          key: `${m.left}-${m.right}`,
+          type: 'button',
+          className: 'gl-preset-chip' + ((left === m.left && right === m.right) ? ' is-active' : ''),
+          disabled: busy || panelBusy,
+          onClick: () => {
+            onSelectMatchup(m.left, m.right);
+          }
+        }, m.label))
       ),
 
       /* ---------- Shared "Hall of Clashes" SQLite Battle Archive ---------- */

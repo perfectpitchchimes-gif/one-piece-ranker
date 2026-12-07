@@ -1433,3 +1433,31 @@ test('Battle Arena removes stage picker, triples matched caps (18/hr, 45/day, 30
     server.close();
   }
 });
+
+test('CharacterDBIndex.isSignificant filters 0-line extras broadly while Battle Arena exposes prominent hero CTA, Randomize, and Significant toggles', async () => {
+  const dbCtx = vm.createContext({ window: {} });
+  dbCtx.globalThis = dbCtx;
+  vm.runInContext(await readFile(resolve(PUBLIC, 'assets/character-db-index.js'), 'utf8'), dbCtx);
+  const DB = dbCtx.window.CharacterDBIndex;
+  assert.equal(typeof DB.isSignificant, 'function');
+
+  // Must INCLUDE broad speaking/notable cast across core, deep-cut, and Egghead
+  for (const id of [0, 7, 21, 171, 333, 720, 734, 736, 746, 757, 791, 853, 874, 1214, 1230, 1233, 1258, 1294, 1305]) {
+    assert.equal(DB.isSignificant(id), true, `Expected character #${id} to be significant`);
+  }
+  // Must EXCLUDE generic wildlife & 0-line SBS-only / list-only extras
+  for (const id of [117, 118, 1252, 1255, 1257, 1320]) {
+    assert.equal(DB.isSignificant(id), false, `Expected background/SBS extra #${id} to be filtered out`);
+  }
+  const allIds = Object.keys(DB.BY_ID).map(Number);
+  const sigCount = allIds.filter(id => DB.isSignificant(id)).length;
+  assert.ok(sigCount >= 850 && sigCount <= 1050, `Expected broad ~950 significant count, got ${sigCount}`);
+
+  const gbSrc = await readFile(resolve(PUBLIC, 'assets/gemini-battle.js'), 'utf8');
+  assert.match(gbSrc, /gl-battle-hero-cta/);
+  assert.match(gbSrc, /BATTLE! Generate Clash & Manga Spread/);
+  assert.match(gbSrc, /onRandomize/);
+
+  const dbUiSrc = await readFile(resolve(PUBLIC, 'assets/character-database.js'), 'utf8');
+  assert.match(dbUiSrc, /Significant Only/);
+});

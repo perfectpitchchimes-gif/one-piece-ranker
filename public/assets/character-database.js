@@ -401,6 +401,7 @@
     const [rankStatus, setRankStatus] = useState('all'); // all|ranked|unranked|skipped|archived|S+|S|A|B|C|D|F|?
     const [favoritesOnly, setFavoritesOnly] = useState(false);
     const [abilitiesOnly, setAbilitiesOnly] = useState(false);
+    const [significantOnly, setSignificantOnly] = useState(false);
     const [sortBy, setSortBy] = useState('chrono');
     const [limit, setLimit] = useState(60);
 
@@ -417,6 +418,7 @@
       setRankStatus(externalFilter.rankStatus ?? 'all');
       setFavoritesOnly(Boolean(externalFilter.favoritesOnly));
       setAbilitiesOnly(Boolean(externalFilter.abilitiesOnly));
+      setSignificantOnly(Boolean(externalFilter.significantOnly));
       setLimit(60);
       if (typeof onConsumeExternalFilter === 'function') onConsumeExternalFilter();
     }, [externalFilter]);
@@ -472,6 +474,7 @@
         if (bloodType !== 'All' && m?.bt !== bloodType) return false;
         if (abilitiesOnly && !m?.ab) return false;
         if (favoritesOnly && !favorites.has(c.id)) return false;
+        if (significantOnly && db?.isSignificant && !db.isSignificant(c)) return false;
 
         if (birthMonth !== 'All') {
           if (!m?.b) return false;
@@ -574,13 +577,18 @@
     }, [
       activeCharacters, allCharacters, assignments, skipped, favorites,
       query, era, faction, species, origin, birthMonth, bloodType,
-      rankStatus, favoritesOnly, abilitiesOnly, sortBy, communityMap, today
+      rankStatus, favoritesOnly, abilitiesOnly, significantOnly, sortBy, communityMap, today
     ]);
+
+    const significantCount = useMemo(
+      () => (db?.isSignificant ? activeCharacters.filter(c => db.isSignificant(c)).length : activeCharacters.length),
+      [activeCharacters]
+    );
 
     const hasFilters = Boolean(
       query || era !== 'All' || faction !== 'All' || species !== 'All' ||
       origin !== 'All' || birthMonth !== 'All' || bloodType !== 'All' ||
-      rankStatus !== 'all' || favoritesOnly || abilitiesOnly
+      rankStatus !== 'all' || favoritesOnly || abilitiesOnly || significantOnly
     );
 
     const clearAll = () => {
@@ -594,6 +602,7 @@
       setRankStatus('all');
       setFavoritesOnly(false);
       setAbilitiesOnly(false);
+      setSignificantOnly(false);
       setLimit(60);
     };
 
@@ -610,6 +619,7 @@
     if (rankStatus !== 'all') activeChips.push({ k: 'rank', label: `Rank: ${rankStatus}`, clear: () => setRankStatus('all') });
     if (favoritesOnly) activeChips.push({ k: 'fav', label: 'Favorites', clear: () => setFavoritesOnly(false) });
     if (abilitiesOnly) activeChips.push({ k: 'ab', label: 'Documented Abilities', clear: () => setAbilitiesOnly(false) });
+    if (significantOnly) activeChips.push({ k: 'sig', label: 'Significant Characters', clear: () => setSignificantOnly(false) });
 
     const visibleSlice = results.slice(0, limit);
 
@@ -718,6 +728,13 @@
               e('option', { value: 'community' }, 'Sort: Crew Consensus'),
               e('option', { value: 'name' }, 'Sort: Name (A→Z)')
             ),
+            e('button', {
+              type: 'button',
+              className: 'db-toggle-chip' + (significantOnly ? ' is-active' : ''),
+              'aria-pressed': significantOnly,
+              title: 'Show named anime characters with speaking roles & canon notables (hides 0-line SBS/background extras)',
+              onClick: () => { setSignificantOnly(v => !v); setLimit(60); }
+            }, `Significant Only (${significantCount})`),
             e('button', {
               type: 'button',
               className: 'db-toggle-chip' + (favoritesOnly ? ' is-active' : ''),

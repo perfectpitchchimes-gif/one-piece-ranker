@@ -6224,9 +6224,11 @@ function BattleMode({assignments={},tierOrders={},favorites=new Set()}={}) {
  const [queries,setQueries]=useState({left:'',right:''});
  const [searchOpen,setSearchOpen]=useState({left:false,right:false});
  const [hiIdx,setHiIdx]=useState({left:0,right:0});
+ const [sigOnly,setSigOnly]=useState(()=>{try{return globalThis.localStorage?.getItem('op-battle-sig-only-v1')==='1';}catch{return false;}});
+ const toggleSigOnly=()=>{setSigOnly(prev=>{const next=!prev;try{globalThis.localStorage?.setItem('op-battle-sig-only-v1',next?'1':'0');}catch{}return next;});};
  const selectionInputs=useRef({});
  const closeSearch=side=>{setSearchOpen(previous=>({...previous,[side]:false}));setQueries(previous=>({...previous,[side]:''}));setHiIdx(previous=>({...previous,[side]:0}));};
- const choices=useMemo(()=>[...ACTIVE_CHARACTERS].sort((a,b)=>a.name.localeCompare(b.name)),[]);
+ const choices=useMemo(()=>{const pool=sigOnly&&window.CharacterDBIndex?.isSignificant?ACTIVE_CHARACTERS.filter(c=>window.CharacterDBIndex.isSignificant(c)):ACTIVE_CHARACTERS;return [...pool].sort((a,b)=>a.name.localeCompare(b.name));},[sigOnly]);
  const choose=(setter,value)=>{const id=Number(value);if(!Number.isSafeInteger(id)||!Object.prototype.hasOwnProperty.call(CHARACTER_BY_ID,id))return;recoveryRef.current=false;setter(id);selectionRef.current=setter===setLeft?[id,selectionRef.current[1]]:[selectionRef.current[0],id];rememberPair(selectionRef.current);setResult(null);setRawResult(null);setZoomed(false);setPipelineError('');};
   const e = React.createElement;
   const fighter = (id, setter, side) => {
@@ -6328,11 +6330,29 @@ function BattleMode({assignments={},tierOrders={},favorites=new Set()}={}) {
   const probability=result?.probability;
   const oddsKnown=probability&&[probability.left,probability.right].every(value=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=100)&&Math.abs(probability.left+probability.right-100)<0.01&&['low','medium','high'].includes(probability.confidence);
   const swap = () => {recoveryRef.current=false;selectionRef.current=[right,left];rememberPair(selectionRef.current);setRawResult(null);setZoomed(false);setLeft(right);setRight(left);setQueries({left:'',right:''});setSearchOpen({left:false,right:false});setResult(null);setPipelineError('');};
+  const randomize = () => {
+    const pool=choices.length>=2?choices:ACTIVE_CHARACTERS;
+    if(pool.length<2)return;
+    let a=pool[Math.floor(Math.random()*pool.length)].id;
+    let b=pool[Math.floor(Math.random()*pool.length)].id;
+    let tries=0;
+    while((b===a||(a===left&&b===right))&&tries<12){
+      a=pool[Math.floor(Math.random()*pool.length)].id;
+      b=pool[Math.floor(Math.random()*pool.length)].id;
+      tries++;
+    }
+    if(a===b)b=pool.find(c=>c.id!==a)?.id??right;
+    recoveryRef.current=false;selectionRef.current=[a,b];rememberPair([a,b]);setRawResult(null);setZoomed(false);setLeft(a);setRight(b);setQueries({left:'',right:''});setSearchOpen({left:false,right:false});setResult(null);setPipelineError('');
+    window.GrandLineSFX?.play?.('page-flip');
+  };
   const useGeminiOnly=liveStatus?.disabledReason==='use-gemini-arena';
   return e('section',{className:'battle-page','aria-labelledby':'battle-heading'},
     e('div',{className:'battle-header'},e('header',{className:'battle-toolbar'},e('h2',{id:'battle-heading'},'Battle'),
-      e('div',{className:'battle-toolbar-actions'},e('button',{type:'button',className:'battle-swap',onClick:swap},'Swap fighters'),
-        e('details',{className:'battle-rules'},e('summary',null,'Rules',e(JournalIcon,{name:'ChevronDown',size:14})),e('div',{className:'battle-rules-content'},e('p',null,'Spoiler-safe through Anime Ep. 1138 (Manga Ch. 1104). Pick your battlefield stage and ruleset below — healthy starts, canon abilities & equipment, win by incapacitation or surrender.'),e(RosterSourceDetails,{char:CHARACTER_BY_ID[left],title:CHARACTER_BY_ID[left].name+' sources'}),e(RosterSourceDetails,{char:CHARACTER_BY_ID[right],title:CHARACTER_BY_ID[right].name+' sources'}))))),
+      e('div',{className:'battle-toolbar-actions'},
+        e('button',{type:'button',className:'battle-swap gl-battle-rand-btn',onClick:randomize,title:sigOnly?'Roll two random significant fighters':'Roll two random fighters'},e('img',{src:'assets/ui-icons/dice.png',alt:'','aria-hidden':true,className:'gl-ui-icon',style:{width:16,height:16}}),'Randomize'),
+        e('button',{type:'button',className:'gl-sig-toggle'+(sigOnly?' is-active':''),'aria-pressed':sigOnly,title:'Filter Randomize & fighter search to named anime characters with speaking roles',onClick:toggleSigOnly},sigOnly?'✓ Significant only':'Significant only'),
+        e('button',{type:'button',className:'battle-swap',onClick:swap},'Swap fighters'),
+        e('details',{className:'battle-rules'},e('summary',null,'Rules',e(JournalIcon,{name:'ChevronDown',size:14})),e('div',{className:'battle-rules-content'},e('p',null,'Spoiler-safe through Anime Ep. 1138 (Manga Ch. 1104). Healthy starts, canon abilities & equipment, Oda-crafted One Piece setting, win by incapacitation or surrender.'),e(RosterSourceDetails,{char:CHARACTER_BY_ID[left],title:CHARACTER_BY_ID[left].name+' sources'}),e(RosterSourceDetails,{char:CHARACTER_BY_ID[right],title:CHARACTER_BY_ID[right].name+' sources'}))))),
     !useGeminiOnly&&e(BattleHistory,null)),
     e('div',{className:'battle-grid'},fighter(left,setLeft,'left'),e('span',{className:'battle-versus','aria-hidden':true},'vs'),fighter(right,setRight,'right')),
     (!isRankableCharacter(left)||!isRankableCharacter(right))&&e('p',{role:'status'},'This saved battle includes an archived / unverified entry. Choose active fighters to start a new battle.'),
@@ -6366,7 +6386,7 @@ function BattleMode({assignments={},tierOrders={},favorites=new Set()}={}) {
       (result.evidence||[]).map((item,i)=>e('p',{key:'e'+i},item.fact,' ',item.feat,' Manga chapters ',(item.chapters||[]).join('–'),'. ',item.caveat))),
     result?.script&&e('details',{className:'battle-disclosure',open:!result.imageUrl},e('summary',null,'Battle story'),e('h3',null,result.script.title),(result.script.beats||[]).map((beat,i)=>e('div',{key:i,className:'battle-story-beat'},e('p',null,beat.action),beat.dialogue&&e('p',{className:'battle-dialogue'},beat.dialogue)))),
     rawResult&&e('details',{className:'battle-disclosure'},e('summary',null,'View result JSON'),e('pre',{className:'battle-manga-json'},JSON.stringify(rawResult,null,2))),
-    typeof window!=='undefined'&&window.GeminiBattle&&e(window.GeminiBattle.Panel,{left,right,assignments,tierOrders,favorites,charactersById:CHARACTER_BY_ID,PortraitComponent:CharacterPortrait,onSelectMatchup:(l,r)=>{if(CHARACTER_BY_ID[l]&&CHARACTER_BY_ID[r]&&l!==r){selectionRef.current=[l,r];rememberPair([l,r]);setLeft(l);setRight(r);window.scrollTo?.({top:0,behavior:'smooth'});}}}));
+    typeof window!=='undefined'&&window.GeminiBattle&&e(window.GeminiBattle.Panel,{left,right,assignments,tierOrders,favorites,charactersById:CHARACTER_BY_ID,PortraitComponent:CharacterPortrait,onRandomize:randomize,sigOnly,onSelectMatchup:(l,r)=>{if(CHARACTER_BY_ID[l]&&CHARACTER_BY_ID[r]&&l!==r){selectionRef.current=[l,r];rememberPair([l,r]);setLeft(l);setRight(r);window.scrollTo?.({top:0,behavior:'smooth'});}}}));
 }
 // Archive browsing is read-only and never enters the live-run request path.
 function BattleHistory() {
@@ -7220,6 +7240,13 @@ function App() {
   const [quickOrderTier, setQuickOrderTier] = useState(null);
   const [triageSession, setTriageSession] = useState(null);
   const [quickPlaceEnabled, setQuickPlaceEnabled] = useState(() => Boolean(typeof window !== 'undefined' && window.TierOrganizer?.readQuickPlacePref?.()));
+  const [significantOnly, setSignificantOnly] = useState(() => { try { return typeof window !== 'undefined' && window.localStorage?.getItem('op-significant-only-v1') === '1'; } catch { return false; } });
+  const toggleSignificantOnly = useCallback(nextVal => {
+    const enabled = Boolean(nextVal);
+    setSignificantOnly(enabled);
+    setCurrentIdx(0);
+    try { window.localStorage?.setItem('op-significant-only-v1', enabled ? '1' : '0'); } catch {}
+  }, []);
   const [pendingQuickPlace, setPendingQuickPlace] = useState(null);
 
   const toggleQuickPlace = useCallback(nextVal => {
@@ -7334,11 +7361,12 @@ function App() {
   // Queue for rank mode (always uses full active roster & saga/arc/status filters; true chronological order via CharacterDBIndex)
   const queue = useMemo(() => {
     let q = ACTIVE_CHARACTERS.slice();
+    if (significantOnly && window.CharacterDBIndex?.isSignificant) q = q.filter(c => window.CharacterDBIndex.isSignificant(c));
     if (filterSaga !== 'All') q = q.filter(c => matchesJudgeScope(c, filterSaga));
     if (hideRanked) q = q.filter(c => !assignments[c.id]);
     if (hideSkipped) q = q.filter(c => !skipped.has(c.id));
     return sortJudgeQueue(q);
-  }, [filterSaga, hideRanked, hideSkipped, assignments, skipped, matchesJudgeScope, sortJudgeQueue]);
+  }, [significantOnly, filterSaga, hideRanked, hideSkipped, assignments, skipped, matchesJudgeScope, sortJudgeQueue]);
   const currentChar = useMemo(() => {
     if (queue.length === 0) return null;
     const idx = clampQueueIndex(currentIdx, queue.length);
@@ -7350,7 +7378,7 @@ function App() {
   useEffect(() => {
     setCurrentIdx(i => clampQueueIndex(i, queue.length));
   }, [queue.length]);
-  const judgeToken=useMemo(()=>({}),[voyage,assignments,skipped,currentIdx,history,mode,filterSaga,hideRanked,hideSkipped]);
+  const judgeToken=useMemo(()=>({}),[voyage,assignments,skipped,currentIdx,history,mode,filterSaga,hideRanked,hideSkipped,significantOnly]);
   liveJudgeToken.current=judgeToken;
   const consumeJudgeToken=()=>{if(liveJudgeToken.current!==judgeToken)return false;liveJudgeToken.current=null;return true;};
   voyageLive.current=voyage;
@@ -8555,9 +8583,11 @@ function App() {
         React.createElement('option',{value:'shuffle'},'Order: Shuffle')
       ),
       judgeSort==='shuffle'&&React.createElement('button',{type:'button',className:'judge-reshuffle',title:'Reshuffle queue order','aria-label':'Reshuffle queue order',onClick:()=>{setShuffleSeed(s=>(s*1664525+1013904223)>>>0);setCurrentIdx(0);}},React.createElement('img',{src:'assets/ui-icons/dice.png',alt:'','aria-hidden':true,className:'gl-ui-icon',style:{width:18,height:18}})),
+      React.createElement('button',{type:'button',className:'gl-sig-toggle'+(significantOnly?' is-active':''),'aria-pressed':significantOnly,title:'Filter to named anime characters with speaking roles (hides 0-line SBS/background extras)',onClick:()=>toggleSignificantOnly(!significantOnly)},significantOnly?'✓ Significant only':'Significant only'),
       React.createElement('details',{className:'judge-filter-menu'},
         React.createElement('summary',null,React.createElement(JournalIcon,{name:'SlidersHorizontal',size:17}),'Filters'),
         React.createElement('div',{className:'judge-filter-panel'},
+          React.createElement('label',{title:'Broad filter keeping named anime characters with speaking roles & canon notables'},React.createElement('input',{type:'checkbox',checked:significantOnly,onChange:e=>toggleSignificantOnly(e.target.checked)}),'Significant characters only'),
           React.createElement('label',null,React.createElement('input',{type:'checkbox',checked:hideRanked,onChange:e=>{setHideRanked(e.target.checked);setCurrentIdx(0)}}),'Hide judged'),
           React.createElement('label',null,React.createElement('input',{type:'checkbox',checked:hideSkipped,onChange:e=>{setHideSkipped(e.target.checked);setCurrentIdx(0)}}),'Hide skipped'),
           React.createElement('label',{title:'After stamping S or A (when Fast Mode is off), offer 1-click Above/Below placement against a mid-tier anchor'},React.createElement('input',{type:'checkbox',checked:quickPlaceEnabled,onChange:e=>toggleQuickPlace(e.target.checked)}),'Quick-Place S/A'),
