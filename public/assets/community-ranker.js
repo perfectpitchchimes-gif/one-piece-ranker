@@ -875,7 +875,7 @@
   }) {
     const React = global.React;
     const e = React.createElement;
-    const { useState, useEffect, useMemo, useCallback } = React;
+    const { useState, useEffect, useMemo, useCallback, useRef } = React;
     const arcById = (global.ArcRanker && global.ArcRanker.ARC_BY_ID) || {};
 
     const renderFlair = (badgeId, title) => {
@@ -1109,10 +1109,28 @@
       }
     }, [loadRankerById]);
 
-    const handleCompareFriend = async contributor => {
+    const autoComparedRef = useRef(false);
+
+    const handleCompareFriend = useCallback(async contributor => {
       if (!contributor?.id) return;
+      setSubTab('contributors');
       await openComparePair('__LOCAL__', contributor.id);
-    };
+    }, [openComparePair]);
+
+    const myResolvedNameLower = (autoSync.getResolvedName() || '').trim().toLowerCase();
+    const otherContributors = useMemo(() => {
+      if (!Array.isArray(data?.contributors)) return [];
+      return data.contributors.filter(c => (c.displayName || '').trim().toLowerCase() !== myResolvedNameLower);
+    }, [data, myResolvedNameLower]);
+
+    // Auto-open You vs. top friend immediately upon visiting Rankers & Compare
+    useEffect(() => {
+      if (subTab !== 'contributors' || compareRightId || rivalLoading || autoComparedRef.current) return;
+      const firstOther = otherContributors[0] || data?.contributors?.[0];
+      if (!firstOther?.id) return;
+      autoComparedRef.current = true;
+      openComparePair('__LOCAL__', firstOther.id);
+    }, [subTab, compareRightId, rivalLoading, otherContributors, data, openComparePair]);
 
     const localRankerObj = useMemo(() => ({
       id: '__LOCAL__',
@@ -1319,6 +1337,21 @@
       ),
 
       error && e('div', { className: 'opx-error', role: 'alert' }, error),
+
+      !loading && otherContributors.length > 0 && e('div', { className: 'gl-quick-compare-strip', role: 'region', 'aria-label': 'Instant 1-tap friend comparison' },
+        e('span', { className: 'gl-quick-compare-label' }, '1-Tap Compare vs. You:'),
+        e('div', { className: 'gl-quick-compare-pills' },
+          otherContributors.slice(0, 8).map(c => e('button', {
+            key: c.id,
+            type: 'button',
+            className: 'gl-quick-compare-pill' + (subTab === 'contributors' && compareLeftId === '__LOCAL__' && compareRightId === c.id ? ' is-active' : ''),
+            disabled: rivalLoading === c.id,
+            onClick: () => handleCompareFriend(c)
+          },
+            rivalLoading === c.id ? `Loading ${c.displayName}…` : `⚔ ${c.displayName}`
+          ))
+        )
+      ),
 
       e('div', { className: 'opx-tabs', role: 'tablist', 'aria-label': 'Community views', style: { marginBottom: 14 } },
         [
@@ -1899,23 +1932,27 @@
               ),
 
               e('div', { className: 'opx-list' },
-                data.contributors.map(c => e('div', { key: c.id, className: 'opx-row' },
-                  e('div', { className: 'opx-row-main' },
-                    e('div', { className: 'opx-row-name', style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
-                      e('span', null, c.displayName),
-                      renderFlair(c.flairBadge, c.flairTitle),
-                      c.avgTier && e('span', { className: 'gl-avg-pill' }, `Avg ${c.avgTier} (${c.avgScore})`)
+                data.contributors.map(c => {
+                  const isMe = (c.displayName || '').trim().toLowerCase() === myResolvedNameLower;
+                  return e('div', { key: c.id, className: 'opx-row' },
+                    e('div', { className: 'opx-row-main' },
+                      e('div', { className: 'opx-row-name', style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
+                        e('span', null, c.displayName),
+                        isMe && e('span', { className: 'opx-my-badge' }, 'You'),
+                        renderFlair(c.flairBadge, c.flairTitle),
+                        c.avgTier && e('span', { className: 'gl-avg-pill' }, `Avg ${c.avgTier} (${c.avgScore})`)
+                      ),
+                      e('div', { className: 'opx-row-sub' }, `${c.characterCount} characters · ${c.arcCount} arcs · Updated ${new Date(c.updatedAt).toLocaleString()}`),
+                      renderMiniSparkbar(c.tierCounts)
                     ),
-                    e('div', { className: 'opx-row-sub' }, `${c.characterCount} characters · ${c.arcCount} arcs · Updated ${new Date(c.updatedAt).toLocaleString()}`),
-                    renderMiniSparkbar(c.tierCounts)
-                  ),
-                  e('button', {
-                    type: 'button',
-                    className: 'opx-comm-btn',
-                    disabled: rivalLoading === c.id,
-                    onClick: () => handleCompareFriend(c)
-                  }, rivalLoading === c.id ? 'Loading…' : compareRightId === c.id && compareLeftId === '__LOCAL__' ? '✓ Comparing' : '⚔ Compare Crews')
-                ))
+                    !isMe && e('button', {
+                      type: 'button',
+                      className: 'opx-comm-btn',
+                      disabled: rivalLoading === c.id,
+                      onClick: () => handleCompareFriend(c)
+                    }, rivalLoading === c.id ? 'Loading…' : compareRightId === c.id && compareLeftId === '__LOCAL__' ? '✓ Comparing' : '⚔ Compare With Me')
+                  );
+                })
               )
             )
       )

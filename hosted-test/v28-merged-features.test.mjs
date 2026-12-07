@@ -1474,3 +1474,47 @@ test('CharacterDBIndex.isSignificant filters 0-line extras broadly while Battle 
   const dbUiSrc = await readFile(resolve(PUBLIC, 'assets/character-database.js'), 'utf8');
   assert.match(dbUiSrc, /Significant Only/);
 });
+
+test('Site-wide polish: PWA manifest, slim mobile header, Board Tap-to-Organize & search, Battle Card PNG, Hall search/sort, and 1-tap Community compare', async () => {
+  // 1. PWA manifest & icons exist and parse cleanly
+  const manifestRaw = await readFile(resolve(PUBLIC, 'manifest.webmanifest'), 'utf8');
+  const manifest = JSON.parse(manifestRaw);
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 2);
+  for (const ic of manifest.icons) {
+    const info = await stat(resolve(PUBLIC, ic.src));
+    assert.ok(info.size > 500, `Manifest icon missing or empty: ${ic.src}`);
+  }
+  const serverSrc = await readFile(resolve(ROOT, 'portable-local.mjs'), 'utf8');
+  assert.match(serverSrc, /'\.webmanifest':\s*'application\/manifest\+json/);
+
+  // 2. Slim mobile header, smooth portrait fade-in, Judge Send-to-Battle, and Board Tap-to-Organize wiring in index.html
+  const idxSrc = await readFile(resolve(PUBLIC, 'index.html'), 'utf8');
+  assert.match(idxSrc, /<link rel="manifest" href="manifest\.webmanifest">/);
+  assert.match(idxSrc, /is-mobile-tools-open/);
+  assert.match(idxSrc, /gl-mobile-header-actions/);
+  assert.match(idxSrc, /gl-portrait-shell/);
+  assert.match(idxSrc, /gl-judge-battle-btn/);
+  assert.match(idxSrc, /BoardQuickSheet/);
+  assert.match(idxSrc, /:not\(\.battle-side-roll\)/);
+
+  // 3. GrandLineUI BoardQuickSheet + Board search/significant filter
+  const glSrc = await readFile(resolve(PUBLIC, 'assets/grand-line-enhancements.js'), 'utf8');
+  assert.match(glSrc, /function BoardQuickSheet/);
+  assert.match(glSrc, /gl-board-search-input/);
+  assert.match(glSrc, /Move Earlier/);
+  assert.match(glSrc, /Send to Battle/);
+
+  // 4. Battle Card PNG exporter + Hall of Clashes search & Most Cheered sort
+  const gbSrc = await readFile(resolve(PUBLIC, 'assets/gemini-battle.js'), 'utf8');
+  assert.match(gbSrc, /async function exportBattleCardPng/);
+  assert.match(gbSrc, /Battle Card PNG/);
+  assert.match(gbSrc, /gl-hall-controls/);
+  assert.match(gbSrc, /Most Cheered/);
+
+  // 5. Community 1-tap Compare With Me strip & auto-compare
+  const commSrc = await readFile(resolve(PUBLIC, 'assets/community-ranker.js'), 'utf8');
+  assert.match(commSrc, /gl-quick-compare-strip/);
+  assert.match(commSrc, /Compare With Me/);
+  assert.match(commSrc, /autoComparedRef/);
+});

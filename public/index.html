@@ -8,6 +8,9 @@
 <title>One Piece Ranker — Egghead Edition (Ep. 1138 / Ch. 1104)</title>
 <meta name="description" content="Rank 1,318+ One Piece characters and all 32 story arcs spoiler-safe through Anime Ep. 1138 (Manga Ch. 1104), compare crews live, and generate AI manga battles with Gemini.">
 <meta name="theme-color" content="#0d2533">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="One Piece Ranker — Egghead Edition (Ep. 1138 / Ch. 1104)">
 <meta property="og:description" content="Judge 1,318+ characters & 32 story arcs (spoiler-safe through Anime Ep. 1138 / Manga Ch. 1104), auto-sync to your crew's leaderboard, and clash in the Gemini Battle Arena.">
@@ -831,7 +834,7 @@ html,body{margin:0;min-width:320px;background:var(--journal-ink);color:var(--jou
  .journal-progress-track{width:32px}
 }
 /* Completion accessibility: preserve the journal layout and enlarge controls. */
-.journal-shell :is(button:not(.verdict-stamp):not(.battle-primary-action):not(.duel-tier-option),select,summary){min-height:44px!important}
+.journal-shell :is(button:not(.verdict-stamp):not(.battle-primary-action):not(.duel-tier-option):not(.battle-side-roll):not(.gl-mobile-icon-btn),select,summary){min-height:44px!important}
 .journal-navigation button{min-height:46px!important}
 .journal-shell :is(button,select){min-width:44px}
 .journal-shell :is(button,a,input,select,summary):focus-visible{outline:3px solid #146fbb!important;outline-offset:3px!important}
@@ -5314,19 +5317,21 @@ function PortraitStatusDetails({char}) {
 function PortraitImage({char,size=96,rounded=6,initialUrl,portrait}) {
   const sourceKey=char.id+':'+(portrait?.asset||initialUrl||'hold');
   const [imageState,setImageState]=useState({key:sourceKey,state:initialUrl?'loading':'hold'});
-  const liveKey=useRef(sourceKey),mounted=useRef(true);
+  const liveKey=useRef(sourceKey),mounted=useRef(true),imgRef=useRef(null);
   liveKey.current=sourceKey;
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
   useEffect(()=>{setImageState(previous=>previous.key===sourceKey?previous:{key:sourceKey,state:initialUrl?'loading':'hold'});},[sourceKey]);
+  useEffect(()=>{const el=imgRef.current;if(initialUrl&&el&&el.complete&&el.naturalWidth>0&&mounted.current&&liveKey.current===sourceKey){setImageState({key:sourceKey,state:'ready'});}},[sourceKey,initialUrl]);
   const state=imageState.key===sourceKey?imageState.state:initialUrl?'loading':'hold';
   useEffect(()=>{recordPortraitStatus(char,portrait,state);},[char.id,portrait?.asset,state]);
   const view=portraitPresentation(char,initialUrl?{...portrait,src:initialUrl}:null,state),ready=view.state==='ready';
   const update=next=>{if(mounted.current&&liveKey.current===sourceKey)setImageState({key:sourceKey,state:next});};
   const backdrop=ready&&typeof portraitDisplayBackground==='function'?portraitDisplayBackground(portrait,char.id,C.parchmentDark):C.parchmentDark;
   const imageStyle=typeof portraitDisplayStyle==='function'?portraitDisplayStyle(portrait,char.id):embeddedPortraitStyle(portrait);
-  return React.createElement('div',{role:'img','aria-label':view.label,title:char.name+': '+view.reason,'aria-busy':view.state==='loading'?'true':undefined,'data-portrait-state':view.state,style:{position:'relative',width:size,height:size,borderRadius:rounded,overflow:'hidden',background:backdrop,'--portrait-background':backdrop,containerType:'size'}},
-    React.createElement('div',{'aria-hidden':'true',style:{visibility:ready?'hidden':'visible'}},React.createElement(Avatar,{char,size,rounded})),
-    initialUrl&&view.state!=='error'&&React.createElement('img',{key:sourceKey,src:initialUrl,alt:'','aria-hidden':'true',referrerPolicy:'no-referrer',loading:'lazy',decoding:'async',onLoad:event=>update(event.currentTarget.naturalWidth>0?'ready':'error'),onError:()=>update('error'),style:{...imageStyle,opacity:ready?1:0,transition:'opacity 0.4s ease',borderRadius:rounded}}));
+  const showFallback=!initialUrl||view.state==='error';
+  return React.createElement('div',{role:'img','aria-label':view.label,title:char.name+': '+view.reason,'aria-busy':view.state==='loading'?'true':undefined,'data-portrait-state':view.state,className:'gl-portrait-shell'+(view.state==='loading'?' is-loading':''),style:{position:'relative',width:size,height:size,borderRadius:rounded,overflow:'hidden',background:backdrop,'--portrait-background':backdrop,containerType:'size'}},
+    React.createElement('div',{'aria-hidden':'true',style:{visibility:showFallback?'visible':'hidden'}},React.createElement(Avatar,{char,size,rounded})),
+    initialUrl&&view.state!=='error'&&React.createElement('img',{ref:imgRef,key:sourceKey,src:initialUrl,alt:'','aria-hidden':'true',referrerPolicy:'no-referrer',loading:'lazy',decoding:'async',onLoad:event=>update(event.currentTarget.naturalWidth>0?'ready':'error'),onError:()=>update('error'),style:{...imageStyle,opacity:ready?1:0,transition:'opacity 0.24s ease-out',borderRadius:rounded}}));
 }
 
 // ============= ORNAMENTAL FRAME =============
@@ -6338,49 +6343,16 @@ function BattleMode({assignments={},tierOrders={},favorites=new Set()}={}) {
   const probability=result?.probability;
   const oddsKnown=probability&&[probability.left,probability.right].every(value=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=100)&&Math.abs(probability.left+probability.right-100)<0.01&&['low','medium','high'].includes(probability.confidence);
   const swap = () => {recoveryRef.current=false;selectionRef.current=[right,left];rememberPair(selectionRef.current);setRawResult(null);setZoomed(false);setLeft(right);setRight(left);setQueries({left:'',right:''});setSearchOpen({left:false,right:false});setResult(null);setPipelineError('');window.GrandLineSFX?.play?.('page-flip');};
-  const pickDistinctFrom = (pool, avoidSet) => {
-    const filtered = pool.filter(c => !avoidSet.has(c.id));
-    const src = filtered.length ? filtered : pool;
-    return src[Math.floor(Math.random() * src.length)].id;
-  };
   const randomize = (side = 'both') => {
     const pool = choices.length >= 2 ? choices : ACTIVE_CHARACTERS;
-    if (pool.length < 2) return;
-    if (rollTimerRef.current) clearTimeout(rollTimerRef.current);
-    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const finalLeft = (side === 'right') ? left : pickDistinctFrom(pool, new Set(side === 'left' ? [left, right] : [left]));
-    const finalRight = (side === 'left') ? right : pickDistinctFrom(pool, new Set(side === 'right' ? [left, right] : [finalLeft, right]));
-    const commitPair = (a, b, done) => {
-      recoveryRef.current = false;
-      selectionRef.current = [a, b];
-      setLeft(a);
-      setRight(b);
-      if (done) {
-        rememberPair([a, b]);
-        setRawResult(null); setZoomed(false); setQueries({left:'',right:''}); setSearchOpen({left:false,right:false}); setResult(null); setPipelineError('');
-        setRollingSide(null);
-        window.GrandLineSFX?.play?.('stamp');
-      } else {
-        window.GrandLineSFX?.play?.('page-flip');
+    window.GeminiBattle?.rollMatchup?.({
+      pool, left, right, side, timerRef: rollTimerRef, onRollState: setRollingSide,
+      onCommit: (a, b, done) => {
+        recoveryRef.current = false; selectionRef.current = [a, b]; setLeft(a); setRight(b);
+        if (done) { rememberPair([a, b]); setRawResult(null); setZoomed(false); setQueries({left:'',right:''}); setSearchOpen({left:false,right:false}); setResult(null); setPipelineError(''); setRollingSide(null); window.GrandLineSFX?.play?.('stamp'); }
+        else { window.GrandLineSFX?.play?.('page-flip'); }
       }
-    };
-    if (reduced) { commitPair(finalLeft, finalRight, true); return; }
-    setRollingSide(side);
-    let step = 0;
-    const totalSteps = 4;
-    const tick = () => {
-      step += 1;
-      if (step >= totalSteps) {
-        rollTimerRef.current = null;
-        commitPair(finalLeft, finalRight, true);
-        return;
-      }
-      const a = side === 'right' ? left : pool[Math.floor(Math.random() * pool.length)].id;
-      const b = side === 'left' ? right : pickDistinctFrom(pool, new Set([a]));
-      commitPair(a, b, false);
-      rollTimerRef.current = setTimeout(tick, 75);
-    };
-    tick();
+    });
   };
   const useGeminiOnly=liveStatus===null?Boolean(typeof window!=='undefined'&&window.GeminiBattle):liveStatus?.disabledReason==='use-gemini-arena';
   return e('section',{className:'battle-page','aria-labelledby':'battle-heading'},
@@ -6906,6 +6878,7 @@ function App() {
     try { window.sessionStorage?.setItem('op-battle-selection-v1', JSON.stringify([idA, rival])); } catch {}
     setCompareOpen(false);
     setMode('battle');
+    window.scrollTo?.({ top: 0, behavior: 'smooth' });
   }, []);
   const [rosterQuery, setRosterQuery] = useState('');
   const [rosterStatus, setRosterStatus] = useState('all');
@@ -6994,9 +6967,14 @@ function App() {
     bountyHistory: []
   });
   const [showBountyDetail, setShowBountyDetail] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [boardSaga, setBoardSaga] = useState('All');
   const [boardDensity, setBoardDensity] = useState('cozy');
+  const [boardSearch, setBoardSearch] = useState('');
+  const [boardSigOnly, setBoardSigOnly] = useState(false);
+  const [boardOrganizeId, setBoardOrganizeId] = useState(null);
+  useEffect(() => { setMobileToolsOpen(false); }, [mode]);
   useEffect(() => {
     const onGlobalKey = ev => {
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
@@ -8473,9 +8451,15 @@ function App() {
   }), /*#__PURE__*/React.createElement("a", {
     className: "skip-link",
     href: "#ranking-workspace"
-  }, "Skip to ranking workspace"), React.createElement('header', {className:'journal-header'},
+  }, "Skip to ranking workspace"), React.createElement('header', {className:'journal-header'+(mobileToolsOpen?' is-mobile-tools-open':'')},
   React.createElement('div',{className:'journal-masthead'},
-    React.createElement('button',{type:'button',className:'journal-brand','aria-label':'One Piece Ranker — return to Judge home',title:'Return to Judge home',onClick:()=>{setMode('rank');window.scrollTo?.({top:0,behavior:'smooth'});}},React.createElement('span',{className:'journal-brand-mark'},React.createElement('img',{src:'assets/brand/straw-hat-trophy.webp',alt:'',width:38,height:26,decoding:'async'})),React.createElement('h1',null,'One Piece Ranker')),
+    React.createElement('div',{className:'journal-brand-row'},
+      React.createElement('button',{type:'button',className:'journal-brand','aria-label':'One Piece Ranker — return to Judge home',title:'Return to Judge home',onClick:()=>{setMode('rank');window.scrollTo?.({top:0,behavior:'smooth'});}},React.createElement('span',{className:'journal-brand-mark'},React.createElement('img',{src:'assets/brand/straw-hat-trophy.webp',alt:'',width:38,height:26,decoding:'async'})),React.createElement('h1',null,'One Piece Ranker')),
+      React.createElement('div',{className:'gl-mobile-header-actions'},
+        React.createElement('button',{type:'button',className:'gl-mobile-icon-btn','aria-label':'Quick Jump search',title:'Quick Jump (Ctrl+K)',onClick:()=>setCmdOpen(true)},React.createElement(JournalIcon,{name:'Search',size:16})),
+        React.createElement('button',{type:'button',className:'gl-mobile-icon-btn'+(mobileToolsOpen?' is-open':''),'aria-label':'Display, audio and save menu','aria-expanded':mobileToolsOpen,title:'Display, audio & sync menu',onClick:()=>setMobileToolsOpen(v=>!v)},React.createElement(JournalIcon,{name:mobileToolsOpen?'X':'SlidersHorizontal',size:16}))
+      )
+    ),
     React.createElement('nav',{className:'journal-navigation','aria-label':'Ranker sections'},[
       ['rank','Judge'],['roster','Database'],['board','Board'],['compare','Duel'],['battle','Battle'],['arcs','Arcs'],['community','Community'],['results','Ledger'],['trophies','Trophies'],['report','Report']
     ].map(([key,label])=>React.createElement('button',{
@@ -8672,6 +8656,7 @@ function App() {
         window.GrandLineUI?.JudgeFactBadges&&React.createElement(window.GrandLineUI.JudgeFactBadges,{char:currentChar,displayFields:rosterDisplayFields(currentChar),currentTier:assignments[currentChar.id],sagaColors:SAGA_COLORS,tierInfo:TIER_INFO}),
         React.createElement('div',{className:'judge-character-links'},
           React.createElement('details',{className:'character-notes'},React.createElement('summary',null,'Details',React.createElement(JournalIcon,{name:'ChevronDown',size:13})),React.createElement(RosterCharacterDetails,{char:currentChar})),
+          React.createElement('button',{type:'button',className:'gl-judge-battle-btn gl-btn-with-icon',title:`Send ${currentChar.name} to Battle Arena`,onClick:()=>sendToBattle(currentChar.id)},React.createElement('img',{src:'assets/ui-icons/crossed-swords.png',alt:'','aria-hidden':true,className:'gl-ui-icon',style:{width:14,height:14}}),'Battle'),
           React.createElement('a',{href:getWikiUrl(currentChar.name),target:'_blank',rel:'noopener noreferrer'},'Wiki',React.createElement(JournalIcon,{name:'ExternalLink',size:13})))),
       React.createElement('div',{className:'judge-verdict'},
         React.createElement('button',{
@@ -8723,8 +8708,8 @@ function App() {
       }},React.createElement('span',null,'Export WebP')),
       window.GrandLineUI?.CaptainsCardButton&&React.createElement(window.GrandLineUI.CaptainsCardButton,{characters:CHARACTERS,assignments,tierOrders,arcAssignments,arcTierOrders,bountyLabel:formatBounty(bounty.total),tierInfo:TIER_INFO})
     )),
-  window.GrandLineUI&&React.createElement(window.GrandLineUI.BoardControls,{sagas,boardSaga,setBoardSaga,density:boardDensity,setDensity:setBoardDensity,visibleCount:Object.keys(assignments).filter(id=>boardSaga==='All'||CHARACTER_BY_ID[id]?.saga===boardSaga).length,totalRanked}),
-  currentSPlusEntry&&(boardSaga==='All'||currentSPlusEntry.char.saga===boardSaga)&&React.createElement('section',{
+  window.GrandLineUI&&React.createElement(window.GrandLineUI.BoardControls,{sagas,boardSaga,setBoardSaga,boardSearch,setBoardSearch,boardSigOnly,setBoardSigOnly,density:boardDensity,setDensity:setBoardDensity,visibleCount:Object.keys(assignments).filter(id=>window.GrandLineUI.matchesBoardCharacter(CHARACTER_BY_ID[id],{boardSaga,boardSigOnly,boardSearch,getAffiliation:rosterAffiliation})).length,totalRanked}),
+  currentSPlusEntry&&(!window.GrandLineUI?.matchesBoardCharacter||window.GrandLineUI.matchesBoardCharacter(currentSPlusEntry.char,{boardSaga,boardSigOnly,boardSearch,getAffiliation:rosterAffiliation}))&&React.createElement('section',{
     className:`gl-splus-shrine${boardDropTier==='S+'&&boardDragId!==null?' is-drop-target':''}`,
     'aria-label':'Pirate King S+ Favorite Shrine',
     onDragOver:ev=>{ev.preventDefault();if(ev.dataTransfer)ev.dataTransfer.dropEffect='move';if(boardDropTier!=='S+')setBoardDropTier('S+');},
@@ -8780,9 +8765,9 @@ function App() {
   totalRanked===0&&React.createElement('div',{className:'board-empty-state'},
     React.createElement('p',null,'Place your first character in a tier.'),
     React.createElement('button',{type:'button',onClick:()=>setMode('rank')},'Judge characters')),
-  React.createElement('p',{className:'board-order-note'},'Drag any character card to move tiers, drop onto the Shrine to swap your S+ Crown, or reorder within a tier.'),
+  React.createElement('p',{className:'board-order-note'},'Drag any card on desktop — or tap a portrait on mobile — to move tiers, reorder, or send straight to Battle.'),
   React.createElement('div',{className:'board-tiers'},TIERS.filter(t=>!(t==='S+'&&currentSPlusEntry&&(boardSaga==='All'||currentSPlusEntry.char.saga===boardSaga))).map(t=>{
-    const charsInTier=orderedTierEntries(assignments,tierOrders,t).map(entry=>CHARACTER_BY_ID[entry.id]).filter(c=>boardSaga==='All'||c.saga===boardSaga);
+    const charsInTier=orderedTierEntries(assignments,tierOrders,t).map(entry=>CHARACTER_BY_ID[entry.id]).filter(c=>window.GrandLineUI?.matchesBoardCharacter?window.GrandLineUI.matchesBoardCharacter(c,{boardSaga,boardSigOnly,boardSearch,getAffiliation:rosterAffiliation}):(boardSaga==='All'||c.saga===boardSaga));
     const isQ=t==='?';
     const isSPlus=t==='S+';
     const slug=tierCssSlug(t);
@@ -8834,16 +8819,32 @@ function App() {
           },
           onDragEnd:()=>{setBoardDragId(null);setBoardDropTier(null);setBoardDropBeforeId(null);}
         },
-          React.createElement('button',{type:'button',className:'board-dossier-open','aria-label':`Open dossier for ${c.name}`,onClick:event=>openDossier(c.id,event)},React.createElement('div',{className:'board-portrait','data-poster-frame':true,'data-tier':t},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:c.name}),React.createElement(CharacterPortrait,{char:c,size:80,rounded:0})),
+          React.createElement('button',{type:'button',className:'board-dossier-open','aria-label':`Open dossier or organize ${c.name}`,onClick:event=>{if(typeof window!=='undefined'&&window.innerWidth<=780){setBoardOrganizeId(c.id);}else{openDossier(c.id,event);}}},React.createElement('div',{className:'board-portrait','data-poster-frame':true,'data-tier':t},typeof window!=='undefined'&&window.WantedPosters&&React.createElement(window.WantedPosters.Chrome,{name:c.name}),React.createElement(CharacterPortrait,{char:c,size:80,rounded:0})),
           React.createElement('div',{className:'board-character-name'},c.name,archivedLabel(c))),
           React.createElement('details',{className:'board-card-menu'},
             React.createElement('summary',{'aria-label':`Actions for ${c.name}`,title:`Actions for ${c.name}`},React.createElement(JournalIcon,{name:'ChevronDown',size:13})),
             React.createElement('div',{className:'board-card-actions'},
+              React.createElement('button',{type:'button',className:'board-organize-action',onClick:ev=>{ev.currentTarget.closest('details')?.removeAttribute('open');setBoardOrganizeId(c.id);}},React.createElement(JournalIcon,{name:'SlidersHorizontal',size:14}),'Move / Order'),
+              React.createElement('button',{type:'button',className:'board-battle-action',onClick:ev=>{ev.currentTarget.closest('details')?.removeAttribute('open');sendToBattle(c.id);}},React.createElement('img',{src:'assets/ui-icons/crossed-swords.png',alt:'','aria-hidden':true,className:'gl-ui-icon',style:{width:14,height:14}}),'Battle'),
               React.createElement('a',{className:'board-wiki',href:getWikiUrl(c.name),target:'_blank',rel:'noopener noreferrer','aria-label':`Wiki for ${c.name}`,onClick:e=>e.stopPropagation()},React.createElement(JournalIcon,{name:'ExternalLink',size:14}),'Wiki'),
               React.createElement('button',{type:'button',className:'board-remove','aria-label':`Remove ${c.name} from tier ${t}`,onClick:()=>{
                 if(confirm(`Remove ${c.name} from tier ${t}?`)){setCharacterTier(c.id,null);}
               }},React.createElement(JournalIcon,{name:'X',size:14}),'Remove')))))));
   })),
+  boardOrganizeId!==null&&CHARACTER_BY_ID[boardOrganizeId]&&window.GrandLineUI?.BoardQuickSheet&&React.createElement(window.GrandLineUI.BoardQuickSheet,{
+    char:CHARACTER_BY_ID[boardOrganizeId],
+    tier:assignments[boardOrganizeId]||null,
+    tierIds:assignments[boardOrganizeId]?orderedTierEntries(assignments,tierOrders,assignments[boardOrganizeId]).map(x=>x.id):[],
+    tierInfo:TIER_INFO,
+    affiliation:rosterAffiliation(CHARACTER_BY_ID[boardOrganizeId]),
+    PortraitComponent:CharacterPortrait,
+    onMoveTier:(id,nextT)=>moveBoardCharacter(id,nextT,null),
+    onApplyOrder:applyDirectTierOrder,
+    onOpenDossier:(id,ev)=>openDossier(id,ev),
+    onSendToBattle:id=>sendToBattle(id),
+    onRemove:id=>setCharacterTier(id,null),
+    onClose:()=>setBoardOrganizeId(null)
+  }),
   React.createElement('div',{className:'board-status'},(totalChars-totalActiveRanked).toLocaleString(),' active unranked',totalSkipped>0?` · ${totalSkipped} skipped`:'')), mode === 'battle' && /*#__PURE__*/React.createElement(BattleMode, {assignments,tierOrders,favorites}), mode === 'arcs' && typeof window!=='undefined' && window.ArcRanker && React.createElement(window.ArcRanker.View,{arcAssignments,arcTierOrders,onChangeArcs:(nextA,nextO)=>{setArcAssignments(nextA);setArcTierOrders(nextO);},charactersById:CHARACTER_BY_ID,tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait}), mode === 'community' && typeof window!=='undefined' && window.CommunityRanker && React.createElement(window.CommunityRanker.View,{assignments,tierOrders,arcAssignments,arcTierOrders,characters:CHARACTERS,charactersById:CHARACTER_BY_ID,bountyLabel:formatBounty(bounty.total),tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait,trophyCount:unlockedAchievements.size,hasSPlus:Boolean(currentSPlusEntry),onOpenDossier:openDossier}), mode === 'compare' && React.createElement(DuelScreen,{assignments,tierOrders,favorites,iconicWeight,compareState,quickRank,crossTier,duelPaused,duelNotice,tierEvidence,duelUndo,undoDuelChoice,deferPrecisePair,deferQuickPair,pauseDuel,resumeDuel,discardDuel,startCompare,startQuickRank,startCrossTier,stopCompare,stopQuickRank,stopCrossTier,pickCompareWinner,pickQuickRankWinner,pickCrossTierWinner,restartTierOrder,applyQuickRank,applyCrossTierMovements,onApplyDirectTierOrder:applyDirectTierOrder,onOpenTriage:(t,ids)=>setTriageSession({tier:t,ids}),setMode,onOpenDossier:openDossier}), mode === 'results' && React.createElement(LedgerScreen,{progress,rankedList,assignments,tierOrders,ledgerSnapshots,setLedgerSnapshots,saveBlocked,saveError,tierEvidence,skipped,logInitialScope,logKeepsakeOpen,sessionStats,shareLimit,setShareLimit,shareFavorites,setShareFavorites,sharePreview,shareText,copySummary,downloadSummary,shareNotice,setMode}), mode === 'trophies' && React.createElement(TrophiesScreen,{unlockedAchievements,trophyPins,setTrophyPins,hasSPlus:Boolean(currentSPlusEntry)}), mode === 'report' && totalRanked >= 400 && reportData && React.createElement(ReportScreen,{reportData,bounty,totalRanked,totalChars,unlockedAchievements,sessionStats,assignments,tierOrders,bountyTitle}), sagaCelebrate && /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'fixed',

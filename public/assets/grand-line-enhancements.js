@@ -695,33 +695,66 @@
     sagas,
     boardSaga,
     setBoardSaga,
+    boardSearch = '',
+    setBoardSearch,
+    boardSigOnly = false,
+    setBoardSigOnly,
     density,
     setDensity,
     visibleCount,
-    totalRanked,
-    characters,
-    assignments,
-    tierOrders,
-    arcAssignments,
-    arcTierOrders,
-    bountyLabel,
-    tierInfo
+    totalRanked
   }) {
     const React = global.React;
     const e = React.createElement;
     if (!totalRanked) return null;
+    const hasFilter = boardSaga !== 'All' || Boolean(boardSearch.trim()) || boardSigOnly;
     return e('div', { className: 'gl-board-controls', role: 'region', 'aria-label': 'Board view controls' },
+      setBoardSearch && e('div', { className: 'gl-board-search-wrap' },
+        e('span', { className: 'gl-board-search-icon', 'aria-hidden': true }, '🔍'),
+        e('input', {
+          type: 'search',
+          className: 'gl-board-search-input',
+          'aria-label': 'Filter ranked characters on board',
+          placeholder: 'Filter ranked characters or crews…',
+          value: boardSearch,
+          onChange: ev => setBoardSearch(ev.target.value)
+        }),
+        boardSearch && e('button', {
+          type: 'button',
+          className: 'gl-board-search-clear',
+          'aria-label': 'Clear board search',
+          onClick: () => setBoardSearch('')
+        }, '×')
+      ),
       e('div', { className: 'gl-board-filter-group' },
-        e('label', { htmlFor: 'gl-board-saga' }, 'Saga Filter'),
         e('select', {
           id: 'gl-board-saga',
+          'aria-label': 'Filter board by saga',
           value: boardSaga,
           onChange: ev => setBoardSaga(ev.target.value)
         }, sagas.map(s => e('option', { key: s, value: s }, s === 'All' ? `All sagas (${totalRanked})` : s))),
-        boardSaga !== 'All' && e('span', { style: { fontSize: 12, opacity: 0.8 } }, `Showing ${visibleCount} of ${totalRanked}`)
+        setBoardSigOnly && e('button', {
+          type: 'button',
+          className: 'gl-sig-toggle' + (boardSigOnly ? ' is-active' : ''),
+          'aria-pressed': boardSigOnly,
+          title: 'Show only named speaking anime characters on the board',
+          onClick: () => setBoardSigOnly(v => !v)
+        }, boardSigOnly ? '✓ Significant Only' : 'Significant Only'),
+        hasFilter && e('span', { className: 'gl-board-match-pill' },
+          `${visibleCount} / ${totalRanked}`,
+          e('button', {
+            type: 'button',
+            className: 'gl-board-clear-all',
+            onClick: () => {
+              setBoardSaga('All');
+              setBoardSearch?.('');
+              setBoardSigOnly?.(false);
+            }
+          }, 'Reset')
+        )
       ),
       e('div', { className: 'gl-board-filter-group' },
-        e('span', { style: { fontFamily: 'var(--gl-engraved)', fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.75 } }, 'Card Size'),
+        e('span', { style: { fontFamily: 'var(--gl-engraved)', fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.75 } }, 'Size'),
         e('div', { className: 'gl-density-tabs', role: 'group', 'aria-label': 'Board card size' },
           [['compact', 'Compact'], ['cozy', 'Cozy'], ['showcase', 'Showcase']].map(([k, lbl]) =>
             e('button', {
@@ -731,6 +764,155 @@
               onClick: () => setDensity(k)
             }, lbl)
           )
+        )
+      )
+    );
+  }
+
+  function matchesBoardCharacter(c, { boardSaga = 'All', boardSigOnly = false, boardSearch = '', getAffiliation }) {
+    if (!c) return false;
+    if (boardSaga !== 'All' && c.saga !== boardSaga) return false;
+    if (boardSigOnly && global.CharacterDBIndex?.isSignificant && !global.CharacterDBIndex.isSignificant(c.id)) return false;
+    const q = String(boardSearch || '').trim().toLowerCase();
+    if (q) {
+      const aff = typeof getAffiliation === 'function' ? getAffiliation(c) : (c.aff || '');
+      if (!`${c.name || ''} ${aff} ${c.saga || ''}`.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  }
+
+  /* ---------- Tap-to-Organize Board Action Sheet (Mobile + Desktop) ---------- */
+  function BoardQuickSheet({
+    char,
+    tier,
+    tierIds = [],
+    tierInfo = {},
+    affiliation = '',
+    PortraitComponent,
+    onMoveTier,
+    onApplyOrder,
+    onOpenDossier,
+    onSendToBattle,
+    onRemove,
+    onClose
+  }) {
+    const React = global.React;
+    const e = React.createElement;
+    const { useEffect } = React;
+
+    useEffect(() => {
+      if (!char) return;
+      const onKey = ev => { if (ev.key === 'Escape') onClose?.(); };
+      global.addEventListener('keydown', onKey);
+      return () => global.removeEventListener('keydown', onKey);
+    }, [char, onClose]);
+
+    if (!char) return null;
+    const idx = tierIds.indexOf(char.id);
+    const canMoveEarlier = idx > 0;
+    const canMoveLater = idx >= 0 && idx < tierIds.length - 1;
+    const canReorder = tier && tier !== 'S+' && tier !== '?' && tierIds.length >= 2;
+    const allTiers = ['S+', 'S', 'A', 'B', 'C', 'D', 'F', '?'];
+    const shiftBy = delta => {
+      const nextPos = idx + delta;
+      if (idx < 0 || nextPos < 0 || nextPos >= tierIds.length) return;
+      const reordered = [...tierIds];
+      const [moved] = reordered.splice(idx, 1);
+      reordered.splice(nextPos, 0, moved);
+      onApplyOrder?.(tier, reordered);
+      global.GrandLineSFX?.play?.('page-flip');
+    };
+
+    return e('div', {
+      className: 'gl-sheet-backdrop',
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-label': `Organize ${char.name}`,
+      onClick: ev => { if (ev.target === ev.currentTarget) onClose?.(); }
+    },
+      e('div', { className: 'gl-board-sheet' },
+        e('div', { className: 'gl-board-sheet-handle', 'aria-hidden': true }),
+        e('div', { className: 'gl-board-sheet-head' },
+          PortraitComponent && e(PortraitComponent, { char, size: 54, rounded: 6 }),
+          e('div', { className: 'gl-board-sheet-copy' },
+            e('strong', null, char.name),
+            e('small', null, [
+              affiliation,
+              tier ? (tier === 'S+' ? 'Pirate King #1' : tier === '?' ? "Don't Care" : `Tier ${tier}${idx >= 0 ? ` · #${idx + 1} of ${tierIds.length}` : ''}`) : 'Unranked'
+            ].filter(Boolean).join(' · '))
+          ),
+          e('button', {
+            type: 'button',
+            className: 'gl-board-sheet-close',
+            'aria-label': 'Close organize sheet',
+            onClick: onClose
+          }, '✕')
+        ),
+
+        e('div', { className: 'gl-board-sheet-section' },
+          e('span', { className: 'gl-board-sheet-label' }, 'Move to Tier'),
+          e('div', { className: 'gl-board-sheet-tiers' },
+            allTiers.map(t => {
+              const info = tierInfo[t] || { bg: '#445', text: '#fff' };
+              const active = tier === t;
+              return e('button', {
+                key: t,
+                type: 'button',
+                className: 'gl-sheet-tier-btn' + (active ? ' is-current' : '') + (t === 'S+' ? ' is-splus' : ''),
+                style: active ? { background: info.bg, color: info.text, borderColor: info.bg } : undefined,
+                'aria-pressed': active,
+                onClick: () => {
+                  onMoveTier?.(char.id, t);
+                  global.GrandLineSFX?.play?.('stamp');
+                }
+              }, t === 'S+' ? '👑 S+' : t);
+            })
+          )
+        ),
+
+        canReorder && e('div', { className: 'gl-board-sheet-section' },
+          e('span', { className: 'gl-board-sheet-label' }, `Position inside Tier ${tier}`),
+          e('div', { className: 'gl-board-sheet-reorder' },
+            e('button', {
+              type: 'button',
+              className: 'gl-sheet-move-btn',
+              disabled: !canMoveEarlier,
+              onClick: () => shiftBy(-1)
+            }, '◀ Move Earlier'),
+            e('span', { className: 'gl-sheet-pos-readout' }, `#${idx + 1} / ${tierIds.length}`),
+            e('button', {
+              type: 'button',
+              className: 'gl-sheet-move-btn',
+              disabled: !canMoveLater,
+              onClick: () => shiftBy(1)
+            }, 'Move Later ▶')
+          )
+        ),
+
+        e('div', { className: 'gl-board-sheet-actions' },
+          onSendToBattle && e('button', {
+            type: 'button',
+            className: 'gl-sheet-action-btn is-primary gl-btn-with-icon',
+            onClick: () => { onClose?.(); onSendToBattle(char.id); }
+          },
+            e('img', { src: 'assets/ui-icons/crossed-swords.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 15, height: 15 } }),
+            e('span', null, 'Send to Battle')
+          ),
+          onOpenDossier && e('button', {
+            type: 'button',
+            className: 'gl-sheet-action-btn',
+            onClick: ev => { onClose?.(); onOpenDossier(char.id, ev); }
+          }, 'Inspect Dossier'),
+          onRemove && e('button', {
+            type: 'button',
+            className: 'gl-sheet-action-btn is-danger',
+            onClick: () => {
+              if (global.confirm?.(`Remove ${char.name} from tier ${tier}?`)) {
+                onRemove(char.id);
+                onClose?.();
+              }
+            }
+          }, 'Remove')
         )
       )
     );
@@ -949,6 +1131,8 @@
     CaptainsCardButton,
     RosterSagaStrip,
     BoardControls,
+    BoardQuickSheet,
+    matchesBoardCharacter,
     CommandPalette,
     audio: NauticalAudio
   });

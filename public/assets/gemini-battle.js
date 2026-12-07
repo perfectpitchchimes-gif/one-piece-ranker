@@ -258,6 +258,140 @@
     return rem > 0 ? `${hrs}h ${rem}m` : `${hrs}h`;
   }
 
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const lines = [];
+    let current = words[0];
+    for (let i = 1; i < words.length; i++) {
+      const candidate = current + ' ' + words[i];
+      if (ctx.measureText(candidate).width <= maxWidth) {
+        current = candidate;
+      } else {
+        lines.push(current);
+        current = words[i];
+        if (lines.length >= maxLines - 1) {
+          const rest = [current, ...words.slice(i + 1)].join(' ');
+          let trimmed = rest;
+          while (trimmed.length > 3 && ctx.measureText(trimmed + '…').width > maxWidth) {
+            trimmed = trimmed.slice(0, -1).trimEnd();
+          }
+          lines.push(trimmed === rest ? rest : trimmed + '…');
+          return lines;
+        }
+      }
+    }
+    lines.push(current);
+    return lines;
+  }
+
+  async function exportBattleCardPng({ leftName, rightName, verdictText, confidence, modeLabel, headline, summary, panelDataUrl, fileSlug }) {
+    if (!global.document || !panelDataUrl) return false;
+    const img = await new Promise((resolve, reject) => {
+      const el = new global.Image();
+      el.crossOrigin = 'anonymous';
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('Could not load battle illustration'));
+      el.src = panelDataUrl;
+    });
+
+    const W = 1600;
+    const pad = 44;
+    const innerW = W - pad * 2;
+    const artAspect = img.naturalHeight && img.naturalWidth ? (img.naturalHeight / img.naturalWidth) : (2 / 3);
+    const artH = Math.round(Math.min(1060, Math.max(640, innerW * artAspect)));
+    const headerH = 152;
+    const footerH = 196;
+    const H = headerH + artH + footerH + pad;
+
+    const canvas = global.document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    // Parchment frame background
+    ctx.fillStyle = '#f5eedc';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#b18944';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(12, 12, W - 24, H - 24);
+
+    // Top Nautical Navy Masthead
+    ctx.fillStyle = '#0d2533';
+    ctx.fillRect(15, 15, W - 30, headerH - 15);
+    ctx.fillStyle = '#d7b46a';
+    ctx.fillRect(15, headerH - 3, W - 30, 3);
+
+    ctx.fillStyle = '#d7b46a';
+    ctx.font = '700 18px Georgia, serif';
+    ctx.fillText('ONE PIECE RANKER · EGGHEAD EDITION (EP. 1138 / CH. 1104)', pad, 56);
+
+    ctx.fillStyle = '#fff6dc';
+    ctx.font = '700 44px Georgia, serif';
+    const matchupTitle = `${leftName || 'Fighter 1'}  vs.  ${rightName || 'Fighter 2'}`;
+    ctx.fillText(matchupTitle.slice(0, 56), pad, 114);
+
+    // Right-aligned Winner Verdict Stamp
+    const stampText = String(verdictText || 'BATTLE CLASH').toUpperCase();
+    ctx.font = '800 22px Georgia, serif';
+    const stampW = Math.min(540, Math.max(220, ctx.measureText(stampText).width + 44));
+    const stampX = W - pad - stampW;
+    ctx.fillStyle = '#b6241a';
+    ctx.fillRect(stampX, 46, stampW, 48);
+    ctx.strokeStyle = '#f5d276';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(stampX + 3, 49, stampW - 6, 42);
+    ctx.fillStyle = '#fff6dc';
+    ctx.textAlign = 'center';
+    ctx.fillText(stampText, stampX + stampW / 2, 78, stampW - 24);
+    const subBadge = [confidence ? `${String(confidence).toUpperCase()} CONFIDENCE` : '', modeLabel || ''].filter(Boolean).join(' · ');
+    if (subBadge) {
+      ctx.fillStyle = '#d7b46a';
+      ctx.font = '700 14px Georgia, serif';
+      ctx.fillText(subBadge, stampX + stampW / 2, 118, stampW);
+    }
+    ctx.textAlign = 'left';
+
+    // Centered 2-Page Manga Spread with Ink Frame
+    const artY = headerH + 22;
+    ctx.fillStyle = '#181410';
+    ctx.fillRect(pad - 4, artY - 4, innerW + 8, artH + 8);
+    ctx.drawImage(img, pad, artY, innerW, artH);
+
+    // Bottom Headline + Summary + Watermark
+    let textY = artY + artH + 46;
+    ctx.fillStyle = '#142630';
+    ctx.font = '700 32px Georgia, serif';
+    const headLines = wrapCanvasText(ctx, headline || matchupTitle, innerW, 2);
+    for (const line of headLines) {
+      ctx.fillText(line, pad, textY);
+      textY += 38;
+    }
+
+    ctx.fillStyle = '#33464f';
+    ctx.font = '400 21px Georgia, serif';
+    const sumLines = wrapCanvasText(ctx, summary || '', innerW, 2);
+    for (const line of sumLines) {
+      ctx.fillText(line, pad, textY + 4);
+      textY += 28;
+    }
+
+    ctx.fillStyle = '#7a6847';
+    ctx.font = '700 14px Georgia, serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('Generated in One Piece Ranker · Gemini Battle Arena', W - pad, H - 28);
+    ctx.textAlign = 'left';
+
+    const url = canvas.toDataURL('image/png');
+    const a = global.document.createElement('a');
+    a.href = url;
+    a.download = `one-piece-battle-card-${fileSlug || 'clash'}.png`;
+    global.document.body.appendChild(a);
+    a.click();
+    a.remove();
+    return true;
+  }
+
   function GeminiBattlePanel({ left, right, assignments = {}, tierOrders = {}, favorites = new Set(), charactersById, PortraitComponent, onSelectMatchup, onRandomize, onToggleSigOnly, sigOnly = false }) {
     const React = global.React;
     const e = React.createElement;
@@ -269,6 +403,9 @@
     const [suggestSeed, setSuggestSeed] = useState(0);
     const [optionsOpen, setOptionsOpen] = useState(false);
     const [shelfTab, setShelfTab] = useState('ideas');
+    const [hallSearch, setHallSearch] = useState('');
+    const [hallSort, setHallSort] = useState('newest');
+    const [cardExportId, setCardExportId] = useState(null);
     const [runWithImage, setRunWithImage] = useState(true);
     const [busy, setBusy] = useState(false);
     const [analysis, setAnalysis] = useState(null);
@@ -523,7 +660,36 @@
           }),
           e('figcaption', null,
             e('span', null, `${panel.styleLabel}${panel.usedReferences?.left || panel.usedReferences?.right ? ' · Official Portrait Reference' : ''}`),
-            e('span', { style: { display: 'inline-flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' } },
+            e('span', { style: { display: 'inline-flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' } },
+              e('button', {
+                type: 'button',
+                className: 'opx-comm-btn',
+                style: { padding: '4px 10px', fontSize: 11 },
+                disabled: cardExportId === 'live',
+                onClick: async () => {
+                  setCardExportId('live');
+                  try {
+                    const verdictLabel = !analysis
+                      ? `${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}`
+                      : analysis.verdict === 'uncertain'
+                        ? 'Too Uncertain to Call'
+                        : analysis.verdict === 'draw'
+                          ? 'Deadlock / Draw'
+                          : `${charactersById[analysis.verdict === 'left' ? left : right]?.name} Favored`;
+                    await exportBattleCardPng({
+                      leftName: leftChar?.name || 'Fighter 1',
+                      rightName: rightChar?.name || 'Fighter 2',
+                      verdictText: verdictLabel,
+                      confidence: analysis?.confidence,
+                      modeLabel: analysis?.modeLabel || MODE_LABEL[mode],
+                      headline: analysis?.headline || `${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}`,
+                      summary: analysis?.summary || '',
+                      panelDataUrl: panel.dataUrl,
+                      fileSlug: `${left}-vs-${right}`
+                    });
+                  } finally { setCardExportId(null); }
+                }
+              }, cardExportId === 'live' ? 'Rendering Card…' : 'Battle Card PNG'),
               e('button', {
                 type: 'button',
                 className: 'opx-comm-btn',
@@ -533,7 +699,7 @@
                   setLightboxCaption(`${leftChar?.name || 'Fighter 1'} vs ${rightChar?.name || 'Fighter 2'} · ${panel.styleLabel}`);
                 }
               }, 'Fullscreen'),
-              e('a', { href: panel.dataUrl, download: `one-piece-battle-${left}-vs-${right}.png` }, 'Download PNG')
+              e('a', { href: panel.dataUrl, download: `one-piece-battle-${left}-vs-${right}.png` }, 'Raw PNG')
             )
           )
         )
@@ -818,70 +984,130 @@
           )
         ),
 
-        shelfTab === 'hall' && e('div', { className: 'gl-battle-shelf-panel gl-hall-of-clashes', role: 'tabpanel' },
-          archive.length === 0
-            ? e('p', { className: 'gl-hall-empty' }, 'No clashes archived yet. Every Gemini battle generated on this server is automatically recorded here for your crew to replay and cheer!')
-            : e('div', { className: 'gl-hall-grid' },
-                archive.map(b => {
-                  const lc = charactersById[b.leftId];
-                  const rc = charactersById[b.rightId];
-                  const isExpanded = expandedBattleId === b.id;
-                  const winnerText = b.verdict === 'left'
-                    ? `${b.leftName} favored`
-                    : b.verdict === 'right'
-                      ? `${b.rightName} favored`
-                      : b.verdict === 'draw' ? 'Draw' : 'Uncertain';
-                  return e('article', { key: b.id, className: 'gl-hall-card' },
-                    e('div', { className: 'gl-hall-card-top' },
-                      PortraitComponent && lc && e(PortraitComponent, { char: lc, size: 40, rounded: 4 }),
-                      e('span', { className: 'gl-hall-vs' }, 'VS'),
-                      PortraitComponent && rc && e(PortraitComponent, { char: rc, size: 40, rounded: 4 }),
-                      e('div', { style: { flex: 1, minWidth: 0 } },
-                        e('strong', { style: { display: 'block', fontSize: 16, lineHeight: 1.15 } }, `${b.leftName} vs. ${b.rightName}`),
-                        e('small', { style: { opacity: 0.78, fontSize: 11.5 } },
-                          b.stage && b.stage !== 'dynamic' && STAGE_LABEL[b.stage]
-                            ? `${winnerText} · ${STAGE_LABEL[b.stage]} · ${MODE_LABEL[b.mode] || b.mode}`
-                            : `${winnerText} · ${MODE_LABEL[b.mode] || b.mode}`
-                        )
-                      )
-                    ),
-                    e('div', { className: 'gl-hall-headline' }, b.headline),
-                    b.panelDataUrl && e('img', {
-                      src: b.panelDataUrl,
-                      className: 'gl-hall-thumb is-expandable',
-                      alt: `${b.leftName} vs ${b.rightName} battle panel`,
-                      onClick: () => {
-                        setLightboxUrl(b.panelDataUrl);
-                        setLightboxCaption(`${b.leftName} vs ${b.rightName} · ${b.headline}`);
-                      }
-                    }),
-                    isExpanded && e('div', { className: 'gl-hall-details' },
-                      e('p', { style: { margin: '6px 0' } }, b.summary)
-                    ),
-                    e('div', { className: 'gl-hall-foot' },
-                      e('button', {
-                        type: 'button',
-                        className: 'gl-hall-action',
-                        onClick: () => setExpandedBattleId(isExpanded ? null : b.id)
-                      }, isExpanded ? 'Hide Replay' : 'Read Clash'),
-                      onSelectMatchup && e('button', {
-                        type: 'button',
-                        className: 'gl-hall-action',
-                        onClick: () => selectAndScrollTop(b.leftId, b.rightId)
-                      }, 'Rematch'),
-                      e('button', {
-                        type: 'button',
-                        className: 'gl-hall-cheer gl-btn-with-icon' + (cheeredIds.has(b.id) ? ' is-cheered' : ''),
-                        onClick: () => handleCheer(b.id)
-                      },
-                        e('img', { src: 'assets/ui-icons/hot-flame.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 15, height: 15 } }),
-                        e('span', null, String(b.cheers || 0))
-                      )
-                    )
-                  );
-                })
+        shelfTab === 'hall' && (() => {
+          const q = hallSearch.trim().toLowerCase();
+          let list = q
+            ? archive.filter(b => `${b.leftName || ''} ${b.rightName || ''} ${b.headline || ''} ${b.summary || ''}`.toLowerCase().includes(q))
+            : [...archive];
+          if (hallSort === 'cheered') {
+            list.sort((a, b) => (Number(b.cheers) || 0) - (Number(a.cheers) || 0));
+          }
+          return e('div', { className: 'gl-battle-shelf-panel gl-hall-of-clashes', role: 'tabpanel' },
+            archive.length > 0 && e('div', { className: 'gl-hall-controls' },
+              e('div', { className: 'gl-hall-search-wrap' },
+                e('input', {
+                  type: 'search',
+                  className: 'gl-hall-search-input',
+                  'aria-label': 'Filter Hall of Clashes by fighter or headline',
+                  placeholder: 'Filter clashes by fighter or headline…',
+                  value: hallSearch,
+                  onChange: ev => setHallSearch(ev.target.value)
+                }),
+                hallSearch && e('button', {
+                  type: 'button',
+                  className: 'gl-hall-search-clear',
+                  'aria-label': 'Clear archive search',
+                  onClick: () => setHallSearch('')
+                }, '×')
+              ),
+              e('div', { className: 'gl-hall-sort-tabs', role: 'group', 'aria-label': 'Sort Hall of Clashes' },
+                [['newest', 'Newest'], ['cheered', 'Most Cheered']].map(([k, lbl]) => e('button', {
+                  key: k,
+                  type: 'button',
+                  className: 'gl-hall-sort-btn' + (hallSort === k ? ' is-active' : ''),
+                  'aria-pressed': hallSort === k,
+                  onClick: () => setHallSort(k)
+                }, lbl))
               )
-        )
+            ),
+            archive.length === 0
+              ? e('p', { className: 'gl-hall-empty' }, 'No clashes archived yet. Every Gemini battle generated on this server is automatically recorded here for your crew to replay and cheer!')
+              : list.length === 0
+                ? e('p', { className: 'gl-hall-empty' }, `No archived clashes match "${hallSearch.trim()}".`)
+                : e('div', { className: 'gl-hall-grid' },
+                    list.map(b => {
+                      const lc = charactersById[b.leftId];
+                      const rc = charactersById[b.rightId];
+                      const isExpanded = expandedBattleId === b.id;
+                      const winnerText = b.verdict === 'left'
+                        ? `${b.leftName} favored`
+                        : b.verdict === 'right'
+                          ? `${b.rightName} favored`
+                          : b.verdict === 'draw' ? 'Draw' : 'Uncertain';
+                      return e('article', { key: b.id, className: 'gl-hall-card' },
+                        e('div', { className: 'gl-hall-card-top' },
+                          PortraitComponent && lc && e(PortraitComponent, { char: lc, size: 40, rounded: 4 }),
+                          e('span', { className: 'gl-hall-vs' }, 'VS'),
+                          PortraitComponent && rc && e(PortraitComponent, { char: rc, size: 40, rounded: 4 }),
+                          e('div', { style: { flex: 1, minWidth: 0 } },
+                            e('strong', { style: { display: 'block', fontSize: 16, lineHeight: 1.15 } }, `${b.leftName} vs. ${b.rightName}`),
+                            e('small', { style: { opacity: 0.78, fontSize: 11.5 } },
+                              b.stage && b.stage !== 'dynamic' && STAGE_LABEL[b.stage]
+                                ? `${winnerText} · ${STAGE_LABEL[b.stage]} · ${MODE_LABEL[b.mode] || b.mode}`
+                                : `${winnerText} · ${MODE_LABEL[b.mode] || b.mode}`
+                            )
+                          )
+                        ),
+                        e('div', { className: 'gl-hall-headline' }, b.headline),
+                        b.panelDataUrl && e('img', {
+                          src: b.panelDataUrl,
+                          className: 'gl-hall-thumb is-expandable',
+                          alt: `${b.leftName} vs ${b.rightName} battle panel`,
+                          onClick: () => {
+                            setLightboxUrl(b.panelDataUrl);
+                            setLightboxCaption(`${b.leftName} vs ${b.rightName} · ${b.headline}`);
+                          }
+                        }),
+                        isExpanded && e('div', { className: 'gl-hall-details' },
+                          e('p', { style: { margin: '6px 0' } }, b.summary)
+                        ),
+                        e('div', { className: 'gl-hall-foot' },
+                          e('button', {
+                            type: 'button',
+                            className: 'gl-hall-action',
+                            onClick: () => setExpandedBattleId(isExpanded ? null : b.id)
+                          }, isExpanded ? 'Hide' : 'Read'),
+                          onSelectMatchup && e('button', {
+                            type: 'button',
+                            className: 'gl-hall-action',
+                            onClick: () => selectAndScrollTop(b.leftId, b.rightId)
+                          }, 'Rematch'),
+                          b.panelDataUrl && e('button', {
+                            type: 'button',
+                            className: 'gl-hall-action',
+                            disabled: cardExportId === b.id,
+                            title: 'Download shareable Battle Card PNG',
+                            onClick: async () => {
+                              setCardExportId(b.id);
+                              try {
+                                await exportBattleCardPng({
+                                  leftName: b.leftName,
+                                  rightName: b.rightName,
+                                  verdictText: winnerText,
+                                  confidence: b.confidence,
+                                  modeLabel: MODE_LABEL[b.mode] || b.mode,
+                                  headline: b.headline,
+                                  summary: b.summary,
+                                  panelDataUrl: b.panelDataUrl,
+                                  fileSlug: `${b.leftId}-vs-${b.rightId}`
+                                });
+                              } finally { setCardExportId(null); }
+                            }
+                          }, cardExportId === b.id ? 'Card…' : 'Card PNG'),
+                          e('button', {
+                            type: 'button',
+                            className: 'gl-hall-cheer gl-btn-with-icon' + (cheeredIds.has(b.id) ? ' is-cheered' : ''),
+                            onClick: () => handleCheer(b.id)
+                          },
+                            e('img', { src: 'assets/ui-icons/hot-flame.png', alt: '', 'aria-hidden': true, className: 'gl-ui-icon', style: { width: 15, height: 15 } }),
+                            e('span', null, String(b.cheers || 0))
+                          )
+                        )
+                      );
+                    })
+                  )
+          );
+        })()
       ),
 
       lightboxUrl && e('div', {
@@ -902,5 +1128,34 @@
     );
   }
 
-  global.GeminiBattle = Object.freeze({ Panel: GeminiBattlePanel, MODES, buildSmartBattleSuggestions });
+  function rollMatchup({ pool, left, right, side = 'both', timerRef, onRollState, onCommit }) {
+    if (!Array.isArray(pool) || pool.length < 2) return;
+    if (timerRef?.current) { clearTimeout(timerRef.current); timerRef.current = null; }
+    const pickDistinct = avoid => {
+      const f = pool.filter(c => !avoid.has(c.id));
+      const src = f.length ? f : pool;
+      return src[Math.floor(Math.random() * src.length)].id;
+    };
+    const finalLeft = side === 'right' ? left : pickDistinct(new Set(side === 'left' ? [left, right] : [left]));
+    const finalRight = side === 'left' ? right : pickDistinct(new Set(side === 'right' ? [left, right] : [finalLeft, right]));
+    const reduced = global.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) { onCommit(finalLeft, finalRight, true); return; }
+    onRollState?.(side);
+    let step = 0;
+    const tick = () => {
+      step += 1;
+      if (step >= 4) {
+        if (timerRef) timerRef.current = null;
+        onCommit(finalLeft, finalRight, true);
+        return;
+      }
+      const a = side === 'right' ? left : pool[Math.floor(Math.random() * pool.length)].id;
+      const b = side === 'left' ? right : pickDistinct(new Set([a]));
+      onCommit(a, b, false);
+      if (timerRef) timerRef.current = setTimeout(tick, 75);
+    };
+    tick();
+  }
+
+  global.GeminiBattle = Object.freeze({ Panel: GeminiBattlePanel, MODES, buildSmartBattleSuggestions, exportBattleCardPng, rollMatchup });
 })(typeof window !== 'undefined' ? window : globalThis);
