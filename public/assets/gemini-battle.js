@@ -26,7 +26,7 @@
   ];
   const MODE_LABEL = Object.fromEntries(MODES.map(([k, v]) => [k, v.replace(/^Mode:\s*/, '')]));
   const MODE_SHORT = { canon: 'Canon', prime: 'Prime', awakening: 'All-Out Haki', comedy: 'Banquet Chaos' };
-  const STYLE_SHORT = { manga: '2-Page Manga', color: 'Color Spread', poster: 'Clash Poster' };
+  const STYLE_SHORT = { manga: '2-Page Manga', manga4k: '12-Panel 4K', color: 'Color Spread', poster: 'Clash Poster' };
 
   const ICONIC_MATCHUPS = [
     { label: 'Luffy vs. Kizaru', left: 0, right: 254 },
@@ -415,6 +415,10 @@
     const [style, setStyle] = useState('manga');
     const [panelBusy, setPanelBusy] = useState(false);
     const [panel, setPanel] = useState(null);
+    const [panelHistory, setPanelHistory] = useState([]);
+    const [editBusy, setEditBusy] = useState(false);
+    const [editOpen, setEditOpen] = useState(false);
+    const [editInput, setEditInput] = useState('');
     const [panelError, setPanelError] = useState('');
     const [lightboxUrl, setLightboxUrl] = useState(null);
     const [lightboxCaption, setLightboxCaption] = useState('');
@@ -483,9 +487,13 @@
       panelReqRef.current = null;
       setBusy(false);
       setPanelBusy(false);
+      setEditBusy(false);
       setAnalysis(null);
       setError('');
       setPanel(null);
+      setPanelHistory([]);
+      setEditOpen(false);
+      setEditInput('');
       setPanelError('');
     }, [left, right]);
 
@@ -528,6 +536,9 @@
           return null;
         }
         setPanel(body);
+        setPanelHistory([]);
+        setEditOpen(false);
+        setEditInput('');
         if (src?.battleId) fetchArchive();
         return body;
       } catch {
@@ -539,6 +550,64 @@
           setPanelBusy(false);
         }
       }
+    };
+
+    const runEditPanel = async ({ preset = '', instruction = '', imageSize = '' } = {}) => {
+      if (busy || panelBusy || editBusy || !panel?.interactionId) return null;
+      const cleanInstruction = String(instruction || '').trim();
+      if (!preset && !cleanInstruction) return null;
+      panelReqRef.current?.abort();
+      const ac = new AbortController();
+      panelReqRef.current = ac;
+      setEditBusy(true);
+      setPanelError('');
+      global.GrandLineUI?.audio?.playPageFlip?.();
+      try {
+        const res = await fetch('/api/gemini-battle/edit-panel', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          signal: ac.signal,
+          body: JSON.stringify({
+            interactionId: panel.interactionId,
+            battleId: analysis?.battleId || undefined,
+            preset,
+            instruction: cleanInstruction,
+            style: panel.style || style,
+            imageSize: imageSize || (preset === 'upscale4k' ? '4K' : panel.imageSize || '')
+          })
+        });
+        const body = await res.json();
+        if (panelReqRef.current !== ac) return null;
+        if (body?.quota) setQuota(body.quota);
+        if (!res.ok) {
+          setPanelError(body.error || 'Battle spread edit failed.');
+          return null;
+        }
+        setPanelHistory(prev => [...prev.slice(-4), panel]);
+        setPanel(body);
+        if (!preset) setEditInput('');
+        if (analysis?.battleId) fetchArchive();
+        global.GrandLineSFX?.play?.('stamp');
+        return body;
+      } catch {
+        if (panelReqRef.current === ac) setPanelError('Spread edit cancelled or unreachable.');
+        return null;
+      } finally {
+        if (panelReqRef.current === ac) {
+          panelReqRef.current = null;
+          setEditBusy(false);
+        }
+      }
+    };
+
+    const undoPanelEdit = () => {
+      if (!panelHistory.length || editBusy) return;
+      const prev = panelHistory[panelHistory.length - 1];
+      setPanelHistory(h => h.slice(0, -1));
+      setPanel(prev);
+      setPanelError('');
+      global.GrandLineSFX?.play?.('page-flip');
     };
 
     const runNarration = async ({ withImage = false } = {}) => {
@@ -597,6 +666,7 @@
       panelReqRef.current = null;
       setBusy(false);
       setPanelBusy(false);
+      setEditBusy(false);
     };
 
     const handleCheer = async battleId => {
@@ -646,21 +716,52 @@
       });
     }, [assignments, tierOrders, favorites, charactersById, communitySummary, suggestSeed, onSelectMatchup]);
 
+    const isMangaCurrent = (panel?.style || style) === 'manga' || (panel?.style || style) === 'manga4k';
+    const canEditPanel = Boolean(enabled && panel?.interactionId && !busy && !panelBusy && quota?.panel?.remaining !== 0);
+
     const panelFigureNode = panel?.dataUrl
-      ? e('figure', { className: 'opx-gemini-figure gl-battle-spread-figure' },
-          e('img', {
-            src: panel.dataUrl,
-            className: 'is-expandable',
-            alt: `${leftChar?.name || 'Fighter 1'} vs ${rightChar?.name || 'Fighter 2'} — ${panel.styleLabel}`,
-            title: 'Click to inspect fullscreen',
-            onClick: () => {
-              setLightboxUrl(panel.dataUrl);
-              setLightboxCaption(`${leftChar?.name || 'Fighter 1'} vs ${rightChar?.name || 'Fighter 2'} · ${panel.styleLabel}`);
-            }
-          }),
+      ? e('figure', { className: 'opx-gemini-figure gl-battle-spread-figure' + (editBusy ? ' is-editing' : '') },
+          e('div', { className: 'gl-spread-img-wrap' },
+            e('img', {
+              src: panel.dataUrl,
+              className: 'is-expandable',
+              alt: `${leftChar?.name || 'Fighter 1'} vs ${rightChar?.name || 'Fighter 2'} — ${panel.styleLabel}`,
+              title: 'Click to inspect fullscreen',
+              onClick: () => {
+                setLightboxUrl(panel.dataUrl);
+                setLightboxCaption(`${leftChar?.name || 'Fighter 1'} vs ${rightChar?.name || 'Fighter 2'} · ${panel.styleLabel}`);
+              }
+            }),
+            editBusy && e('div', { className: 'gl-spread-edit-overlay', role: 'status', 'aria-live': 'polite' },
+              e('span', { className: 'gl-panel-shimmer-dot', 'aria-hidden': true }),
+              e('strong', null, 'Applying Nano Banana 3 Edit…')
+            )
+          ),
           e('figcaption', null,
-            e('span', null, `${panel.styleLabel}${panel.usedReferences?.left || panel.usedReferences?.right ? ' · Official Portrait Reference' : ''}`),
-            e('span', { style: { display: 'inline-flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' } },
+            e('span', null, `${panel.styleLabel}${panel.imageSize ? ` · ${panel.imageSize}` : ''}${panel.usedReferences?.left || panel.usedReferences?.right ? ' · Official Reference' : ''}`),
+            e('span', { style: { display: 'inline-flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' } },
+              panel.interactionId && isMangaCurrent && panel.preset !== 'colorize' && e('button', {
+                type: 'button',
+                className: 'gl-spread-edit-pill is-accent',
+                disabled: !canEditPanel || editBusy,
+                title: 'Convert this exact B&W spread into vibrant One Piece Digital Colored Manga (keeps poses, panels & dialogue)',
+                onClick: () => runEditPanel({ preset: 'colorize' })
+              }, editBusy ? 'Editing…' : '🎨 Colorize'),
+              panel.interactionId && e('button', {
+                type: 'button',
+                className: 'gl-spread-edit-pill' + (editOpen ? ' is-open' : ''),
+                'aria-expanded': editOpen,
+                disabled: !canEditPanel || editBusy,
+                title: 'Tweak this exact spread in-place with Nano Banana 3 (Haki boost, lettering fix, 4K detail, or custom edit)',
+                onClick: () => setEditOpen(v => !v)
+              }, editOpen ? '✨ Edit ▴' : '✨ Edit ▾'),
+              panelHistory.length > 0 && e('button', {
+                type: 'button',
+                className: 'gl-spread-edit-pill',
+                disabled: editBusy,
+                title: 'Revert to previous spread version',
+                onClick: undoPanelEdit
+              }, '↩ Undo'),
               e('button', {
                 type: 'button',
                 className: 'opx-comm-btn',
@@ -701,26 +802,81 @@
               }, 'Fullscreen'),
               e('a', { href: panel.dataUrl, download: `one-piece-battle-${left}-vs-${right}.png` }, 'Raw PNG')
             )
+          ),
+          editOpen && panel.interactionId && e('div', { className: 'gl-spread-edit-drawer', role: 'region', 'aria-label': 'Edit battle spread with Nano Banana 3' },
+            e('div', { className: 'gl-spread-edit-presets' },
+              e('button', {
+                type: 'button',
+                className: 'gl-drawer-chip',
+                disabled: !canEditPanel || editBusy,
+                onClick: () => runEditPanel({ preset: 'colorize' })
+              }, '🎨 Colorize Exact Spread'),
+              e('button', {
+                type: 'button',
+                className: 'gl-drawer-chip',
+                disabled: !canEditPanel || editBusy,
+                onClick: () => runEditPanel({ preset: 'haki' })
+              }, '⚡ Boost Haki & Impact'),
+              e('button', {
+                type: 'button',
+                className: 'gl-drawer-chip',
+                disabled: !canEditPanel || editBusy,
+                onClick: () => runEditPanel({ preset: 'lettering' })
+              }, '💬 Sharpen Lettering'),
+              panel.imageSize !== '4K' && e('button', {
+                type: 'button',
+                className: 'gl-drawer-chip',
+                disabled: !canEditPanel || editBusy,
+                onClick: () => runEditPanel({ preset: 'upscale4k', imageSize: '4K' })
+              }, '🔍 Upgrade to 4K')
+            ),
+            e('form', {
+              className: 'gl-spread-edit-form',
+              onSubmit: ev => {
+                ev.preventDefault();
+                if (editInput.trim()) runEditPanel({ instruction: editInput.trim() });
+              }
+            },
+              e('input', {
+                type: 'text',
+                maxLength: 500,
+                className: 'gl-spread-edit-input',
+                'aria-label': 'Custom edit instruction for this spread',
+                placeholder: 'Tweak this exact spread (e.g. "Add Chopper panicking", "Stormy night sky")…',
+                value: editInput,
+                disabled: !canEditPanel || editBusy,
+                onChange: ev => setEditInput(ev.target.value)
+              }),
+              e('button', {
+                type: 'submit',
+                className: 'opx-comm-btn',
+                disabled: !canEditPanel || editBusy || !editInput.trim()
+              }, editBusy ? 'Applying…' : 'Apply Edit')
+            )
           )
         )
       : null;
 
-    const isRunning = busy || panelBusy;
+    const isRunning = busy || panelBusy || editBusy;
     const isCapped = quota?.battle?.remaining === 0;
     const ctaMain = busy
       ? 'WEIGHING CLASH…'
       : panelBusy
-        ? (style === 'manga' ? 'INKING SPREAD…' : 'ILLUSTRATING…')
-        : isCapped
-          ? `BATTLE CAP · ${formatWait(quota.battle.retryAfterSec)}`
-          : 'BATTLE!';
+        ? (style === 'manga' || style === 'manga4k' ? 'INKING SPREAD…' : 'ILLUSTRATING…')
+        : editBusy
+          ? 'EDITING SPREAD…'
+          : isCapped
+            ? `BATTLE CAP · ${formatWait(quota.battle.retryAfterSec)}`
+            : 'BATTLE!';
     const ctaSub = busy
       ? 'Analyzing Haki, Devil Fruits & Canon Feats'
       : panelBusy
-        ? (style === 'manga' ? 'Drawing 2-Page Manga Spread (2K)' : 'Rendering 2K Battle Spread')
-        : isCapped
-          ? 'Hourly or daily battle limit reached'
-          : (style === 'manga' ? 'Generate Clash & Manga Spread' : 'Generate Clash & 2K Spread');
+        ? (style === 'manga4k' ? 'Drawing 12-Panel Mini-Chapter (4K)' : style === 'manga' ? 'Drawing 2-Page Manga Spread (2K)' : 'Rendering 2K Battle Spread')
+        : editBusy
+          ? 'Applying precision Nano Banana 3 edit'
+          : isCapped
+            ? 'Hourly or daily battle limit reached'
+            : (style === 'manga4k' ? 'Generate Clash & 12-Panel 4K Chapter' : style === 'manga' ? 'Generate Clash & Manga Spread' : 'Generate Clash & 2K Spread');
 
     return e('section', { className: 'opx-gemini-arena gl-arena-minimal', 'aria-label': 'Gemini Live Battle Arena' },
       e('div', { className: 'gl-battle-action-deck' },
@@ -800,7 +956,8 @@
               disabled: isRunning,
               onChange: ev => setStyle(ev.target.value)
             },
-              e('option', { value: 'manga' }, 'Art: 2-Page Manga Chapter Spread (2K)'),
+              e('option', { value: 'manga' }, 'Art: 2-Page Manga Spread (2K · 6–8 Panels)'),
+              e('option', { value: 'manga4k' }, 'Art: Full Mini-Chapter Spread (4K · 12 Panels)'),
               e('option', { value: 'color' }, 'Art: Anime Color Spread (2K)'),
               e('option', { value: 'poster' }, 'Art: Epic Clash Illustration (2K)')
             )
@@ -857,7 +1014,7 @@
         ),
         (runWithImage || panelBusy) && e('div', { className: 'gl-battle-step ' + (panelBusy ? 'is-active' : 'is-waiting') },
           e('span', { className: 'gl-battle-step-badge', 'aria-hidden': true }, '2'),
-          e('span', null, style === 'manga' ? 'Inking 2-Page Manga Spread (2K)…' : 'Illustrating 2K Battle Spread…')
+          e('span', null, style === 'manga4k' ? 'Inking 12-Panel Mini-Chapter (4K)…' : style === 'manga' ? 'Inking 2-Page Manga Spread (2K)…' : 'Illustrating 2K Battle Spread…')
         )
       ),
 

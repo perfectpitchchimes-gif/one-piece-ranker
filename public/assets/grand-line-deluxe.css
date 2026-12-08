@@ -7052,6 +7052,101 @@ html[data-theme="egghead"] .gl-quick-compare-pill.is-active {
   color: #0b1622 !important;
 }
 
+/* Nano Banana 3 Multi-Turn Edit Spread Bar & Overlay */
+.gl-spread-img-wrap {
+  position: relative;
+}
+
+.gl-spread-edit-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 24, 34, 0.72);
+  backdrop-filter: blur(3px);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff6dc;
+  font-family: var(--gl-engraved);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gl-spread-edit-pill {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px !important;
+  min-width: 0 !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--gl-brass, #b18944) !important;
+  background: var(--gl-folio-hi) !important;
+  color: var(--gl-ink) !important;
+  font-family: var(--gl-engraved) !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s, background 0.14s, color 0.14s;
+}
+
+.gl-spread-edit-pill:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--gl-crimson) !important;
+}
+
+.gl-spread-edit-pill.is-accent {
+  background: linear-gradient(180deg, #d63b2d, #a52016) !important;
+  border-color: #2b130a !important;
+  color: #fff6dc !important;
+}
+
+.gl-spread-edit-pill.is-open {
+  background: var(--gl-folio-inset) !important;
+}
+
+.gl-spread-edit-drawer {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 7px;
+  border: 1.5px solid var(--gl-brass);
+  background: var(--gl-folio-inset);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  animation: gl-beat-enter 0.16s ease both;
+}
+
+.gl-spread-edit-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gl-spread-edit-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.gl-spread-edit-input {
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: 38px !important;
+  padding: 6px 12px !important;
+  border-radius: 6px;
+  border: 1.5px solid var(--gl-rule);
+  background: var(--gl-folio-hi);
+  color: var(--gl-ink);
+  font-family: var(--gl-serif);
+  font-size: 14px;
+}
+
 @media (max-width: 780px) {
   .journal-header {
     position: static !important;

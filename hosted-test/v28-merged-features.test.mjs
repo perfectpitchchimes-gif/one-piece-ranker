@@ -1518,3 +1518,138 @@ test('Site-wide polish: PWA manifest, slim mobile header, Board Tap-to-Organize 
   assert.match(commSrc, /Compare With Me/);
   assert.match(commSrc, /autoComparedRef/);
 });
+
+test('Nano Banana 3 default engine, 4K 12-panel mini-chapter style, and multi-turn Edit Spread endpoint work end-to-end', async () => {
+  assert.equal(DEFAULT_IMAGE_MODEL, 'gemini-nano-banana-3');
+
+  const calls = [];
+  let seq = 0;
+  const mockClient = {
+    interactions: {
+      async create(params) {
+        calls.push(params);
+        seq += 1;
+        if (params.response_format?.type === 'image') {
+          return {
+            id: `v1_mock_nb3_${seq}`,
+            output_image: { data: Buffer.from(`NB3IMG${seq}`).toString('base64'), mime_type: 'image/jpeg' }
+          };
+        }
+        return {
+          id: `v1_mock_text_${seq}`,
+          output_text: JSON.stringify({
+            setting: 'Egghead Labophase Dome',
+            fighter1VisualSheet: 'Roronoa Zoro with three swords and green bandana.',
+            fighter2VisualSheet: 'Admiral Kizaru in yellow pinstripe suit and shades.',
+            leftPagePanels: ['Opening stare-down.', 'Sword vs light clash.'],
+            rightPagePanels: ['Conqueror Haki shockwave.', 'Climax finish.'],
+            narratorBox: 'EGGHEAD SHOWDOWN!'
+          })
+        };
+      }
+    }
+  };
+
+  const validCharacterIds = new Set([9, 254]);
+  const fighterLookup = {
+    validCharacterIds,
+    curatedEvidence: [],
+    getFighterProfile: id => (id === 9 ? { id: 9, name: 'Roronoa Zoro' } : id === 254 ? { id: 254, name: 'Kizaru' } : null)
+  };
+  const gemini = createGeminiBattleEngine({
+    client: mockClient,
+    loadPortraitBytes: async () => ({ buffer: Buffer.from('RIFFWEBP'), mimeType: 'image/webp' })
+  });
+  const community = createCommunityStore({ dbPath: ':memory:', validCharacterIds, validArcIds: ARC_IDS });
+  const rateLimiter = createRateLimiter();
+  const handler = createPortableHandler({
+    publicRoot: PUBLIC,
+    fighterLookup,
+    gemini,
+    community,
+    rateLimiter,
+    allowPublicHost: true
+  });
+
+  const server = http.createServer(handler);
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  try {
+    // 1. Verify status reports gemini-nano-banana-3
+    const status = await (await fetch(`${base}/api/gemini-battle/status`)).json();
+    assert.equal(status.imageModel, 'gemini-nano-banana-3');
+
+    // 2. Save a battle row and attach a 4K 12-panel mini-chapter spread
+    const saved = community.saveBattle({
+      leftId: 9, rightId: 254, leftName: 'Roronoa Zoro', rightName: 'Kizaru',
+      stage: 'dynamic', mode: 'canon', verdict: 'right', confidence: 'medium',
+      headline: 'Light vs Steel', summary: 'Kizaru edges Zoro.', playByPlay: ['Clash', 'Finish'],
+      reasoning: ['Speed edge.'], uncertainty: ['Haki burst.'], scenePrompt: 'Egghead rooftop.'
+    });
+
+    const panelRes = await fetch(`${base}/api/gemini-battle/panel`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ left: 9, right: 254, style: 'manga4k', battleId: saved.id })
+    });
+    assert.equal(panelRes.status, 200);
+    const panelBody = await panelRes.json();
+    assert.equal(panelBody.style, 'manga4k');
+    assert.equal(panelBody.imageSize, '4K');
+    assert.match(panelBody.interactionId, /^v1_mock_nb3_/);
+
+    const imgCall = calls.find(c => c.response_format?.type === 'image');
+    assert.equal(imgCall.model, 'gemini-nano-banana-3');
+    assert.equal(imgCall.store, true);
+    assert.equal(imgCall.response_format.image_size, '4K');
+    assert.equal(imgCall.generation_config?.thinking_level, 'high');
+
+    // 3. Turn-2 multi-turn Colorize edit via POST /api/gemini-battle/edit-panel
+    const editRes = await fetch(`${base}/api/gemini-battle/edit-panel`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        interactionId: panelBody.interactionId,
+        battleId: saved.id,
+        preset: 'colorize',
+        style: 'manga4k'
+      })
+    });
+    assert.equal(editRes.status, 200);
+    const editBody = await editRes.json();
+    assert.equal(editBody.edited, true);
+    assert.equal(editBody.preset, 'colorize');
+    assert.notEqual(editBody.interactionId, panelBody.interactionId);
+
+    const editCall = calls[calls.length - 1];
+    assert.equal(editCall.model, 'gemini-nano-banana-3');
+    assert.equal(editCall.store, true);
+    assert.equal(editCall.previous_interaction_id, panelBody.interactionId);
+    assert.match(editCall.input, /Colorize this exact 2-page One Piece manga spread/i);
+
+    // 4. Verify archive persists updated interactionId and edited spread
+    const archive = community.listBattles(5);
+    assert.equal(archive[0].panelInteractionId, editBody.interactionId);
+    assert.equal(archive[0].panelDataUrl, editBody.dataUrl);
+
+    // 5. Reject missing interactionId with 400
+    const badRes = await fetch(`${base}/api/gemini-battle/edit-panel`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ preset: 'colorize' })
+    });
+    assert.equal(badRes.status, 400);
+  } finally {
+    server.close();
+    community.close();
+  }
+
+  // Verify frontend Edit Spread controls + 12-panel 4K option
+  const gbSrc = await readFile(resolve(PUBLIC, 'assets/gemini-battle.js'), 'utf8');
+  assert.match(gbSrc, /\/api\/gemini-battle\/edit-panel/);
+  assert.match(gbSrc, /🎨 Colorize/);
+  assert.match(gbSrc, /gl-spread-edit-drawer/);
+  assert.match(gbSrc, /Full Mini-Chapter Spread \(4K · 12 Panels\)/);
+  assert.match(gbSrc, /undoPanelEdit/);
+});

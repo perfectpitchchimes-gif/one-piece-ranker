@@ -171,6 +171,11 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
   }
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_submissions_passcode_hash ON submissions(passcode_hash) WHERE passcode_hash IS NOT NULL');
 
+  const battleCols = db.prepare('PRAGMA table_info(battle_archive)').all();
+  if (!battleCols.some(c => c.name === 'panel_interaction_id')) {
+    db.exec('ALTER TABLE battle_archive ADD COLUMN panel_interaction_id TEXT');
+  }
+
   function validatePayload(input) {
     if (!input || typeof input !== 'object' || Array.isArray(input)) {
       throw new CommunityError('INVALID_PAYLOAD', 'Submission must be a JSON object.');
@@ -709,7 +714,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     const now = new Date().toISOString();
     const cleanStr = (v, max = 500) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
     const cleanList = v => JSON.stringify(Array.isArray(v) ? v.slice(0, 10).map(s => String(s).slice(0, 1200)) : []);
-    const panelUrl = typeof record.panelDataUrl === 'string' && /^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(record.panelDataUrl) && record.panelDataUrl.length <= 9_000_000
+    const panelUrl = typeof record.panelDataUrl === 'string' && /^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(record.panelDataUrl) && record.panelDataUrl.length <= 22_000_000
       ? record.panelDataUrl
       : null;
 
@@ -750,14 +755,15 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     return { id, createdAt: now };
   }
 
-  function attachBattlePanel(battleId, { style = 'manga', dataUrl = null } = {}) {
+  function attachBattlePanel(battleId, { style = 'manga', dataUrl = null, interactionId = null } = {}) {
     if (typeof battleId !== 'string' || !/^[a-f0-9-]{36}$/i.test(battleId)) return { updated: false };
-    if (typeof dataUrl !== 'string' || !/^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(dataUrl) || dataUrl.length > 9_000_000) {
+    if (typeof dataUrl !== 'string' || !/^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(dataUrl) || dataUrl.length > 22_000_000) {
       return { updated: false };
     }
+    const cleanInteractionId = typeof interactionId === 'string' && interactionId.trim() ? interactionId.trim().slice(0, 240) : null;
     const res = db
-      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ? WHERE id = ?')
-      .run(String(style).slice(0, 40), dataUrl, battleId);
+      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ?, panel_interaction_id = COALESCE(?, panel_interaction_id) WHERE id = ?')
+      .run(String(style).slice(0, 40), dataUrl, cleanInteractionId, battleId);
     return { updated: res.changes > 0 };
   }
 
@@ -787,6 +793,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       scenePrompt: r.scene_prompt,
       panelStyle: r.panel_style,
       panelDataUrl: r.panel_data_url,
+      panelInteractionId: r.panel_interaction_id || null,
       cheers: r.cheers,
       createdAt: r.created_at
     }));

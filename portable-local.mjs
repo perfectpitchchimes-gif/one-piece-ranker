@@ -582,7 +582,11 @@ export function createPortableHandler({
           });
           if (community && typeof body?.battleId === 'string') {
             try {
-              community.attachBattlePanel(body.battleId, { style: panel.style, dataUrl: panel.dataUrl });
+              community.attachBattlePanel(body.battleId, {
+                style: panel.style,
+                dataUrl: panel.dataUrl,
+                interactionId: panel.interactionId || null
+              });
             } catch {
               // Non-fatal
             }
@@ -592,6 +596,74 @@ export function createPortableHandler({
           const status = err instanceof GeminiBattleError ? err.status : err?.status || 500;
           const code = err instanceof GeminiBattleError ? err.code : err?.code || 'INTERNAL_ERROR';
           const msg = err instanceof GeminiBattleError || err?.status ? err.message : 'Battle panel generation failed.';
+          return sendError(res, status, code, msg);
+        }
+      }
+
+      if (path === '/api/gemini-battle/edit-panel' && req.method === 'POST') {
+        if (!isOriginAllowed(req, reqHost)) {
+          return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
+        }
+        if (!gemini || typeof gemini.editBattlePanel !== 'function') {
+          return sendError(res, 503, 'GEMINI_UNCONFIGURED', 'Set GEMINI_API_KEY to enable Nano Banana 3 multi-turn spread editing.');
+        }
+        try {
+          const body = await readJsonBody(req, 8192);
+          const interactionId = typeof body?.interactionId === 'string' ? body.interactionId.trim() : '';
+          const instruction = typeof body?.instruction === 'string' ? body.instruction.trim() : '';
+          const preset = typeof body?.preset === 'string' ? body.preset.trim() : '';
+          if (!interactionId) {
+            return sendError(res, 400, 'INVALID_EDIT', 'Generate a battle spread first before editing it.');
+          }
+          if (!preset && !instruction) {
+            return sendError(res, 400, 'INVALID_EDIT', 'Choose an edit preset or describe what to tweak.');
+          }
+          const ip = getClientIp(req);
+          if (rateLimiter) {
+            const check = typeof rateLimiter.checkAll === 'function'
+              ? rateLimiter.checkAll(panelRulesForIp(ip))
+              : { allowed: true };
+            if (!check.allowed) {
+              return sendJson(
+                res,
+                429,
+                {
+                  code: 'RATE_LIMITED',
+                  error: formatQuotaError('manga panel edit', check.failed),
+                  accepted: false,
+                  retryAfterSec: check.failed.retryAfterSec,
+                  quota: buildQuotaSummary(ip)
+                },
+                { 'Retry-After': String(check.failed.retryAfterSec) }
+              );
+            }
+          }
+          const ac = new AbortController();
+          res.on('close', () => { if (!res.writableEnded) ac.abort(); });
+          const edited = await gemini.editBattlePanel({
+            interactionId,
+            instruction,
+            preset,
+            style: typeof body?.style === 'string' ? body.style : 'manga',
+            imageSize: typeof body?.imageSize === 'string' ? body.imageSize : '',
+            signal: ac.signal
+          });
+          if (community && typeof body?.battleId === 'string') {
+            try {
+              community.attachBattlePanel(body.battleId, {
+                style: edited.style,
+                dataUrl: edited.dataUrl,
+                interactionId: edited.interactionId || interactionId
+              });
+            } catch {
+              // Non-fatal
+            }
+          }
+          return sendJson(res, 200, { ...edited, quota: buildQuotaSummary(ip) });
+        } catch (err) {
+          const status = err instanceof GeminiBattleError ? err.status : err?.status || 500;
+          const code = err instanceof GeminiBattleError ? err.code : err?.code || 'INTERNAL_ERROR';
+          const msg = err instanceof GeminiBattleError || err?.status ? err.message : 'Battle spread edit failed.';
           return sendError(res, status, code, msg);
         }
       }

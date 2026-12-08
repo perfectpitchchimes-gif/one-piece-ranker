@@ -1,7 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
 
 export const DEFAULT_TEXT_MODEL = 'gemini-4-hydrogen';
-export const DEFAULT_IMAGE_MODEL = 'gemini-nano-banana-2.1';
+export const DEFAULT_IMAGE_MODEL = 'gemini-nano-banana-3';
 export const BATTLE_RULES = 'Egghead spoiler-safe cutoff: Anime Episode 1138 / Manga Chapter 1104. Healthy starts, usual gear, creative lore-authentic One Piece setting tailored to the fighters. Win by incapacitation, knockout, or surrender.';
 
 export class GeminiBattleError extends Error {
@@ -73,17 +73,49 @@ export const PANEL_STYLES = Object.freeze({
   manga: {
     label: '2-Page Shonen Manga Chapter Spread',
     aspectRatio: '3:2',
-    prompt: 'AUTHENTIC CLASSIC EIICHIRO ODA COMEDY-ACTION MANGA INK STYLE — 100% FLAT 2D DIGITAL MANGA SCAN (like an official Manga Plus / VIZ digital double-page spread): expressive, exaggerated Oda caricatures (popping eyeballs, wide screaming jaws, smug grins, sweat drops, jagged comedic shock-lines), dense background crowd gags and lively One Piece environments (zero bland empty white space!), crisp G-pen linework, rich crosshatching, solid jet-black ink fills, fine halftone screentones, and dramatic tonal whiplash between hilarious Oda gag faces and dead-serious high-impact action panels. Pure flat #FFFFFF digital white canvas with a clean flat pure-white vertical margin gap down the exact center. LETTERING: Tall condensed uppercase shonen manga font inside expressive wavy/spiky comic speech bubbles, chunky hand-brushed Japanese katakana SFX, classic Oda rectangular nameplate & narrator boxes, and bottom-right ONE PIECE chapter-end badge. STRICTLY 100% PURE MONOCHROME BLACK-AND-WHITE — ZERO color anywhere, ZERO yellow/gold/red/blue glow on Devil Fruit, light, fire, or Haki effects (render all energy purely with crisp white highlights, black ink rays, and halftone dots), ZERO physical book, ZERO table, ZERO folded spine shadow, ZERO curved pages or paper tint.'
+    imageSize: '2K',
+    isManga: true,
+    prompt: 'AUTHENTIC CLASSIC EIICHIRO ODA COMEDY-ACTION MANGA INK STYLE — 100% FLAT 2D DIGITAL MANGA SCAN (like an official Manga Plus / VIZ digital double-page spread): expressive, exaggerated Oda caricatures (popping eyeballs, wide screaming jaws, smug grins, sweat drops, jagged comedic shock-lines), dense background crowd gags and lively One Piece environments (zero bland empty white space!), crisp #000000 G-pen linework, rich crosshatching, solid #000000 jet-black ink fills, fine monochrome halftone screentones, and dramatic tonal whiplash between hilarious Oda gag faces and dead-serious high-impact action panels. Pure flat #FFFFFF digital white canvas with a clean flat #FFFFFF vertical margin gap down the exact center. LETTERING: Tall condensed uppercase shonen manga font inside expressive wavy/spiky comic speech bubbles, chunky hand-brushed Japanese katakana SFX, classic Oda rectangular nameplate & narrator boxes, and bottom-right ONE PIECE chapter-end badge. STRICTLY 100% PURE MONOCHROME BLACK-AND-WHITE (#FFFFFF / #000000 / grayscale screentones ONLY) — ZERO color anywhere, ZERO yellow/gold/red/blue glow on Devil Fruit, light, fire, or Haki effects (render all energy purely with crisp white highlights, black ink rays, and halftone dots), ZERO physical book, ZERO table, ZERO folded spine shadow, ZERO curved pages or paper tint.'
+  },
+  manga4k: {
+    label: 'Full 12-Panel Mini-Chapter Spread (4K)',
+    aspectRatio: '3:2',
+    imageSize: '4K',
+    isManga: true,
+    panelCount: 12,
+    prompt: 'ULTRA-DENSE 12-PANEL TWO-PAGE ONE PIECE MINI-CHAPTER SPREAD (6 distinct well-paced panels on the Left Page + 6 distinct well-paced panels on the Right Page) — 100% FLAT 2D DIGITAL MANGA SCAN (like an official Manga Plus / VIZ digital double-page chapter). Tell a complete mini-chapter arc from opening arrival & hilarious bystander/Marine fodder reactions, through back-and-forth signature clashes, tactical counters, close-up Haki stares, and an earth-shattering climax! Crisp #000000 G-pen linework, rich crosshatching, fine monochrome halftone screentones, pure flat #FFFFFF canvas and clean flat #FFFFFF vertical center gutter. STRICTLY 100% PURE MONOCHROME BLACK-AND-WHITE (#FFFFFF / #000000 / grayscale ONLY) — ZERO color anywhere, ZERO physical book or table. Keep EVERY SINGLE ONE of the 12 panels, faces, weapons, and uppercase comic speech bubbles razor-sharp and 100% legible.'
   },
   color: {
     label: 'Anime Color Spread',
     aspectRatio: '16:9',
+    imageSize: '2K',
     prompt: 'Vibrant One Piece style anime key visual double-page color spread, bold hand-inked outlines, rich cel shading, glowing Conqueror Haki lightning and elemental clash effects, cinematic Eiichiro Oda composition, zero speech bubbles.'
   },
   poster: {
     label: 'Epic Clash Illustration',
     aspectRatio: '16:9',
+    imageSize: '2K',
     prompt: 'Dramatic painterly Eiichiro Oda pirate fantasy battle illustration with dynamic low-angle lighting, roaring sea spray, billowing clouds, and intense visual storytelling, zero text overlays.'
+  }
+});
+
+export const PANEL_EDIT_PRESETS = Object.freeze({
+  colorize: {
+    label: 'Colorize Exact Spread',
+    prompt: 'Colorize this exact 2-page One Piece manga spread into vibrant official Shueisha One Piece Digital Colored Comics style — authentic canonical character hair, outfits, skin tones, Devil Fruit energy glows, Conqueror Haki lightning, and vivid One Piece skies — while keeping EVERY panel border, character pose, facial expression, and speech bubble 100% identical!'
+  },
+  haki: {
+    label: 'Boost Haki & Impact',
+    prompt: 'Dramatically amplify the Conqueror Haki lightning bolts, impact shockwaves, dynamic Oda speed lines, dust clouds, and dramatic lighting in the climax clash panels while keeping both fighters exact faces, costumes, panel layout, and speech bubble text completely intact!'
+  },
+  lettering: {
+    label: 'Sharpen Dialogue & SFX',
+    prompt: 'Clean up and sharpen every speech bubble, nameplate, and Japanese katakana SFX across the entire spread so every single English word is 100% cleanly spelled in bold uppercase shonen manga lettering, leaving the characters, poses, and artwork completely untouched.'
+  },
+  upscale4k: {
+    label: 'Upgrade to 4K Detail',
+    imageSize: '4K',
+    prompt: 'Re-render this exact 2-page One Piece spread at ultra-crisp 4K detail with sharper G-pen ink linework, finer halftone screentones, and richer micro-detail while keeping EVERY single panel, pose, facial expression, and speech bubble 100% identical!'
   }
 });
 
@@ -545,9 +577,10 @@ export function createGeminiBattleEngine({
     const leftProfileLine = describeFighterForArt(leftFighter);
     const rightProfileLine = describeFighterForArt(rightFighter);
 
-    // For 2-page manga spreads, run the fast Vision Model-Sheet + Creative Oda Director step
+    // For 2-page manga spreads (2K 6–8 panels or 4K 12-panel mini-chapter), run the fast Vision Model-Sheet + Creative Oda Director step
     // so both portraits are translated into locked visual sheets and the chapter gets a bespoke creative storyboard.
-    const directorPlan = chosenStyle === 'manga'
+    const isMangaStyle = Boolean(styleSpec.isManga);
+    const directorPlan = isMangaStyle
       ? await directMangaSpread({
           leftFighter,
           rightFighter,
@@ -582,14 +615,18 @@ export function createGeminiBattleEngine({
     ].join('\n');
 
     let promptText;
-    if (chosenStyle === 'manga' && directorPlan) {
+    if (isMangaStyle && directorPlan) {
+      const panelDensityLine = styleSpec.panelCount === 12
+        ? 'DENSE 12-PANEL MINI-CHAPTER FORMAT (6 distinct, razor-sharp panels on the LEFT PAGE + 6 distinct, razor-sharp panels on the RIGHT PAGE — expand the beats below into a full 12-panel chapter flow with opening arrival, bystander reactions, back-and-forth counters, close-up Haki stares, and explosive climax!)'
+        : '';
       promptText = [
         `Create an authentic 100% FLAT 2D DIGITAL MANGA SCAN of a TWO-PAGE One Piece manga chapter spread (LEFT PAGE + RIGHT PAGE side-by-side) depicting ${leftFighter.name} vs. ${rightFighter.name}!`,
+        panelDensityLine,
         '',
         'FLAT DIGITAL SCAN FORMAT (CRITICAL — NO PHYSICAL BOOK, NO TABLE, ZERO COLOR):',
         '- Output MUST be a completely FLAT, edge-to-edge 2D digital manga scan (like an official Manga Plus / VIZ digital chapter spread) on a pure flat #FFFFFF white background.',
-        '- Separate the left digital page and right digital page ONLY with a clean, flat, pure-white vertical margin gap down the exact center.',
-        '- 100% STRICT PURE BLACK-AND-WHITE MONOCHROME ACROSS EVERY SINGLE PANEL FROM PANEL 1 TO THE FINAL PANEL — ZERO colored pixels anywhere! Convert all colored coats, hair, hats, fire, light, or Haki from the reference portraits purely into jet-black ink, pure white, and monochrome halftone screentone (NO red, blue, yellow, or colored accents even in Panel 1!).',
+        '- Separate the left digital page and right digital page ONLY with a clean, flat, pure-white #FFFFFF vertical margin gap down the exact center.',
+        '- 100% STRICT PURE BLACK-AND-WHITE MONOCHROME (#FFFFFF / #000000 / monochrome halftone screentones ONLY) ACROSS EVERY SINGLE PANEL FROM PANEL 1 TO THE FINAL PANEL — ZERO colored pixels anywhere! Convert all colored coats, hair, hats, fire, light, or Haki from the reference portraits purely into jet-black #000000 ink, pure #FFFFFF white, and monochrome halftone screentone (NO red, blue, yellow, or colored accents even in Panel 1!).',
         '- ABSOLUTELY NO physical book, NO open comic book on a desk/table, NO folded spine shadow, NO curved pages, NO paper texture, NO beige/yellow tint, NO camera perspective, NO drop shadows.',
         '',
         fidelityBlock,
@@ -605,8 +642,8 @@ export function createGeminiBattleEngine({
         '',
         `ART & LETTERING RULES: ${styleSpec.prompt}`,
         'STRICT DIALOGUE RULE: Put ONLY the short quoted spoken character lines inside white speech bubbles — NEVER write stage directions, narrator descriptions, or action notes inside speech bubbles! Do NOT invent extra stray speech bubbles or garbled text.'
-      ].join('\n');
-    } else if (chosenStyle === 'manga') {
+      ].filter(x => x !== undefined).join('\n');
+    } else if (isMangaStyle) {
       const storyDirective = [
         headline ? `Chapter headline: "${headline.trim().slice(0, 180)}"` : '',
         winnerName ? `Decisive battle outcome: ${winnerName}${loserName ? ` defeats ${loserName}` : ''}.` : '',
@@ -619,7 +656,7 @@ export function createGeminiBattleEngine({
         '',
         'FLAT DIGITAL SCAN FORMAT (CRITICAL — NO PHYSICAL BOOK OR TABLE):',
         '- Output MUST be a completely FLAT, edge-to-edge 2D digital manga scan (like an official Manga Plus / VIZ digital chapter spread) on a pure flat #FFFFFF white background.',
-        '- Separate the left digital page and right digital page ONLY with a clean, flat, pure-white vertical margin gap down the exact center.',
+        '- Separate the left digital page and right digital page ONLY with a clean, flat, pure-white #FFFFFF vertical margin gap down the exact center.',
         '- ABSOLUTELY NO physical book, NO open comic book on a desk/table, NO folded spine shadow, NO curved pages, NO paper texture, NO beige/yellow tint, NO camera perspective, NO drop shadows.',
         '',
         fidelityBlock,
@@ -628,9 +665,11 @@ export function createGeminiBattleEngine({
         `Tone / Ruleset: ${modeSpec.label}.`,
         storyDirective,
         '',
-        'STORYBOARD (6 to 8 dynamic, varied Eiichiro Oda panels across LEFT PAGE + RIGHT PAGE):',
-        '- Left Page (3–4 panels): Creative opening encounter with authentic Oda nameplates & in-character banter, escalation with true canonical scale contrast, and dramatic attack wind-up.',
-        '- Right Page (3–4 panels): Massive explosive climax impact, lore-authentic bystander/crewmate reactions tailored to these specific fighters, dramatic or hilarious aftermath, rectangular Oda narrator box, and bottom-right badge ("ONE PIECE · ...CH. 1138 / END").',
+        styleSpec.panelCount === 12
+          ? 'STORYBOARD (12 dynamic, varied Eiichiro Oda panels: 6 panels on LEFT PAGE + 6 panels on RIGHT PAGE):'
+          : 'STORYBOARD (6 to 8 dynamic, varied Eiichiro Oda panels across LEFT PAGE + RIGHT PAGE):',
+        '- Left Page: Creative opening encounter with authentic Oda nameplates & in-character banter, escalation with true canonical scale contrast, and dramatic attack wind-up.',
+        '- Right Page: Massive explosive climax impact, lore-authentic bystander/crewmate reactions tailored to these specific fighters, dramatic or hilarious aftermath, rectangular Oda narrator box, and bottom-right badge ("ONE PIECE · ...CH. 1138 / END").',
         '',
         `ART & LETTERING RULES: ${styleSpec.prompt}`,
         'Make all English dialogue short, punchy, in-character, and 100% cleanly spelled with legible uppercase comic manga lettering (zero garbled text).'
@@ -666,15 +705,16 @@ export function createGeminiBattleEngine({
     }
     contentParts.push({ type: 'text', text: promptText });
 
-    const supportsThinkingLevel = /(?:nano-banana-2|3\.1-flash(?:-lite)?-image)/i.test(imageModel);
+    const supportsThinkingLevel = /(?:nano-banana-[23]|3\.1-flash(?:-lite)?-image)/i.test(imageModel);
+    const targetImageSize = styleSpec.imageSize || '2K';
     const requestBody = {
       model: imageModel,
-      store: false,
+      store: true,
       input: [{ type: 'user_input', content: contentParts }],
       response_format: {
         type: 'image',
         aspect_ratio: styleSpec.aspectRatio || '16:9',
-        image_size: '2K'
+        image_size: targetImageSize
       }
     };
     if (supportsThinkingLevel) {
@@ -685,7 +725,7 @@ export function createGeminiBattleEngine({
       const interaction = await withTimeout(
         () => ai.interactions.create(requestBody),
         signal,
-        imageTimeoutMs
+        targetImageSize === '4K' ? Math.max(imageTimeoutMs, 150000) : imageTimeoutMs
       );
 
       const image = extractInteractionImage(interaction);
@@ -695,8 +735,10 @@ export function createGeminiBattleEngine({
 
       return {
         kind: 'panel',
+        interactionId: typeof interaction?.id === 'string' && interaction.id ? interaction.id : null,
         style: chosenStyle,
         styleLabel: styleSpec.label,
+        imageSize: targetImageSize,
         mimeType: image.mimeType,
         dataUrl: `data:${image.mimeType};base64,${image.data}`,
         usedReferences: { left: Boolean(leftImg), right: Boolean(rightImg) }
@@ -709,11 +751,90 @@ export function createGeminiBattleEngine({
     }
   }
 
+  async function editBattlePanel({
+    interactionId,
+    instruction = '',
+    preset = '',
+    style = 'manga',
+    imageSize = '',
+    signal
+  } = {}) {
+    const cleanId = typeof interactionId === 'string' ? interactionId.trim() : '';
+    if (!cleanId || cleanId.length > 240) {
+      throw new GeminiBattleError('INVALID_EDIT', 'This spread does not have an active edit session. Generate or re-illustrate the spread first.', 400);
+    }
+    const presetSpec = preset && Object.hasOwn(PANEL_EDIT_PRESETS, preset) ? PANEL_EDIT_PRESETS[preset] : null;
+    const customNote = typeof instruction === 'string' ? instruction.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 500) : '';
+    if (!presetSpec && !customNote) {
+      throw new GeminiBattleError('INVALID_EDIT', 'Provide an edit instruction or select a quick edit preset.', 400);
+    }
+
+    const chosenStyle = Object.hasOwn(PANEL_STYLES, style) ? style : 'manga';
+    const styleSpec = PANEL_STYLES[chosenStyle];
+    const requestedSize = ['2K', '4K'].includes(imageSize) ? imageSize : (presetSpec?.imageSize || styleSpec.imageSize || '2K');
+
+    const editPrompt = [
+      presetSpec ? presetSpec.prompt : '',
+      customNote ? `USER EDIT REQUEST (apply cleanly while preserving both characters' exact One Piece designs, existing panel layout, and untouched areas): ${customNote}` : '',
+      'Maintain crisp, flat 2D digital One Piece scan quality with zero physical book or desk artifacts.'
+    ].filter(Boolean).join('\n\n');
+
+    const supportsThinkingLevel = /(?:nano-banana-[23]|3\.1-flash(?:-lite)?-image)/i.test(imageModel);
+    const requestBody = {
+      model: imageModel,
+      store: true,
+      previous_interaction_id: cleanId,
+      input: editPrompt,
+      response_format: {
+        type: 'image',
+        aspect_ratio: styleSpec.aspectRatio || '3:2',
+        image_size: requestedSize
+      }
+    };
+    if (supportsThinkingLevel) {
+      requestBody.generation_config = { thinking_level: 'high' };
+    }
+
+    try {
+      const interaction = await withTimeout(
+        () => ai.interactions.create(requestBody),
+        signal,
+        requestedSize === '4K' ? Math.max(imageTimeoutMs, 150000) : imageTimeoutMs
+      );
+      const image = extractInteractionImage(interaction);
+      if (!image) {
+        throw new GeminiBattleError('INVALID_RESPONSE', 'Gemini did not return an edited battle image.', 502);
+      }
+      const nextLabel = preset === 'colorize'
+        ? 'Digital Colored Manga Spread'
+        : preset === 'upscale4k'
+          ? `${styleSpec.label} (4K)`
+          : `${styleSpec.label} · Edited`;
+      return {
+        kind: 'panel',
+        edited: true,
+        preset: presetSpec ? preset : null,
+        interactionId: typeof interaction?.id === 'string' && interaction.id ? interaction.id : cleanId,
+        style: chosenStyle,
+        styleLabel: nextLabel,
+        imageSize: requestedSize,
+        mimeType: image.mimeType,
+        dataUrl: `data:${image.mimeType};base64,${image.data}`
+      };
+    } catch (error) {
+      if (!(error instanceof GeminiBattleError)) {
+        console.error('[gemini-battle] editBattlePanel upstream error:', error?.status || error?.statusCode || '', error?.message || error);
+      }
+      throw mapGeminiError(error);
+    }
+  }
+
   return {
     provider: 'gemini',
     textModel,
     imageModel,
     analyzeBattle,
-    generateBattlePanel
+    generateBattlePanel,
+    editBattlePanel
   };
 }
