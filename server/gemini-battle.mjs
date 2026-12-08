@@ -266,6 +266,7 @@ export function createGeminiBattleEngine({
   imageTimeoutMs = 120000
 } = {}) {
   const ai = client || (apiKey ? new GoogleGenAI({ apiKey }) : null);
+  const aiBeta = client || (apiKey ? new GoogleGenAI({ apiKey, apiVersion: 'v1beta' }) : null);
   if (!ai) {
     throw new GeminiBattleError('LIVE_UNAVAILABLE', 'Gemini API key is not configured on this server.', 503);
   }
@@ -1012,7 +1013,7 @@ export function createGeminiBattleEngine({
 
     try {
       const interaction = await withTimeout(
-        () => ai.interactions.create(requestBody),
+        () => aiBeta.interactions.create(requestBody),
         signal,
         imageTimeoutMs
       );
