@@ -871,7 +871,8 @@
     PortraitComponent,
     trophyCount = 0,
     hasSPlus = false,
-    onOpenDossier
+    onOpenDossier,
+    onSendToBattle
   }) {
     const React = global.React;
     const e = React.createElement;
@@ -900,6 +901,12 @@
     const [compareFilter, setCompareFilter] = useState('beef'); // 'beef' | 'love' | 'trash'
     const [beefExportBusy, setBeefExportBusy] = useState(false);
     const [rivalError, setRivalError] = useState('');
+    const [jollyPrompt, setJollyPrompt] = useState('');
+    const [jollyBusy, setJollyBusy] = useState(false);
+    const [jollyError, setJollyError] = useState('');
+    const [jollyPreview, setJollyPreview] = useState(() => {
+      try { return global.localStorage?.getItem('op-jolly-roger-v1') || ''; } catch { return ''; }
+    });
 
     const [syncInfo, setSyncInfo] = useState(() => autoSync.getState());
     const [submitBusy, setSubmitBusy] = useState(false);
@@ -945,6 +952,42 @@
         if (out?.ok) await fetchSummary();
       } finally {
         setSubmitBusy(false);
+      }
+    };
+
+    const handleGenerateJollyRoger = async ({ autoFromSPlus = false } = {}) => {
+      if (jollyBusy) return;
+      setJollyBusy(true);
+      setJollyError('');
+      try {
+        const sPlusEntry = Object.entries(assignments || {}).find(([, t]) => t === 'S+');
+        const favId = sPlusEntry ? Number(sPlusEntry[0]) : null;
+        const res = await fetch('/api/community/jolly-roger', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            prompt: autoFromSPlus ? '' : jollyPrompt.trim(),
+            displayName: autoSync.getResolvedName(),
+            favoriteCharId: Number.isInteger(favId) ? favId : undefined,
+            editToken: syncInfo.editToken || undefined,
+            passcode: syncInfo.passcode || undefined
+          })
+        });
+        const body = await res.json();
+        if (!res.ok) {
+          setJollyError(body.error || 'Could not generate Jolly Roger.');
+          return;
+        }
+        const url = body.jollyRogerUrl || body.dataUrl || '';
+        setJollyPreview(url);
+        try { if (body.jollyRogerUrl) global.localStorage?.setItem('op-jolly-roger-v1', body.jollyRogerUrl); } catch {}
+        if (body.attached) await fetchSummary();
+        global.GrandLineSFX?.play?.('stamp');
+      } catch {
+        setJollyError('Could not reach server to generate Jolly Roger.');
+      } finally {
+        setJollyBusy(false);
       }
     };
 
@@ -1294,9 +1337,43 @@
               );
             }))
           ),
-          (syncInfo.flairBadge || syncInfo.flairTitle) && e('div', { className: 'gl-flair-preview' },
+          (syncInfo.flairBadge || syncInfo.flairTitle || jollyPreview) && e('div', { className: 'gl-flair-preview' },
+            jollyPreview && e('img', { src: jollyPreview, alt: 'Your transparent Jolly Roger', className: 'gl-jolly-crest is-preview' }),
             e('strong', null, autoSync.getResolvedName()),
             renderFlair(syncInfo.flairBadge, syncInfo.flairTitle)
+          )
+        ),
+        e('details', { className: 'gl-jolly-studio' },
+          e('summary', null, '🏴‍☠️ Custom Transparent Jolly Roger (Nano Banana 3)'),
+          e('div', { className: 'gl-jolly-studio-body' },
+            jollyPreview && e('img', { src: jollyPreview, alt: 'Your pirate crew Jolly Roger emblem', className: 'gl-jolly-studio-img' }),
+            e('div', { className: 'gl-jolly-studio-controls' },
+              e('p', { style: { margin: '0 0 6px', fontSize: 13 } }, 'Generate an authentic Oda-style transparent pirate emblem saved to your Community profile.'),
+              e('div', { className: 'gl-jolly-studio-row' },
+                e('input', {
+                  type: 'text',
+                  maxLength: 200,
+                  placeholder: 'e.g. "Chef skull with crossed spatulas & blue flames"',
+                  'aria-label': 'Describe your Jolly Roger motif',
+                  value: jollyPrompt,
+                  disabled: jollyBusy,
+                  onChange: ev => setJollyPrompt(ev.target.value)
+                }),
+                e('button', {
+                  type: 'button',
+                  className: 'opx-comm-btn',
+                  disabled: jollyBusy,
+                  onClick: () => handleGenerateJollyRoger({ autoFromSPlus: false })
+                }, jollyBusy ? 'Inking Emblem…' : 'Generate Emblem'),
+                hasSPlus && e('button', {
+                  type: 'button',
+                  className: 'opx-comm-btn is-secondary',
+                  disabled: jollyBusy,
+                  onClick: () => handleGenerateJollyRoger({ autoFromSPlus: true })
+                }, 'Auto from S+ #1')
+              ),
+              jollyError && e('div', { className: 'opx-error', role: 'alert', style: { marginTop: 6 } }, jollyError)
+            )
           )
         ),
         e('div', { className: 'gl-autosync-row' },
@@ -1841,6 +1918,19 @@
                         )
                       : e('span', null, 'Rank some of the same characters or arcs to calculate match %!'),
                     e('div', { style: { display: 'flex', gap: 6, flexWrap: 'wrap' } },
+                      onSendToBattle && (() => {
+                        const charBeefs = (rivalrySummary.beefs || []).filter(cl => cl.char && Number.isInteger(cl.char.id));
+                        if (!charBeefs.length) return null;
+                        const aId = charBeefs[0].char.id;
+                        const bId = charBeefs[1]?.char?.id;
+                        return e('button', {
+                          type: 'button',
+                          className: 'opx-comm-btn',
+                          style: { padding: '6px 10px', fontSize: 11 },
+                          title: 'Send your top disputed characters straight into Battle Arena',
+                          onClick: () => onSendToBattle(aId, bId)
+                        }, '⚔ Settle Beef in Battle');
+                      })(),
                       rivalrySummary.sharedCount > 0 && e('button', {
                         type: 'button',
                         className: 'opx-comm-btn',
@@ -1889,7 +1979,13 @@
                               e('small', { style: { display: 'block', opacity: 0.78 } }, cl.sub)
                             ),
                             e('span', { className: 'gl-clash-delta' }, `${leftCompareObj.displayName}: ${cl.tierA} vs. ${rightCompareObj.displayName}: ${cl.tierB}`),
-                            e('span', { className: 'opx-hot-stamp' }, `${cl.delta}-TIER CLASH`)
+                            e('span', { className: 'opx-hot-stamp' }, `${cl.delta}-TIER CLASH`),
+                            onSendToBattle && cl.char && e('button', {
+                              type: 'button',
+                              className: 'gl-hall-action',
+                              title: `Send ${cl.name} to Battle Arena`,
+                              onClick: () => onSendToBattle(cl.char.id)
+                            }, '⚔ Battle')
                           ))
                         )
                   ),
@@ -1937,6 +2033,7 @@
                   return e('div', { key: c.id, className: 'opx-row' },
                     e('div', { className: 'opx-row-main' },
                       e('div', { className: 'opx-row-name', style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
+                        c.jollyRogerUrl && e('img', { src: c.jollyRogerUrl, alt: `${c.displayName} Jolly Roger`, loading: 'lazy', className: 'gl-jolly-crest' }),
                         e('span', null, c.displayName),
                         isMe && e('span', { className: 'opx-my-badge' }, 'You'),
                         renderFlair(c.flairBadge, c.flairTitle),

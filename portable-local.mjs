@@ -449,15 +449,23 @@ export function createPortableHandler({
           return sendError(res, 503, 'GEMINI_UNCONFIGURED', 'Set GEMINI_API_KEY in .env.local (or host env vars) to enable Gemini Battle Arena.');
         }
         try {
-          const body = await readJsonBody(req, 1024);
+          const body = await readJsonBody(req, 2048);
           const leftId = body?.left;
           const rightId = body?.right;
+          const leftPartnerId = Number.isInteger(body?.leftPartner) ? body.leftPartner : null;
+          const rightPartnerId = Number.isInteger(body?.rightPartner) ? body.rightPartner : null;
           if (!Number.isInteger(leftId) || !Number.isInteger(rightId) || leftId === rightId) {
             return sendError(res, 400, 'INVALID_MATCH', 'Choose two different roster characters.');
           }
+          const allChosen = [leftId, rightId, leftPartnerId, rightPartnerId].filter(Number.isInteger);
+          if (new Set(allChosen).size !== allChosen.length) {
+            return sendError(res, 400, 'INVALID_MATCH', 'Every fighter in a 2v2 tag-team battle must be distinct.');
+          }
           const leftFighter = fighterLookup.getFighterProfile(leftId);
           const rightFighter = fighterLookup.getFighterProfile(rightId);
-          if (!leftFighter || !rightFighter) {
+          const leftPartner = leftPartnerId !== null ? fighterLookup.getFighterProfile(leftPartnerId) : null;
+          const rightPartner = rightPartnerId !== null ? fighterLookup.getFighterProfile(rightPartnerId) : null;
+          if (!leftFighter || !rightFighter || (leftPartnerId !== null && !leftPartner) || (rightPartnerId !== null && !rightPartner)) {
             return sendError(res, 400, 'INVALID_MATCH', 'Unknown character ID.');
           }
           const ip = getClientIp(req);
@@ -488,6 +496,8 @@ export function createPortableHandler({
           const analysis = await gemini.analyzeBattle({
             leftFighter,
             rightFighter,
+            leftPartner,
+            rightPartner,
             curatedEvidence: evidence,
             stage: typeof body?.stage === 'string' ? body.stage : 'dynamic',
             mode: typeof body?.mode === 'string' ? body.mode : 'canon',
@@ -501,6 +511,10 @@ export function createPortableHandler({
                 rightId,
                 leftName: leftFighter.name,
                 rightName: rightFighter.name,
+                leftPartnerId: leftPartner?.id ?? null,
+                leftPartnerName: leftPartner?.name ?? null,
+                rightPartnerId: rightPartner?.id ?? null,
+                rightPartnerName: rightPartner?.name ?? null,
                 stage: analysis.stage || 'neutral',
                 mode: analysis.mode || 'canon',
                 verdict: analysis.verdict,
@@ -537,12 +551,20 @@ export function createPortableHandler({
           const body = await readJsonBody(req, 16384);
           const leftId = body?.left;
           const rightId = body?.right;
+          const leftPartnerId = Number.isInteger(body?.leftPartner) ? body.leftPartner : null;
+          const rightPartnerId = Number.isInteger(body?.rightPartner) ? body.rightPartner : null;
           if (!Number.isInteger(leftId) || !Number.isInteger(rightId) || leftId === rightId) {
             return sendError(res, 400, 'INVALID_MATCH', 'Choose two different roster characters.');
           }
+          const allChosen = [leftId, rightId, leftPartnerId, rightPartnerId].filter(Number.isInteger);
+          if (new Set(allChosen).size !== allChosen.length) {
+            return sendError(res, 400, 'INVALID_MATCH', 'Every fighter in a 2v2 tag-team battle must be distinct.');
+          }
           const leftFighter = fighterLookup.getFighterProfile(leftId);
           const rightFighter = fighterLookup.getFighterProfile(rightId);
-          if (!leftFighter || !rightFighter) {
+          const leftPartner = leftPartnerId !== null ? fighterLookup.getFighterProfile(leftPartnerId) : null;
+          const rightPartner = rightPartnerId !== null ? fighterLookup.getFighterProfile(rightPartnerId) : null;
+          if (!leftFighter || !rightFighter || (leftPartnerId !== null && !leftPartner) || (rightPartnerId !== null && !rightPartner)) {
             return sendError(res, 400, 'INVALID_MATCH', 'Unknown character ID.');
           }
           const ip = getClientIp(req);
@@ -570,6 +592,8 @@ export function createPortableHandler({
           const panel = await gemini.generateBattlePanel({
             leftFighter,
             rightFighter,
+            leftPartner,
+            rightPartner,
             scenePrompt: typeof body?.scenePrompt === 'string' ? body.scenePrompt : '',
             verdict: typeof body?.verdict === 'string' ? body.verdict : '',
             headline: typeof body?.headline === 'string' ? body.headline : '',
@@ -584,8 +608,11 @@ export function createPortableHandler({
             try {
               community.attachBattlePanel(body.battleId, {
                 style: panel.style,
+                styleLabel: panel.styleLabel,
+                imageSize: panel.imageSize || '2K',
                 dataUrl: panel.dataUrl,
-                interactionId: panel.interactionId || null
+                interactionId: panel.interactionId || null,
+                pageIndex: 0
               });
             } catch {
               // Non-fatal
@@ -652,8 +679,11 @@ export function createPortableHandler({
             try {
               community.attachBattlePanel(body.battleId, {
                 style: edited.style,
+                styleLabel: edited.styleLabel,
+                imageSize: edited.imageSize || '2K',
                 dataUrl: edited.dataUrl,
-                interactionId: edited.interactionId || interactionId
+                interactionId: edited.interactionId || interactionId,
+                pageIndex: Number.isInteger(body?.pageIndex) ? body.pageIndex : 0
               });
             } catch {
               // Non-fatal
@@ -668,10 +698,98 @@ export function createPortableHandler({
         }
       }
 
-      // ---- NEW: Hall of Clashes Battle Archive routes ----
+      if (path === '/api/gemini-battle/next-page' && req.method === 'POST') {
+        if (!isOriginAllowed(req, reqHost)) {
+          return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
+        }
+        if (!gemini || typeof gemini.continueBattleChapter !== 'function') {
+          return sendError(res, 503, 'GEMINI_UNCONFIGURED', 'Set GEMINI_API_KEY to enable multi-spread chapter continuation.');
+        }
+        try {
+          const body = await readJsonBody(req, 8192);
+          const interactionId = typeof body?.interactionId === 'string' ? body.interactionId.trim() : '';
+          if (!interactionId) {
+            return sendError(res, 400, 'INVALID_CONTINUATION', 'Generate Pages 1–2 first before drawing the next spread.');
+          }
+          const pageIndex = Math.max(1, Math.min(3, Number(body?.pageIndex) || 1));
+          const ip = getClientIp(req);
+          if (rateLimiter) {
+            const check = typeof rateLimiter.checkAll === 'function'
+              ? rateLimiter.checkAll(panelRulesForIp(ip))
+              : { allowed: true };
+            if (!check.allowed) {
+              return sendJson(
+                res,
+                429,
+                {
+                  code: 'RATE_LIMITED',
+                  error: formatQuotaError('manga chapter spread', check.failed),
+                  accepted: false,
+                  retryAfterSec: check.failed.retryAfterSec,
+                  quota: buildQuotaSummary(ip)
+                },
+                { 'Retry-After': String(check.failed.retryAfterSec) }
+              );
+            }
+          }
+          const ac = new AbortController();
+          res.on('close', () => { if (!res.writableEnded) ac.abort(); });
+          const nextSpread = await gemini.continueBattleChapter({
+            interactionId,
+            pageIndex,
+            direction: typeof body?.direction === 'string' ? body.direction : '',
+            style: typeof body?.style === 'string' ? body.style : 'manga',
+            imageSize: typeof body?.imageSize === 'string' ? body.imageSize : '',
+            leftName: typeof body?.leftName === 'string' ? body.leftName : 'Fighter 1',
+            rightName: typeof body?.rightName === 'string' ? body.rightName : 'Fighter 2',
+            verdict: typeof body?.verdict === 'string' ? body.verdict : '',
+            headline: typeof body?.headline === 'string' ? body.headline : '',
+            summary: typeof body?.summary === 'string' ? body.summary : '',
+            signal: ac.signal
+          });
+          if (community && typeof body?.battleId === 'string') {
+            try {
+              community.appendBattlePage(body.battleId, {
+                style: nextSpread.style,
+                styleLabel: nextSpread.styleLabel,
+                imageSize: nextSpread.imageSize || '2K',
+                dataUrl: nextSpread.dataUrl,
+                interactionId: nextSpread.interactionId || interactionId
+              });
+            } catch {
+              // Non-fatal
+            }
+          }
+          return sendJson(res, 200, { ...nextSpread, quota: buildQuotaSummary(ip) });
+        } catch (err) {
+          const status = err instanceof GeminiBattleError ? err.status : err?.status || 500;
+          const code = err instanceof GeminiBattleError ? err.code : err?.code || 'INTERNAL_ERROR';
+          const msg = err instanceof GeminiBattleError || err?.status ? err.message : 'Could not draw next manga spread.';
+          return sendError(res, status, code, msg);
+        }
+      }
+
+      // ---- Hall of Clashes Battle Archive routes (fast lazy-loaded images) ----
+      const archiveImgMatch = req.method === 'GET' && path.match(/^\/api\/gemini-battle\/archive\/([a-f0-9-]{36})\/image$/i);
+      if (archiveImgMatch) {
+        if (!community || typeof community.getBattleImage !== 'function') {
+          return sendError(res, 404, 'NOT_FOUND', 'Image unavailable.');
+        }
+        const pageIdx = Math.max(0, Math.min(3, Number(url.searchParams.get('page')) || 0));
+        const img = community.getBattleImage(archiveImgMatch[1], pageIdx);
+        if (!img?.buffer) return sendError(res, 404, 'NOT_FOUND', 'Battle panel image not found.');
+        res.writeHead(200, {
+          ...BASE_HEADERS,
+          'Content-Type': img.mimeType,
+          'Content-Length': img.buffer.length,
+          'Cache-Control': 'public, max-age=86400'
+        });
+        return res.end(img.buffer);
+      }
+
       if (path === '/api/gemini-battle/archive' && req.method === 'GET') {
         if (!community) return sendJson(res, 200, { battles: [] });
-        return sendJson(res, 200, { battles: community.listBattles(24) });
+        return sendJson(res, 200, { battles: community.listBattles(24, { includeInlineData: false }) });
       }
 
       if (path === '/api/gemini-battle/archive/cheer' && req.method === 'POST') {
@@ -686,6 +804,87 @@ export function createPortableHandler({
           const status = err instanceof CommunityError ? err.status : err?.status || 500;
           const code = err instanceof CommunityError ? err.code : err?.code || 'INTERNAL_ERROR';
           const msg = err instanceof CommunityError || err?.status ? err.message : 'Could not cheer battle.';
+          return sendError(res, status, code, msg);
+        }
+      }
+
+      // ---- Custom Transparent Pirate Jolly Roger routes (Nano Banana 3 native alpha) ----
+      const jrImgMatch = req.method === 'GET' && path.match(/^\/api\/community\/jolly-roger\/([a-f0-9-]{36})\/image$/i);
+      if (jrImgMatch) {
+        if (!community || typeof community.getJollyRogerImage !== 'function') {
+          return sendError(res, 404, 'NOT_FOUND', 'Jolly Roger unavailable.');
+        }
+        const img = community.getJollyRogerImage(jrImgMatch[1]);
+        if (!img?.buffer) return sendError(res, 404, 'NOT_FOUND', 'Jolly Roger not found.');
+        res.writeHead(200, {
+          ...BASE_HEADERS,
+          'Content-Type': img.mimeType,
+          'Content-Length': img.buffer.length,
+          'Cache-Control': 'public, max-age=86400'
+        });
+        return res.end(img.buffer);
+      }
+
+      if (path === '/api/community/jolly-roger' && req.method === 'POST') {
+        if (!isOriginAllowed(req, reqHost)) {
+          return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
+        }
+        if (!gemini || typeof gemini.generateJollyRoger !== 'function') {
+          return sendError(res, 503, 'GEMINI_UNCONFIGURED', 'Set GEMINI_API_KEY to generate transparent Jolly Roger emblems.');
+        }
+        try {
+          const body = await readJsonBody(req, 4096);
+          const ip = getClientIp(req);
+          if (rateLimiter && typeof rateLimiter.checkAll === 'function') {
+            const check = rateLimiter.checkAll([
+              { key: `jolly:h:${ip}`, limit: 3, windowMs: HOUR_MS, scope: 'hourly' },
+              { key: `jolly:d:${ip}`, limit: 6, windowMs: DAY_MS, scope: 'daily' },
+              { key: 'jolly:global:d', limit: 100, windowMs: DAY_MS, scope: 'global' }
+            ]);
+            if (!check.allowed) {
+              return sendJson(
+                res,
+                429,
+                {
+                  code: 'RATE_LIMITED',
+                  error: formatQuotaError('Jolly Roger emblem', check.failed),
+                  retryAfterSec: check.failed.retryAfterSec
+                },
+                { 'Retry-After': String(check.failed.retryAfterSec) }
+              );
+            }
+          }
+          const favId = Number.isInteger(body?.favoriteCharId) ? body.favoriteCharId : null;
+          const favoriteChar = favId !== null ? fighterLookup.getFighterProfile(favId) : null;
+          const ac = new AbortController();
+          res.on('close', () => { if (!res.writableEnded) ac.abort(); });
+          const generated = await gemini.generateJollyRoger({
+            prompt: typeof body?.prompt === 'string' ? body.prompt : '',
+            displayName: typeof body?.displayName === 'string' ? body.displayName : '',
+            favoriteChar,
+            signal: ac.signal
+          });
+          let attached = null;
+          if (community && (body?.editToken || body?.passcode)) {
+            try {
+              attached = community.setJollyRoger({
+                editToken: body.editToken,
+                passcode: body.passcode,
+                dataUrl: generated.dataUrl
+              });
+            } catch {
+              // Non-fatal if user hasn't synced yet — still return preview dataUrl!
+            }
+          }
+          return sendJson(res, 200, {
+            ...generated,
+            jollyRogerUrl: attached?.jollyRogerUrl || null,
+            attached: Boolean(attached)
+          });
+        } catch (err) {
+          const status = err instanceof GeminiBattleError ? err.status : err?.status || 500;
+          const code = err instanceof GeminiBattleError ? err.code : err?.code || 'INTERNAL_ERROR';
+          const msg = err instanceof GeminiBattleError || err?.status ? err.message : 'Jolly Roger generation failed.';
           return sendError(res, status, code, msg);
         }
       }

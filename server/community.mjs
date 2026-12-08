@@ -169,11 +169,29 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
   if (!subCols.some(c => c.name === 'flair_title')) {
     db.exec("ALTER TABLE submissions ADD COLUMN flair_title TEXT NOT NULL DEFAULT ''");
   }
+  if (!subCols.some(c => c.name === 'jolly_roger_url')) {
+    db.exec('ALTER TABLE submissions ADD COLUMN jolly_roger_url TEXT');
+  }
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_submissions_passcode_hash ON submissions(passcode_hash) WHERE passcode_hash IS NOT NULL');
 
   const battleCols = db.prepare('PRAGMA table_info(battle_archive)').all();
   if (!battleCols.some(c => c.name === 'panel_interaction_id')) {
     db.exec('ALTER TABLE battle_archive ADD COLUMN panel_interaction_id TEXT');
+  }
+  if (!battleCols.some(c => c.name === 'pages_json')) {
+    db.exec('ALTER TABLE battle_archive ADD COLUMN pages_json TEXT');
+  }
+  if (!battleCols.some(c => c.name === 'left_partner_id')) {
+    db.exec('ALTER TABLE battle_archive ADD COLUMN left_partner_id INTEGER');
+  }
+  if (!battleCols.some(c => c.name === 'left_partner_name')) {
+    db.exec('ALTER TABLE battle_archive ADD COLUMN left_partner_name TEXT');
+  }
+  if (!battleCols.some(c => c.name === 'right_partner_id')) {
+    db.exec('ALTER TABLE battle_archive ADD COLUMN right_partner_id INTEGER');
+  }
+  if (!battleCols.some(c => c.name === 'right_partner_name')) {
+    db.exec('ALTER TABLE battle_archive ADD COLUMN right_partner_name TEXT');
   }
 
   function validatePayload(input) {
@@ -460,7 +478,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
 
   function getAggregate() {
     const submissions = db
-      .prepare('SELECT id, display_name, flair_badge, flair_title, character_count, arc_count, updated_at FROM submissions ORDER BY updated_at DESC')
+      .prepare('SELECT id, display_name, flair_badge, flair_title, jolly_roger_url, character_count, arc_count, updated_at FROM submissions ORDER BY updated_at DESC')
       .all();
     const charVotes = db.prepare('SELECT submission_id, character_id, tier FROM character_votes').all();
     const arcVotes = db.prepare('SELECT arc_id, tier FROM arc_votes').all();
@@ -553,6 +571,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
         displayName: s.display_name,
         flairBadge: s.flair_badge || '',
         flairTitle: s.flair_title || '',
+        jollyRogerUrl: s.jolly_roger_url ? `/api/community/jolly-roger/${s.id}/image?v=${encodeURIComponent(s.updated_at || '1')}` : null,
         characterCount: s.character_count,
         arcCount: s.arc_count,
         updatedAt: s.updated_at,
@@ -676,7 +695,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       throw new CommunityError('INVALID_ID', 'Invalid ranker ID.', 400);
     }
     const row = db
-      .prepare('SELECT id, display_name, flair_badge, flair_title, character_count, arc_count, updated_at FROM submissions WHERE id = ?')
+      .prepare('SELECT id, display_name, flair_badge, flair_title, jolly_roger_url, character_count, arc_count, updated_at FROM submissions WHERE id = ?')
       .get(submissionId);
     if (!row) {
       throw new CommunityError('NOT_FOUND', 'Ranker submission not found.', 404);
@@ -698,12 +717,71 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       displayName: row.display_name,
       flairBadge: row.flair_badge || '',
       flairTitle: row.flair_title || '',
+      jollyRogerUrl: row.jolly_roger_url ? `/api/community/jolly-roger/${row.id}/image?v=${encodeURIComponent(row.updated_at || '1')}` : null,
       characterCount: row.character_count,
       arcCount: row.arc_count,
       updatedAt: row.updated_at,
       assignments,
       arcAssignments
     };
+  }
+
+  function decodeDataUrl(dataUrl) {
+    if (typeof dataUrl !== 'string') return null;
+    const m = dataUrl.match(/^data:(image\/(?:png|webp|jpeg));base64,([A-Za-z0-9+/=]+)$/);
+    if (!m) return null;
+    return { mimeType: m[1], buffer: Buffer.from(m[2], 'base64') };
+  }
+
+  function setJollyRoger({ editToken, passcode, dataUrl } = {}) {
+    const validHex = typeof editToken === 'string' && /^[a-f0-9]{64}$/.test(editToken) ? editToken : null;
+    const validPass = normalizePasscode(passcode);
+    if (!validHex && !validPass) {
+      throw new CommunityError('INVALID_TOKEN', 'Sync your rankings first (or provide a Crew Passcode) to attach a Jolly Roger to your profile.', 400);
+    }
+    if (typeof dataUrl !== 'string' || !/^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(dataUrl) || dataUrl.length > 6_000_000) {
+      throw new CommunityError('INVALID_IMAGE', 'Invalid Jolly Roger image payload.', 400);
+    }
+    const row = validPass
+      ? db.prepare('SELECT id FROM submissions WHERE passcode_hash = ?').get(hashToken(validPass))
+      : db.prepare('SELECT id FROM submissions WHERE edit_token_hash = ?').get(hashToken(validHex));
+    if (!row) {
+      throw new CommunityError('NOT_FOUND', 'No synced crew profile matched your token. Sync once first!', 404);
+    }
+    const now = new Date().toISOString();
+    db.prepare('UPDATE submissions SET jolly_roger_url = ?, updated_at = ? WHERE id = ?').run(dataUrl, now, row.id);
+    return {
+      submissionId: row.id,
+      jollyRogerUrl: `/api/community/jolly-roger/${row.id}/image?v=${encodeURIComponent(now)}`,
+      updatedAt: now
+    };
+  }
+
+  function getJollyRogerImage(submissionId) {
+    if (typeof submissionId !== 'string' || !/^[a-f0-9-]{36}$/i.test(submissionId)) return null;
+    const row = db.prepare('SELECT jolly_roger_url FROM submissions WHERE id = ?').get(submissionId);
+    if (!row?.jolly_roger_url) return null;
+    return decodeDataUrl(row.jolly_roger_url);
+  }
+
+  function parsePages(row) {
+    let pages = [];
+    if (row?.pages_json) {
+      try {
+        const parsed = JSON.parse(row.pages_json);
+        if (Array.isArray(parsed)) pages = parsed.filter(p => p && typeof p.dataUrl === 'string');
+      } catch {}
+    }
+    if (!pages.length && typeof row?.panel_data_url === 'string' && row.panel_data_url) {
+      pages = [{
+        style: row.panel_style || 'manga',
+        styleLabel: row.panel_style || 'manga',
+        imageSize: row.panel_style === 'manga4k' ? '4K' : '2K',
+        interactionId: row.panel_interaction_id || null,
+        dataUrl: row.panel_data_url
+      }];
+    }
+    return pages;
   }
 
   function saveBattle(record) {
@@ -720,17 +798,22 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
 
     db.prepare(`
       INSERT INTO battle_archive (
-        id, left_id, right_id, left_name, right_name, stage, mode,
-        verdict, confidence, headline, summary,
+        id, left_id, right_id, left_name, right_name,
+        left_partner_id, left_partner_name, right_partner_id, right_partner_name,
+        stage, mode, verdict, confidence, headline, summary,
         play_by_play_json, reasoning_json, uncertainty_json, scene_prompt,
         panel_style, panel_data_url, cheers, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)
     `).run(
       id,
       Number(record.leftId) || 0,
       Number(record.rightId) || 0,
       cleanStr(record.leftName, 80) || 'Fighter 1',
       cleanStr(record.rightName, 80) || 'Fighter 2',
+      Number.isInteger(record.leftPartnerId) ? record.leftPartnerId : null,
+      cleanStr(record.leftPartnerName, 80) || null,
+      Number.isInteger(record.rightPartnerId) ? record.rightPartnerId : null,
+      cleanStr(record.rightPartnerName, 80) || null,
       cleanStr(record.stage, 40) || 'neutral',
       cleanStr(record.mode, 40) || 'canon',
       cleanStr(record.verdict, 24) || 'uncertain',
@@ -755,19 +838,54 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     return { id, createdAt: now };
   }
 
-  function attachBattlePanel(battleId, { style = 'manga', dataUrl = null, interactionId = null } = {}) {
+  function attachBattlePanel(battleId, { style = 'manga', styleLabel = '', imageSize = '2K', dataUrl = null, interactionId = null, pageIndex = 0 } = {}) {
     if (typeof battleId !== 'string' || !/^[a-f0-9-]{36}$/i.test(battleId)) return { updated: false };
     if (typeof dataUrl !== 'string' || !/^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(dataUrl) || dataUrl.length > 22_000_000) {
       return { updated: false };
     }
+    const row = db.prepare('SELECT panel_style, panel_data_url, panel_interaction_id, pages_json FROM battle_archive WHERE id = ?').get(battleId);
+    if (!row) return { updated: false };
     const cleanInteractionId = typeof interactionId === 'string' && interactionId.trim() ? interactionId.trim().slice(0, 240) : null;
+    const pages = parsePages(row);
+    const idx = Math.max(0, Math.min(3, Number.isInteger(pageIndex) ? pageIndex : 0));
+    const entry = {
+      style: String(style).slice(0, 40),
+      styleLabel: String(styleLabel || style).slice(0, 80),
+      imageSize: String(imageSize || '2K').slice(0, 12),
+      interactionId: cleanInteractionId || pages[idx]?.interactionId || null,
+      dataUrl
+    };
+    pages[idx] = entry;
+    const compactPages = pages.filter(Boolean).slice(0, 4);
+    const firstPage = compactPages[0] || entry;
+    const latestInteraction = cleanInteractionId || compactPages[compactPages.length - 1]?.interactionId || row.panel_interaction_id || null;
     const res = db
-      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ?, panel_interaction_id = COALESCE(?, panel_interaction_id) WHERE id = ?')
-      .run(String(style).slice(0, 40), dataUrl, cleanInteractionId, battleId);
-    return { updated: res.changes > 0 };
+      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ?, panel_interaction_id = ?, pages_json = ? WHERE id = ?')
+      .run(firstPage.style, firstPage.dataUrl, latestInteraction, JSON.stringify(compactPages), battleId);
+    return { updated: res.changes > 0, pageCount: compactPages.length };
   }
 
-  function listBattles(limit = 20) {
+  function appendBattlePage(battleId, { style = 'manga', styleLabel = '', imageSize = '2K', dataUrl = null, interactionId = null } = {}) {
+    if (typeof battleId !== 'string' || !/^[a-f0-9-]{36}$/i.test(battleId)) return { updated: false };
+    const row = db.prepare('SELECT panel_style, panel_data_url, panel_interaction_id, pages_json FROM battle_archive WHERE id = ?').get(battleId);
+    if (!row) return { updated: false };
+    const pages = parsePages(row);
+    const nextIdx = Math.min(3, pages.length);
+    return attachBattlePanel(battleId, { style, styleLabel, imageSize, dataUrl, interactionId, pageIndex: nextIdx });
+  }
+
+  function getBattleImage(battleId, pageIndex = 0) {
+    if (typeof battleId !== 'string' || !/^[a-f0-9-]{36}$/i.test(battleId)) return null;
+    const row = db.prepare('SELECT panel_style, panel_data_url, panel_interaction_id, pages_json FROM battle_archive WHERE id = ?').get(battleId);
+    if (!row) return null;
+    const pages = parsePages(row);
+    const idx = Math.max(0, Math.min(Math.max(0, pages.length - 1), Number(pageIndex) || 0));
+    const target = pages[idx];
+    if (!target?.dataUrl) return null;
+    return decodeDataUrl(target.dataUrl);
+  }
+
+  function listBattles(limit = 20, { includeInlineData = true } = {}) {
     const cap = Math.max(1, Math.min(40, Number(limit) || 20));
     const rows = db
       .prepare('SELECT * FROM battle_archive ORDER BY created_at DESC LIMIT ?')
@@ -775,28 +893,48 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     const parseArr = s => {
       try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch { return []; }
     };
-    return rows.map(r => ({
-      id: r.id,
-      leftId: r.left_id,
-      rightId: r.right_id,
-      leftName: r.left_name,
-      rightName: r.right_name,
-      stage: r.stage,
-      mode: r.mode,
-      verdict: r.verdict,
-      confidence: r.confidence,
-      headline: r.headline,
-      summary: r.summary,
-      playByPlay: parseArr(r.play_by_play_json),
-      reasoning: parseArr(r.reasoning_json),
-      uncertainty: parseArr(r.uncertainty_json),
-      scenePrompt: r.scene_prompt,
-      panelStyle: r.panel_style,
-      panelDataUrl: r.panel_data_url,
-      panelInteractionId: r.panel_interaction_id || null,
-      cheers: r.cheers,
-      createdAt: r.created_at
-    }));
+    return rows.map(r => {
+      const pages = parsePages(r);
+      const rev = r.panel_interaction_id ? r.panel_interaction_id.slice(-10) : String(pages.length || 0);
+      const pageMeta = pages.map((p, i) => ({
+        index: i,
+        style: p.style || r.panel_style || 'manga',
+        styleLabel: p.styleLabel || p.style || 'Manga Spread',
+        imageSize: p.imageSize || '2K',
+        interactionId: p.interactionId || null,
+        url: `/api/gemini-battle/archive/${r.id}/image?page=${i}&v=${encodeURIComponent(rev + '-' + (p.dataUrl?.length || 0))}`
+      }));
+      return {
+        id: r.id,
+        leftId: r.left_id,
+        rightId: r.right_id,
+        leftName: r.left_name,
+        rightName: r.right_name,
+        leftPartnerId: Number.isInteger(r.left_partner_id) ? r.left_partner_id : null,
+        leftPartnerName: r.left_partner_name || null,
+        rightPartnerId: Number.isInteger(r.right_partner_id) ? r.right_partner_id : null,
+        rightPartnerName: r.right_partner_name || null,
+        stage: r.stage,
+        mode: r.mode,
+        verdict: r.verdict,
+        confidence: r.confidence,
+        headline: r.headline,
+        summary: r.summary,
+        playByPlay: parseArr(r.play_by_play_json),
+        reasoning: parseArr(r.reasoning_json),
+        uncertainty: parseArr(r.uncertainty_json),
+        scenePrompt: r.scene_prompt,
+        panelStyle: r.panel_style,
+        hasPanel: pageMeta.length > 0,
+        pageCount: pageMeta.length,
+        panelUrl: pageMeta[0]?.url || null,
+        pages: pageMeta,
+        panelDataUrl: includeInlineData ? (pages[0]?.dataUrl || r.panel_data_url || null) : null,
+        panelInteractionId: r.panel_interaction_id || pageMeta[pageMeta.length - 1]?.interactionId || null,
+        cheers: r.cheers,
+        createdAt: r.created_at
+      };
+    });
   }
 
   function cheerBattle(battleId) {
@@ -819,8 +957,12 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     deleteSubmission,
     getAggregate,
     getSubmission,
+    setJollyRoger,
+    getJollyRogerImage,
     saveBattle,
     attachBattlePanel,
+    appendBattlePage,
+    getBattleImage,
     listBattles,
     cheerBattle,
     close

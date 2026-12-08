@@ -190,7 +190,12 @@ test('v28 portable server integrates Gemini Battle Arena, Community SQLite Leade
     assert.equal(archRes.battles.length, 1);
     assert.equal(archRes.battles[0].id, battle.battleId);
     assert.equal(archRes.battles[0].stage, 'onigashima');
-    assert.ok(archRes.battles[0].panelDataUrl?.startsWith('data:image/png;base64,'));
+    assert.equal(archRes.battles[0].hasPanel, true);
+    assert.equal(archRes.battles[0].panelDataUrl, null);
+    assert.match(archRes.battles[0].panelUrl || '', /^\/api\/gemini-battle\/archive\/[a-f0-9-]+\/image\?page=0/);
+    const imgRes = await fetch(`${base}${archRes.battles[0].panelUrl}`);
+    assert.equal(imgRes.status, 200);
+    assert.equal(imgRes.headers.get('content-type'), 'image/png');
     const cheerRes = await (await fetch(`${base}/api/gemini-battle/archive/cheer`, {
       method: 'POST',
       headers: { Origin: base, 'Content-Type': 'application/json' },
@@ -1652,4 +1657,175 @@ test('Nano Banana 3 default engine, 4K 12-panel mini-chapter style, and multi-tu
   assert.match(gbSrc, /gl-spread-edit-drawer/);
   assert.match(gbSrc, /Full Mini-Chapter Spread \(4K · 12 Panels\)/);
   assert.match(gbSrc, /undoPanelEdit/);
+});
+
+test('Multi-spread chapters, 2v2 Tag-Team battles, lazy Hall of Clashes images, and Transparent Jolly Roger emblems work end-to-end', async () => {
+  const calls = [];
+  let seq = 0;
+  const mockClient = {
+    interactions: {
+      async create(params) {
+        calls.push(params);
+        seq += 1;
+        if (params.response_format?.type === 'image') {
+          const mime = params.response_format.mime_type || 'image/jpeg';
+          return {
+            id: `v1_nb3_full_${seq}`,
+            output_image: { data: Buffer.from(`IMGDATA${seq}`).toString('base64'), mime_type: mime }
+          };
+        }
+        if (params.response_format?.schema?.properties?.leftPagePanels) {
+          return {
+            output_text: JSON.stringify({
+              setting: 'Egghead Plaza',
+              fighter1VisualSheet: 'Luffy',
+              fighter2VisualSheet: 'Kizaru',
+              leftPagePanels: ['P1', 'P2'],
+              rightPagePanels: ['P3', 'P4'],
+              narratorBox: 'EGGHEAD CLASH!'
+            })
+          };
+        }
+        return {
+          output_text: JSON.stringify({
+            verdict: 'left',
+            confidence: 'high',
+            headline: 'Straw Hat Duo Overwhelms the Marines',
+            summary: 'Luffy and Zoro coordinate Conqueror Haki attacks cleanly.',
+            playByPlay: ['Opening clash', 'Tag-team finisher'],
+            reasoning: ['Superior ACoC synergy and durability.'],
+            uncertainty: ['Kizaru mobility could stall.'],
+            scenePrompt: '2v2 showdown atop Egghead.'
+          })
+        };
+      }
+    }
+  };
+
+  const validCharacterIds = new Set([0, 9, 21, 254, 1305]);
+  const names = { 0: 'Monkey D. Luffy', 9: 'Roronoa Zoro', 21: 'Gaimon', 254: 'Kizaru', 1305: 'Jaygarcia Saturn' };
+  const fighterLookup = {
+    validCharacterIds,
+    curatedEvidence: [],
+    getFighterProfile: id => (names[id] ? { id, name: names[id] } : null)
+  };
+  const gemini = createGeminiBattleEngine({
+    client: mockClient,
+    loadPortraitBytes: async () => ({ buffer: Buffer.from('RIFFWEBP'), mimeType: 'image/webp' })
+  });
+  const community = createCommunityStore({ dbPath: ':memory:', validCharacterIds, validArcIds: ARC_IDS });
+  const rateLimiter = createRateLimiter();
+  const handler = createPortableHandler({
+    publicRoot: PUBLIC,
+    fighterLookup,
+    gemini,
+    community,
+    rateLimiter,
+    allowPublicHost: true
+  });
+
+  const server = http.createServer(handler);
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  try {
+    // 1. 2v2 Tag-Team Battle narration + panel (4 distinct fighters)
+    const anRes = await fetch(`${base}/api/gemini-battle/analyze`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ left: 0, leftPartner: 9, right: 254, rightPartner: 1305, mode: 'canon' })
+    });
+    assert.equal(anRes.status, 200);
+    const analysis = await anRes.json();
+    assert.ok(analysis.battleId);
+
+    // Reject duplicate fighter in 2v2
+    const dupRes = await fetch(`${base}/api/gemini-battle/analyze`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ left: 0, leftPartner: 9, right: 9, rightPartner: 254 })
+    });
+    assert.equal(dupRes.status, 400);
+
+    // Page 1-2 spread (loads all 4 reference portraits)
+    const p1Res = await fetch(`${base}/api/gemini-battle/panel`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ left: 0, leftPartner: 9, right: 254, rightPartner: 1305, style: 'manga', battleId: analysis.battleId })
+    });
+    assert.equal(p1Res.status, 200);
+    const p1 = await p1Res.json();
+    assert.ok(p1.interactionId);
+    const p1Call = calls.find(c => c.response_format?.type === 'image');
+    const imgParts = p1Call.input[0].content.filter(x => x.type === 'image');
+    assert.equal(imgParts.length, 4);
+
+    // 2. Multi-Spread Continuation (Pages 3-4 via POST /api/gemini-battle/next-page)
+    const p2Res = await fetch(`${base}/api/gemini-battle/next-page`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        interactionId: p1.interactionId,
+        battleId: analysis.battleId,
+        pageIndex: 1,
+        style: 'manga',
+        leftName: 'Monkey D. Luffy & Roronoa Zoro',
+        rightName: 'Kizaru & Jaygarcia Saturn'
+      })
+    });
+    assert.equal(p2Res.status, 200);
+    const p2 = await p2Res.json();
+    assert.equal(p2.continued, true);
+    assert.equal(p2.pageRange, 'Pages 3–4');
+
+    // 3. Fast Lazy Archive returns metadata + image URLs (no inline base64 bloat) and streams binary pages
+    const arch = await (await fetch(`${base}/api/gemini-battle/archive`)).json();
+    assert.equal(arch.battles.length, 1);
+    assert.equal(arch.battles[0].panelDataUrl, null);
+    assert.equal(arch.battles[0].hasPanel, true);
+    assert.equal(arch.battles[0].pageCount, 2);
+    assert.equal(arch.battles[0].leftPartnerName, 'Roronoa Zoro');
+    assert.equal(arch.battles[0].rightPartnerName, 'Jaygarcia Saturn');
+    assert.match(arch.battles[0].pages[0].url, /\/api\/gemini-battle\/archive\/.+\/image\?page=0/);
+    assert.match(arch.battles[0].pages[1].url, /\/api\/gemini-battle\/archive\/.+\/image\?page=1/);
+
+    const img0Res = await fetch(`${base}${arch.battles[0].pages[0].url}`);
+    assert.equal(img0Res.status, 200);
+    assert.match(img0Res.headers.get('content-type') || '', /^image\//);
+    const img1Res = await fetch(`${base}${arch.battles[0].pages[1].url}`);
+    assert.equal(img1Res.status, 200);
+    assert.notEqual(await img0Res.text(), await img1Res.text());
+
+    // 4. Custom Transparent Pirate Jolly Roger (Nano Banana 3 native alpha)
+    const subRes = await fetch(`${base}/api/community/submit`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ displayName: 'Captain Test', assignments: { 0: 'S+', 9: 'S' } })
+    });
+    const sub = await subRes.json();
+    const jrRes = await fetch(`${base}/api/community/jolly-roger`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        prompt: 'Chef skull with crossed spatulas',
+        displayName: 'Captain Test',
+        favoriteCharId: 0,
+        editToken: sub.editToken
+      })
+    });
+    assert.equal(jrRes.status, 200);
+    const jr = await jrRes.json();
+    assert.equal(jr.attached, true);
+    assert.match(jr.jollyRogerUrl, /\/api\/community\/jolly-roger\/.+\/image/);
+    const jrCall = calls[calls.length - 1];
+    assert.equal(jrCall.response_format.background, 'transparent');
+    assert.equal(jrCall.response_format.mime_type, 'image/png');
+
+    const jrBin = await fetch(`${base}${jr.jollyRogerUrl}`);
+    assert.equal(jrBin.status, 200);
+    assert.equal(jrBin.headers.get('content-type'), 'image/png');
+  } finally {
+    server.close();
+    community.close();
+  }
 });

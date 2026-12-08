@@ -7739,4 +7739,193 @@ html[data-theme="egghead"] .gl-quick-compare-pill.is-active {
     margin: 12px 10px 18px !important;
     padding: 16px 12px 40px !important;
   }
+
+  .gl-tagteam-bar {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==================== 2v2 TAG-TEAM, MULTI-SPREAD CHAPTER PAGER & JOLLY ROGER STUDIO ==================== */
+.gl-tagteam-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 680px;
+  margin: 0 auto 10px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: 1.5px solid var(--gl-brass, #b18944);
+  background: var(--gl-folio-inset);
+}
+
+.gl-tagteam-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.gl-tagteam-label {
+  font-family: var(--gl-engraved);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gl-ink-muted);
+}
+
+.gl-tagteam-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.gl-tagteam-row select {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 34px !important;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid var(--gl-rule);
+  background: var(--gl-folio-hi);
+  color: var(--gl-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gl-tagteam-roll {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--gl-rule) !important;
+  background: var(--gl-folio-hi) !important;
+  cursor: pointer;
+}
+
+.gl-chapter-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--gl-rule);
+  background: var(--gl-folio-inset);
+}
+
+.gl-chapter-page-pills {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.gl-chapter-nav-btn,
+.gl-chapter-page-pill,
+.gl-hall-page-dot {
+  min-height: 28px !important;
+  min-width: 0 !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--gl-rule) !important;
+  background: var(--gl-folio-hi) !important;
+  color: var(--gl-ink) !important;
+  font-family: var(--gl-engraved) !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+}
+
+.gl-chapter-page-pill.is-active,
+.gl-hall-page-dot.is-active {
+  background: var(--gl-crimson, #a52016) !important;
+  border-color: var(--gl-crimson, #a52016) !important;
+  color: #fff6dc !important;
+}
+
+.gl-hall-pager {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.gl-jolly-studio {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  border: 1px dashed var(--gl-brass, #b18944);
+  background: var(--gl-folio-inset);
+}
+
+.gl-jolly-studio > summary {
+  cursor: pointer;
+  font-family: var(--gl-engraved);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--gl-ink);
+  min-height: 30px !important;
+  display: flex;
+  align-items: center;
+}
+
+.gl-jolly-studio-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.gl-jolly-studio-img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 10px;
+  padding: 4px;
+  background: radial-gradient(circle, rgba(16, 41, 54, 0.85), rgba(10, 24, 34, 0.96));
+  border: 1.5px solid var(--gl-brass);
+  flex: none;
+}
+
+.gl-jolly-studio-controls {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.gl-jolly-studio-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.gl-jolly-studio-row input {
+  flex: 1 1 200px;
+  min-width: 0;
+  min-height: 36px !important;
+  padding: 6px 10px !important;
+  border-radius: 6px;
+  border: 1.5px solid var(--gl-rule);
+  background: var(--gl-folio-hi);
+  color: var(--gl-ink);
+  font-size: 13px;
+}
+
+.gl-jolly-crest {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+.gl-jolly-crest.is-preview {
+  width: 28px;
+  height: 28px;
 }

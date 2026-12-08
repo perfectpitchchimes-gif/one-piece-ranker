@@ -413,12 +413,20 @@
 
     const [mode, setMode] = useState('canon');
     const [style, setStyle] = useState('manga');
+    const [tagTeam, setTagTeam] = useState(false);
+    const [leftPartner, setLeftPartner] = useState(null);
+    const [rightPartner, setRightPartner] = useState(null);
     const [panelBusy, setPanelBusy] = useState(false);
     const [panel, setPanel] = useState(null);
+    const [spreadPages, setSpreadPages] = useState([]);
+    const [activePageIdx, setActivePageIdx] = useState(0);
+    const [nextPageBusy, setNextPageBusy] = useState(false);
     const [panelHistory, setPanelHistory] = useState([]);
     const [editBusy, setEditBusy] = useState(false);
     const [editOpen, setEditOpen] = useState(false);
     const [editInput, setEditInput] = useState('');
+    const [hallEditId, setHallEditId] = useState(null);
+    const [hallPageById, setHallPageById] = useState(() => ({}));
     const [panelError, setPanelError] = useState('');
     const [lightboxUrl, setLightboxUrl] = useState(null);
     const [lightboxCaption, setLightboxCaption] = useState('');
@@ -488,14 +496,49 @@
       setBusy(false);
       setPanelBusy(false);
       setEditBusy(false);
+      setNextPageBusy(false);
       setAnalysis(null);
       setError('');
       setPanel(null);
+      setSpreadPages([]);
+      setActivePageIdx(0);
       setPanelHistory([]);
       setEditOpen(false);
       setEditInput('');
       setPanelError('');
-    }, [left, right]);
+    }, [left, right, tagTeam, leftPartner, rightPartner]);
+
+    const partnerPool = useMemo(() => {
+      const all = Object.values(charactersById || {}).filter(c => c && !c.retired);
+      const filtered = sigOnly && global.CharacterDBIndex?.isSignificant
+        ? all.filter(c => global.CharacterDBIndex.isSignificant(c.id))
+        : all;
+      return (filtered.length >= 4 ? filtered : all).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+    }, [charactersById, sigOnly]);
+
+    const pickDistinctPartner = useCallback((avoidIds = []) => {
+      const avoid = new Set(avoidIds.filter(Number.isInteger));
+      const candidates = partnerPool.filter(c => !avoid.has(c.id));
+      const src = candidates.length ? candidates : partnerPool;
+      return src.length ? src[Math.floor(Math.random() * src.length)].id : null;
+    }, [partnerPool]);
+
+    const toggleTagTeam = () => {
+      setTagTeam(prev => {
+        const next = !prev;
+        if (next) {
+          const lp = (Number.isInteger(leftPartner) && leftPartner !== left && leftPartner !== right)
+            ? leftPartner
+            : (left === 0 ? 9 : left === 9 ? 0 : pickDistinctPartner([left, right]));
+          const rp = (Number.isInteger(rightPartner) && rightPartner !== left && rightPartner !== right && rightPartner !== lp)
+            ? rightPartner
+            : (right === 254 ? 1305 : pickDistinctPartner([left, right, lp]));
+          setLeftPartner(charactersById[lp] ? lp : pickDistinctPartner([left, right]));
+          setRightPartner(charactersById[rp] ? rp : pickDistinctPartner([left, right, lp]));
+        }
+        return next;
+      });
+    };
 
     const runPanel = async (analysisOverride = null) => {
       if (panelBusy || left === right) return null;
@@ -517,6 +560,8 @@
           body: JSON.stringify({
             left,
             right,
+            ...(tagTeam && Number.isInteger(leftPartner) ? { leftPartner } : {}),
+            ...(tagTeam && Number.isInteger(rightPartner) ? { rightPartner } : {}),
             style,
             stage: 'dynamic',
             mode,
@@ -535,12 +580,15 @@
           setPanelError(body.error || 'Battle panel generation failed.');
           return null;
         }
-        setPanel(body);
+        const firstSpread = { ...body, pageIndex: 0, pageRange: 'Pages 1–2' };
+        setPanel(firstSpread);
+        setSpreadPages([firstSpread]);
+        setActivePageIdx(0);
         setPanelHistory([]);
         setEditOpen(false);
         setEditInput('');
         if (src?.battleId) fetchArchive();
-        return body;
+        return firstSpread;
       } catch {
         if (panelReqRef.current === ac) setPanelError('Battle panel generation cancelled or unreachable.');
         return null;
@@ -553,7 +601,8 @@
     };
 
     const runEditPanel = async ({ preset = '', instruction = '', imageSize = '' } = {}) => {
-      if (busy || panelBusy || editBusy || !panel?.interactionId) return null;
+      const currentSpread = spreadPages[activePageIdx] || panel;
+      if (busy || panelBusy || editBusy || nextPageBusy || !currentSpread?.interactionId) return null;
       const cleanInstruction = String(instruction || '').trim();
       if (!preset && !cleanInstruction) return null;
       panelReqRef.current?.abort();
@@ -569,12 +618,13 @@
           credentials: 'same-origin',
           signal: ac.signal,
           body: JSON.stringify({
-            interactionId: panel.interactionId,
+            interactionId: currentSpread.interactionId,
             battleId: analysis?.battleId || undefined,
+            pageIndex: activePageIdx,
             preset,
             instruction: cleanInstruction,
-            style: panel.style || style,
-            imageSize: imageSize || (preset === 'upscale4k' ? '4K' : panel.imageSize || '')
+            style: currentSpread.style || style,
+            imageSize: imageSize || (preset === 'upscale4k' ? '4K' : currentSpread.imageSize || '')
           })
         });
         const body = await res.json();
@@ -584,12 +634,18 @@
           setPanelError(body.error || 'Battle spread edit failed.');
           return null;
         }
-        setPanelHistory(prev => [...prev.slice(-4), panel]);
-        setPanel(body);
+        const updatedSpread = { ...body, pageIndex: activePageIdx, pageRange: currentSpread.pageRange || `Pages ${activePageIdx * 2 + 1}–${activePageIdx * 2 + 2}` };
+        setPanelHistory(prev => [...prev.slice(-4), { pageIdx: activePageIdx, spread: currentSpread }]);
+        setSpreadPages(prev => {
+          const copy = prev.length ? [...prev] : [currentSpread];
+          copy[activePageIdx] = updatedSpread;
+          return copy;
+        });
+        setPanel(updatedSpread);
         if (!preset) setEditInput('');
         if (analysis?.battleId) fetchArchive();
         global.GrandLineSFX?.play?.('stamp');
-        return body;
+        return updatedSpread;
       } catch {
         if (panelReqRef.current === ac) setPanelError('Spread edit cancelled or unreachable.');
         return null;
@@ -601,11 +657,103 @@
       }
     };
 
+    const runNextSpread = async (direction = '') => {
+      const latestSpread = spreadPages[spreadPages.length - 1] || panel;
+      if (busy || panelBusy || editBusy || nextPageBusy || !latestSpread?.interactionId || spreadPages.length >= 4) return null;
+      panelReqRef.current?.abort();
+      const ac = new AbortController();
+      panelReqRef.current = ac;
+      setNextPageBusy(true);
+      setPanelError('');
+      global.GrandLineUI?.audio?.playPageFlip?.();
+      try {
+        const nextIdx = spreadPages.length;
+        const res = await fetch('/api/gemini-battle/next-page', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          signal: ac.signal,
+          body: JSON.stringify({
+            interactionId: latestSpread.interactionId,
+            battleId: analysis?.battleId || undefined,
+            pageIndex: nextIdx,
+            direction,
+            style: latestSpread.style || style,
+            imageSize: latestSpread.imageSize || '',
+            leftName: tagTeam && leftPartnerChar ? `${leftChar?.name} & ${leftPartnerChar.name}` : (leftChar?.name || 'Fighter 1'),
+            rightName: tagTeam && rightPartnerChar ? `${rightChar?.name} & ${rightPartnerChar.name}` : (rightChar?.name || 'Fighter 2'),
+            verdict: analysis?.verdict || '',
+            headline: analysis?.headline || '',
+            summary: analysis?.summary || ''
+          })
+        });
+        const body = await res.json();
+        if (panelReqRef.current !== ac) return null;
+        if (body?.quota) setQuota(body.quota);
+        if (!res.ok) {
+          setPanelError(body.error || 'Could not draw next chapter spread.');
+          return null;
+        }
+        const nextSpread = { ...body, pageIndex: nextIdx, pageRange: body.pageRange || `Pages ${nextIdx * 2 + 1}–${nextIdx * 2 + 2}` };
+        setSpreadPages(prev => [...prev, nextSpread]);
+        setActivePageIdx(nextIdx);
+        setPanel(nextSpread);
+        if (analysis?.battleId) fetchArchive();
+        global.GrandLineSFX?.play?.('stamp');
+        return nextSpread;
+      } catch {
+        if (panelReqRef.current === ac) setPanelError('Next spread generation cancelled or unreachable.');
+        return null;
+      } finally {
+        if (panelReqRef.current === ac) {
+          panelReqRef.current = null;
+          setNextPageBusy(false);
+        }
+      }
+    };
+
+    const runHallColorize = async battle => {
+      if (!battle?.panelInteractionId || hallEditId) return;
+      setHallEditId(battle.id);
+      try {
+        const pageIdx = hallPageById[battle.id] || 0;
+        const pageObj = battle.pages?.[pageIdx];
+        const res = await fetch('/api/gemini-battle/edit-panel', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            interactionId: pageObj?.interactionId || battle.panelInteractionId,
+            battleId: battle.id,
+            pageIndex: pageIdx,
+            preset: 'colorize',
+            style: pageObj?.style || battle.panelStyle || 'manga'
+          })
+        });
+        const body = await res.json();
+        if (body?.quota) setQuota(body.quota);
+        if (res.ok) {
+          await fetchArchive();
+          global.GrandLineSFX?.play?.('stamp');
+        }
+      } finally {
+        setHallEditId(null);
+      }
+    };
+
     const undoPanelEdit = () => {
-      if (!panelHistory.length || editBusy) return;
-      const prev = panelHistory[panelHistory.length - 1];
+      if (!panelHistory.length || editBusy || nextPageBusy) return;
+      const last = panelHistory[panelHistory.length - 1];
       setPanelHistory(h => h.slice(0, -1));
-      setPanel(prev);
+      const prevSpread = last?.spread || last;
+      const prevIdx = Number.isInteger(last?.pageIdx) ? last.pageIdx : activePageIdx;
+      setSpreadPages(prev => {
+        const copy = [...prev];
+        copy[prevIdx] = prevSpread;
+        return copy;
+      });
+      setActivePageIdx(prevIdx);
+      setPanel(prevSpread);
       setPanelError('');
       global.GrandLineSFX?.play?.('page-flip');
     };
@@ -630,7 +778,14 @@
           headers: { 'Content-Type': 'application/json' },
           credentials: 'same-origin',
           signal: ac.signal,
-          body: JSON.stringify({ left, right, stage: 'dynamic', mode })
+          body: JSON.stringify({
+            left,
+            right,
+            ...(tagTeam && Number.isInteger(leftPartner) ? { leftPartner } : {}),
+            ...(tagTeam && Number.isInteger(rightPartner) ? { rightPartner } : {}),
+            stage: 'dynamic',
+            mode
+          })
         });
         const body = await res.json();
         if (reqRef.current !== ac) return;
@@ -667,6 +822,7 @@
       setBusy(false);
       setPanelBusy(false);
       setEditBusy(false);
+      setNextPageBusy(false);
     };
 
     const handleCheer = async battleId => {
@@ -689,6 +845,10 @@
 
     const leftChar = charactersById[left];
     const rightChar = charactersById[right];
+    const leftPartnerChar = tagTeam && Number.isInteger(leftPartner) ? charactersById[leftPartner] : null;
+    const rightPartnerChar = tagTeam && Number.isInteger(rightPartner) ? charactersById[rightPartner] : null;
+    const leftTeamLabel = leftPartnerChar ? `${leftChar?.name || 'Fighter 1'} & ${leftPartnerChar.name}` : (leftChar?.name || 'Fighter 1');
+    const rightTeamLabel = rightPartnerChar ? `${rightChar?.name || 'Fighter 2'} & ${rightPartnerChar.name}` : (rightChar?.name || 'Fighter 2');
     const enabled = status?.enabled === true;
     const isSniperMatch = left === 25 || right === 25 || left === 757 || right === 757;
 
@@ -716,38 +876,83 @@
       });
     }, [assignments, tierOrders, favorites, charactersById, communitySummary, suggestSeed, onSelectMatchup]);
 
-    const isMangaCurrent = (panel?.style || style) === 'manga' || (panel?.style || style) === 'manga4k';
-    const canEditPanel = Boolean(enabled && panel?.interactionId && !busy && !panelBusy && quota?.panel?.remaining !== 0);
+    const activeSpread = spreadPages[activePageIdx] || panel;
+    const isMangaCurrent = (activeSpread?.style || style) === 'manga' || (activeSpread?.style || style) === 'manga4k';
+    const canEditPanel = Boolean(enabled && activeSpread?.interactionId && !busy && !panelBusy && !nextPageBusy && quota?.panel?.remaining !== 0);
+    const canContinueChapter = Boolean(enabled && (spreadPages[spreadPages.length - 1]?.interactionId || activeSpread?.interactionId) && spreadPages.length < 4 && !busy && !panelBusy && !editBusy && !nextPageBusy && quota?.panel?.remaining !== 0);
+    const nextSpreadNum = spreadPages.length + 1;
+    const nextPageRangeLabel = `Pages ${nextSpreadNum * 2 - 1}–${nextSpreadNum * 2}`;
 
-    const panelFigureNode = panel?.dataUrl
-      ? e('figure', { className: 'opx-gemini-figure gl-battle-spread-figure' + (editBusy ? ' is-editing' : '') },
+    const panelFigureNode = activeSpread?.dataUrl
+      ? e('figure', { className: 'opx-gemini-figure gl-battle-spread-figure' + (editBusy || nextPageBusy ? ' is-editing' : '') },
+          spreadPages.length > 1 && e('div', { className: 'gl-chapter-pager', role: 'navigation', 'aria-label': 'Manga chapter pages' },
+            e('button', {
+              type: 'button',
+              className: 'gl-chapter-nav-btn',
+              disabled: activePageIdx <= 0 || editBusy || nextPageBusy,
+              onClick: () => {
+                const idx = Math.max(0, activePageIdx - 1);
+                setActivePageIdx(idx);
+                setPanel(spreadPages[idx]);
+              }
+            }, '◀ Prev'),
+            e('div', { className: 'gl-chapter-page-pills' },
+              spreadPages.map((pg, idx) => e('button', {
+                key: idx,
+                type: 'button',
+                className: 'gl-chapter-page-pill' + (idx === activePageIdx ? ' is-active' : ''),
+                disabled: editBusy || nextPageBusy,
+                onClick: () => {
+                  setActivePageIdx(idx);
+                  setPanel(pg);
+                }
+              }, pg.pageRange || `Pages ${idx * 2 + 1}–${idx * 2 + 2}`))
+            ),
+            e('button', {
+              type: 'button',
+              className: 'gl-chapter-nav-btn',
+              disabled: activePageIdx >= spreadPages.length - 1 || editBusy || nextPageBusy,
+              onClick: () => {
+                const idx = Math.min(spreadPages.length - 1, activePageIdx + 1);
+                setActivePageIdx(idx);
+                setPanel(spreadPages[idx]);
+              }
+            }, 'Next ▶')
+          ),
           e('div', { className: 'gl-spread-img-wrap' },
             e('img', {
-              src: panel.dataUrl,
+              src: activeSpread.dataUrl,
               className: 'is-expandable',
-              alt: `${leftChar?.name || 'Fighter 1'} vs ${rightChar?.name || 'Fighter 2'} — ${panel.styleLabel}`,
+              alt: `${leftTeamLabel} vs ${rightTeamLabel} — ${activeSpread.styleLabel}`,
               title: 'Click to inspect fullscreen',
               onClick: () => {
-                setLightboxUrl(panel.dataUrl);
-                setLightboxCaption(`${leftChar?.name || 'Fighter 1'} vs ${rightChar?.name || 'Fighter 2'} · ${panel.styleLabel}`);
+                setLightboxUrl(activeSpread.dataUrl);
+                setLightboxCaption(`${leftTeamLabel} vs ${rightTeamLabel} · ${activeSpread.styleLabel}`);
               }
             }),
-            editBusy && e('div', { className: 'gl-spread-edit-overlay', role: 'status', 'aria-live': 'polite' },
+            (editBusy || nextPageBusy) && e('div', { className: 'gl-spread-edit-overlay', role: 'status', 'aria-live': 'polite' },
               e('span', { className: 'gl-panel-shimmer-dot', 'aria-hidden': true }),
-              e('strong', null, 'Applying Nano Banana 3 Edit…')
+              e('strong', null, nextPageBusy ? `Drawing ${nextPageRangeLabel}…` : 'Applying Nano Banana 3 Edit…')
             )
           ),
           e('figcaption', null,
-            e('span', null, `${panel.styleLabel}${panel.imageSize ? ` · ${panel.imageSize}` : ''}${panel.usedReferences?.left || panel.usedReferences?.right ? ' · Official Reference' : ''}`),
+            e('span', null, `${activeSpread.styleLabel}${activeSpread.imageSize ? ` · ${activeSpread.imageSize}` : ''}${activeSpread.usedReferences?.left || activeSpread.usedReferences?.right ? ' · Official Reference' : ''}`),
             e('span', { style: { display: 'inline-flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' } },
-              panel.interactionId && isMangaCurrent && panel.preset !== 'colorize' && e('button', {
+              activeSpread.interactionId && isMangaCurrent && activeSpread.preset !== 'colorize' && e('button', {
                 type: 'button',
                 className: 'gl-spread-edit-pill is-accent',
                 disabled: !canEditPanel || editBusy,
                 title: 'Convert this exact B&W spread into vibrant One Piece Digital Colored Manga (keeps poses, panels & dialogue)',
                 onClick: () => runEditPanel({ preset: 'colorize' })
               }, editBusy ? 'Editing…' : '🎨 Colorize'),
-              panel.interactionId && e('button', {
+              activeSpread.interactionId && spreadPages.length < 4 && e('button', {
+                type: 'button',
+                className: 'gl-spread-edit-pill',
+                disabled: !canContinueChapter,
+                title: `Draw ${nextPageRangeLabel} continuing this exact battle with Nano Banana 3`,
+                onClick: () => runNextSpread()
+              }, nextPageBusy ? `Drawing ${nextPageRangeLabel}…` : `📖 Next (${nextPageRangeLabel})`),
+              activeSpread.interactionId && e('button', {
                 type: 'button',
                 className: 'gl-spread-edit-pill' + (editOpen ? ' is-open' : ''),
                 'aria-expanded': editOpen,
@@ -758,7 +963,7 @@
               panelHistory.length > 0 && e('button', {
                 type: 'button',
                 className: 'gl-spread-edit-pill',
-                disabled: editBusy,
+                disabled: editBusy || nextPageBusy,
                 title: 'Revert to previous spread version',
                 onClick: undoPanelEdit
               }, '↩ Undo'),
@@ -771,22 +976,22 @@
                   setCardExportId('live');
                   try {
                     const verdictLabel = !analysis
-                      ? `${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}`
+                      ? `${leftTeamLabel} vs. ${rightTeamLabel}`
                       : analysis.verdict === 'uncertain'
                         ? 'Too Uncertain to Call'
                         : analysis.verdict === 'draw'
                           ? 'Deadlock / Draw'
-                          : `${charactersById[analysis.verdict === 'left' ? left : right]?.name} Favored`;
+                          : `${analysis.verdict === 'left' ? leftTeamLabel : rightTeamLabel} Favored`;
                     await exportBattleCardPng({
-                      leftName: leftChar?.name || 'Fighter 1',
-                      rightName: rightChar?.name || 'Fighter 2',
+                      leftName: leftTeamLabel,
+                      rightName: rightTeamLabel,
                       verdictText: verdictLabel,
                       confidence: analysis?.confidence,
                       modeLabel: analysis?.modeLabel || MODE_LABEL[mode],
-                      headline: analysis?.headline || `${leftChar?.name || 'Fighter 1'} vs. ${rightChar?.name || 'Fighter 2'}`,
+                      headline: analysis?.headline || `${leftTeamLabel} vs. ${rightTeamLabel}`,
                       summary: analysis?.summary || '',
-                      panelDataUrl: panel.dataUrl,
-                      fileSlug: `${left}-vs-${right}`
+                      panelDataUrl: activeSpread.dataUrl,
+                      fileSlug: `${left}-vs-${right}-p${activePageIdx + 1}`
                     });
                   } finally { setCardExportId(null); }
                 }
@@ -796,14 +1001,14 @@
                 className: 'opx-comm-btn',
                 style: { padding: '4px 10px', fontSize: 11 },
                 onClick: () => {
-                  setLightboxUrl(panel.dataUrl);
-                  setLightboxCaption(`${leftChar?.name || 'Fighter 1'} vs ${rightChar?.name || 'Fighter 2'} · ${panel.styleLabel}`);
+                  setLightboxUrl(activeSpread.dataUrl);
+                  setLightboxCaption(`${leftTeamLabel} vs ${rightTeamLabel} · ${activeSpread.styleLabel}`);
                 }
               }, 'Fullscreen'),
-              e('a', { href: panel.dataUrl, download: `one-piece-battle-${left}-vs-${right}.png` }, 'Raw PNG')
+              e('a', { href: activeSpread.dataUrl, download: `one-piece-battle-${left}-vs-${right}-p${activePageIdx + 1}.png` }, 'Raw PNG')
             )
           ),
-          editOpen && panel.interactionId && e('div', { className: 'gl-spread-edit-drawer', role: 'region', 'aria-label': 'Edit battle spread with Nano Banana 3' },
+          editOpen && activeSpread.interactionId && e('div', { className: 'gl-spread-edit-drawer', role: 'region', 'aria-label': 'Edit battle spread with Nano Banana 3' },
             e('div', { className: 'gl-spread-edit-presets' },
               e('button', {
                 type: 'button',
@@ -823,7 +1028,7 @@
                 disabled: !canEditPanel || editBusy,
                 onClick: () => runEditPanel({ preset: 'lettering' })
               }, '💬 Sharpen Lettering'),
-              panel.imageSize !== '4K' && e('button', {
+              activeSpread.imageSize !== '4K' && e('button', {
                 type: 'button',
                 className: 'gl-drawer-chip',
                 disabled: !canEditPanel || editBusy,
@@ -857,28 +1062,74 @@
         )
       : null;
 
-    const isRunning = busy || panelBusy || editBusy;
+    const isRunning = busy || panelBusy || editBusy || nextPageBusy;
     const isCapped = quota?.battle?.remaining === 0;
     const ctaMain = busy
       ? 'WEIGHING CLASH…'
       : panelBusy
         ? (style === 'manga' || style === 'manga4k' ? 'INKING SPREAD…' : 'ILLUSTRATING…')
-        : editBusy
-          ? 'EDITING SPREAD…'
-          : isCapped
-            ? `BATTLE CAP · ${formatWait(quota.battle.retryAfterSec)}`
-            : 'BATTLE!';
+        : nextPageBusy
+          ? `DRAWING ${nextPageRangeLabel.toUpperCase()}…`
+          : editBusy
+            ? 'EDITING SPREAD…'
+            : isCapped
+              ? `BATTLE CAP · ${formatWait(quota.battle.retryAfterSec)}`
+              : tagTeam
+                ? '2v2 TAG-TEAM BATTLE!'
+                : 'BATTLE!';
     const ctaSub = busy
       ? 'Analyzing Haki, Devil Fruits & Canon Feats'
       : panelBusy
         ? (style === 'manga4k' ? 'Drawing 12-Panel Mini-Chapter (4K)' : style === 'manga' ? 'Drawing 2-Page Manga Spread (2K)' : 'Rendering 2K Battle Spread')
-        : editBusy
-          ? 'Applying precision Nano Banana 3 edit'
-          : isCapped
-            ? 'Hourly or daily battle limit reached'
-            : (style === 'manga4k' ? 'Generate Clash & 12-Panel 4K Chapter' : style === 'manga' ? 'Generate Clash & Manga Spread' : 'Generate Clash & 2K Spread');
+        : nextPageBusy
+          ? 'Continuing chapter with locked character designs'
+          : editBusy
+            ? 'Applying precision Nano Banana 3 edit'
+            : isCapped
+              ? 'Hourly or daily battle limit reached'
+              : (style === 'manga4k' ? 'Generate Clash & 12-Panel 4K Chapter' : style === 'manga' ? 'Generate Clash & Manga Spread' : 'Generate Clash & 2K Spread');
 
     return e('section', { className: 'opx-gemini-arena gl-arena-minimal', 'aria-label': 'Gemini Live Battle Arena' },
+      tagTeam && e('div', { className: 'gl-tagteam-bar', role: 'group', 'aria-label': '2v2 Tag-Team partners' },
+        e('div', { className: 'gl-tagteam-slot' },
+          e('span', { className: 'gl-tagteam-label' }, 'Team 1 Partner'),
+          e('div', { className: 'gl-tagteam-row' },
+            leftPartnerChar && PortraitComponent && e(PortraitComponent, { char: leftPartnerChar, size: 32, rounded: 4 }),
+            e('select', {
+              'aria-label': 'Team 1 Partner',
+              value: Number.isInteger(leftPartner) ? leftPartner : '',
+              disabled: isRunning,
+              onChange: ev => setLeftPartner(Number(ev.target.value))
+            }, partnerPool.filter(c => c.id !== left && c.id !== right && c.id !== rightPartner).map(c => e('option', { key: c.id, value: c.id }, c.name))),
+            e('button', {
+              type: 'button',
+              className: 'gl-tagteam-roll',
+              disabled: isRunning,
+              title: 'Roll random Team 1 partner',
+              onClick: () => setLeftPartner(pickDistinctPartner([left, right, leftPartner, rightPartner]))
+            }, '🎲')
+          )
+        ),
+        e('div', { className: 'gl-tagteam-slot' },
+          e('span', { className: 'gl-tagteam-label' }, 'Team 2 Partner'),
+          e('div', { className: 'gl-tagteam-row' },
+            rightPartnerChar && PortraitComponent && e(PortraitComponent, { char: rightPartnerChar, size: 32, rounded: 4 }),
+            e('select', {
+              'aria-label': 'Team 2 Partner',
+              value: Number.isInteger(rightPartner) ? rightPartner : '',
+              disabled: isRunning,
+              onChange: ev => setRightPartner(Number(ev.target.value))
+            }, partnerPool.filter(c => c.id !== left && c.id !== right && c.id !== leftPartner).map(c => e('option', { key: c.id, value: c.id }, c.name))),
+            e('button', {
+              type: 'button',
+              className: 'gl-tagteam-roll',
+              disabled: isRunning,
+              title: 'Roll random Team 2 partner',
+              onClick: () => setRightPartner(pickDistinctPartner([left, right, leftPartner, rightPartner]))
+            }, '🎲')
+          )
+        )
+      ),
       e('div', { className: 'gl-battle-action-deck' },
         e('button', {
           type: 'button',
@@ -913,6 +1164,13 @@
           ),
 
           e('div', { className: 'gl-battle-meta-actions' },
+            !isRunning && e('button', {
+              type: 'button',
+              className: 'gl-battle-meta-btn' + (tagTeam ? ' is-open' : ''),
+              'aria-pressed': tagTeam,
+              title: 'Toggle 2v2 Tag-Team Crew Battle mode',
+              onClick: toggleTagTeam
+            }, tagTeam ? '2v2 ON' : '2v2'),
             (analysis || panel) && !isRunning && e('button', {
               type: 'button',
               className: 'gl-battle-meta-btn',
@@ -1027,7 +1285,7 @@
               ? 'Too uncertain to call'
               : analysis.verdict === 'draw'
                 ? 'Deadlock / Draw'
-                : `${charactersById[analysis.verdict === 'left' ? left : right]?.name} favored`
+                : `${analysis.verdict === 'left' ? leftTeamLabel : rightTeamLabel} favored`
           ),
           e('span', { className: 'opx-pill', style: { background: '#1f3c40', textTransform: 'uppercase' } }, `${analysis.confidence} confidence`),
           analysis.modeLabel && e('span', { className: 'opx-pill', style: { background: '#6e2121' } }, analysis.modeLabel)
@@ -1185,34 +1443,51 @@
                     list.map(b => {
                       const lc = charactersById[b.leftId];
                       const rc = charactersById[b.rightId];
+                      const lpc = Number.isInteger(b.leftPartnerId) ? charactersById[b.leftPartnerId] : null;
+                      const rpc = Number.isInteger(b.rightPartnerId) ? charactersById[b.rightPartnerId] : null;
+                      const leftTitle = b.leftPartnerName ? `${b.leftName} & ${b.leftPartnerName}` : b.leftName;
+                      const rightTitle = b.rightPartnerName ? `${b.rightName} & ${b.rightPartnerName}` : b.rightName;
                       const isExpanded = expandedBattleId === b.id;
+                      const pageIdx = Math.min(Math.max(0, (b.pages?.length || 1) - 1), hallPageById[b.id] || 0);
+                      const activePageObj = b.pages?.[pageIdx] || null;
+                      const imgSrc = activePageObj?.url || b.panelUrl || b.panelDataUrl || null;
                       const winnerText = b.verdict === 'left'
-                        ? `${b.leftName} favored`
+                        ? `${leftTitle} favored`
                         : b.verdict === 'right'
-                          ? `${b.rightName} favored`
+                          ? `${rightTitle} favored`
                           : b.verdict === 'draw' ? 'Draw' : 'Uncertain';
                       return e('article', { key: b.id, className: 'gl-hall-card' },
                         e('div', { className: 'gl-hall-card-top' },
-                          PortraitComponent && lc && e(PortraitComponent, { char: lc, size: 40, rounded: 4 }),
+                          PortraitComponent && lc && e(PortraitComponent, { char: lc, size: 38, rounded: 4 }),
+                          PortraitComponent && lpc && e(PortraitComponent, { char: lpc, size: 30, rounded: 4 }),
                           e('span', { className: 'gl-hall-vs' }, 'VS'),
-                          PortraitComponent && rc && e(PortraitComponent, { char: rc, size: 40, rounded: 4 }),
+                          PortraitComponent && rc && e(PortraitComponent, { char: rc, size: 38, rounded: 4 }),
+                          PortraitComponent && rpc && e(PortraitComponent, { char: rpc, size: 30, rounded: 4 }),
                           e('div', { style: { flex: 1, minWidth: 0 } },
-                            e('strong', { style: { display: 'block', fontSize: 16, lineHeight: 1.15 } }, `${b.leftName} vs. ${b.rightName}`),
+                            e('strong', { style: { display: 'block', fontSize: 15.5, lineHeight: 1.15 } }, `${leftTitle} vs. ${rightTitle}`),
                             e('small', { style: { opacity: 0.78, fontSize: 11.5 } },
-                              b.stage && b.stage !== 'dynamic' && STAGE_LABEL[b.stage]
-                                ? `${winnerText} · ${STAGE_LABEL[b.stage]} · ${MODE_LABEL[b.mode] || b.mode}`
-                                : `${winnerText} · ${MODE_LABEL[b.mode] || b.mode}`
+                              `${winnerText} · ${MODE_LABEL[b.mode] || b.mode}${b.pageCount > 1 ? ` · ${b.pageCount} spreads` : ''}`
                             )
                           )
                         ),
                         e('div', { className: 'gl-hall-headline' }, b.headline),
-                        b.panelDataUrl && e('img', {
-                          src: b.panelDataUrl,
+                        b.pageCount > 1 && e('div', { className: 'gl-hall-pager' },
+                          b.pages.map((pg, idx) => e('button', {
+                            key: idx,
+                            type: 'button',
+                            className: 'gl-hall-page-dot' + (idx === pageIdx ? ' is-active' : ''),
+                            onClick: () => setHallPageById(prev => ({ ...prev, [b.id]: idx }))
+                          }, `P${idx * 2 + 1}–${idx * 2 + 2}`))
+                        ),
+                        imgSrc && e('img', {
+                          src: imgSrc,
+                          loading: 'lazy',
+                          decoding: 'async',
                           className: 'gl-hall-thumb is-expandable',
-                          alt: `${b.leftName} vs ${b.rightName} battle panel`,
+                          alt: `${leftTitle} vs ${rightTitle} battle panel`,
                           onClick: () => {
-                            setLightboxUrl(b.panelDataUrl);
-                            setLightboxCaption(`${b.leftName} vs ${b.rightName} · ${b.headline}`);
+                            setLightboxUrl(imgSrc);
+                            setLightboxCaption(`${leftTitle} vs ${rightTitle} · ${b.headline}`);
                           }
                         }),
                         isExpanded && e('div', { className: 'gl-hall-details' },
@@ -1229,7 +1504,14 @@
                             className: 'gl-hall-action',
                             onClick: () => selectAndScrollTop(b.leftId, b.rightId)
                           }, 'Rematch'),
-                          b.panelDataUrl && e('button', {
+                          b.panelInteractionId && enabled && e('button', {
+                            type: 'button',
+                            className: 'gl-hall-action',
+                            disabled: hallEditId === b.id || quota?.panel?.remaining === 0,
+                            title: 'Colorize this archived spread in-place with Nano Banana 3',
+                            onClick: () => runHallColorize(b)
+                          }, hallEditId === b.id ? 'Coloring…' : '🎨 Colorize'),
+                          imgSrc && e('button', {
                             type: 'button',
                             className: 'gl-hall-action',
                             disabled: cardExportId === b.id,
@@ -1238,14 +1520,14 @@
                               setCardExportId(b.id);
                               try {
                                 await exportBattleCardPng({
-                                  leftName: b.leftName,
-                                  rightName: b.rightName,
+                                  leftName: leftTitle,
+                                  rightName: rightTitle,
                                   verdictText: winnerText,
                                   confidence: b.confidence,
                                   modeLabel: MODE_LABEL[b.mode] || b.mode,
                                   headline: b.headline,
                                   summary: b.summary,
-                                  panelDataUrl: b.panelDataUrl,
+                                  panelDataUrl: imgSrc,
                                   fileSlug: `${b.leftId}-vs-${b.rightId}`
                                 });
                               } finally { setCardExportId(null); }
