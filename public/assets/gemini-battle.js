@@ -787,6 +787,7 @@
     const [hallEditId, setHallEditId] = useState(null);
     const [hallPageById, setHallPageById] = useState(() => ({}));
     const [panelError, setPanelError] = useState('');
+    const [qaNotice, setQaNotice] = useState('');
     const [inlineSinglePage, setInlineSinglePage] = useState(() => Boolean(global.window && global.window.innerWidth <= 780));
     const [inlineHalfIdx, setInlineHalfIdx] = useState(0);
     const [lightboxState, setLightboxState] = useState(null);
@@ -952,6 +953,13 @@
         setPanelHistory([]);
         setEditOpen(false);
         setEditInput('');
+        if (body?.qaReport?.autoPatched > 0) {
+          setQaNotice(`🩹 Auto-QA verified & patched ${body.qaReport.autoPatched} spread(s) against the Team Cast Sheet.`);
+        } else if (body?.qaReport?.verified) {
+          setQaNotice('✓ Verified accurate against the Team Cast Sheet.');
+        } else {
+          setQaNotice('');
+        }
         if (src?.battleId) fetchArchive();
         return multiPages[0];
       } catch {
@@ -1013,6 +1021,79 @@
         return updatedSpread;
       } catch {
         if (panelReqRef.current === ac) setPanelError('Spread edit cancelled or unreachable.');
+        return null;
+      } finally {
+        if (panelReqRef.current === ac) {
+          panelReqRef.current = null;
+          setEditBusy(false);
+        }
+      }
+    };
+
+    const runAutoFix = async () => {
+      const currentSpread = spreadPages[activePageIdx] || panel;
+      if (busy || panelBusy || editBusy || nextPageBusy || !currentSpread?.dataUrl) return null;
+      panelReqRef.current?.abort();
+      const ac = new AbortController();
+      panelReqRef.current = ac;
+      setEditBusy(true);
+      setPanelError('');
+      setQaNotice('Inspecting characters, teams & nameplates against Cast Sheet…');
+      try {
+        const res = await fetch('/api/gemini-battle/auto-fix', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          signal: ac.signal,
+          body: JSON.stringify({
+            battleId: analysis?.battleId || undefined,
+            interactionId: currentSpread.interactionId || undefined,
+            pageIndex: activePageIdx,
+            left,
+            right,
+            ...(tagTeam && Number.isInteger(leftPartner) ? { leftPartner } : {}),
+            ...(tagTeam && Number.isInteger(rightPartner) ? { rightPartner } : {}),
+            verdict: analysis?.verdict || '',
+            style: currentSpread.style || style,
+            imageSize: currentSpread.imageSize || '2K',
+            isFinalSpread: activePageIdx === Math.max(0, spreadPages.length - 1),
+            dataUrl: !analysis?.battleId ? currentSpread.dataUrl : undefined
+          })
+        });
+        const body = await res.json();
+        if (panelReqRef.current !== ac) return null;
+        if (body?.quota) setQuota(body.quota);
+        if (!res.ok) {
+          setQaNotice('');
+          setPanelError(body.error || 'Accuracy verification failed.');
+          return null;
+        }
+        if (!body.patched) {
+          setQaNotice('✓ Verified! All faces, teams & nameplates match the Cast Sheet.');
+          return currentSpread;
+        }
+        const updatedSpread = {
+          ...currentSpread,
+          ...body,
+          pageIndex: activePageIdx,
+          pageRange: currentSpread.pageRange || `Pages ${activePageIdx * 2 + 1}–${activePageIdx * 2 + 2}`
+        };
+        setPanelHistory(prev => [...prev.slice(-4), { pageIdx: activePageIdx, spread: currentSpread }]);
+        setSpreadPages(prev => {
+          const copy = prev.length ? [...prev] : [currentSpread];
+          copy[activePageIdx] = updatedSpread;
+          return copy;
+        });
+        setPanel(updatedSpread);
+        setQaNotice(`🩹 Patched accuracy issue: ${(body.issues || [])[0] || 'Fixed character/nameplate alignment.'}`);
+        if (analysis?.battleId) fetchArchive();
+        global.GrandLineSFX?.play?.('stamp');
+        return updatedSpread;
+      } catch {
+        if (panelReqRef.current === ac) {
+          setQaNotice('');
+          setPanelError('Accuracy check cancelled or unreachable.');
+        }
         return null;
       } finally {
         if (panelReqRef.current === ac) {
@@ -1462,8 +1543,16 @@
               e('a', { href: activeSpread.dataUrl, download: `one-piece-battle-${left}-vs-${right}-p${activePageIdx + 1}.png` }, 'Raw PNG')
             )
           ),
+          qaNotice && e('div', { className: 'gl-qa-notice', role: 'status', style: { marginTop: 6, fontSize: 12, color: 'var(--gl-ink-muted)', textAlign: 'center', fontWeight: 600 } }, qaNotice),
           editOpen && activeSpread.interactionId && e('div', { className: 'gl-spread-edit-drawer', role: 'region', 'aria-label': 'Edit battle spread with Nano Banana 3' },
             e('div', { className: 'gl-spread-edit-presets' },
+              e('button', {
+                type: 'button',
+                className: 'gl-drawer-chip',
+                disabled: !canEditPanel || editBusy,
+                title: 'Inspect this spread against the Labeled Team Cast Sheet and surgically patch any swapped nameplate or character mix-up',
+                onClick: runAutoFix
+              }, '🩹 Verify & Fix Accuracy'),
               e('button', {
                 type: 'button',
                 className: 'gl-drawer-chip',

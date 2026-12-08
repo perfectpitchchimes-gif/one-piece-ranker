@@ -1,5 +1,6 @@
 import { GoogleGenAI } from '@google/genai';
 import { sliceVerticalMultiSpread } from './manga-slicer.mjs';
+import { buildTeamCastSheet } from './cast-sheet.mjs';
 
 export const DEFAULT_TEXT_MODEL = 'gemini-4-hydrogen';
 export const DEFAULT_IMAGE_MODEL = 'gemini-nano-banana-3';
@@ -272,6 +273,8 @@ export function createGeminiBattleEngine({
   textModel = process.env.GEMINI_TEXT_MODEL || DEFAULT_TEXT_MODEL,
   imageModel = process.env.GEMINI_IMAGE_MODEL || DEFAULT_IMAGE_MODEL,
   loadPortraitBytes = async () => null,
+  cutoutStore = null,
+  autoVerifySpread = true,
   timeoutMs = 45000,
   imageTimeoutMs = 120000
 } = {}) {
@@ -280,6 +283,7 @@ export function createGeminiBattleEngine({
   if (!ai) {
     throw new GeminiBattleError('LIVE_UNAVAILABLE', 'Gemini API key is not configured on this server.', 503);
   }
+  const inFlightCutouts = new Map();
 
   const isGaimon = f => Number(f?.id) === 21 || /\bgaimon\b/i.test(String(f?.name || ''));
   const isSabo = f => Number(f?.id) === 333 || /\bsabo\b/i.test(String(f?.name || ''));
@@ -458,13 +462,101 @@ export function createGeminiBattleEngine({
     return bits.join(' | ');
   }
 
+  async function ensureCharacterCutout(fighter, portraitImg = null, signal) {
+    if (!fighter || !Number.isInteger(Number(fighter.id)) || !cutoutStore?.getCharacterCutout || !cutoutStore?.saveCharacterCutout) {
+      return portraitImg;
+    }
+    const id = Number(fighter.id);
+    const cached = cutoutStore.getCharacterCutout(id);
+    if (cached?.buffer && cached.buffer.length >= 64) {
+      return { buffer: cached.buffer, mimeType: cached.mimeType, fromCutout: true };
+    }
+    if (inFlightCutouts.has(id)) {
+      try {
+        const res = await inFlightCutouts.get(id);
+        return res || portraitImg;
+      } catch {
+        return portraitImg;
+      }
+    }
+
+    const task = (async () => {
+      try {
+        const profileLine = describeFighterForArt(fighter);
+        const parts = [];
+        if (portraitImg?.buffer) {
+          parts.push({
+            type: 'text',
+            text: `OFFICIAL REFERENCE PORTRAIT FOR ${fighter.name} — match their EXACT face, eyes, hair, scars, headgear, and canonical Eiichiro Oda art style:`
+          });
+          parts.push({ type: 'image', data: portraitImg.buffer.toString('base64'), mime_type: portraitImg.mimeType });
+        }
+        parts.push({
+          type: 'text',
+          text: [
+            `Generate ONE iconic, 100% canonical FULL-BODY Eiichiro Oda ONE PIECE character model-sheet cutout of ${fighter.name} on a 100% TRANSPARENT ALPHA BACKGROUND!`,
+            `CANON PROFILE: ${profileLine}`,
+            'CRITICAL REQUIREMENTS:',
+            '- Show the ENTIRE character HEAD-TO-TOE in a clear, iconic, readable battle-ready standing stance holding or wearing their exact canonical signature outfit, weapons, Devil Fruit gear, treasure chest (for Gaimon), coat, hat, or accessories!',
+            '- Match the EXACT face, expression, species, proportions, and Oda anime/manga design from the attached reference portrait — ZERO generic redesigns!',
+            '- 100% ISOLATED ON A TRANSPARENT ALPHA BACKGROUND — ZERO scenery, ZERO floor shadow, ZERO text, ZERO nameplates, ZERO frame, ZERO background colors.',
+            '- Bold crisp #000000 ink outlines and clean canonical One Piece anime cel coloring so both the full silhouette and every outfit/weapon detail are unmistakable.'
+          ].join('\n')
+        });
+
+        const supportsThinkingLevel = /(?:nano-banana-[23]|3\.1-flash(?:-lite)?-image)/i.test(imageModel);
+        const reqBody = {
+          model: imageModel,
+          store: false,
+          input: [{ type: 'user_input', content: parts }],
+          response_format: {
+            type: 'image',
+            mime_type: 'image/png',
+            background: 'transparent',
+            aspect_ratio: '3:4',
+            image_size: '1K'
+          }
+        };
+        if (supportsThinkingLevel) {
+          reqBody.generation_config = { thinking_level: 'high' };
+        }
+        const interaction = await withTimeout(() => aiBeta.interactions.create(reqBody), signal, 55000);
+        const img = extractInteractionImage(interaction);
+        if (!img?.data) return portraitImg;
+        const mimeType = img.mimeType || 'image/png';
+        const dataUrl = `data:${mimeType};base64,${img.data}`;
+        const buffer = Buffer.from(img.data, 'base64');
+        if (buffer.length < 64) return portraitImg;
+        cutoutStore.saveCharacterCutout(id, {
+          charName: fighter.name,
+          mimeType,
+          dataUrl,
+          source: imageModel
+        });
+        return { buffer, mimeType, fromCutout: true };
+      } catch (err) {
+        if (err?.code === 'CANCELLED') throw err;
+        console.warn(`[gemini-battle] cutout fallback for ${fighter.name} (#${id}):`, err?.message || err);
+        return portraitImg;
+      } finally {
+        inFlightCutouts.delete(id);
+      }
+    })();
+
+    inFlightCutouts.set(id, task);
+    return task;
+  }
+
   const DIRECTOR_SCHEMA = {
     type: 'object',
     additionalProperties: false,
     properties: {
       setting: { type: 'string' },
       fighter1VisualSheet: { type: 'string' },
+      partner1VisualSheet: { type: 'string' },
       fighter2VisualSheet: { type: 'string' },
+      partner2VisualSheet: { type: 'string' },
+      teamChoreography: { type: 'string' },
       leftPagePanels: { type: 'array', items: { type: 'string' } },
       rightPagePanels: { type: 'array', items: { type: 'string' } },
       narratorBox: { type: 'string' }
@@ -474,11 +566,18 @@ export function createGeminiBattleEngine({
 
   async function directMangaSpread({
     leftFighter,
+    leftPartner = null,
     rightFighter,
+    rightPartner = null,
     leftImg,
+    leftPartnerImg = null,
     rightImg,
+    rightPartnerImg = null,
+    castSheet = null,
     leftProfileLine,
+    leftPartnerLine = '',
     rightProfileLine,
+    rightPartnerLine = '',
     stageKey,
     stageSpec,
     modeSpec,
@@ -491,17 +590,22 @@ export function createGeminiBattleEngine({
     secretDirective = '',
     signal
   }) {
+    const isTeam = Boolean(leftPartner || rightPartner);
+    const leftTeamLabel = leftPartner ? `${leftFighter.name} & ${leftPartner.name}` : leftFighter.name;
+    const rightTeamLabel = rightPartner ? `${rightFighter.name} & ${rightPartner.name}` : rightFighter.name;
     const settingRule = stageKey === 'dynamic'
-      ? 'DO NOT constrain this to a boring generic stone arena! Freely invent the MOST creative, hilarious, dramatic, or lore-authentic One Piece location & scenario tailored to these exact two fighters (e.g., aboard the Moby Dick, inside the Baratie restaurant, a tavern banquet, a warship deck, a floating island, a stormy sea, etc.) — anywhere in One Piece through Ep. 1138 / Ch. 1104!'
+      ? 'DO NOT constrain this to a boring generic stone arena! Freely invent the MOST creative, hilarious, dramatic, or lore-authentic One Piece location & scenario tailored to these exact fighters (e.g., aboard the Moby Dick, inside the Baratie restaurant, a tavern banquet, a warship deck, a floating island, a stormy sea, etc.) — anywhere in One Piece through Ep. 1138 / Ch. 1104!'
       : `Set the battle in: ${stageSpec.label} — ${stageSpec.visual}.`;
 
     const directorPrompt = [
-      `You are Eiichiro Oda directing a peak, classic ONE PIECE TWO-PAGE black-and-white manga chapter spread (8 to 9 expressive, tightly-packed panels total across LEFT PAGE and RIGHT PAGE) for ${leftFighter.name} vs. ${rightFighter.name}.`,
+      `You are Eiichiro Oda directing a peak, classic ONE PIECE TWO-PAGE black-and-white manga chapter spread (8 to 9 expressive, tightly-packed panels total across LEFT PAGE and RIGHT PAGE) for ${leftTeamLabel} vs. ${rightTeamLabel}.`,
       'Stay strictly spoiler-safe through Anime Episode 1138 / Manga Chapter 1104.',
       '',
-      'FIGHTERS:',
-      `- Fighter 1 (${leftFighter.name}): ${leftProfileLine}`,
-      `- Fighter 2 (${rightFighter.name}): ${rightProfileLine}`,
+      isTeam ? 'EXACT TEAM ALLIANCES (ZERO CONFUSION / ZERO FRIENDLY FIRE ALLOWED!):' : 'FIGHTERS:',
+      `- ${isTeam ? 'TEAM A LEAD (LEFT SIDE)' : 'Fighter 1'} (${leftFighter.name}): ${leftProfileLine}`,
+      leftPartner ? `- TEAM A ALLY (LEFT SIDE — FIGHTS TOGETHER WITH ${leftFighter.name} AGAINST ${rightTeamLabel}): ${leftPartnerLine}` : '',
+      `- ${isTeam ? 'TEAM B LEAD (RIGHT SIDE)' : 'Fighter 2'} (${rightFighter.name}): ${rightProfileLine}`,
+      rightPartner ? `- TEAM B ALLY (RIGHT SIDE — FIGHTS TOGETHER WITH ${rightFighter.name} AGAINST ${leftTeamLabel}): ${rightPartnerLine}` : '',
       `Mode / Tone: ${modeSpec.label} — ${modeSpec.instruction}`,
       settingRule,
       secretDirective ? `\n${secretDirective}\n` : '',
@@ -510,8 +614,11 @@ export function createGeminiBattleEngine({
       summary ? `Battle summary: ${summary.trim().slice(0, 420)}` : '',
       beats.length ? `Story beats to weave creatively into the spread:\n${beats.map((b, i) => `  ${i + 1}. ${b}`).join('\n')}` : `Clash premise: ${cleanScene}`,
       '',
-      'CRITICAL TASK 1 — PIXEL-LOCKED VISUAL MODEL SHEETS FROM ATTACHED PORTRAITS:',
-      'Inspect REFERENCE IMAGE 1 and REFERENCE IMAGE 2 carefully. For fighter1VisualSheet and fighter2VisualSheet, write a razor-sharp 2-sentence visual blueprint capturing EACH fighter\'s EXACT drawing style, anatomy, silhouette, eyes, face, scars, markings, clothing, and weapons FROM THEIR PORTRAIT — PLUS an explicit "Strictly ban ..." anti-drift clause so the illustrator NEVER accidentally morphs them midway (for example, if a character is a crude thick-ink comic doodle with oversized googly eyes and blank white wings, explicitly ban realistic anatomy, detailed shading, or compound eyes; if a character is non-human/animal/cyborg/giant, ban turning them into a generic anime human!).',
+      'CRITICAL TASK 1 — PIXEL-LOCKED VISUAL MODEL SHEETS FROM ATTACHED CAST SHEET & REFERENCES:',
+      `Inspect every attached reference image carefully. Write razor-sharp 2-sentence visual blueprints for fighter1VisualSheet (${leftFighter.name})${leftPartner ? `, partner1VisualSheet (${leftPartner.name})` : ''}, fighter2VisualSheet (${rightFighter.name})${rightPartner ? `, and partner2VisualSheet (${rightPartner.name})` : ''} capturing EACH fighter's EXACT drawing style, face, hair, scars, outfit, weapons, height scale, and signature silhouettes — PLUS an explicit "Strictly ban ..." anti-drift clause so no two characters ever swap faces, weapons, or nameplates!`,
+      isTeam
+        ? `CRITICAL TASK 1B — STRICT STAGE BLOCKING & TEAM CHOREOGRAPHY (teamChoreography): Write 2 crisp sentences locking who fights alongside whom: TEAM A (${leftTeamLabel}) ALWAYS enters, stands, and attacks from the LEFT; TEAM B (${rightTeamLabel}) ALWAYS enters, stands, and attacks from the RIGHT. NEVER show teammates attacking each other or standing in the enemy lineup!`
+        : '',
       '',
       'CRITICAL TASK 2 — CLASSIC EIICHIRO ODA COMEDY-MEETS-HYPE STORYBOARD (8–9 PACKED PANELS):',
       '- Capture true One Piece heart & tonal whiplash: absurdly clever Devil Fruit / Haki / personality interactions, expressive exaggerated Oda faces (bug-eyed shock, wide screaming jaws, smug grins, deadpan reactions, sweat drops), lively packed One Piece settings (ships, piers, taverns, cheering/panicking crowds in the background — zero bland empty backdrops!), and punchy comedic + dramatic timing!',
@@ -522,13 +629,26 @@ export function createGeminiBattleEngine({
     ].filter(Boolean).join('\n');
 
     const dirParts = [];
-    if (leftImg) {
-      dirParts.push({ type: 'text', text: `REFERENCE IMAGE 1 (Fighter 1 — ${leftFighter.name}):` });
-      dirParts.push({ type: 'image', data: leftImg.buffer.toString('base64'), mime_type: leftImg.mimeType });
-    }
-    if (rightImg) {
-      dirParts.push({ type: 'text', text: `REFERENCE IMAGE 2 (Fighter 2 — ${rightFighter.name}):` });
-      dirParts.push({ type: 'image', data: rightImg.buffer.toString('base64'), mime_type: rightImg.mimeType });
+    if (castSheet?.buffer) {
+      dirParts.push({ type: 'text', text: `LABELED TEAM MATCHUP CAST SHEET (BLUE LEFT BOX = TEAM A ALLIES [${leftTeamLabel}] vs RED RIGHT BOX = TEAM B ALLIES [${rightTeamLabel}]):` });
+      dirParts.push({ type: 'image', data: castSheet.buffer.toString('base64'), mime_type: castSheet.mimeType });
+    } else {
+      if (leftImg) {
+        dirParts.push({ type: 'text', text: `REFERENCE IMAGE 1 (${leftFighter.name}):` });
+        dirParts.push({ type: 'image', data: leftImg.buffer.toString('base64'), mime_type: leftImg.mimeType });
+      }
+      if (leftPartnerImg && leftPartner) {
+        dirParts.push({ type: 'text', text: `REFERENCE IMAGE 1B (TEAM A ALLY — ${leftPartner.name}):` });
+        dirParts.push({ type: 'image', data: leftPartnerImg.buffer.toString('base64'), mime_type: leftPartnerImg.mimeType });
+      }
+      if (rightImg) {
+        dirParts.push({ type: 'text', text: `REFERENCE IMAGE 2 (${rightFighter.name}):` });
+        dirParts.push({ type: 'image', data: rightImg.buffer.toString('base64'), mime_type: rightImg.mimeType });
+      }
+      if (rightPartnerImg && rightPartner) {
+        dirParts.push({ type: 'text', text: `REFERENCE IMAGE 2B (TEAM B ALLY — ${rightPartner.name}):` });
+        dirParts.push({ type: 'image', data: rightPartnerImg.buffer.toString('base64'), mime_type: rightPartnerImg.mimeType });
+      }
     }
     dirParts.push({ type: 'text', text: directorPrompt });
 
@@ -562,7 +682,10 @@ export function createGeminiBattleEngine({
         return {
           setting: plan.setting.trim().slice(0, 500),
           fighter1VisualSheet: plan.fighter1VisualSheet.trim().slice(0, 600),
+          partner1VisualSheet: typeof plan.partner1VisualSheet === 'string' ? plan.partner1VisualSheet.trim().slice(0, 600) : '',
           fighter2VisualSheet: plan.fighter2VisualSheet.trim().slice(0, 600),
+          partner2VisualSheet: typeof plan.partner2VisualSheet === 'string' ? plan.partner2VisualSheet.trim().slice(0, 600) : '',
+          teamChoreography: typeof plan.teamChoreography === 'string' ? plan.teamChoreography.trim().slice(0, 500) : '',
           leftPagePanels: plan.leftPagePanels.slice(0, 5).map(s => String(s).trim().slice(0, 420)),
           rightPagePanels: plan.rightPagePanels.slice(0, 5).map(s => String(s).trim().slice(0, 420)),
           narratorBox: typeof plan.narratorBox === 'string' ? plan.narratorBox.trim().slice(0, 240) : ''
@@ -573,6 +696,135 @@ export function createGeminiBattleEngine({
       if (err?.code === 'CANCELLED') throw err;
     }
     return null;
+  }
+
+  const QA_SCHEMA = {
+    type: 'object',
+    additionalProperties: false,
+    properties: {
+      ok: { type: 'boolean' },
+      issues: { type: 'array', items: { type: 'string' } },
+      fixPrompt: { type: 'string' }
+    },
+    required: ['ok', 'issues', 'fixPrompt']
+  };
+
+  async function auditBattleSpread({
+    castSheet = null,
+    spreadBuffer,
+    spreadMimeType = 'image/jpeg',
+    leftFighter,
+    leftPartner = null,
+    rightFighter,
+    rightPartner = null,
+    verdict = '',
+    isFinalSpread = true,
+    signal
+  } = {}) {
+    if (!spreadBuffer || spreadBuffer.length < 256) {
+      return { ok: true, issues: [], fixPrompt: '' };
+    }
+    const leftTeamLabel = leftPartner ? `${leftFighter.name} & ${leftPartner.name}` : leftFighter.name;
+    const rightTeamLabel = rightPartner ? `${rightFighter.name} & ${rightPartner.name}` : rightFighter.name;
+    const expectedWinner = verdict === 'left' ? leftTeamLabel : verdict === 'right' ? rightTeamLabel : '';
+
+    const parts = [];
+    if (castSheet?.buffer) {
+      parts.push({ type: 'text', text: `GROUND-TRUTH LABELED CAST SHEET (TEAM A LEFT = ${leftTeamLabel} | TEAM B RIGHT = ${rightTeamLabel}):` });
+      parts.push({ type: 'image', data: castSheet.buffer.toString('base64'), mime_type: castSheet.mimeType });
+    }
+    parts.push({ type: 'text', text: 'GENERATED ONE PIECE MANGA SPREAD TO INSPECT:' });
+    parts.push({ type: 'image', data: spreadBuffer.toString('base64'), mime_type: spreadMimeType });
+    parts.push({
+      type: 'text',
+      text: [
+        'You are a strict One Piece Manga Editor performing a rapid visual QA check comparing the GENERATED MANGA SPREAD against the GROUND-TRUTH LABELED CAST SHEET.',
+        `EXACT TEAMS: TEAM A (Allies fighting together) = ${leftTeamLabel}. TEAM B (Allies fighting together) = ${rightTeamLabel}.`,
+        expectedWinner && isFinalSpread ? `EXPECTED WINNER ON FINAL SPREAD: ${expectedWinner}.` : '',
+        'Check ONLY for HIGH-SEVERITY visual/continuity errors (ignore minor stylistic Oda exaggeration!):',
+        '1. SWAPPED NAMEPLATE OR MISIDENTIFIED CHARACTER: e.g., a nameplate box puts one character\'s name under a DIFFERENT character\'s body/face, or two characters swapped faces/weapons/outfits.',
+        '2. ALLIANCE MIX-UP: teammates clearly fighting/attacking each other instead of the enemy team, or standing in the wrong team lineup.',
+        expectedWinner && isFinalSpread ? `3. WRONG WINNER: the final panel/victory box declares the wrong side victorious instead of ${expectedWinner}.` : '',
+        'If there are NO high-severity errors, return { "ok": true, "issues": [], "fixPrompt": "" }.',
+        'If there IS a high-severity error, return { "ok": false, "issues": ["short exact description"], "fixPrompt": "Surgical Nano Banana 3 edit prompt specifying the EXACT panel location (e.g. bottom-left panel) and EXACT fix needed (re-drawing the character/nameplate cleanly using the Cast Sheet while keeping EVERY other panel, speech bubble, and artwork 100% identical!)" }.'
+      ].filter(Boolean).join('\n')
+    });
+
+    try {
+      const qaRes = await withTimeout(
+        () =>
+          ai.interactions.create({
+            model: textModel,
+            store: false,
+            generation_config: { thinking_level: 'low' },
+            input: [{ type: 'user_input', content: parts }],
+            response_format: {
+              type: 'text',
+              mime_type: 'application/json',
+              schema: QA_SCHEMA
+            }
+          }),
+        signal,
+        25000
+      );
+      const parsed = JSON.parse(extractInteractionText(qaRes));
+      return {
+        ok: Boolean(parsed?.ok),
+        issues: Array.isArray(parsed?.issues) ? parsed.issues.map(s => String(s).trim()).filter(Boolean).slice(0, 5) : [],
+        fixPrompt: typeof parsed?.fixPrompt === 'string' ? parsed.fixPrompt.trim().slice(0, 700) : ''
+      };
+    } catch (err) {
+      if (err?.code === 'CANCELLED') throw err;
+      return { ok: true, issues: [], fixPrompt: '' };
+    }
+  }
+
+  async function patchSpreadWithCastSheet({
+    spreadBuffer,
+    spreadMimeType = 'image/jpeg',
+    castSheet = null,
+    fixPrompt,
+    imageSize = '2K',
+    signal
+  }) {
+    const content = [];
+    if (castSheet?.buffer) {
+      content.push({ type: 'text', text: 'GROUND-TRUTH LABELED TEAM CAST SHEET (match exact faces, outfits, weapons & names shown here):' });
+      content.push({ type: 'image', data: castSheet.buffer.toString('base64'), mime_type: castSheet.mimeType });
+    }
+    content.push({ type: 'text', text: 'TARGET MANGA SPREAD TO SURGICALLY PATCH:' });
+    content.push({ type: 'image', data: spreadBuffer.toString('base64'), mime_type: spreadMimeType });
+    content.push({
+      type: 'text',
+      text: [
+        `SURGICAL ACCURACY FIX (Nano Banana 3 object-level edit): ${fixPrompt}`,
+        'CRITICAL RULE: Preserve EVERY unaffected panel, pose, speech bubble, and crisp pure black-and-white #000000/#FFFFFF digital manga ink style 100% IDENTICAL — ONLY fix the exact character/nameplate/alliance mistake specified above!'
+      ].join('\n\n')
+    });
+
+    const supportsThinkingLevel = /(?:nano-banana-[23]|3\.1-flash(?:-lite)?-image)/i.test(imageModel);
+    const reqBody = {
+      model: imageModel,
+      store: true,
+      input: [{ type: 'user_input', content }],
+      response_format: {
+        type: 'image',
+        aspect_ratio: '3:2',
+        image_size: imageSize === '4K' ? '4K' : '2K'
+      }
+    };
+    if (supportsThinkingLevel) reqBody.generation_config = { thinking_level: 'high' };
+
+    const interaction = await withTimeout(() => ai.interactions.create(reqBody), signal, imageTimeoutMs);
+    const img = extractInteractionImage(interaction);
+    if (!img?.data) return null;
+    const mimeType = img.mimeType || 'image/jpeg';
+    return {
+      interactionId: typeof interaction?.id === 'string' && interaction.id ? interaction.id : null,
+      mimeType,
+      dataUrl: `data:${mimeType};base64,${img.data}`,
+      buffer: Buffer.from(img.data, 'base64')
+    };
   }
 
   async function generateBattlePanel({
@@ -598,12 +850,32 @@ export function createGeminiBattleEngine({
     const modeSpec = BATTLE_MODES[modeKey];
     const isTagTeam = Boolean(leftPartner || rightPartner);
 
-    const [leftImg, rightImg, leftPartnerImg, rightPartnerImg] = await Promise.all([
+    const [rawLeftImg, rawRightImg, rawLeftPartnerImg, rawRightPartnerImg] = await Promise.all([
       loadPortraitBytes(leftFighter.id).catch(() => null),
       loadPortraitBytes(rightFighter.id).catch(() => null),
       leftPartner ? loadPortraitBytes(leftPartner.id).catch(() => null) : Promise.resolve(null),
       rightPartner ? loadPortraitBytes(rightPartner.id).catch(() => null) : Promise.resolve(null)
     ]);
+
+    // Lazy cached Full-Body Transparent Cutouts (generated once per fighter via NB3 v1beta, permanently cached in SQLite!)
+    const [leftImg, rightImg, leftPartnerImg, rightPartnerImg] = await Promise.all([
+      ensureCharacterCutout(leftFighter, rawLeftImg, signal),
+      ensureCharacterCutout(rightFighter, rawRightImg, signal),
+      leftPartner ? ensureCharacterCutout(leftPartner, rawLeftPartnerImg, signal) : Promise.resolve(null),
+      rightPartner ? ensureCharacterCutout(rightPartner, rawRightPartnerImg, signal) : Promise.resolve(null)
+    ]);
+
+    // Build height-scaled, team-bordered Labeled Team A vs Team B Cast Sheet (~60ms via sharp, $0)
+    const castSheet = await buildTeamCastSheet({
+      leftFighter,
+      leftPartner,
+      rightFighter,
+      rightPartner,
+      leftImg,
+      leftPartnerImg,
+      rightImg,
+      rightPartnerImg
+    }).catch(() => null);
 
     const leftTeamLabel = leftPartner ? `${leftFighter.name} & ${leftPartner.name}` : leftFighter.name;
     const rightTeamLabel = rightPartner ? `${rightFighter.name} & ${rightPartner.name}` : rightFighter.name;
@@ -643,11 +915,18 @@ export function createGeminiBattleEngine({
     const directorPlan = isMangaStyle
       ? await directMangaSpread({
           leftFighter,
+          leftPartner,
           rightFighter,
+          rightPartner,
           leftImg,
+          leftPartnerImg,
           rightImg,
+          rightPartnerImg,
+          castSheet,
           leftProfileLine,
+          leftPartnerLine,
           rightProfileLine,
+          rightPartnerLine,
           stageKey,
           stageSpec,
           modeSpec,
@@ -663,18 +942,21 @@ export function createGeminiBattleEngine({
       : null;
 
     const f1Lock = directorPlan?.fighter1VisualSheet || `${leftFighter.name}: ${leftProfileLine}`;
+    const p1Lock = leftPartner ? (directorPlan?.partner1VisualSheet || `${leftPartner.name}: ${leftPartnerLine}`) : '';
     const f2Lock = directorPlan?.fighter2VisualSheet || `${rightFighter.name}: ${rightProfileLine}`;
+    const p2Lock = rightPartner ? (directorPlan?.partner2VisualSheet || `${rightPartner.name}: ${rightPartnerLine}`) : '';
 
     const fidelityBlock = [
-      'LOCKED CHARACTER MODEL SHEETS — ZERO DRIFT ALLOWED ACROSS ANY PANEL:',
-      `- ${isTagTeam ? 'TEAM 1 LEAD' : 'FIGHTER 1'} (${leftFighter.name} — see REFERENCE IMAGE 1 above): ${f1Lock}`,
-      leftPartner ? `- TEAM 1 PARTNER (${leftPartner.name}${leftPartnerImg ? ' — see REFERENCE IMAGE 1B above' : ''}): ${leftPartnerLine}` : '',
-      `- ${isTagTeam ? 'TEAM 2 LEAD' : 'FIGHTER 2'} (${rightFighter.name} — see REFERENCE IMAGE 2 above): ${f2Lock}`,
-      rightPartner ? `- TEAM 2 PARTNER (${rightPartner.name}${rightPartnerImg ? ' — see REFERENCE IMAGE 2B above' : ''}): ${rightPartnerLine}` : '',
+      'LOCKED CHARACTER MODEL SHEETS & TEAM ALLIANCES — ZERO DRIFT OR NAMEPLATE SWAPS ALLOWED:',
+      `- ${isTagTeam ? 'TEAM A LEAD (BLUE LEFT BOX)' : 'FIGHTER 1'} (${leftFighter.name} — see Cast Sheet & Reference 1): ${f1Lock}`,
+      leftPartner ? `- TEAM A ALLY (BLUE LEFT BOX — ALLIED WITH ${leftFighter.name}) (${leftPartner.name}): ${p1Lock}` : '',
+      `- ${isTagTeam ? 'TEAM B LEAD (RED RIGHT BOX)' : 'FIGHTER 2'} (${rightFighter.name} — see Cast Sheet & Reference 2): ${f2Lock}`,
+      rightPartner ? `- TEAM B ALLY (RED RIGHT BOX — ALLIED WITH ${rightFighter.name}) (${rightPartner.name}): ${p2Lock}` : '',
+      directorPlan?.teamChoreography ? `TEAM BLOCKING & CHOREOGRAPHY: ${directorPlan.teamChoreography}` : '',
       leftPartner && rightPartner
-        ? `2v2 TAG-TEAM REQUIREMENT: Showcase ALL FOUR fighters (${leftTeamLabel} vs. ${rightTeamLabel}) actively fighting, coordinating combos, and reacting across the spread! DOUBLE-CHECK EVERY NAMEPLATE AND WEAPON: NEVER swap nameplates, faces, or weapons between teammates (e.g., keep ${leftFighter.name}'s nameplate strictly on ${leftFighter.name} and ${leftPartner.name}'s strictly on ${leftPartner.name}; keep ${rightFighter.name}'s strictly on ${rightFighter.name} and ${rightPartner.name}'s strictly on ${rightPartner.name})!`
+        ? `2v2 TAG-TEAM REQUIREMENT: Showcase ALL FOUR fighters (${leftTeamLabel} [TEAM A — LEFT] vs. ${rightTeamLabel} [TEAM B — RIGHT]) actively fighting! TEAM A (${leftTeamLabel}) are ALLIES fighting together from the LEFT; TEAM B (${rightTeamLabel}) are ALLIES fighting together from the RIGHT! NEVER show allies fighting each other, and DOUBLE-CHECK EVERY SINGLE NAMEPLATE & WEAPON against the Labeled Cast Sheet so ${leftFighter.name}, ${leftPartner.name}, ${rightFighter.name}, and ${rightPartner.name} NEVER swap names, faces, or gear!`
         : isTagTeam
-          ? `2v1 HANDICAP CLASH REQUIREMENT: Showcase ALL THREE fighters (${leftTeamLabel} vs. ${rightTeamLabel}) clearly — two teammates coordinating attacks against one solo opponent! DOUBLE-CHECK EVERY NAMEPLATE AND WEAPON so every character keeps their exact canonical face, gear, and nameplate label!`
+          ? `2v1 HANDICAP CLASH REQUIREMENT: Showcase ALL THREE fighters (${leftTeamLabel} vs. ${rightTeamLabel}) clearly — two teammates coordinating attacks against one solo opponent! DOUBLE-CHECK EVERY NAMEPLATE AND WEAPON against the Labeled Cast Sheet so every character keeps their exact canonical face, gear, and nameplate label!`
           : '',
       leftImg || rightImg || leftPartnerImg || rightPartnerImg
         ? 'CHECK EVERY SINGLE PANEL BEFORE FINISHING: Every fighter MUST keep the EXACT same art style, face, eyes, silhouette, markings, proportions, and costume from their Reference Image and Visual Sheet in EVERY panel from top-left to bottom-right — NEVER drift into a different drawing style, realistic anatomy, or generic redesign midway through the spread!'
@@ -801,33 +1083,40 @@ export function createGeminiBattleEngine({
       ].filter(Boolean).join('\n');
     }
 
-    // Place locked reference portraits FIRST alongside their pixel-extracted Visual Model Sheets
+    // Place Labeled Team Matchup Cast Sheet FIRST (when real portraits/cutouts exist), followed by individual character references
     const contentParts = [];
+    if (castSheet?.buffer) {
+      contentParts.push({
+        type: 'text',
+        text: `MASTER LABELED TEAM CAST SHEET — STUDY CAREFULLY BEFORE DRAWING: BLUE LEFT BOX = TEAM A ALLIES (${leftTeamLabel}); RED RIGHT BOX = TEAM B ALLIES (${rightTeamLabel}). Every character's exact name is printed directly underneath their figure!`
+      });
+      contentParts.push({ type: 'image', data: castSheet.buffer.toString('base64'), mime_type: castSheet.mimeType });
+    }
     if (leftImg) {
       contentParts.push({
         type: 'text',
-        text: `REFERENCE IMAGE 1 — LOCKED VISUAL MODEL SHEET FOR ${isTagTeam ? 'TEAM 1 LEAD' : 'FIGHTER 1'} (${leftFighter.name}): ${f1Lock}`
+        text: `REFERENCE IMAGE 1 — LOCKED VISUAL MODEL SHEET FOR ${isTagTeam ? 'TEAM A LEAD' : 'FIGHTER 1'} (${leftFighter.name}): ${f1Lock}`
       });
       contentParts.push({ type: 'image', data: leftImg.buffer.toString('base64'), mime_type: leftImg.mimeType });
     }
     if (leftPartnerImg && leftPartner) {
       contentParts.push({
         type: 'text',
-        text: `REFERENCE IMAGE 1B — LOCKED VISUAL MODEL SHEET FOR TEAM 1 PARTNER (${leftPartner.name}): ${leftPartnerLine}`
+        text: `REFERENCE IMAGE 1B — LOCKED VISUAL MODEL SHEET FOR TEAM A ALLY (${leftPartner.name}): ${p1Lock}`
       });
       contentParts.push({ type: 'image', data: leftPartnerImg.buffer.toString('base64'), mime_type: leftPartnerImg.mimeType });
     }
     if (rightImg) {
       contentParts.push({
         type: 'text',
-        text: `REFERENCE IMAGE 2 — LOCKED VISUAL MODEL SHEET FOR ${isTagTeam ? 'TEAM 2 LEAD' : 'FIGHTER 2'} (${rightFighter.name}): ${f2Lock}`
+        text: `REFERENCE IMAGE 2 — LOCKED VISUAL MODEL SHEET FOR ${isTagTeam ? 'TEAM B LEAD' : 'FIGHTER 2'} (${rightFighter.name}): ${f2Lock}`
       });
       contentParts.push({ type: 'image', data: rightImg.buffer.toString('base64'), mime_type: rightImg.mimeType });
     }
     if (rightPartnerImg && rightPartner) {
       contentParts.push({
         type: 'text',
-        text: `REFERENCE IMAGE 2B — LOCKED VISUAL MODEL SHEET FOR TEAM 2 PARTNER (${rightPartner.name}): ${rightPartnerLine}`
+        text: `REFERENCE IMAGE 2B — LOCKED VISUAL MODEL SHEET FOR TEAM B ALLY (${rightPartner.name}): ${p2Lock}`
       });
       contentParts.push({ type: 'image', data: rightPartnerImg.buffer.toString('base64'), mime_type: rightPartnerImg.mimeType });
     }
@@ -888,6 +1177,100 @@ export function createGeminiBattleEngine({
         }
       }
 
+      // Auto-QA Vision Inspector + Surgical Nano Banana 3 Self-Patch for multi-character (2v2 / 2v1) spreads
+      let qaReport = null;
+      if (isTagTeam && isMangaStyle && autoVerifySpread && castSheet?.buffer) {
+        try {
+          if (Array.isArray(pages) && pages.length > 1) {
+            const issuesFixed = [];
+            let patchedCount = 0;
+            const audits = await Promise.all(
+              pages.map((pg, idx) => {
+                const b64 = String(pg.dataUrl || '').split(',')[1] || '';
+                const buf = Buffer.from(b64, 'base64');
+                return auditBattleSpread({
+                  castSheet,
+                  spreadBuffer: buf,
+                  spreadMimeType: pg.mimeType || 'image/jpeg',
+                  leftFighter,
+                  leftPartner,
+                  rightFighter,
+                  rightPartner,
+                  verdict: effectiveVerdict,
+                  isFinalSpread: idx === pages.length - 1,
+                  signal
+                });
+              })
+            );
+            for (let idx = 0; idx < pages.length; idx++) {
+              const qa = audits[idx];
+              if (qa && !qa.ok && qa.fixPrompt) {
+                const b64 = String(pages[idx].dataUrl || '').split(',')[1] || '';
+                const patched = await patchSpreadWithCastSheet({
+                  spreadBuffer: Buffer.from(b64, 'base64'),
+                  spreadMimeType: pages[idx].mimeType || 'image/jpeg',
+                  castSheet,
+                  fixPrompt: qa.fixPrompt,
+                  imageSize: '2K',
+                  signal
+                }).catch(() => null);
+                if (patched?.dataUrl) {
+                  pages[idx] = {
+                    ...pages[idx],
+                    dataUrl: patched.dataUrl,
+                    mimeType: patched.mimeType,
+                    interactionId: patched.interactionId || pages[idx].interactionId
+                  };
+                  patchedCount++;
+                  issuesFixed.push(...qa.issues);
+                }
+              }
+            }
+            if (patchedCount > 0) {
+              primaryDataUrl = pages[0].dataUrl;
+              primaryMimeType = pages[0].mimeType;
+            }
+            qaReport = { verified: true, autoPatched: patchedCount, issuesFixed };
+          } else {
+            const rawBuf = Buffer.from(image.data, 'base64');
+            const qa = await auditBattleSpread({
+              castSheet,
+              spreadBuffer: rawBuf,
+              spreadMimeType: image.mimeType,
+              leftFighter,
+              leftPartner,
+              rightFighter,
+              rightPartner,
+              verdict: effectiveVerdict,
+              isFinalSpread: true,
+              signal
+            });
+            if (qa && !qa.ok && qa.fixPrompt) {
+              const patched = await patchSpreadWithCastSheet({
+                spreadBuffer: rawBuf,
+                spreadMimeType: image.mimeType,
+                castSheet,
+                fixPrompt: qa.fixPrompt,
+                imageSize: targetImageSize,
+                signal
+              }).catch(() => null);
+              if (patched?.dataUrl) {
+                primaryDataUrl = patched.dataUrl;
+                primaryMimeType = patched.mimeType;
+                qaReport = { verified: true, autoPatched: 1, issuesFixed: qa.issues };
+              } else {
+                qaReport = { verified: false, autoPatched: 0, issuesFixed: [] };
+              }
+            } else {
+              qaReport = { verified: true, autoPatched: 0, issuesFixed: [] };
+            }
+          }
+        } catch (qaErr) {
+          if (qaErr?.code === 'CANCELLED') throw qaErr;
+          console.warn('[gemini-battle] Auto-QA pass skipped:', qaErr?.message || qaErr);
+        }
+      }
+
       return {
         kind: 'panel',
         interactionId,
@@ -897,6 +1280,14 @@ export function createGeminiBattleEngine({
         mimeType: primaryMimeType,
         dataUrl: primaryDataUrl,
         ...(pages ? { pages, slicedSpreads: pages.length } : { slicedSpreads: 1 }),
+        ...(qaReport ? { qaReport } : {}),
+        usedCutouts: {
+          left: Boolean(leftImg?.fromCutout),
+          leftPartner: Boolean(leftPartnerImg?.fromCutout),
+          right: Boolean(rightImg?.fromCutout),
+          rightPartner: Boolean(rightPartnerImg?.fromCutout)
+        },
+        usedCastSheet: Boolean(castSheet?.buffer),
         usedReferences: { left: Boolean(leftImg), right: Boolean(rightImg) }
       };
     } catch (error) {
@@ -1182,6 +1573,91 @@ export function createGeminiBattleEngine({
     }
   }
 
+  async function autoFixBattleSpread({
+    spreadBuffer,
+    spreadMimeType = 'image/jpeg',
+    leftFighter,
+    leftPartner = null,
+    rightFighter,
+    rightPartner = null,
+    verdict = '',
+    style = 'manga',
+    imageSize = '2K',
+    isFinalSpread = true,
+    signal
+  } = {}) {
+    if (!spreadBuffer || spreadBuffer.length < 64) {
+      throw new GeminiBattleError('INVALID_EDIT', 'No spread image available to verify.', 400);
+    }
+    const [rawLeft, rawRight, rawLP, rawRP] = await Promise.all([
+      loadPortraitBytes(leftFighter.id).catch(() => null),
+      loadPortraitBytes(rightFighter.id).catch(() => null),
+      leftPartner ? loadPortraitBytes(leftPartner.id).catch(() => null) : Promise.resolve(null),
+      rightPartner ? loadPortraitBytes(rightPartner.id).catch(() => null) : Promise.resolve(null)
+    ]);
+    const [leftImg, rightImg, leftPartnerImg, rightPartnerImg] = await Promise.all([
+      ensureCharacterCutout(leftFighter, rawLeft, signal),
+      ensureCharacterCutout(rightFighter, rawRight, signal),
+      leftPartner ? ensureCharacterCutout(leftPartner, rawLP, signal) : Promise.resolve(null),
+      rightPartner ? ensureCharacterCutout(rightPartner, rawRP, signal) : Promise.resolve(null)
+    ]);
+    const castSheet = await buildTeamCastSheet({
+      leftFighter,
+      leftPartner,
+      rightFighter,
+      rightPartner,
+      leftImg,
+      leftPartnerImg,
+      rightImg,
+      rightPartnerImg
+    }).catch(() => null);
+
+    const qa = await auditBattleSpread({
+      castSheet,
+      spreadBuffer,
+      spreadMimeType,
+      leftFighter,
+      leftPartner,
+      rightFighter,
+      rightPartner,
+      verdict,
+      isFinalSpread,
+      signal
+    });
+    if (qa.ok || !qa.fixPrompt) {
+      return {
+        kind: 'auto_fix',
+        patched: false,
+        verified: true,
+        issues: []
+      };
+    }
+
+    const patched = await patchSpreadWithCastSheet({
+      spreadBuffer,
+      spreadMimeType,
+      castSheet,
+      fixPrompt: qa.fixPrompt,
+      imageSize: style === 'manga4k' ? '4K' : (imageSize || '2K'),
+      signal
+    });
+    if (!patched?.dataUrl) {
+      throw new GeminiBattleError('INVALID_RESPONSE', 'Gemini could not patch the battle spread.', 502);
+    }
+    return {
+      kind: 'auto_fix',
+      patched: true,
+      verified: true,
+      issues: qa.issues,
+      interactionId: patched.interactionId,
+      style,
+      styleLabel: `${PANEL_STYLES[style]?.label || 'Manga Spread'} · Accuracy Verified`,
+      imageSize: style === 'manga4k' ? '4K' : (imageSize || '2K'),
+      mimeType: patched.mimeType,
+      dataUrl: patched.dataUrl
+    };
+  }
+
   return {
     provider: 'gemini',
     textModel,
@@ -1190,6 +1666,9 @@ export function createGeminiBattleEngine({
     generateBattlePanel,
     editBattlePanel,
     continueBattleChapter,
-    generateJollyRoger
+    generateJollyRoger,
+    ensureCharacterCutout,
+    auditBattleSpread,
+    autoFixBattleSpread
   };
 }

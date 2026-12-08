@@ -156,6 +156,15 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     );
 
     CREATE INDEX IF NOT EXISTS idx_battle_archive_created ON battle_archive(created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS character_cutouts (
+      char_id INTEGER PRIMARY KEY,
+      char_name TEXT NOT NULL,
+      mime_type TEXT NOT NULL,
+      data_url TEXT NOT NULL,
+      source TEXT NOT NULL DEFAULT 'nb3-v1beta',
+      created_at TEXT NOT NULL
+    );
   `);
 
   // Safe migration for existing SQLite databases created before Crew Passcodes & Crew Flair
@@ -978,6 +987,50 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     return { id: row.id, cheers: row.cheers };
   }
 
+  function getCharacterCutout(charId) {
+    const id = Number(charId);
+    if (!Number.isInteger(id) || id < 0) return null;
+    const row = db
+      .prepare('SELECT char_id, char_name, mime_type, data_url, source, created_at FROM character_cutouts WHERE char_id = ?')
+      .get(id);
+    if (!row?.data_url) return null;
+    const decoded = decodeDataUrl(row.data_url);
+    if (!decoded?.buffer) return null;
+    return {
+      charId: row.char_id,
+      charName: row.char_name,
+      mimeType: decoded.mimeType || row.mime_type || 'image/png',
+      dataUrl: row.data_url,
+      buffer: decoded.buffer,
+      source: row.source,
+      createdAt: row.created_at
+    };
+  }
+
+  function saveCharacterCutout(charId, { charName = '', mimeType = 'image/png', dataUrl = '', source = 'nb3-v1beta' } = {}) {
+    const id = Number(charId);
+    if (!Number.isInteger(id) || id < 0) return { saved: false };
+    if (typeof dataUrl !== 'string' || !/^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(dataUrl) || dataUrl.length > 8_000_000) {
+      return { saved: false };
+    }
+    const now = new Date().toISOString();
+    db.prepare(`
+      INSERT INTO character_cutouts (char_id, char_name, mime_type, data_url, source, created_at)
+      VALUES (?, ?, ?, ?, ?, ?)
+      ON CONFLICT(char_id) DO UPDATE SET
+        char_name = excluded.char_name,
+        mime_type = excluded.mime_type,
+        data_url = excluded.data_url,
+        source = excluded.source,
+        created_at = excluded.created_at
+    `).run(id, String(charName || `Character #${id}`).slice(0, 120), String(mimeType || 'image/png').slice(0, 40), dataUrl, String(source || 'nb3-v1beta').slice(0, 40), now);
+    return { saved: true, charId: id, url: `/api/character-cutout/${id}/image` };
+  }
+
+  function listCachedCutoutIds() {
+    return db.prepare('SELECT char_id FROM character_cutouts ORDER BY char_id ASC').all().map(r => r.char_id);
+  }
+
   function close() {
     db.close();
   }
@@ -990,6 +1043,9 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     getSubmission,
     setJollyRoger,
     getJollyRogerImage,
+    getCharacterCutout,
+    saveCharacterCutout,
+    listCachedCutoutIds,
     saveBattle,
     attachBattlePanel,
     attachBattlePages,

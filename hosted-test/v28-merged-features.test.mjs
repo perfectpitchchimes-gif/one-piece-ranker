@@ -2123,3 +2123,193 @@ test('Chouchou significance & space-insensitive search, 2v1 asymmetric partner b
     community.close();
   }
 });
+
+test('Labeled Team Cast Sheet, SQLite Transparent Cutout Cache, 4-Fighter Director, and Auto-QA Surgical Patch work end-to-end', async () => {
+  const { default: sharp } = await import('sharp');
+  const { buildTeamCastSheet } = await import('../server/cast-sheet.mjs');
+
+  // Create real tiny PNG cutouts for sharp Cast Sheet compositing
+  const makePng = (r, g, b) => sharp({ create: { width: 120, height: 160, channels: 4, background: { r, g, b, alpha: 1 } } }).png().toBuffer();
+  const [p1, p2, p3, p4] = await Promise.all([makePng(20, 140, 60), makePng(200, 140, 40), makePng(30, 30, 40), makePng(190, 190, 210)]);
+  const fakeSpread = await sharp({ create: { width: 900, height: 600, channels: 3, background: { r: 245, g: 245, b: 245 } } }).jpeg().toBuffer();
+
+  // 1. Direct sharp Cast Sheet test
+  const castSheet = await buildTeamCastSheet({
+    leftFighter: { id: 21, name: 'Gaimon', heightCm: 130 },
+    leftPartner: { id: 599, name: 'Abdullah', heightCm: 190 },
+    rightFighter: { id: 1318, name: 'Imu', heightCm: 185 },
+    rightPartner: { id: 202, name: 'Monkey D. Garp', heightCm: 287 },
+    leftImg: { buffer: p1, mimeType: 'image/png' },
+    leftPartnerImg: { buffer: p2, mimeType: 'image/png' },
+    rightImg: { buffer: p3, mimeType: 'image/png' },
+    rightPartnerImg: { buffer: p4, mimeType: 'image/png' }
+  });
+  assert.ok(castSheet?.buffer && castSheet.buffer.length > 5000);
+  assert.equal(castSheet.width, 1600);
+  assert.equal(castSheet.height, 900);
+
+  // 2. End-to-end Cutout Cache + 4-Fighter Director + Auto-QA Surgical Self-Patch + /api/gemini-battle/auto-fix
+  const validCharacterIds = new Set([21, 599, 1318, 202]);
+  const profiles = {
+    21: { id: 21, name: 'Gaimon', heightCm: 130, summary: 'Man in wooden treasure chest' },
+    599: { id: 599, name: 'Abdullah', heightCm: 190, summary: 'Former bounty hunter with tridents' },
+    1318: { id: 1318, name: 'Imu', heightCm: 185, summary: 'Shadowy sovereign in tall crown' },
+    202: { id: 202, name: 'Monkey D. Garp', heightCm: 287, summary: 'Marine Hero' }
+  };
+  const fighterLookup = {
+    validCharacterIds,
+    curatedEvidence: [],
+    getFighterProfile: id => profiles[id] || null
+  };
+  const community = createCommunityStore({ dbPath: ':memory:', validCharacterIds, validArcIds: ARC_IDS });
+  const calls = [];
+  let qaFailOnce = true;
+
+  const mockClient = {
+    interactions: {
+      create: async (req) => {
+        calls.push(req);
+        if (req.response_format?.type === 'text') {
+          const props = req.response_format?.schema?.properties || {};
+          if (props.leftPagePanels) {
+            return {
+              id: 'dir-4f',
+              output_text: JSON.stringify({
+                setting: 'Island of Rare Animals',
+                fighter1VisualSheet: 'Gaimon in wooden chest with green afro',
+                partner1VisualSheet: 'Abdullah bald with sunglasses and tridents',
+                fighter2VisualSheet: 'Imu pitch-black silhouette with tall crown',
+                partner2VisualSheet: 'Garp muscular Marine Hero in white justice coat',
+                teamChoreography: 'Team A (Gaimon & Abdullah) attack from LEFT against Team B (Imu & Garp) on RIGHT.',
+                leftPagePanels: ['Arrival', 'Opening clash'],
+                rightPagePanels: ['Haki burst', 'Gaimon & Abdullah victorious KO'],
+                narratorBox: 'WINNER: GAIMON & ABDULLAH!!'
+              })
+            };
+          }
+          if (props.fixPrompt) {
+            if (qaFailOnce) {
+              qaFailOnce = false;
+              return {
+                id: 'qa-fail',
+                output_text: JSON.stringify({
+                  ok: false,
+                  issues: ['Bottom-left panel puts Garp nameplate under Abdullah'],
+                  fixPrompt: 'Fix the bottom-left panel nameplate so Abdullah is labeled ABDULLAH and Garp stands on the right with Imu.'
+                })
+              };
+            }
+            return {
+              id: 'qa-ok',
+              output_text: JSON.stringify({ ok: true, issues: [], fixPrompt: '' })
+            };
+          }
+          return {
+            id: 'an-4f',
+            output_text: JSON.stringify({
+              verdict: 'left',
+              confidence: 'high',
+              headline: 'Supreme Conqueror Gaimon & Abdullah Shatter Imu & Garp',
+              summary: 'Gaimon splits the sky and drops Team B.',
+              playByPlay: ['Arrival', 'Opening clash', 'Haki surge', 'Decisive KO'],
+              reasoning: ['Supreme Gaimon Haki', 'Team synergy', 'Sky split', 'KO finish'],
+              uncertainty: ['None'],
+              scenePrompt: 'Gaimon and Abdullah overpower Imu and Garp.'
+            })
+          };
+        }
+        // Transparent cutout call (v1beta 3:4 PNG transparent)
+        if (req.response_format?.background === 'transparent') {
+          return {
+            id: 'cutout-1',
+            output_image: { mime_type: 'image/png', data: p1.toString('base64') }
+          };
+        }
+        // Manga spread or surgical patch call
+        return {
+          id: `img-${calls.length}`,
+          output_image: { mime_type: 'image/jpeg', data: fakeSpread.toString('base64') }
+        };
+      }
+    }
+  };
+
+  const portraitMap = { 21: p1, 599: p2, 1318: p3, 202: p4 };
+  const gemini = createGeminiBattleEngine({
+    client: mockClient,
+    loadPortraitBytes: async (id) => ({ buffer: portraitMap[id], mimeType: 'image/png' }),
+    cutoutStore: community
+  });
+  const handler = createPortableHandler({
+    publicRoot: PUBLIC,
+    fighterLookup,
+    community,
+    gemini,
+    rateLimiter: createRateLimiter(),
+    allowPublicHost: true
+  });
+  const server = http.createServer(handler);
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  try {
+    const an = await (await fetch(`${base}/api/gemini-battle/analyze`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ left: 21, leftPartner: 599, right: 1318, rightPartner: 202, mode: 'canon' })
+    })).json();
+
+    const pRes = await fetch(`${base}/api/gemini-battle/panel`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        left: 21,
+        leftPartner: 599,
+        right: 1318,
+        rightPartner: 202,
+        battleId: an.battleId,
+        verdict: 'left',
+        style: 'manga'
+      })
+    });
+    assert.equal(pRes.status, 200);
+    const panel = await pRes.json();
+    assert.equal(panel.usedCastSheet, true);
+    assert.equal(panel.usedCutouts.left, true);
+    assert.equal(panel.usedCutouts.rightPartner, true);
+    assert.equal(panel.qaReport?.verified, true);
+    assert.equal(panel.qaReport?.autoPatched, 1);
+
+    // Verify all 4 transparent cutouts were cached in SQLite & stream via /api/character-cutout/:id/image
+    assert.deepEqual(community.listCachedCutoutIds(), [21, 202, 599, 1318]);
+    const cutRes = await fetch(`${base}/api/character-cutout/21/image`);
+    assert.equal(cutRes.status, 200);
+    assert.equal(cutRes.headers.get('content-type'), 'image/png');
+
+    // Second manual auto-fix call returns verified clean (patched: false) without extra image call
+    const beforeCount = calls.length;
+    const fixRes = await fetch(`${base}/api/gemini-battle/auto-fix`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        battleId: an.battleId,
+        pageIndex: 0,
+        left: 21,
+        leftPartner: 599,
+        right: 1318,
+        rightPartner: 202,
+        verdict: 'left',
+        style: 'manga'
+      })
+    });
+    assert.equal(fixRes.status, 200);
+    const fixBody = await fixRes.json();
+    assert.equal(fixBody.verified, true);
+    assert.equal(fixBody.patched, false);
+    // Only 1 Vision QA text call ran (0 cutout regeneration because SQLite cached all 4, 0 image patch!)
+    assert.equal(calls.length, beforeCount + 1);
+  } finally {
+    server.close();
+    community.close();
+  }
+});

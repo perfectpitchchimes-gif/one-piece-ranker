@@ -708,6 +708,96 @@ export function createPortableHandler({
         }
       }
 
+      // ---- Cached Full-Body Transparent Character Cutouts (Nano Banana 3 v1beta RGBA) ----
+      const cutoutImgMatch = req.method === 'GET' && path.match(/^\/api\/character-cutout\/(\d+)\/image$/i);
+      if (cutoutImgMatch) {
+        if (!community || typeof community.getCharacterCutout !== 'function') {
+          return sendError(res, 404, 'NOT_FOUND', 'Character cutout unavailable.');
+        }
+        const cutout = community.getCharacterCutout(Number(cutoutImgMatch[1]));
+        if (!cutout?.buffer) return sendError(res, 404, 'NOT_FOUND', 'Character cutout not cached yet.');
+        res.writeHead(200, {
+          ...BASE_HEADERS,
+          'Content-Type': cutout.mimeType,
+          'Content-Length': cutout.buffer.length,
+          'Cache-Control': 'public, max-age=604800'
+        });
+        return res.end(cutout.buffer);
+      }
+
+      if (path === '/api/gemini-battle/auto-fix' && req.method === 'POST') {
+        if (!isOriginAllowed(req, reqHost)) {
+          return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
+        }
+        if (!gemini || typeof gemini.autoFixBattleSpread !== 'function') {
+          return sendError(res, 503, 'GEMINI_UNCONFIGURED', 'Set GEMINI_API_KEY to enable accuracy verification.');
+        }
+        try {
+          const body = await readJsonBody(req, 16_000_000);
+          const leftId = body?.left;
+          const rightId = body?.right;
+          const leftPartnerId = Number.isInteger(body?.leftPartner) ? body.leftPartner : null;
+          const rightPartnerId = Number.isInteger(body?.rightPartner) ? body.rightPartner : null;
+          if (!Number.isInteger(leftId) || !Number.isInteger(rightId) || leftId === rightId) {
+            return sendError(res, 400, 'INVALID_FIGHTERS', 'Valid fighter IDs are required.');
+          }
+          const leftFighter = fighterLookup.getFighterProfile(leftId);
+          const rightFighter = fighterLookup.getFighterProfile(rightId);
+          const leftPartner = leftPartnerId !== null ? fighterLookup.getFighterProfile(leftPartnerId) : null;
+          const rightPartner = rightPartnerId !== null ? fighterLookup.getFighterProfile(rightPartnerId) : null;
+          if (!leftFighter || !rightFighter) {
+            return sendError(res, 400, 'INVALID_FIGHTERS', 'Unknown character ID.');
+          }
+          const pageIdx = Number.isInteger(body?.pageIndex) ? body.pageIndex : 0;
+          let spreadImg = community && typeof body?.battleId === 'string' && typeof community.getBattleImage === 'function'
+            ? community.getBattleImage(body.battleId, pageIdx)
+            : null;
+          if (!spreadImg && typeof body?.dataUrl === 'string') {
+            const m = body.dataUrl.match(/^data:(image\/(?:png|webp|jpeg));base64,([A-Za-z0-9+/=]+)$/);
+            if (m) spreadImg = { mimeType: m[1], buffer: Buffer.from(m[2], 'base64') };
+          }
+          if (!spreadImg?.buffer) {
+            return sendError(res, 400, 'INVALID_EDIT', 'No spread image found to verify.');
+          }
+          const ip = getClientIp(req);
+          const ac = new AbortController();
+          res.on('close', () => { if (!res.writableEnded) ac.abort(); });
+          const result = await gemini.autoFixBattleSpread({
+            spreadBuffer: spreadImg.buffer,
+            spreadMimeType: spreadImg.mimeType,
+            leftFighter,
+            leftPartner,
+            rightFighter,
+            rightPartner,
+            verdict: typeof body?.verdict === 'string' ? body.verdict : '',
+            style: typeof body?.style === 'string' ? body.style : 'manga',
+            imageSize: typeof body?.imageSize === 'string' ? body.imageSize : '2K',
+            isFinalSpread: body?.isFinalSpread !== false,
+            signal: ac.signal
+          });
+          if (result.patched && community && typeof body?.battleId === 'string') {
+            try {
+              community.attachBattlePanel(body.battleId, {
+                style: result.style,
+                styleLabel: result.styleLabel,
+                imageSize: result.imageSize || '2K',
+                dataUrl: result.dataUrl,
+                interactionId: result.interactionId || body?.interactionId || null,
+                pageIndex: pageIdx
+              });
+            } catch {
+              // Non-fatal
+            }
+          }
+          return sendJson(res, 200, { ...result, quota: buildQuotaSummary(ip) });
+        } catch (err) {
+          const status = err instanceof GeminiBattleError ? err.status : err?.status || 500;
+          const code = err instanceof GeminiBattleError ? err.code : err?.code || 'INTERNAL_ERROR';
+          const msg = err instanceof GeminiBattleError || err?.status ? err.message : 'Accuracy verification failed.';
+          return sendError(res, status, code, msg);
+        }
+      }
+
       if (path === '/api/gemini-battle/next-page' && req.method === 'POST') {
         if (!isOriginAllowed(req, reqHost)) {
           return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
@@ -1186,7 +1276,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import
 
   const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
   const gemini = geminiKey
-    ? createGeminiBattleEngine({ apiKey: geminiKey, loadPortraitBytes })
+    ? createGeminiBattleEngine({ apiKey: geminiKey, loadPortraitBytes, cutoutStore: community })
     : null;
 
   const handler = createPortableHandler({
