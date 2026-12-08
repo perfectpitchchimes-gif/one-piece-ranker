@@ -43,6 +43,7 @@
   // with more than a couple lines plus canon legends/fighters/notables, filtering out
   // 0-line SBS-only mentions, silent background Levely/crowd extras, list-only names, and generic wildlife.
   const SIGNIFICANT_INCLUDE_IDS = new Set([
+    20,
     673, 674, 678, 679, 680, 681, 682, 683, 685, 692, 704, 712, 715, 716, 717, 720, 722, 723, 724, 725, 726,
     731, 732, 734, 735, 736, 746, 747, 748, 749, 750, 757, 760, 764, 766, 767, 771, 774, 776, 777, 779, 780, 790,
     791, 792, 794, 826, 827, 830, 840, 853, 868, 869, 870, 874, 909, 910, 917, 918, 1032, 1036, 1055, 1174,
@@ -69,6 +70,48 @@
     return false;
   }
 
+  const SEARCH_ALIASES = {
+    20: ['chou chou', 'chouchou', 'shushu'],
+    47: ['hawkeye', 'hawk eye', 'mihawk'],
+    93: ['miss all sunday'],
+    122: ['aokiji', 'kuzan'],
+    131: ['black beard', 'blackbeard', 'teach'],
+    232: ['white beard', 'whitebeard', 'newgate'],
+    254: ['borsalino', 'kizaru'],
+    273: ['akainu', 'sakazuki'],
+    495: ['kaido']
+  };
+
+  function normCompact(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  }
+
+  function normSpaced(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function matchQuery(char, rawQuery, extraText = '') {
+    if (!char) return 0;
+    const qSpaced = normSpaced(rawQuery);
+    const qCompact = normCompact(rawQuery);
+    if (!qSpaced && !qCompact) return 1;
+    const id = Number(char.id);
+    if (String(id) === qSpaced) return 4;
+    const aliases = SEARCH_ALIASES[id] || [];
+    const nameSpaced = normSpaced(char.name || '');
+    const nameCompact = normCompact(char.name || '');
+    if (nameSpaced.startsWith(qSpaced) || (qCompact && nameCompact.startsWith(qCompact))) return 4;
+    if (aliases.some(a => normSpaced(a).startsWith(qSpaced) || (qCompact && normCompact(a).startsWith(qCompact)))) return 4;
+    if (nameSpaced.includes(qSpaced) || (qCompact && nameCompact.includes(qCompact))) return 3;
+    if (aliases.some(a => normSpaced(a).includes(qSpaced) || (qCompact && normCompact(a).includes(qCompact)))) return 3;
+    const meta = getMeta(id);
+    const hay = `${nameSpaced} ${aliases.join(' ')} ${normSpaced(extraText || '')} ${normSpaced(char.aff || meta?.aff || '')} ${normSpaced(char.saga || meta?.era || '')}`;
+    const tokens = qSpaced.split(/\s+/).filter(Boolean);
+    if (tokens.length && tokens.every(t => hay.includes(t))) return 2;
+    if (qCompact && normCompact(hay).includes(qCompact)) return 2;
+    return 0;
+  }
+
   global.CharacterDBIndex = Object.freeze({
     version: DATA.version,
     cutoffChapter: DATA.cutoffChapter,
@@ -80,5 +123,6 @@
     formatHeight,
     formatBirthday,
     isSignificant,
+    matchQuery,
   });
 })(typeof window !== 'undefined' ? window : globalThis);

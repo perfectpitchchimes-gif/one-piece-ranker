@@ -2010,3 +2010,116 @@ test('Full 6-Page Chapter (chapter6) auto-slices 9:16 4K sheet into 3 spreads, e
     community.close();
   }
 });
+
+test('Chouchou significance & space-insensitive search, 2v1 asymmetric partner battles, and portaled 1-Page/Spread Manga Reader work end-to-end', async () => {
+  const dbSrc = await readFile(resolve(PUBLIC, 'assets', 'character-db-index.js'), 'utf8');
+  const dbCtx = vm.createContext({});
+  vm.runInContext(dbSrc, dbCtx);
+  assert.equal(dbCtx.CharacterDBIndex.isSignificant(20), true);
+  assert.ok(dbCtx.CharacterDBIndex.matchQuery({ id: 20, name: 'Chouchou' }, 'chou chou') >= 3);
+  assert.ok(dbCtx.CharacterDBIndex.matchQuery({ id: 20, name: 'Chouchou' }, 'shushu') >= 3);
+  assert.ok(dbCtx.CharacterDBIndex.matchQuery({ id: 20, name: 'Chouchou' }, 'Chouchou') >= 4);
+
+  const gbSrc = await readFile(resolve(PUBLIC, 'assets', 'gemini-battle.js'), 'utf8');
+  assert.match(gbSrc, /function PartnerPicker\(/);
+  assert.match(gbSrc, /None \(Fight Solo\)/);
+  assert.match(gbSrc, /function MangaReaderLightbox\(/);
+  assert.match(gbSrc, /createPortal/);
+  assert.match(gbSrc, /gl-reader-single-frame/);
+  assert.match(gbSrc, /2v1 HANDICAP BATTLE!/);
+
+  const cssSrc = await readFile(resolve(PUBLIC, 'assets', 'grand-line-deluxe.css'), 'utf8');
+  assert.match(cssSrc, /z-index:\s*99999/);
+  assert.match(cssSrc, /\.gl-partner-dropdown/);
+  assert.match(cssSrc, /\.gl-reader-single-frame/);
+
+  // Asymmetric 2v1 Handicap Battle backend test (leftPartner set, rightPartner = null)
+  const calls = [];
+  const validCharacterIds = new Set([0, 9, 254]);
+  const names = { 0: 'Monkey D. Luffy', 9: 'Roronoa Zoro', 254: 'Kizaru' };
+  const fighterLookup = {
+    validCharacterIds,
+    curatedEvidence: [],
+    getFighterProfile: id => (names[id] ? { id, name: names[id] } : null)
+  };
+  const mockClient = {
+    interactions: {
+      create: async (req) => {
+        calls.push(req);
+        if (req.response_format?.type === 'text') {
+          if (req.response_format?.schema?.properties?.leftPagePanels) {
+            return {
+              id: 'dir-2v1',
+              output_text: JSON.stringify({
+                setting: 'Egghead Coast',
+                fighter1VisualSheet: 'Luffy',
+                fighter2VisualSheet: 'Kizaru',
+                leftPagePanels: ['Opening', 'Flank'],
+                rightPagePanels: ['Combo hit', 'Kizaru KO'],
+                narratorBox: 'WINNER: MONKEY D. LUFFY & RORONOA ZORO!!'
+              })
+            };
+          }
+          return {
+            id: 'an-2v1',
+            output_text: JSON.stringify({
+              verdict: 'left',
+              confidence: 'high',
+              headline: 'Luffy & Zoro Overwhelm Kizaru 2-on-1',
+              summary: 'Flanking Haki pressure overwhelms Kizaru.',
+              playByPlay: ['Opening rush', 'Flank slash', 'Light beam dodge', 'Combo KO'],
+              reasoning: ['Numbers edge', 'ACoC combo', 'Speed match', 'Stamina'],
+              uncertainty: ['Kizaru mobility'],
+              scenePrompt: 'Luffy and Zoro land a synchronized finishing blow on Kizaru.'
+            })
+          };
+        }
+        return {
+          id: 'img-2v1',
+          output_image: { mime_type: 'image/jpeg', data: Buffer.from('IMG2V1').toString('base64') }
+        };
+      }
+    }
+  };
+  const community = createCommunityStore({ dbPath: ':memory:', validCharacterIds, validArcIds: ARC_IDS });
+  const gemini = createGeminiBattleEngine({
+    client: mockClient,
+    loadPortraitBytes: async () => ({ buffer: Buffer.from('RIFFWEBP'), mimeType: 'image/webp' })
+  });
+  const handler = createPortableHandler({
+    publicRoot: PUBLIC,
+    fighterLookup,
+    community,
+    gemini,
+    rateLimiter: createRateLimiter(),
+    allowPublicHost: true
+  });
+  const server = http.createServer(handler);
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const anRes = await fetch(`${base}/api/gemini-battle/analyze`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ left: 0, leftPartner: 9, right: 254, rightPartner: null, mode: 'canon' })
+    });
+    assert.equal(anRes.status, 200);
+    const an = await anRes.json();
+    assert.match(calls[0].system_instruction, /2V1 HANDICAP CLASH/i);
+
+    const pRes = await fetch(`${base}/api/gemini-battle/panel`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ left: 0, leftPartner: 9, right: 254, rightPartner: null, battleId: an.battleId, verdict: 'left', style: 'manga' })
+    });
+    assert.equal(pRes.status, 200);
+    const imgCall = calls.find(c => c.response_format?.type === 'image');
+    assert.equal(imgCall.input[0].content.filter(p => p.type === 'image').length, 3);
+    const arch = await (await fetch(`${base}/api/gemini-battle/archive`)).json();
+    assert.equal(arch.battles[0].leftPartnerName, 'Roronoa Zoro');
+    assert.equal(arch.battles[0].rightPartnerName, null);
+  } finally {
+    server.close();
+    community.close();
+  }
+});

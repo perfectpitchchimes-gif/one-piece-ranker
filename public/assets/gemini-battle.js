@@ -392,6 +392,365 @@
     return true;
   }
 
+  function matchPartnerQuery(char, rawQuery) {
+    if (!char) return 0;
+    if (global.CharacterDBIndex?.matchQuery) {
+      return global.CharacterDBIndex.matchQuery(char, rawQuery, `${char.aff || ''} ${char.saga || ''}`);
+    }
+    const q = String(rawQuery || '').trim().toLowerCase();
+    if (!q) return 1;
+    const n = String(char.name || '').toLowerCase();
+    const compact = s => s.replace(/[^a-z0-9]+/g, '');
+    if (n.startsWith(q) || compact(n).startsWith(compact(q))) return 4;
+    if (n.includes(q) || compact(n).includes(compact(q))) return 3;
+    if (`${char.aff || ''} ${char.saga || ''}`.toLowerCase().includes(q)) return 2;
+    return 0;
+  }
+
+  function PartnerPicker({
+    label,
+    value,
+    selectedChar,
+    pool,
+    avoidIds,
+    assignments,
+    PortraitComponent,
+    disabled,
+    onChange,
+    onRoll
+  }) {
+    const React = global.React;
+    const e = React.createElement;
+    const { useState, useMemo, useRef } = React;
+    const [open, setOpen] = useState(false);
+    const [query, setQuery] = useState('');
+    const [hiIdx, setHiIdx] = useState(0);
+    const inputRef = useRef(null);
+
+    const avoidSet = useMemo(() => new Set((avoidIds || []).filter(Number.isInteger)), [avoidIds]);
+    const matches = useMemo(() => {
+      const avail = (pool || []).filter(c => !avoidSet.has(c.id));
+      const q = query.trim();
+      if (!q) return avail.slice(0, 24);
+      const scored = [];
+      for (const c of avail) {
+        const sc = matchPartnerQuery(c, q);
+        if (sc > 0) scored.push({ c, sc });
+      }
+      scored.sort((a, b) => b.sc - a.sc || (a.c.name || '').localeCompare(b.c.name || ''));
+      return scored.slice(0, 18).map(x => x.c);
+    }, [pool, avoidSet, query]);
+
+    const close = () => { setOpen(false); setQuery(''); setHiIdx(0); };
+    const pick = (idOrNull) => {
+      onChange(idOrNull);
+      close();
+      inputRef.current?.blur?.();
+    };
+
+    const totalOpts = matches.length + 1; // index 0 = None (Fight Solo)
+    const activeIdx = Math.max(0, Math.min(hiIdx, totalOpts - 1));
+
+    return e('div', { className: 'gl-tagteam-slot' + (open ? ' is-open' : '') },
+      e('div', { className: 'gl-tagteam-head' },
+        e('span', { className: 'gl-tagteam-label' }, label),
+        !selectedChar && e('span', { className: 'gl-tagteam-solo-pill' }, 'Solo')
+      ),
+      e('div', { className: 'gl-tagteam-row' },
+        selectedChar && PortraitComponent
+          ? e(PortraitComponent, { char: selectedChar, size: 32, rounded: 4 })
+          : e('span', { className: 'gl-tagteam-none-avatar', 'aria-hidden': true }, '—'),
+        e('div', { className: 'gl-partner-search-wrap' },
+          e('input', {
+            ref: inputRef,
+            type: 'search',
+            className: 'gl-partner-search-input',
+            role: 'combobox',
+            'aria-autocomplete': 'list',
+            'aria-expanded': open,
+            'aria-label': `Search ${label}`,
+            placeholder: 'None (Solo) — type to search…',
+            disabled,
+            value: open ? query : (selectedChar ? selectedChar.name : 'None (Solo)'),
+            onFocus: ev => {
+              setOpen(true);
+              setQuery('');
+              setHiIdx(0);
+              setTimeout(() => ev.target?.select?.(), 0);
+            },
+            onBlur: () => setTimeout(close, 160),
+            onChange: ev => {
+              setOpen(true);
+              setQuery(ev.target.value);
+              setHiIdx(ev.target.value.trim() ? 1 : 0);
+            },
+            onKeyDown: ev => {
+              if (ev.key === 'ArrowDown') {
+                ev.preventDefault();
+                setOpen(true);
+                setHiIdx(i => Math.min(totalOpts - 1, i + 1));
+              } else if (ev.key === 'ArrowUp') {
+                ev.preventDefault();
+                setHiIdx(i => Math.max(0, i - 1));
+              } else if (ev.key === 'Enter') {
+                ev.preventDefault();
+                if (activeIdx === 0) pick(null);
+                else if (matches[activeIdx - 1]) pick(matches[activeIdx - 1].id);
+              } else if (ev.key === 'Escape') {
+                ev.preventDefault();
+                close();
+                inputRef.current?.blur?.();
+              }
+            }
+          }),
+          selectedChar && !disabled && e('button', {
+            type: 'button',
+            className: 'gl-partner-clear-btn',
+            title: `Remove ${label} (fight solo)`,
+            'aria-label': `Clear ${label} to None`,
+            onMouseDown: ev => { ev.preventDefault(); pick(null); }
+          }, '×'),
+          open && e('div', { className: 'gl-partner-dropdown', role: 'listbox', 'aria-label': `${label} matches` },
+            e('button', {
+              type: 'button',
+              role: 'option',
+              'aria-selected': !selectedChar,
+              className: 'gl-partner-opt is-none' + (activeIdx === 0 ? ' is-hi' : '') + (!selectedChar ? ' is-selected' : ''),
+              onMouseDown: ev => { ev.preventDefault(); pick(null); }
+            },
+              e('span', { className: 'gl-partner-none-icon', 'aria-hidden': true }, '✕'),
+              e('span', { className: 'gl-partner-opt-copy' },
+                e('strong', null, 'None (Fight Solo)'),
+                e('small', null, 'Leave this partner slot empty for 1v1 or 2v1')
+              )
+            ),
+            matches.length === 0
+              ? e('div', { className: 'gl-partner-empty' }, `No fighters match "${query.trim()}"`)
+              : matches.map((c, idx) => {
+                  const optIdx = idx + 1;
+                  const t = assignments?.[c.id];
+                  return e('button', {
+                    key: c.id,
+                    type: 'button',
+                    role: 'option',
+                    'aria-selected': selectedChar?.id === c.id,
+                    className: 'gl-partner-opt' + (activeIdx === optIdx ? ' is-hi' : '') + (selectedChar?.id === c.id ? ' is-selected' : ''),
+                    onMouseDown: ev => { ev.preventDefault(); pick(c.id); }
+                  },
+                    PortraitComponent && e(PortraitComponent, { char: c, size: 30, rounded: 3 }),
+                    e('span', { className: 'gl-partner-opt-copy' },
+                      e('strong', null, c.name),
+                      e('small', null, [c.aff, c.saga].filter(Boolean).join(' · '))
+                    ),
+                    t && e('span', { className: 'gl-partner-opt-tier' }, t)
+                  );
+                })
+          )
+        ),
+        e('button', {
+          type: 'button',
+          className: 'gl-tagteam-roll',
+          disabled,
+          title: `Roll random ${label}`,
+          'aria-label': `Roll random ${label}`,
+          onClick: onRoll
+        }, '🎲')
+      )
+    );
+  }
+
+  function MangaReaderLightbox({
+    pages,
+    initialSpreadIdx = 0,
+    initialHalfIdx = 0,
+    initialSinglePage = false,
+    title = 'Battle Spread',
+    isManga = true,
+    downloadPrefix = 'one-piece-battle',
+    onClose
+  }) {
+    const React = global.React;
+    const e = React.createElement;
+    const { useState, useEffect, useRef, useCallback } = React;
+
+    const safePages = Array.isArray(pages) && pages.length ? pages : [];
+    const [spreadIdx, setSpreadIdx] = useState(Math.max(0, Math.min(safePages.length - 1, initialSpreadIdx)));
+    const [halfIdx, setHalfIdx] = useState(initialHalfIdx === 1 ? 1 : 0);
+    const [singlePage, setSinglePage] = useState(Boolean(isManga && initialSinglePage));
+    const [zoomed, setZoomed] = useState(false);
+    const touchRef = useRef(null);
+    const stageRef = useRef(null);
+
+    const totalSpreads = safePages.length;
+    const totalSinglePages = totalSpreads * 2;
+    const flatPageIdx = spreadIdx * 2 + halfIdx;
+    const activePg = safePages[spreadIdx] || safePages[0];
+    const canStepPrev = singlePage ? flatPageIdx > 0 : spreadIdx > 0;
+    const canStepNext = singlePage ? flatPageIdx < totalSinglePages - 1 : spreadIdx < totalSpreads - 1;
+
+    const goPrev = useCallback(() => {
+      if (singlePage) {
+        if (halfIdx === 1) setHalfIdx(0);
+        else if (spreadIdx > 0) { setSpreadIdx(s => s - 1); setHalfIdx(1); }
+      } else if (spreadIdx > 0) {
+        setSpreadIdx(s => s - 1);
+      }
+      if (stageRef.current) { stageRef.current.scrollTop = 0; stageRef.current.scrollLeft = 0; }
+    }, [singlePage, halfIdx, spreadIdx]);
+
+    const goNext = useCallback(() => {
+      if (singlePage) {
+        if (halfIdx === 0) setHalfIdx(1);
+        else if (spreadIdx < totalSpreads - 1) { setSpreadIdx(s => s + 1); setHalfIdx(0); }
+      } else if (spreadIdx < totalSpreads - 1) {
+        setSpreadIdx(s => s + 1);
+      }
+      if (stageRef.current) { stageRef.current.scrollTop = 0; stageRef.current.scrollLeft = 0; }
+    }, [singlePage, halfIdx, spreadIdx, totalSpreads]);
+
+    useEffect(() => {
+      const prevOverflow = global.document?.body?.style?.overflow;
+      if (global.document?.body) global.document.body.style.overflow = 'hidden';
+      const onKey = (ev) => {
+        if (ev.key === 'Escape') { ev.preventDefault(); onClose(); }
+        else if (ev.key === 'ArrowLeft') { ev.preventDefault(); goPrev(); }
+        else if (ev.key === 'ArrowRight') { ev.preventDefault(); goNext(); }
+        else if (ev.key === 'z' || ev.key === 'Z') { setZoomed(z => !z); }
+        else if ((ev.key === 'm' || ev.key === 'M') && isManga) { setSinglePage(v => !v); setZoomed(false); }
+      };
+      global.window?.addEventListener?.('keydown', onKey);
+      return () => {
+        if (global.document?.body) global.document.body.style.overflow = prevOverflow || '';
+        global.window?.removeEventListener?.('keydown', onKey);
+      };
+    }, [onClose, goPrev, goNext, isManga]);
+
+    if (!activePg?.src) return null;
+
+    const pageBadge = singlePage
+      ? `Page ${flatPageIdx + 1} / ${totalSinglePages}`
+      : (totalSpreads > 1 ? `Pages ${spreadIdx * 2 + 1}–${spreadIdx * 2 + 2} (${spreadIdx + 1}/${totalSpreads})` : '2-Page Spread');
+
+    const content = e('div', {
+      className: 'gl-lightbox gl-reader-modal',
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-label': `Manga Reader — ${title}`,
+      onClick: ev => { if (ev.target === ev.currentTarget) onClose(); }
+    },
+      e('div', { className: 'gl-reader-topbar' },
+        e('div', { className: 'gl-reader-title-group' },
+          e('strong', { className: 'gl-reader-title' }, title),
+          e('span', { className: 'gl-reader-badge' }, pageBadge)
+        ),
+        e('div', { className: 'gl-reader-tools' },
+          isManga && e('button', {
+            type: 'button',
+            className: 'gl-reader-tool-btn' + (singlePage ? ' is-active' : ''),
+            title: 'Toggle 1-Page Focus (2x larger bubbles on mobile) vs Full 2-Page Spread (M)',
+            onClick: () => { setSinglePage(v => !v); setZoomed(false); }
+          }, singlePage ? '📖 1-Page' : '📖 Spread'),
+          e('button', {
+            type: 'button',
+            className: 'gl-reader-tool-btn' + (zoomed ? ' is-active' : ''),
+            title: 'Toggle scrollable Zoom (Z)',
+            onClick: () => setZoomed(z => !z)
+          }, zoomed ? '🔍 1.8×' : '🔍 Zoom'),
+          e('a', {
+            href: activePg.src,
+            download: `${downloadPrefix}-p${spreadIdx + 1}.jpg`,
+            className: 'gl-reader-tool-btn'
+          }, '⬇ Save'),
+          e('button', {
+            type: 'button',
+            className: 'gl-reader-close-btn',
+            'aria-label': 'Close fullscreen reader',
+            onClick: onClose
+          }, '✕ Close')
+        )
+      ),
+      e('div', {
+        ref: stageRef,
+        className: 'gl-reader-stage' + (zoomed ? ' is-zoomed' : '') + (singlePage ? ' is-single-page' : ''),
+        onClick: ev => { if (ev.target === ev.currentTarget) onClose(); },
+        onTouchStart: ev => {
+          if (zoomed || !ev.touches || ev.touches.length !== 1) return;
+          touchRef.current = { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
+        },
+        onTouchEnd: ev => {
+          if (zoomed || !touchRef.current || !ev.changedTouches || !ev.changedTouches.length) return;
+          const dx = ev.changedTouches[0].clientX - touchRef.current.x;
+          const dy = ev.changedTouches[0].clientY - touchRef.current.y;
+          touchRef.current = null;
+          if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            if (dx < 0) goNext();
+            else goPrev();
+          }
+        }
+      },
+        canStepPrev && e('button', {
+          type: 'button',
+          className: 'gl-reader-edge-nav is-prev',
+          'aria-label': singlePage ? 'Previous page' : 'Previous spread',
+          onClick: ev => { ev.stopPropagation(); goPrev(); }
+        }, '‹'),
+        singlePage
+          ? e('div', { className: 'gl-reader-single-frame' + (zoomed ? ' is-zoomed' : '') },
+              e('img', {
+                src: activePg.src,
+                alt: `${title} — ${pageBadge}`,
+                className: 'gl-reader-single-img ' + (halfIdx === 1 ? 'is-right-half' : 'is-left-half')
+              })
+            )
+          : e('img', {
+              src: activePg.src,
+              alt: `${title} — ${pageBadge}`,
+              className: 'gl-reader-spread-img' + (zoomed ? ' is-zoomed' : '')
+            }),
+        canStepNext && e('button', {
+          type: 'button',
+          className: 'gl-reader-edge-nav is-next',
+          'aria-label': singlePage ? 'Next page' : 'Next spread',
+          onClick: ev => { ev.stopPropagation(); goNext(); }
+        }, '›')
+      ),
+      (totalSpreads > 1 || singlePage) && e('div', { className: 'gl-reader-footbar' },
+        e('button', {
+          type: 'button',
+          className: 'gl-reader-nav-pill',
+          disabled: !canStepPrev,
+          onClick: goPrev
+        }, '◀ Prev'),
+        e('div', { className: 'gl-reader-pills' },
+          singlePage
+            ? Array.from({ length: totalSinglePages }, (_, i) => e('button', {
+                key: i,
+                type: 'button',
+                className: 'gl-reader-dot' + (i === flatPageIdx ? ' is-active' : ''),
+                onClick: () => { setSpreadIdx(Math.floor(i / 2)); setHalfIdx(i % 2); }
+              }, `P${i + 1}`))
+            : safePages.map((pg, i) => e('button', {
+                key: i,
+                type: 'button',
+                className: 'gl-reader-dot' + (i === spreadIdx ? ' is-active' : ''),
+                onClick: () => setSpreadIdx(i)
+              }, pg.pageRange || `P${i * 2 + 1}–${i * 2 + 2}`))
+        ),
+        e('button', {
+          type: 'button',
+          className: 'gl-reader-nav-pill',
+          disabled: !canStepNext,
+          onClick: goNext
+        }, 'Next ▶')
+      )
+    );
+
+    if (global.ReactDOM?.createPortal && global.document?.body) {
+      return global.ReactDOM.createPortal(content, global.document.body);
+    }
+    return content;
+  }
+
   function GeminiBattlePanel({ left, right, assignments = {}, tierOrders = {}, favorites = new Set(), charactersById, PortraitComponent, onSelectMatchup, onRandomize, onToggleSigOnly, sigOnly = false }) {
     const React = global.React;
     const e = React.createElement;
@@ -428,8 +787,10 @@
     const [hallEditId, setHallEditId] = useState(null);
     const [hallPageById, setHallPageById] = useState(() => ({}));
     const [panelError, setPanelError] = useState('');
-    const [lightboxUrl, setLightboxUrl] = useState(null);
-    const [lightboxCaption, setLightboxCaption] = useState('');
+    const [inlineSinglePage, setInlineSinglePage] = useState(() => Boolean(global.window && global.window.innerWidth <= 780));
+    const [inlineHalfIdx, setInlineHalfIdx] = useState(0);
+    const [lightboxState, setLightboxState] = useState(null);
+    const inlineTouchRef = useRef(null);
 
     const [archive, setArchive] = useState([]);
     const [archiveLoading, setArchiveLoading] = useState(false);
@@ -526,13 +887,9 @@
     const toggleTagTeam = () => {
       setTagTeam(prev => {
         const next = !prev;
-        if (next) {
-          const lp = (Number.isInteger(leftPartner) && leftPartner !== left && leftPartner !== right)
-            ? leftPartner
-            : (left === 0 ? 9 : left === 9 ? 0 : pickDistinctPartner([left, right]));
-          const rp = (Number.isInteger(rightPartner) && rightPartner !== left && rightPartner !== right && rightPartner !== lp)
-            ? rightPartner
-            : (right === 254 ? 1305 : pickDistinctPartner([left, right, lp]));
+        if (next && !Number.isInteger(leftPartner) && !Number.isInteger(rightPartner)) {
+          const lp = left === 0 ? 9 : left === 9 ? 0 : pickDistinctPartner([left, right]);
+          const rp = right === 254 ? 1305 : pickDistinctPartner([left, right, lp]);
           setLeftPartner(charactersById[lp] ? lp : pickDistinctPartner([left, right]));
           setRightPartner(charactersById[rp] ? rp : pickDistinctPartner([left, right, lp]));
         }
@@ -591,6 +948,7 @@
         setPanel(multiPages[0]);
         setSpreadPages(multiPages);
         setActivePageIdx(0);
+        setInlineHalfIdx(0);
         setPanelHistory([]);
         setEditOpen(false);
         setEditInput('');
@@ -884,59 +1242,151 @@
     }, [assignments, tierOrders, favorites, charactersById, communitySummary, suggestSeed, onSelectMatchup]);
 
     const activeSpread = spreadPages[activePageIdx] || panel;
-    const isMangaCurrent = (activeSpread?.style || style) === 'manga' || (activeSpread?.style || style) === 'manga4k';
+    const isMangaCurrent = ['manga', 'manga4k', 'chapter6'].includes(activeSpread?.style || style);
     const canEditPanel = Boolean(enabled && activeSpread?.interactionId && !busy && !panelBusy && !nextPageBusy && quota?.panel?.remaining !== 0);
     const canContinueChapter = Boolean(enabled && (spreadPages[spreadPages.length - 1]?.interactionId || activeSpread?.interactionId) && spreadPages.length < 4 && !busy && !panelBusy && !editBusy && !nextPageBusy && quota?.panel?.remaining !== 0);
     const nextSpreadNum = spreadPages.length + 1;
     const nextPageRangeLabel = `Pages ${nextSpreadNum * 2 - 1}–${nextSpreadNum * 2}`;
+    const useSingleInline = Boolean(isMangaCurrent && inlineSinglePage);
+    const totalInlineSinglePages = Math.max(1, spreadPages.length) * 2;
+    const inlineFlatIdx = activePageIdx * 2 + inlineHalfIdx;
+
+    const stepInlinePrev = () => {
+      if (useSingleInline) {
+        if (inlineHalfIdx === 1) setInlineHalfIdx(0);
+        else if (activePageIdx > 0) {
+          const idx = activePageIdx - 1;
+          setActivePageIdx(idx);
+          setPanel(spreadPages[idx]);
+          setInlineHalfIdx(1);
+        }
+      } else if (activePageIdx > 0) {
+        const idx = activePageIdx - 1;
+        setActivePageIdx(idx);
+        setPanel(spreadPages[idx]);
+      }
+    };
+
+    const stepInlineNext = () => {
+      if (useSingleInline) {
+        if (inlineHalfIdx === 0) setInlineHalfIdx(1);
+        else if (activePageIdx < spreadPages.length - 1) {
+          const idx = activePageIdx + 1;
+          setActivePageIdx(idx);
+          setPanel(spreadPages[idx]);
+          setInlineHalfIdx(0);
+        }
+      } else if (activePageIdx < spreadPages.length - 1) {
+        const idx = activePageIdx + 1;
+        setActivePageIdx(idx);
+        setPanel(spreadPages[idx]);
+      }
+    };
+
+    const openActiveLightbox = () => {
+      const pagesList = (spreadPages.length ? spreadPages : [activeSpread])
+        .filter(p => p?.dataUrl)
+        .map((p, i) => ({
+          src: p.dataUrl,
+          pageRange: p.pageRange || `Pages ${i * 2 + 1}–${i * 2 + 2}`
+        }));
+      if (!pagesList.length) return;
+      setLightboxState({
+        pages: pagesList,
+        initialSpreadIdx: activePageIdx,
+        initialHalfIdx: inlineHalfIdx,
+        initialSinglePage: useSingleInline,
+        isManga: isMangaCurrent,
+        title: `${leftTeamLabel} vs ${rightTeamLabel}`,
+        downloadPrefix: `one-piece-battle-${left}-vs-${right}`
+      });
+    };
 
     const panelFigureNode = activeSpread?.dataUrl
       ? e('figure', { className: 'opx-gemini-figure gl-battle-spread-figure' + (editBusy || nextPageBusy ? ' is-editing' : '') },
-          spreadPages.length > 1 && e('div', { className: 'gl-chapter-pager', role: 'navigation', 'aria-label': 'Manga chapter pages' },
+          (spreadPages.length > 1 || isMangaCurrent) && e('div', { className: 'gl-chapter-pager', role: 'navigation', 'aria-label': 'Manga chapter pages' },
             e('button', {
               type: 'button',
               className: 'gl-chapter-nav-btn',
-              disabled: activePageIdx <= 0 || editBusy || nextPageBusy,
-              onClick: () => {
-                const idx = Math.max(0, activePageIdx - 1);
-                setActivePageIdx(idx);
-                setPanel(spreadPages[idx]);
-              }
+              disabled: (useSingleInline ? inlineFlatIdx <= 0 : activePageIdx <= 0) || editBusy || nextPageBusy,
+              onClick: stepInlinePrev
             }, '◀ Prev'),
             e('div', { className: 'gl-chapter-page-pills' },
-              spreadPages.map((pg, idx) => e('button', {
-                key: idx,
-                type: 'button',
-                className: 'gl-chapter-page-pill' + (idx === activePageIdx ? ' is-active' : ''),
-                disabled: editBusy || nextPageBusy,
-                onClick: () => {
-                  setActivePageIdx(idx);
-                  setPanel(pg);
-                }
-              }, pg.pageRange || `Pages ${idx * 2 + 1}–${idx * 2 + 2}`))
+              useSingleInline
+                ? Array.from({ length: totalInlineSinglePages }, (_, i) => e('button', {
+                    key: i,
+                    type: 'button',
+                    className: 'gl-chapter-page-pill' + (i === inlineFlatIdx ? ' is-active' : ''),
+                    disabled: editBusy || nextPageBusy,
+                    onClick: () => {
+                      const sIdx = Math.floor(i / 2);
+                      setActivePageIdx(sIdx);
+                      setInlineHalfIdx(i % 2);
+                      if (spreadPages[sIdx]) setPanel(spreadPages[sIdx]);
+                    }
+                  }, `P${i + 1}`))
+                : spreadPages.map((pg, idx) => e('button', {
+                    key: idx,
+                    type: 'button',
+                    className: 'gl-chapter-page-pill' + (idx === activePageIdx ? ' is-active' : ''),
+                    disabled: editBusy || nextPageBusy,
+                    onClick: () => {
+                      setActivePageIdx(idx);
+                      setPanel(pg);
+                    }
+                  }, pg.pageRange || `Pages ${idx * 2 + 1}–${idx * 2 + 2}`))
             ),
-            e('button', {
-              type: 'button',
-              className: 'gl-chapter-nav-btn',
-              disabled: activePageIdx >= spreadPages.length - 1 || editBusy || nextPageBusy,
-              onClick: () => {
-                const idx = Math.min(spreadPages.length - 1, activePageIdx + 1);
-                setActivePageIdx(idx);
-                setPanel(spreadPages[idx]);
-              }
-            }, 'Next ▶')
+            e('div', { className: 'gl-chapter-pager-right' },
+              isMangaCurrent && e('button', {
+                type: 'button',
+                className: 'gl-chapter-nav-btn gl-reader-mode-btn' + (useSingleInline ? ' is-active' : ''),
+                title: 'Switch between 1-Page Focus (2x larger text on mobile) and Full 2-Page Spread',
+                onClick: () => setInlineSinglePage(v => !v)
+              }, useSingleInline ? '1-Page' : 'Spread'),
+              e('button', {
+                type: 'button',
+                className: 'gl-chapter-nav-btn',
+                disabled: (useSingleInline ? inlineFlatIdx >= totalInlineSinglePages - 1 : activePageIdx >= spreadPages.length - 1) || editBusy || nextPageBusy,
+                onClick: stepInlineNext
+              }, 'Next ▶')
+            )
           ),
-          e('div', { className: 'gl-spread-img-wrap' },
-            e('img', {
-              src: activeSpread.dataUrl,
-              className: 'is-expandable',
-              alt: `${leftTeamLabel} vs ${rightTeamLabel} — ${activeSpread.styleLabel}`,
-              title: 'Click to inspect fullscreen',
-              onClick: () => {
-                setLightboxUrl(activeSpread.dataUrl);
-                setLightboxCaption(`${leftTeamLabel} vs ${rightTeamLabel} · ${activeSpread.styleLabel}`);
+          e('div', {
+            className: 'gl-spread-img-wrap' + (useSingleInline ? ' is-single-page' : ''),
+            onTouchStart: ev => {
+              if (!ev.touches || ev.touches.length !== 1) return;
+              inlineTouchRef.current = { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
+            },
+            onTouchEnd: ev => {
+              if (!inlineTouchRef.current || !ev.changedTouches || !ev.changedTouches.length) return;
+              const dx = ev.changedTouches[0].clientX - inlineTouchRef.current.x;
+              const dy = ev.changedTouches[0].clientY - inlineTouchRef.current.y;
+              inlineTouchRef.current = null;
+              if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+                if (dx < 0) stepInlineNext();
+                else stepInlinePrev();
               }
-            }),
+            }
+          },
+            useSingleInline
+              ? e('div', {
+                  className: 'gl-inline-single-frame is-expandable',
+                  title: 'Tap for fullscreen Manga Reader',
+                  onClick: openActiveLightbox
+                },
+                  e('img', {
+                    src: activeSpread.dataUrl,
+                    className: 'gl-inline-single-img ' + (inlineHalfIdx === 1 ? 'is-right-half' : 'is-left-half'),
+                    alt: `${leftTeamLabel} vs ${rightTeamLabel} — Page ${inlineFlatIdx + 1}`
+                  })
+                )
+              : e('img', {
+                  src: activeSpread.dataUrl,
+                  className: 'is-expandable',
+                  alt: `${leftTeamLabel} vs ${rightTeamLabel} — ${activeSpread.styleLabel}`,
+                  title: 'Click for fullscreen Manga Reader',
+                  onClick: openActiveLightbox
+                }),
             (editBusy || nextPageBusy) && e('div', { className: 'gl-spread-edit-overlay', role: 'status', 'aria-live': 'polite' },
               e('span', { className: 'gl-panel-shimmer-dot', 'aria-hidden': true }),
               e('strong', null, nextPageBusy ? `Drawing ${nextPageRangeLabel}…` : 'Applying Nano Banana 3 Edit…')
@@ -1007,11 +1457,8 @@
                 type: 'button',
                 className: 'opx-comm-btn',
                 style: { padding: '4px 10px', fontSize: 11 },
-                onClick: () => {
-                  setLightboxUrl(activeSpread.dataUrl);
-                  setLightboxCaption(`${leftTeamLabel} vs ${rightTeamLabel} · ${activeSpread.styleLabel}`);
-                }
-              }, 'Fullscreen'),
+                onClick: openActiveLightbox
+              }, '📖 Reader / Fullscreen'),
               e('a', { href: activeSpread.dataUrl, download: `one-piece-battle-${left}-vs-${right}-p${activePageIdx + 1}.png` }, 'Raw PNG')
             )
           ),
@@ -1071,6 +1518,15 @@
 
     const isRunning = busy || panelBusy || editBusy || nextPageBusy;
     const isCapped = quota?.battle?.remaining === 0;
+    const activeLeftPartner = tagTeam && Number.isInteger(leftPartner) ? leftPartnerChar : null;
+    const activeRightPartner = tagTeam && Number.isInteger(rightPartner) ? rightPartnerChar : null;
+    const formatBadge = activeLeftPartner && activeRightPartner
+      ? '2v2'
+      : activeLeftPartner
+        ? '2v1'
+        : activeRightPartner
+          ? '1v2'
+          : '1v1';
     const ctaMain = busy
       ? 'WEIGHING CLASH…'
       : panelBusy
@@ -1081,9 +1537,13 @@
             ? 'EDITING SPREAD…'
             : isCapped
               ? `BATTLE CAP · ${formatWait(quota.battle.retryAfterSec)}`
-              : tagTeam
+              : formatBadge === '2v2'
                 ? '2v2 TAG-TEAM BATTLE!'
-                : 'BATTLE!';
+                : formatBadge === '2v1'
+                  ? '2v1 HANDICAP BATTLE!'
+                  : formatBadge === '1v2'
+                    ? '1v2 HANDICAP BATTLE!'
+                    : 'BATTLE!';
     const ctaSub = busy
       ? 'Analyzing Haki, Devil Fruits & Canon Feats'
       : panelBusy
@@ -1097,45 +1557,31 @@
               : (style === 'chapter6' ? 'Generate Clash & 6-Page 4K Chapter (3 Spreads)' : style === 'manga4k' ? 'Generate Clash & 12-Panel 4K Chapter' : style === 'manga' ? 'Generate Clash & Manga Spread' : 'Generate Clash & 2K Spread');
 
     return e('section', { className: 'opx-gemini-arena gl-arena-minimal', 'aria-label': 'Gemini Live Battle Arena' },
-      tagTeam && e('div', { className: 'gl-tagteam-bar', role: 'group', 'aria-label': '2v2 Tag-Team partners' },
-        e('div', { className: 'gl-tagteam-slot' },
-          e('span', { className: 'gl-tagteam-label' }, 'Team 1 Partner'),
-          e('div', { className: 'gl-tagteam-row' },
-            leftPartnerChar && PortraitComponent && e(PortraitComponent, { char: leftPartnerChar, size: 32, rounded: 4 }),
-            e('select', {
-              'aria-label': 'Team 1 Partner',
-              value: Number.isInteger(leftPartner) ? leftPartner : '',
-              disabled: isRunning,
-              onChange: ev => setLeftPartner(Number(ev.target.value))
-            }, partnerPool.filter(c => c.id !== left && c.id !== right && c.id !== rightPartner).map(c => e('option', { key: c.id, value: c.id }, c.name))),
-            e('button', {
-              type: 'button',
-              className: 'gl-tagteam-roll',
-              disabled: isRunning,
-              title: 'Roll random Team 1 partner',
-              onClick: () => setLeftPartner(pickDistinctPartner([left, right, leftPartner, rightPartner]))
-            }, '🎲')
-          )
-        ),
-        e('div', { className: 'gl-tagteam-slot' },
-          e('span', { className: 'gl-tagteam-label' }, 'Team 2 Partner'),
-          e('div', { className: 'gl-tagteam-row' },
-            rightPartnerChar && PortraitComponent && e(PortraitComponent, { char: rightPartnerChar, size: 32, rounded: 4 }),
-            e('select', {
-              'aria-label': 'Team 2 Partner',
-              value: Number.isInteger(rightPartner) ? rightPartner : '',
-              disabled: isRunning,
-              onChange: ev => setRightPartner(Number(ev.target.value))
-            }, partnerPool.filter(c => c.id !== left && c.id !== right && c.id !== leftPartner).map(c => e('option', { key: c.id, value: c.id }, c.name))),
-            e('button', {
-              type: 'button',
-              className: 'gl-tagteam-roll',
-              disabled: isRunning,
-              title: 'Roll random Team 2 partner',
-              onClick: () => setRightPartner(pickDistinctPartner([left, right, leftPartner, rightPartner]))
-            }, '🎲')
-          )
-        )
+      tagTeam && e('div', { className: 'gl-tagteam-bar', role: 'group', 'aria-label': 'Tag-Team & Handicap Partners' },
+        e(PartnerPicker, {
+          label: 'Team 1 Partner',
+          value: leftPartner,
+          selectedChar: leftPartnerChar,
+          pool: partnerPool,
+          avoidIds: [left, right, rightPartner],
+          assignments,
+          PortraitComponent,
+          disabled: isRunning,
+          onChange: setLeftPartner,
+          onRoll: () => setLeftPartner(pickDistinctPartner([left, right, leftPartner, rightPartner]))
+        }),
+        e(PartnerPicker, {
+          label: 'Team 2 Partner',
+          value: rightPartner,
+          selectedChar: rightPartnerChar,
+          pool: partnerPool,
+          avoidIds: [left, right, leftPartner],
+          assignments,
+          PortraitComponent,
+          disabled: isRunning,
+          onChange: setRightPartner,
+          onRoll: () => setRightPartner(pickDistinctPartner([left, right, leftPartner, rightPartner]))
+        })
       ),
       e('div', { className: 'gl-battle-action-deck' },
         e('button', {
@@ -1175,9 +1621,9 @@
               type: 'button',
               className: 'gl-battle-meta-btn' + (tagTeam ? ' is-open' : ''),
               'aria-pressed': tagTeam,
-              title: 'Toggle 2v2 Tag-Team Crew Battle mode',
+              title: 'Add optional Tag-Team or 2v1 Handicap partners',
               onClick: toggleTagTeam
-            }, tagTeam ? '2v2 ON' : '2v2'),
+            }, tagTeam ? (formatBadge === '1v1' ? 'Partners' : `${formatBadge} ON`) : '2v2 / 2v1'),
             (analysis || panel) && !isRunning && e('button', {
               type: 'button',
               className: 'gl-battle-meta-btn',
@@ -1494,8 +1940,21 @@
                           className: 'gl-hall-thumb is-expandable',
                           alt: `${leftTitle} vs ${rightTitle} battle panel`,
                           onClick: () => {
-                            setLightboxUrl(imgSrc);
-                            setLightboxCaption(`${leftTitle} vs ${rightTitle} · ${b.headline}`);
+                            const hallPages = Array.isArray(b.pages) && b.pages.length
+                              ? b.pages.map((pg, i) => ({
+                                  src: pg.url || b.panelUrl || b.panelDataUrl,
+                                  pageRange: `Pages ${i * 2 + 1}–${i * 2 + 2}`
+                                })).filter(x => x.src)
+                              : [{ src: imgSrc, pageRange: 'Pages 1–2' }];
+                            setLightboxState({
+                              pages: hallPages,
+                              initialSpreadIdx: pageIdx,
+                              initialHalfIdx: 0,
+                              initialSinglePage: Boolean(global.window && global.window.innerWidth <= 780),
+                              isManga: !['color', 'poster'].includes(b.panelStyle),
+                              title: `${leftTitle} vs ${rightTitle}`,
+                              downloadPrefix: `one-piece-battle-${b.leftId}-vs-${b.rightId}`
+                            });
                           }
                         }),
                         isExpanded && e('div', { className: 'gl-hall-details' },
@@ -1557,21 +2016,10 @@
         })()
       ),
 
-      lightboxUrl && e('div', {
-        className: 'gl-lightbox',
-        role: 'dialog',
-        'aria-modal': 'true',
-        'aria-label': 'Fullscreen Battle Panel',
-        onClick: ev => { if (ev.target === ev.currentTarget) setLightboxUrl(null); },
-        onKeyDown: ev => { if (ev.key === 'Escape') setLightboxUrl(null); }
-      },
-        e('img', { src: lightboxUrl, alt: lightboxCaption }),
-        e('div', { className: 'gl-lightbox-bar' },
-          e('span', null, lightboxCaption),
-          e('a', { href: lightboxUrl, download: `one-piece-battle-${left}-vs-${right}.png`, style: { color: '#f3d68e' } }, 'Download PNG'),
-          e('button', { type: 'button', className: 'gl-cmd-close', onClick: () => setLightboxUrl(null) }, 'Close (ESC)')
-        )
-      )
+      lightboxState && e(MangaReaderLightbox, {
+        ...lightboxState,
+        onClose: () => setLightboxState(null)
+      })
     );
   }
 

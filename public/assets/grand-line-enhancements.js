@@ -773,10 +773,14 @@
     if (!c) return false;
     if (boardSaga !== 'All' && c.saga !== boardSaga) return false;
     if (boardSigOnly && global.CharacterDBIndex?.isSignificant && !global.CharacterDBIndex.isSignificant(c.id)) return false;
-    const q = String(boardSearch || '').trim().toLowerCase();
+    const q = String(boardSearch || '').trim();
     if (q) {
       const aff = typeof getAffiliation === 'function' ? getAffiliation(c) : (c.aff || '');
-      if (!`${c.name || ''} ${aff} ${c.saga || ''}`.toLowerCase().includes(q)) return false;
+      if (global.CharacterDBIndex?.matchQuery) {
+        if (!global.CharacterDBIndex.matchQuery(c, q, `${aff} ${c.saga || ''}`)) return false;
+      } else if (!`${c.name || ''} ${aff} ${c.saga || ''}`.toLowerCase().includes(q.toLowerCase())) {
+        return false;
+      }
     }
     return true;
   }
@@ -1048,11 +1052,17 @@
       const exact = [];
       const partial = [];
       for (const c of characters) {
-        const n = c.name.toLowerCase();
-        const aff = (c.aff || '').toLowerCase();
-        const sg = (c.saga || '').toLowerCase();
-        if (n.startsWith(q)) exact.push(c);
-        else if (n.includes(q) || aff.includes(q) || sg.includes(q) || String(c.id) === q) partial.push(c);
+        if (global.CharacterDBIndex?.matchQuery) {
+          const score = global.CharacterDBIndex.matchQuery(c, query, `${c.aff || ''} ${c.saga || ''}`);
+          if (score >= 4) exact.push(c);
+          else if (score > 0) partial.push(c);
+        } else {
+          const n = c.name.toLowerCase();
+          const aff = (c.aff || '').toLowerCase();
+          const sg = (c.saga || '').toLowerCase();
+          if (n.startsWith(q)) exact.push(c);
+          else if (n.includes(q) || aff.includes(q) || sg.includes(q) || String(c.id) === q) partial.push(c);
+        }
         if (exact.length + partial.length >= 60) break;
       }
       for (const c of [...exact, ...partial].slice(0, 24)) {

@@ -356,13 +356,16 @@ export function createGeminiBattleEngine({
     const stageSpec = BATTLE_STAGES[stageKey];
     const modeSpec = BATTLE_MODES[modeKey];
     const isTagTeam = Boolean(leftPartner || rightPartner);
+    const battleFormat = leftPartner && rightPartner ? '2v2 Tag-Team' : (leftPartner ? '2v1 Handicap' : rightPartner ? '1v2 Handicap' : '1v1');
     const secret = getSecretAgendaDirective(leftFighter, rightFighter, leftPartner, rightPartner);
 
     const systemInstruction = [
       'You are Eiichiro Oda combined with a rigorous One Piece combat analyst — creative, vivid, witty, dramatic, and deeply faithful to each character\'s canonical feats, combat mechanics, personality, and quirks.',
-      isTagTeam
+      leftPartner && rightPartner
         ? 'FORMAT: 2v2 TAG-TEAM CREW CLASH! Evaluate Team Left (leftFighter + leftPartner) vs. Team Right (rightFighter + rightPartner). Explicitly analyze tag-team synergy, combo attacks, friendly-fire risks, support/crowd-control abilities, and matchup pairings — return verdict "left" for Team Left or "right" for Team Right.'
-        : '',
+        : isTagTeam
+          ? `FORMAT: ${battleFormat.toUpperCase()} CLASH! Evaluate the duo vs. solo fighter realistically — explicitly weigh numbers advantage, flanking/combo synergy, and support utility against the solo fighter's AoE, speed, Haki dominance, and durability. Return verdict "left" for the Left side or "right" for the Right side.`
+          : '',
       `Battle rules: ${BATTLE_RULES}`,
       `Setting guidance: ${stageSpec.label} — ${stageSpec.rules}`,
       `Matchup mode: ${modeSpec.label} — ${modeSpec.instruction}`,
@@ -386,7 +389,7 @@ export function createGeminiBattleEngine({
     ].filter(Boolean).join(' ');
 
     const userInput = JSON.stringify({
-      format: isTagTeam ? '2v2 Tag-Team' : '1v1',
+      format: battleFormat,
       rules: BATTLE_RULES,
       stage: stageSpec.label,
       mode: modeSpec.label,
@@ -668,7 +671,11 @@ export function createGeminiBattleEngine({
       leftPartner ? `- TEAM 1 PARTNER (${leftPartner.name}${leftPartnerImg ? ' — see REFERENCE IMAGE 1B above' : ''}): ${leftPartnerLine}` : '',
       `- ${isTagTeam ? 'TEAM 2 LEAD' : 'FIGHTER 2'} (${rightFighter.name} — see REFERENCE IMAGE 2 above): ${f2Lock}`,
       rightPartner ? `- TEAM 2 PARTNER (${rightPartner.name}${rightPartnerImg ? ' — see REFERENCE IMAGE 2B above' : ''}): ${rightPartnerLine}` : '',
-      isTagTeam ? `2v2 TAG-TEAM REQUIREMENT: Showcase ALL FOUR fighters (${leftTeamLabel} vs. ${rightTeamLabel}) actively fighting, coordinating combos, and reacting across the spread!` : '',
+      leftPartner && rightPartner
+        ? `2v2 TAG-TEAM REQUIREMENT: Showcase ALL FOUR fighters (${leftTeamLabel} vs. ${rightTeamLabel}) actively fighting, coordinating combos, and reacting across the spread! DOUBLE-CHECK EVERY NAMEPLATE AND WEAPON: NEVER swap nameplates, faces, or weapons between teammates (e.g., keep ${leftFighter.name}'s nameplate strictly on ${leftFighter.name} and ${leftPartner.name}'s strictly on ${leftPartner.name}; keep ${rightFighter.name}'s strictly on ${rightFighter.name} and ${rightPartner.name}'s strictly on ${rightPartner.name})!`
+        : isTagTeam
+          ? `2v1 HANDICAP CLASH REQUIREMENT: Showcase ALL THREE fighters (${leftTeamLabel} vs. ${rightTeamLabel}) clearly — two teammates coordinating attacks against one solo opponent! DOUBLE-CHECK EVERY NAMEPLATE AND WEAPON so every character keeps their exact canonical face, gear, and nameplate label!`
+          : '',
       leftImg || rightImg || leftPartnerImg || rightPartnerImg
         ? 'CHECK EVERY SINGLE PANEL BEFORE FINISHING: Every fighter MUST keep the EXACT same art style, face, eyes, silhouette, markings, proportions, and costume from their Reference Image and Visual Sheet in EVERY panel from top-left to bottom-right — NEVER drift into a different drawing style, realistic anatomy, or generic redesign midway through the spread!'
         : 'Preserve each character\'s exact canonical Eiichiro Oda species, scale, costume, and weapons consistently in every panel.'
