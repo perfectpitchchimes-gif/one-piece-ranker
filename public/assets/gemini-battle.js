@@ -26,7 +26,7 @@
   ];
   const MODE_LABEL = Object.fromEntries(MODES.map(([k, v]) => [k, v.replace(/^Mode:\s*/, '')]));
   const MODE_SHORT = { canon: 'Canon', prime: 'Prime', awakening: 'All-Out Haki', comedy: 'Banquet Chaos' };
-  const STYLE_SHORT = { manga: '2-Page Manga', manga4k: '12-Panel 4K', color: 'Color Spread', poster: 'Clash Poster' };
+  const STYLE_SHORT = { manga: '2-Page Manga', manga4k: '12-Panel 4K', chapter6: '6-Page Chapter', color: 'Color Spread', poster: 'Clash Poster' };
 
   const ICONIC_MATCHUPS = [
     { label: 'Luffy vs. Kizaru', left: 0, right: 254 },
@@ -580,15 +580,22 @@
           setPanelError(body.error || 'Battle panel generation failed.');
           return null;
         }
-        const firstSpread = { ...body, pageIndex: 0, pageRange: 'Pages 1–2' };
-        setPanel(firstSpread);
-        setSpreadPages([firstSpread]);
+        const multiPages = Array.isArray(body.pages) && body.pages.length > 1
+          ? body.pages.map((p, i) => ({
+              ...body,
+              ...p,
+              pageIndex: i,
+              pageRange: p.pageRange || `Pages ${i * 2 + 1}–${i * 2 + 2}`
+            }))
+          : [{ ...body, pageIndex: 0, pageRange: 'Pages 1–2' }];
+        setPanel(multiPages[0]);
+        setSpreadPages(multiPages);
         setActivePageIdx(0);
         setPanelHistory([]);
         setEditOpen(false);
         setEditInput('');
         if (src?.battleId) fetchArchive();
-        return firstSpread;
+        return multiPages[0];
       } catch {
         if (panelReqRef.current === ac) setPanelError('Battle panel generation cancelled or unreachable.');
         return null;
@@ -1067,7 +1074,7 @@
     const ctaMain = busy
       ? 'WEIGHING CLASH…'
       : panelBusy
-        ? (style === 'manga' || style === 'manga4k' ? 'INKING SPREAD…' : 'ILLUSTRATING…')
+        ? (style === 'chapter6' ? 'INKING 6-PAGE CHAPTER…' : style === 'manga' || style === 'manga4k' ? 'INKING SPREAD…' : 'ILLUSTRATING…')
         : nextPageBusy
           ? `DRAWING ${nextPageRangeLabel.toUpperCase()}…`
           : editBusy
@@ -1080,14 +1087,14 @@
     const ctaSub = busy
       ? 'Analyzing Haki, Devil Fruits & Canon Feats'
       : panelBusy
-        ? (style === 'manga4k' ? 'Drawing 12-Panel Mini-Chapter (4K)' : style === 'manga' ? 'Drawing 2-Page Manga Spread (2K)' : 'Rendering 2K Battle Spread')
+        ? (style === 'chapter6' ? 'Drawing 6-Page Chapter (3 Spreads · 4K · 1 Call)' : style === 'manga4k' ? 'Drawing 12-Panel Mini-Chapter (4K)' : style === 'manga' ? 'Drawing 2-Page Manga Spread (2K)' : 'Rendering 2K Battle Spread')
         : nextPageBusy
           ? 'Continuing chapter with locked character designs'
           : editBusy
             ? 'Applying precision Nano Banana 3 edit'
             : isCapped
               ? 'Hourly or daily battle limit reached'
-              : (style === 'manga4k' ? 'Generate Clash & 12-Panel 4K Chapter' : style === 'manga' ? 'Generate Clash & Manga Spread' : 'Generate Clash & 2K Spread');
+              : (style === 'chapter6' ? 'Generate Clash & 6-Page 4K Chapter (3 Spreads)' : style === 'manga4k' ? 'Generate Clash & 12-Panel 4K Chapter' : style === 'manga' ? 'Generate Clash & Manga Spread' : 'Generate Clash & 2K Spread');
 
     return e('section', { className: 'opx-gemini-arena gl-arena-minimal', 'aria-label': 'Gemini Live Battle Arena' },
       tagTeam && e('div', { className: 'gl-tagteam-bar', role: 'group', 'aria-label': '2v2 Tag-Team partners' },
@@ -1216,6 +1223,7 @@
             },
               e('option', { value: 'manga' }, 'Art: 2-Page Manga Spread (2K · 6–8 Panels)'),
               e('option', { value: 'manga4k' }, 'Art: Full Mini-Chapter Spread (4K · 12 Panels)'),
+              e('option', { value: 'chapter6' }, 'Art: Full 6-Page Chapter (3 Spreads · 4K · 1 Call)'),
               e('option', { value: 'color' }, 'Art: Anime Color Spread (2K)'),
               e('option', { value: 'poster' }, 'Art: Epic Clash Illustration (2K)')
             )

@@ -11,7 +11,8 @@
   },
   "dependencies": {
     "@google/genai": "^3.7.0",
-    "buffer": "6.0.3"
+    "buffer": "6.0.3",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "drizzle-kit": "0.31.4",

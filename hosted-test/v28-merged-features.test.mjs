@@ -1829,3 +1829,184 @@ test('Multi-spread chapters, 2v2 Tag-Team battles, lazy Hall of Clashes images, 
     community.close();
   }
 });
+
+test('Full 6-Page Chapter (chapter6) auto-slices 9:16 4K sheet into 3 spreads, enforces definitive KO endings, and edits individual sliced spreads at 3:2', async () => {
+  const { default: sharp } = await import('sharp');
+  const { sliceVerticalMultiSpread } = await import('../server/manga-slicer.mjs');
+
+  // Build a real synthetic 900x1500 3-spread image with crisp 40px white gutters at y=480..520 and y=980..1020
+  const W = 900;
+  const H = 1500;
+  const rawPixels = Buffer.alloc(W * H * 3, 255);
+  const paintBand = (y0, y1, val) => {
+    for (let y = y0; y < y1; y++) {
+      for (let x = 20; x < W - 20; x++) {
+        const off = (y * W + x) * 3;
+        rawPixels[off] = val;
+        rawPixels[off + 1] = val;
+        rawPixels[off + 2] = val;
+      }
+    }
+  };
+  paintBand(20, 480, 40);
+  paintBand(520, 980, 90);
+  paintBand(1020, 1480, 140);
+  const sheetJpeg = await sharp(rawPixels, { raw: { width: W, height: H, channels: 3 } }).jpeg({ quality: 92 }).toBuffer();
+
+  // Direct unit check on sliceVerticalMultiSpread
+  const sliced = await sliceVerticalMultiSpread(sheetJpeg, { expectedSpreads: 3 });
+  assert.equal(sliced.sliced, true);
+  assert.equal(sliced.spreads.length, 3);
+  assert.ok(sliced.cutYs[0] >= 480 && sliced.cutYs[0] <= 520);
+  assert.ok(sliced.cutYs[1] >= 980 && sliced.cutYs[1] <= 1020);
+  assert.equal(sliced.spreads[0].pageRange, 'Pages 1–2');
+  assert.equal(sliced.spreads[1].pageRange, 'Pages 3–4');
+  assert.equal(sliced.spreads[2].pageRange, 'Pages 5–6');
+
+  // Fallback check when a solid dark splash bridges the gutters
+  const solidDark = await sharp(Buffer.alloc(W * H * 3, 30), { raw: { width: W, height: H, channels: 3 } }).jpeg().toBuffer();
+  const unsliced = await sliceVerticalMultiSpread(solidDark, { expectedSpreads: 3 });
+  assert.equal(unsliced.sliced, false);
+
+  // Full end-to-end portable server check for chapter6 + definitive endings + single-spread edit
+  const validCharacterIds = new Set([9, 47]);
+  const names = { 9: 'Roronoa Zoro', 47: 'Dracule Mihawk' };
+  const fighterLookup = {
+    validCharacterIds,
+    curatedEvidence: [],
+    getFighterProfile: id => (names[id] ? { id, name: names[id] } : null)
+  };
+  const community = createCommunityStore({ dbPath: ':memory:', validCharacterIds, validArcIds: ARC_IDS });
+  const calls = [];
+  const fakeSingleSpread = await sharp(Buffer.alloc(600 * 400 * 3, 220), { raw: { width: 600, height: 400, channels: 3 } }).jpeg().toBuffer();
+
+  const mockClient = {
+    interactions: {
+      create: async (req) => {
+        calls.push(req);
+        if (req.response_format?.type === 'text') {
+          if (req.response_format?.schema?.properties?.leftPagePanels) {
+            return {
+              id: 'dir-ch6',
+              output_text: JSON.stringify({
+                setting: 'Kuraigana Island Castle',
+                fighter1VisualSheet: 'Zoro with three swords',
+                fighter2VisualSheet: 'Mihawk with Yoru',
+                leftPagePanels: ['Arrival banter', 'Opening sword draw'],
+                rightPagePanels: ['Dragon Damnation impact', 'Mihawk KO in crater, Zoro victorious'],
+                narratorBox: 'WINNER: RORONOA ZORO!!'
+              })
+            };
+          }
+          return {
+            id: 'an-ch6',
+            output_text: JSON.stringify({
+              verdict: 'left',
+              confidence: 'high',
+              headline: 'Zoro Claims the Crown in a Decisive Knockout',
+              summary: 'Zoro breaks through Yoru and drops Mihawk cleanly.',
+              playByPlay: ['Opening clash', 'King of Hell burst', 'Sky-splitting counter', 'Dragon Damnation knockout finish'],
+              reasoning: ['ACoC surge', 'Durability', 'Speed', 'Finisher'],
+              uncertainty: ['Mihawk full ceiling unseen'],
+              scenePrompt: 'Zoro unleashes Dragon Damnation and knocks Mihawk into a crater.'
+            })
+          };
+        }
+        // Image call
+        const isNineSixteen = req.response_format?.aspect_ratio === '9:16';
+        return {
+          id: isNineSixteen ? 'img-ch6-master' : 'img-ch6-edited',
+          output_image: {
+            mime_type: 'image/jpeg',
+            data: (isNineSixteen ? sheetJpeg : fakeSingleSpread).toString('base64')
+          }
+        };
+      }
+    }
+  };
+
+  const gemini = createGeminiBattleEngine({
+    client: mockClient,
+    loadPortraitBytes: async () => ({ buffer: Buffer.from('RIFFWEBP'), mimeType: 'image/webp' })
+  });
+  const handler = createPortableHandler({
+    publicRoot: PUBLIC,
+    fighterLookup,
+    community,
+    gemini,
+    rateLimiter: createRateLimiter(),
+    allowPublicHost: true
+  });
+  const server = http.createServer(handler);
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  try {
+    const an = await (await fetch(`${base}/api/gemini-battle/analyze`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ left: 9, right: 47, mode: 'canon' })
+    })).json();
+    assert.ok(an.battleId);
+
+    const panelRes = await fetch(`${base}/api/gemini-battle/panel`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        left: 9,
+        right: 47,
+        style: 'chapter6',
+        battleId: an.battleId,
+        verdict: an.verdict,
+        headline: an.headline,
+        summary: an.summary,
+        playByPlay: an.playByPlay
+      })
+    });
+    assert.equal(panelRes.status, 200);
+    const panel = await panelRes.json();
+    assert.equal(panel.slicedSpreads, 3);
+    assert.equal(panel.pages.length, 3);
+    assert.equal(panel.pages[0].pageRange, 'Pages 1–2');
+    assert.equal(panel.pages[2].pageRange, 'Pages 5–6');
+
+    // Verify 9:16 4K call included definitive knockout ending instructions
+    const imgCall = calls.find(c => c.response_format?.aspect_ratio === '9:16');
+    assert.ok(imgCall);
+    assert.equal(imgCall.response_format.image_size, '4K');
+    const promptTxt = imgCall.input[0].content.find(p => p.type === 'text' && p.text.includes('EXACT SLICING GEOMETRY'))?.text || '';
+    assert.match(promptTxt, /MANDATORY DEFINITIVE KNOCKOUT ENDING/);
+    assert.match(promptTxt, /WINNER:/);
+    assert.match(promptTxt, /NEVER write "TO BE CONTINUED"/);
+
+    // Verify all 3 pages persisted in SQLite and stream via lazy binary route
+    const arch = await (await fetch(`${base}/api/gemini-battle/archive`)).json();
+    assert.equal(arch.battles[0].pageCount, 3);
+    for (let idx = 0; idx < 3; idx++) {
+      const r = await fetch(`${base}/api/gemini-battle/archive/${an.battleId}/image?page=${idx}`);
+      assert.equal(r.status, 200);
+      assert.equal(r.headers.get('content-type'), 'image/jpeg');
+    }
+
+    // Verify editing Page 2 (Pages 3-4) of chapter6 passes sourceImage and uses 3:2 aspect ratio
+    const editRes = await fetch(`${base}/api/gemini-battle/edit-panel`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        interactionId: panel.interactionId,
+        battleId: an.battleId,
+        pageIndex: 1,
+        preset: 'colorize',
+        style: 'chapter6'
+      })
+    });
+    assert.equal(editRes.status, 200);
+    const editCall = calls[calls.length - 1];
+    assert.equal(editCall.response_format.aspect_ratio, '3:2');
+    assert.ok(Array.isArray(editCall.input), 'Sliced chapter6 edit passes cropped spread image input');
+    assert.equal(editCall.input[0].content.filter(p => p.type === 'image').length, 1);
+  } finally {
+    server.close();
+    community.close();
+  }
+});

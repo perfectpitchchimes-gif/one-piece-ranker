@@ -865,6 +865,37 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     return { updated: res.changes > 0, pageCount: compactPages.length };
   }
 
+  function attachBattlePages(battleId, pagesInput = []) {
+    if (typeof battleId !== 'string' || !/^[a-f0-9-]{36}$/i.test(battleId)) return { updated: false };
+    if (!Array.isArray(pagesInput) || !pagesInput.length) return { updated: false };
+    const row = db.prepare('SELECT id FROM battle_archive WHERE id = ?').get(battleId);
+    if (!row) return { updated: false };
+    const cleanPages = [];
+    for (const raw of pagesInput.slice(0, 4)) {
+      if (
+        typeof raw?.dataUrl !== 'string' ||
+        !/^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(raw.dataUrl) ||
+        raw.dataUrl.length > 22_000_000
+      ) {
+        continue;
+      }
+      cleanPages.push({
+        style: String(raw.style || 'chapter6').slice(0, 40),
+        styleLabel: String(raw.styleLabel || raw.pageRange || 'Manga Spread').slice(0, 80),
+        imageSize: String(raw.imageSize || '4K').slice(0, 12),
+        interactionId: typeof raw.interactionId === 'string' && raw.interactionId.trim() ? raw.interactionId.trim().slice(0, 240) : null,
+        dataUrl: raw.dataUrl
+      });
+    }
+    if (!cleanPages.length) return { updated: false };
+    const first = cleanPages[0];
+    const latestInteraction = cleanPages[cleanPages.length - 1]?.interactionId || first.interactionId || null;
+    const res = db
+      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ?, panel_interaction_id = ?, pages_json = ? WHERE id = ?')
+      .run(first.style, first.dataUrl, latestInteraction, JSON.stringify(cleanPages), battleId);
+    return { updated: res.changes > 0, pageCount: cleanPages.length };
+  }
+
   function appendBattlePage(battleId, { style = 'manga', styleLabel = '', imageSize = '2K', dataUrl = null, interactionId = null } = {}) {
     if (typeof battleId !== 'string' || !/^[a-f0-9-]{36}$/i.test(battleId)) return { updated: false };
     const row = db.prepare('SELECT panel_style, panel_data_url, panel_interaction_id, pages_json FROM battle_archive WHERE id = ?').get(battleId);
@@ -961,6 +992,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     getJollyRogerImage,
     saveBattle,
     attachBattlePanel,
+    attachBattlePages,
     appendBattlePage,
     getBattleImage,
     listBattles,

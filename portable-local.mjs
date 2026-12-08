@@ -606,14 +606,18 @@ export function createPortableHandler({
           });
           if (community && typeof body?.battleId === 'string') {
             try {
-              community.attachBattlePanel(body.battleId, {
-                style: panel.style,
-                styleLabel: panel.styleLabel,
-                imageSize: panel.imageSize || '2K',
-                dataUrl: panel.dataUrl,
-                interactionId: panel.interactionId || null,
-                pageIndex: 0
-              });
+              if (Array.isArray(panel.pages) && panel.pages.length > 1 && typeof community.attachBattlePages === 'function') {
+                community.attachBattlePages(body.battleId, panel.pages);
+              } else {
+                community.attachBattlePanel(body.battleId, {
+                  style: panel.style,
+                  styleLabel: panel.styleLabel,
+                  imageSize: panel.imageSize || '2K',
+                  dataUrl: panel.dataUrl,
+                  interactionId: panel.interactionId || null,
+                  pageIndex: 0
+                });
+              }
             } catch {
               // Non-fatal
             }
@@ -667,12 +671,18 @@ export function createPortableHandler({
           }
           const ac = new AbortController();
           res.on('close', () => { if (!res.writableEnded) ac.abort(); });
+          const editPageIdx = Number.isInteger(body?.pageIndex) ? body.pageIndex : 0;
+          const editStyle = typeof body?.style === 'string' ? body.style : 'manga';
+          const sourceImage = editStyle === 'chapter6' && community && typeof body?.battleId === 'string' && typeof community.getBattleImage === 'function'
+            ? community.getBattleImage(body.battleId, editPageIdx)
+            : null;
           const edited = await gemini.editBattlePanel({
             interactionId,
             instruction,
             preset,
-            style: typeof body?.style === 'string' ? body.style : 'manga',
+            style: editStyle,
             imageSize: typeof body?.imageSize === 'string' ? body.imageSize : '',
+            sourceImage,
             signal: ac.signal
           });
           if (community && typeof body?.battleId === 'string') {
@@ -683,7 +693,7 @@ export function createPortableHandler({
                 imageSize: edited.imageSize || '2K',
                 dataUrl: edited.dataUrl,
                 interactionId: edited.interactionId || interactionId,
-                pageIndex: Number.isInteger(body?.pageIndex) ? body.pageIndex : 0
+                pageIndex: editPageIdx
               });
             } catch {
               // Non-fatal

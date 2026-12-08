@@ -1,4 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
+import { sliceVerticalMultiSpread } from './manga-slicer.mjs';
 
 export const DEFAULT_TEXT_MODEL = 'gemini-4-hydrogen';
 export const DEFAULT_IMAGE_MODEL = 'gemini-nano-banana-3';
@@ -83,7 +84,16 @@ export const PANEL_STYLES = Object.freeze({
     imageSize: '4K',
     isManga: true,
     panelCount: 12,
-    prompt: 'ULTRA-DENSE 12-PANEL TWO-PAGE ONE PIECE MINI-CHAPTER SPREAD (6 distinct well-paced panels on the Left Page + 6 distinct well-paced panels on the Right Page) — 100% FLAT 2D DIGITAL MANGA SCAN (like an official Manga Plus / VIZ digital double-page chapter). Tell a complete mini-chapter arc from opening arrival & hilarious bystander/Marine fodder reactions, through back-and-forth signature clashes, tactical counters, close-up Haki stares, and an earth-shattering climax! Crisp #000000 G-pen linework, rich crosshatching, fine monochrome halftone screentones, pure flat #FFFFFF canvas and clean flat #FFFFFF vertical center gutter. STRICTLY 100% PURE MONOCHROME BLACK-AND-WHITE (#FFFFFF / #000000 / grayscale ONLY) — ZERO color anywhere, ZERO physical book or table. Keep EVERY SINGLE ONE of the 12 panels, faces, weapons, and uppercase comic speech bubbles razor-sharp and 100% legible.'
+    prompt: 'ULTRA-DENSE 12-PANEL TWO-PAGE ONE PIECE MINI-CHAPTER SPREAD (6 distinct well-paced panels on the Left Page + 6 distinct well-paced panels on the Right Page) — 100% FLAT 2D DIGITAL MANGA SCAN (like an official Manga Plus / VIZ digital double-page chapter). Tell a complete mini-chapter arc from opening arrival & hilarious bystander/Marine fodder reactions, through back-and-forth signature clashes, tactical counters, close-up Haki stares, and an unmistakable, definitive knockout climax! Crisp #000000 G-pen linework, rich crosshatching, fine monochrome halftone screentones, pure flat #FFFFFF canvas and clean flat #FFFFFF vertical center gutter. STRICTLY 100% PURE MONOCHROME BLACK-AND-WHITE (#FFFFFF / #000000 / grayscale ONLY) — ZERO color anywhere, ZERO physical book or table. Keep EVERY SINGLE ONE of the 12 panels, faces, weapons, and uppercase comic speech bubbles razor-sharp and 100% legible. Do NOT draw circled panel numbers.'
+  },
+  chapter6: {
+    label: 'Full 6-Page Chapter (3 Spreads · 4K · 1 Call)',
+    aspectRatio: '9:16',
+    imageSize: '4K',
+    isManga: true,
+    multiSpreadCount: 3,
+    panelCount: 22,
+    prompt: 'EPIC 6-PAGE ONE PIECE MANGA CHAPTER SHEET (3 STACKED DOUBLE-PAGE SPREADS IN ONE 9:16 4K FLAT DIGITAL SCAN — 20 to 23 dynamic, sharp panels total!). AUTHENTIC CLASSIC EIICHIRO ODA COMEDY-ACTION MANGA INK STYLE: crisp #000000 G-pen linework, rich crosshatching, solid #000000 jet-black fills, fine monochrome halftone screentones, expressive Oda gag faces & bone-crushing high-impact action panels. STRICTLY 100% PURE MONOCHROME BLACK-AND-WHITE (#FFFFFF / #000000 / grayscale ONLY) — ZERO color anywhere, ZERO physical book, ZERO table, ZERO circled panel numbers. LETTERING: Short punchy 2-6 word uppercase shonen comic speech bubbles (100% cleanly spelled & legible!), chunky hand-brushed Japanese katakana SFX, rectangular Oda nameplate & victory narrator boxes.'
   },
   color: {
     label: 'Anime Color Spread',
@@ -317,6 +327,29 @@ export function createGeminiBattleEngine({
     };
   }
 
+  function buildDefinitiveEndingDirective({ verdict = '', winnerName = '', loserName = '', leftTeamLabel = '', rightTeamLabel = '' } = {}) {
+    if ((verdict === 'left' || verdict === 'right') && winnerName && loserName) {
+      return [
+        `MANDATORY DEFINITIVE KNOCKOUT ENDING (ZERO AMBIGUITY ALLOWED!):`,
+        `- The FINAL panel MUST depict an UNMISTAKABLE, DECISIVE VICTORY for ${winnerName} and CLEAR DEFEAT for ${loserName}!`,
+        `- Visually show ${loserName} unmistakably beaten — e.g., slammed flat/unconscious inside a smoking impact crater with classic Eiichiro Oda white-eyed knockout / swirling KO eyes, dropped or shattered weapon, blown through rubble/walls, or collapsed on one knee utterly unable to continue — while ${winnerName} stands clearly victorious (battle-worn, triumphant pose, looming over the wreckage, or turning away coolly) with stunned bystanders reacting!`,
+        `- STRICTLY FORBIDDEN ON THE FINAL PANEL: NEVER end with both fighters casually standing upright side-by-side or back-to-back in a polite tie! NEVER leave the outcome ambiguous! NEVER write "TO BE CONTINUED" on the final badge!`,
+        `- MANDATORY VICTORY NARRATOR BOX & FOOTER: Put a crisp rectangular Oda narrator box on the final panel explicitly declaring "WINNER: ${winnerName.toUpperCase()}!!" (or "VICTOR: ${winnerName.toUpperCase()} — K.O.!!") alongside the classic bottom-right manga stamp ("ONE PIECE · FIN").`
+      ].join('\n');
+    }
+    if (verdict === 'draw') {
+      return [
+        'MANDATORY DEFINITIVE DOUBLE-KO ENDING (ZERO CLIFFHANGER!):',
+        `- Visually show BOTH ${leftTeamLabel || 'Fighter 1'} and ${rightTeamLabel || 'Fighter 2'} collapsed flat in twin smoking craters with classic Eiichiro Oda white-eyed knockout faces while witnesses panic ("THEY BOTH WENT DOWN?!").`,
+        '- Put a bold rectangular Oda narrator box declaring "DOUBLE K.O. — DRAW!!" alongside the bottom-right stamp ("ONE PIECE · FIN"). NEVER write "TO BE CONTINUED".'
+      ].join('\n');
+    }
+    return [
+      'DEFINITIVE CHAPTER ENDING:',
+      '- Deliver a punchy, unmistakable closing panel (decisive finishing clash or classic Oda chaotic interruption) with a crisp rectangular narrator caption and bottom-right stamp ("ONE PIECE · FIN"). NEVER end with an ambiguous stare-down or "TO BE CONTINUED".'
+    ].join('\n');
+  }
+
   async function analyzeBattle({ leftFighter, rightFighter, leftPartner = null, rightPartner = null, curatedEvidence = [], stage = 'dynamic', mode = 'canon', signal } = {}) {
     const stageKey = Object.hasOwn(BATTLE_STAGES, stage) ? stage : 'dynamic';
     const modeKey = Object.hasOwn(BATTLE_MODES, mode) ? mode : 'canon';
@@ -342,7 +375,8 @@ export function createGeminiBattleEngine({
             'DETAILED, REALISTIC MATCHUP REASONING IS MANDATORY:',
             'Judge the canonical winner realistically and rigorously through Chapter 1104 (Episode 1138) — never rely on vague hype or lazy hand-waving.',
             'Explicitly evaluate and compare ALL fighters across: (1) Haki depth & type (Observation / Future Sight, Armament / Emission / Internal Destruction, Conqueror\'s & ACoC infusion), (2) Devil Fruit & combat kit interactions (elemental/ability counters, Awakenings, range, mobility, weapons, martial arts, teamwork combos, weaknesses like seawater/stamina drain), and (3) Physical stats, durability, stamina, and Battle IQ backed by concrete canonical arcs/feats.',
-            'If fighters have scant combat feats (e.g., civilians or minor background characters), return "uncertain" or set confidence to "speculative" and honestly explain the feat gap while still writing a fun, faithful One Piece encounter.'
+            'If fighters have scant combat feats (e.g., civilians or minor background characters), return "uncertain" or set confidence to "speculative" and honestly explain the feat gap while still writing a fun, faithful One Piece encounter.',
+            'DEFINITIVE VERDICT & KNOCKOUT FINISH: Commit decisively to "left" or "right" whenever one side holds a real tactical, Haki, Devil Fruit, or physical edge (reserve "draw" ONLY for true deadlocked equals). The final beat of "playByPlay" and "scenePrompt" MUST describe an unmistakable finishing blow and decisive visual knockout/defeat (crater KO, shattered defense, white-eyed Oda knockout, or clear surrender — NEVER an ambiguous polite standstill).'
           ].join(' '),
       'Write a thorough "summary" (2 to 4 crisp sentences) spelling out the exact tactical edge that decides this clash.',
       'Write 4 to 5 vivid, imaginative play-by-play fight beats ("playByPlay") showing how those specific abilities, counters, and personalities actually collide from opening banter to decisive finish.',
@@ -479,9 +513,9 @@ export function createGeminiBattleEngine({
       'CRITICAL TASK 2 — CLASSIC EIICHIRO ODA COMEDY-MEETS-HYPE STORYBOARD (8–9 PACKED PANELS):',
       '- Capture true One Piece heart & tonal whiplash: absurdly clever Devil Fruit / Haki / personality interactions, expressive exaggerated Oda faces (bug-eyed shock, wide screaming jaws, smug grins, deadpan reactions, sweat drops), lively packed One Piece settings (ships, piers, taverns, cheering/panicking crowds in the background — zero bland empty backdrops!), and punchy comedic + dramatic timing!',
       '- DO NOT reuse generic boilerplate (NO generic unnamed Marine shouting on a Den Den Mushi unless Marines actually fit this matchup, NO generic "Hmph..." or empty horizon!). Use real, lore-authentic One Piece crewmates/witnesses reacting in the background!',
-      '- Write 4 escalating panels for leftPagePanels (cocky challenge in a lively One Piece setting, unexpected clever power/personality twist, expressive close-up reactions!) and 4 to 5 chaotic payoff panels for rightPagePanels (wild crowd reactions, frantic flurry / climactic impact explosion, deadpan winner + hilarious or dramatic bruised loser punchline!).',
+      '- Write 4 escalating panels for leftPagePanels (cocky challenge in a lively One Piece setting, unexpected clever power/personality twist, expressive close-up reactions!) and 4 to 5 chaotic payoff panels for rightPagePanels (wild crowd reactions, frantic flurry / climactic finishing blow, and an UNMISTAKABLE DEFINITIVE KNOCKOUT final panel showing the loser clearly beaten/KO\'d in smoking rubble and the winner standing triumphant — NEVER a polite standing tie or "TO BE CONTINUED"!).',
       '- Keep spoken dialogue cleanly separated inside double quotes as Speaker: "..." — NEVER write stage directions or action descriptions as dialogue! Include chunky Japanese katakana SFX in each panel, AND repeat each fighter\'s core locked visual traits inside EVERY panel description where they appear!',
-      '- Write a punchy, witty Oda narratorBox summarizing the unforgettable clash.'
+      `- Write a punchy, definitive Oda narratorBox explicitly naming the outcome (e.g. "${winnerName ? `WINNER: ${winnerName.toUpperCase()}!!` : 'MATCH OVER!!'}").`
     ].filter(Boolean).join('\n');
 
     const dirParts = [];
@@ -640,10 +674,54 @@ export function createGeminiBattleEngine({
         : 'Preserve each character\'s exact canonical Eiichiro Oda species, scale, costume, and weapons consistently in every panel.'
     ].filter(Boolean).join('\n');
 
+    const endingDirective = buildDefinitiveEndingDirective({
+      verdict: effectiveVerdict,
+      winnerName,
+      loserName,
+      leftTeamLabel,
+      rightTeamLabel
+    });
+
     let promptText;
-    if (isMangaStyle && directorPlan) {
+    if (styleSpec.multiSpreadCount === 3) {
+      const settingText = directorPlan?.setting || (stageKey === 'dynamic' ? cleanScene : `${stageSpec.label} — ${stageSpec.visual}`);
+      const beatLines = beats.length
+        ? beats.map((b, i) => `  ${i + 1}. ${b}`).join('\n')
+        : `  1. Arrival and trash talk in ${settingText}\n  2. Explosive opening exchange\n  3. Devastating mid-fight signature clash\n  4. Ultimate finishing attack and unmistakable knockout by ${winnerName || leftTeamLabel}`;
+      promptText = [
+        `CREATE AN EPIC 6-PAGE ONE PIECE MANGA CHAPTER SHEET (3 STACKED DOUBLE-PAGE SPREADS IN ONE SINGLE 9:16 4K FLAT DIGITAL IMAGE) FOR ${leftTeamLabel} vs. ${rightTeamLabel}!`,
+        '',
+        'EXACT SLICING GEOMETRY (CRITICAL — FOLLOW TO THE PIXEL SO ALL 3 SPREADS CAN BE CLEANLY SLICED):',
+        '- Divide the tall 9:16 canvas into THREE EQUAL HORIZONTAL BANDS (Top Third = Spread 1 [Pages 1–2], Middle Third = Spread 2 [Pages 3–4], Bottom Third = Spread 3 [Pages 5–6]).',
+        '- Separate the 3 spreads with TWO razor-straight, solid pure #FFFFFF horizontal white divider strips (at least 40px tall, edge-to-edge completely blank white with ZERO ink, ZERO panel borders, ZERO katakana SFX, ZERO speech bubbles touching them) at EXACTLY Y = 33.3% and Y = 66.7%!',
+        '- Also run a crisp pure #FFFFFF vertical center gutter straight down X = 50% separating each spread into its Left Page and Right Page.',
+        '- STRICTLY 100% PURE MONOCHROME BLACK-AND-WHITE (#FFFFFF / #000000 / grayscale halftone screentones ONLY) — ZERO color anywhere, ZERO physical book, ZERO table, ZERO circled panel numbers.',
+        '',
+        fidelityBlock,
+        secret ? `\n${secret.mangaDirective}\n` : '',
+        `CREATIVE ONE PIECE SETTING: ${settingText}`,
+        headline ? `Chapter headline: "${headline.trim().slice(0, 180)}"` : '',
+        summary ? `Battle summary: ${summary.trim().slice(0, 420)}` : '',
+        `FIGHT PROGRESSION BEATS:\n${beatLines}`,
+        '',
+        'STRICT CONSISTENT LEFT-TO-RIGHT READING FLOW ACROSS ALL 3 SPREADS (20–23 TOTAL SHARP PANELS):',
+        '- TOP THIRD — SPREAD 1 (PAGES 1–2, 7–8 panels):',
+        '  • Top-Left (Page 1): Establishing shot of the One Piece location, hilarious Oda gag reactions from lore-authentic witnesses/crewmates, arrival & in-character banter with classic Oda nameplates.',
+        '  • Top-Right (Page 2): Stances, Devil Fruit / weapon / Haki activation, and the explosive opening collision!',
+        '- MIDDLE THIRD — SPREAD 2 (PAGES 3–4, 7–8 panels):',
+        '  • Middle-Left (Page 3): High-speed back-and-forth signature named techniques tearing up the scenery!',
+        '  • Middle-Right (Page 4): Tactical counter, heavy battle damage & bleeding grit, close-up intense eyes, and winding up the ultimate finishing attack!',
+        '- BOTTOM THIRD — SPREAD 3 (PAGES 5–6, 6–8 panels — DEFINITIVE FINALE!):',
+        `  • Bottom-Left (Page 5): GIGANTIC ULTIMATE FINISHING ATTACK & DIRECT LANDING IMPACT — ${winnerName || leftTeamLabel} unleashing their decisive named finisher and violently shattering ${loserName || rightTeamLabel}'s defense with sky-splitting Haki/impact shockwaves!`,
+        `  • Bottom-Right (Page 6): UNMISTAKABLE DEFINITIVE KNOCKOUT AFTERMATH!`,
+        endingDirective,
+        '',
+        `ART & LETTERING RULES: ${styleSpec.prompt}`,
+        'STRICT DIALOGUE RULE: Keep speech bubbles short (2–6 punchy uppercase words, 100% cleanly spelled & legible). NEVER put stage directions in speech bubbles. NEVER draw circled panel numbers.'
+      ].filter(Boolean).join('\n');
+    } else if (isMangaStyle && directorPlan) {
       const panelDensityLine = styleSpec.panelCount === 12
-        ? 'DENSE 12-PANEL MINI-CHAPTER FORMAT (6 distinct, razor-sharp panels on the LEFT PAGE + 6 distinct, razor-sharp panels on the RIGHT PAGE — expand the beats below into a full 12-panel chapter flow with opening arrival, bystander reactions, back-and-forth counters, close-up Haki stares, and explosive climax!)'
+        ? 'DENSE 12-PANEL MINI-CHAPTER FORMAT (6 distinct, razor-sharp panels on the LEFT PAGE + 6 distinct, razor-sharp panels on the RIGHT PAGE — expand the beats below into a full 12-panel chapter flow with opening arrival, bystander reactions, back-and-forth counters, close-up Haki stares, and an unmistakable knockout climax! Do NOT draw circled panel numbers.)'
         : '';
       promptText = [
         `Create an authentic 100% FLAT 2D DIGITAL MANGA SCAN of a TWO-PAGE One Piece manga chapter spread (LEFT PAGE + RIGHT PAGE side-by-side) depicting ${leftTeamLabel} vs. ${rightTeamLabel}!`,
@@ -662,9 +740,11 @@ export function createGeminiBattleEngine({
         'LEFT PAGE PANELS (dynamic, varied Eiichiro Oda panel shapes & cinematic camera angles):',
         ...directorPlan.leftPagePanels.map((p, i) => `  L${i + 1}. ${p}`),
         '',
-        'RIGHT PAGE PANELS (creative climax, lore-authentic cameos/reactions & chapter end):',
+        'RIGHT PAGE PANELS (creative climax, lore-authentic cameos/reactions & DEFINITIVE KNOCKOUT CHAPTER END):',
         ...directorPlan.rightPagePanels.map((p, i) => `  R${i + 1}. ${p}`),
-        `  • Bottom-Right Narrator Caption & Badge: Clean rectangular Oda narrator box ("${directorPlan.narratorBox || (winnerName ? `WINNER: ${winnerName}!` : `${leftFighter.name} vs. ${rightFighter.name}`)}") + classic bottom-right manga chapter footer badge ("ONE PIECE · ...CH. 1138 / END").`,
+        `  • Bottom-Right Narrator Caption & Badge: Clean rectangular Oda narrator box ("${directorPlan.narratorBox || (winnerName ? `WINNER: ${winnerName.toUpperCase()}!!` : `${leftTeamLabel} vs. ${rightTeamLabel}`)}") + classic bottom-right manga chapter footer badge ("ONE PIECE · FIN").`,
+        '',
+        endingDirective,
         '',
         `ART & LETTERING RULES: ${styleSpec.prompt}`,
         'STRICT DIALOGUE RULE: Put ONLY the short quoted spoken character lines inside white speech bubbles — NEVER write stage directions, narrator descriptions, or action notes inside speech bubbles! Do NOT invent extra stray speech bubbles or garbled text.'
@@ -678,7 +758,7 @@ export function createGeminiBattleEngine({
       ].filter(Boolean).join('\n');
 
       promptText = [
-        `Create an authentic 100% FLAT 2D DIGITAL MANGA SCAN of a TWO-PAGE One Piece manga chapter spread (LEFT PAGE + RIGHT PAGE side-by-side) depicting ${leftFighter.name} vs. ${rightFighter.name}!`,
+        `Create an authentic 100% FLAT 2D DIGITAL MANGA SCAN of a TWO-PAGE One Piece manga chapter spread (LEFT PAGE + RIGHT PAGE side-by-side) depicting ${leftTeamLabel} vs. ${rightTeamLabel}!`,
         '',
         'FLAT DIGITAL SCAN FORMAT (CRITICAL — NO PHYSICAL BOOK OR TABLE):',
         '- Output MUST be a completely FLAT, edge-to-edge 2D digital manga scan (like an official Manga Plus / VIZ digital chapter spread) on a pure flat #FFFFFF white background.',
@@ -695,7 +775,8 @@ export function createGeminiBattleEngine({
           ? 'STORYBOARD (12 dynamic, varied Eiichiro Oda panels: 6 panels on LEFT PAGE + 6 panels on RIGHT PAGE):'
           : 'STORYBOARD (6 to 8 dynamic, varied Eiichiro Oda panels across LEFT PAGE + RIGHT PAGE):',
         '- Left Page: Creative opening encounter with authentic Oda nameplates & in-character banter, escalation with true canonical scale contrast, and dramatic attack wind-up.',
-        '- Right Page: Massive explosive climax impact, lore-authentic bystander/crewmate reactions tailored to these specific fighters, dramatic or hilarious aftermath, rectangular Oda narrator box, and bottom-right badge ("ONE PIECE · ...CH. 1138 / END").',
+        '- Right Page: Massive explosive climax impact, lore-authentic bystander/crewmate reactions tailored to these specific fighters, and an unmistakable definitive knockout aftermath.',
+        endingDirective,
         '',
         `ART & LETTERING RULES: ${styleSpec.prompt}`,
         'Make all English dialogue short, punchy, in-character, and 100% cleanly spelled with legible uppercase comic manga lettering (zero garbled text).'
@@ -773,14 +854,42 @@ export function createGeminiBattleEngine({
         throw new GeminiBattleError('INVALID_RESPONSE', 'Gemini did not return a battle panel image.', 502);
       }
 
+      const interactionId = typeof interaction?.id === 'string' && interaction.id ? interaction.id : null;
+      let pages = null;
+      let primaryDataUrl = `data:${image.mimeType};base64,${image.data}`;
+      let primaryMimeType = image.mimeType;
+      let primaryStyleLabel = styleSpec.label;
+
+      if (styleSpec.multiSpreadCount > 1) {
+        try {
+          const rawBuf = Buffer.from(image.data, 'base64');
+          const sliced = await sliceVerticalMultiSpread(rawBuf, {
+            expectedSpreads: styleSpec.multiSpreadCount,
+            style: chosenStyle,
+            styleLabel: styleSpec.label,
+            imageSize: targetImageSize,
+            interactionId
+          });
+          if (sliced.sliced && sliced.spreads.length === styleSpec.multiSpreadCount) {
+            pages = sliced.spreads;
+            primaryDataUrl = sliced.spreads[0].dataUrl;
+            primaryMimeType = sliced.spreads[0].mimeType;
+            primaryStyleLabel = sliced.spreads[0].styleLabel;
+          }
+        } catch (sliceErr) {
+          console.warn('[gemini-battle] multi-spread auto-slice fallback:', sliceErr?.message || sliceErr);
+        }
+      }
+
       return {
         kind: 'panel',
-        interactionId: typeof interaction?.id === 'string' && interaction.id ? interaction.id : null,
+        interactionId,
         style: chosenStyle,
-        styleLabel: styleSpec.label,
+        styleLabel: primaryStyleLabel,
         imageSize: targetImageSize,
-        mimeType: image.mimeType,
-        dataUrl: `data:${image.mimeType};base64,${image.data}`,
+        mimeType: primaryMimeType,
+        dataUrl: primaryDataUrl,
+        ...(pages ? { pages, slicedSpreads: pages.length } : { slicedSpreads: 1 }),
         usedReferences: { left: Boolean(leftImg), right: Boolean(rightImg) }
       };
     } catch (error) {
@@ -797,10 +906,12 @@ export function createGeminiBattleEngine({
     preset = '',
     style = 'manga',
     imageSize = '',
+    sourceImage = null,
     signal
   } = {}) {
     const cleanId = typeof interactionId === 'string' ? interactionId.trim() : '';
-    if (!cleanId || cleanId.length > 240) {
+    const hasSourceImg = Boolean(sourceImage?.buffer && sourceImage?.mimeType);
+    if (!hasSourceImg && (!cleanId || cleanId.length > 240)) {
       throw new GeminiBattleError('INVALID_EDIT', 'This spread does not have an active edit session. Generate or re-illustrate the spread first.', 400);
     }
     const presetSpec = preset && Object.hasOwn(PANEL_EDIT_PRESETS, preset) ? PANEL_EDIT_PRESETS[preset] : null;
@@ -811,7 +922,10 @@ export function createGeminiBattleEngine({
 
     const chosenStyle = Object.hasOwn(PANEL_STYLES, style) ? style : 'manga';
     const styleSpec = PANEL_STYLES[chosenStyle];
-    const requestedSize = ['2K', '4K'].includes(imageSize) ? imageSize : (presetSpec?.imageSize || styleSpec.imageSize || '2K');
+    const isSlicedSpread = chosenStyle === 'chapter6';
+    const requestedSize = ['2K', '4K'].includes(imageSize)
+      ? imageSize
+      : (presetSpec?.imageSize || (isSlicedSpread ? '2K' : styleSpec.imageSize) || '2K');
 
     const editPrompt = [
       presetSpec ? presetSpec.prompt : '',
@@ -820,17 +934,36 @@ export function createGeminiBattleEngine({
     ].filter(Boolean).join('\n\n');
 
     const supportsThinkingLevel = /(?:nano-banana-[23]|3\.1-flash(?:-lite)?-image)/i.test(imageModel);
-    const requestBody = {
-      model: imageModel,
-      store: true,
-      previous_interaction_id: cleanId,
-      input: editPrompt,
-      response_format: {
-        type: 'image',
-        aspect_ratio: styleSpec.aspectRatio || '3:2',
-        image_size: requestedSize
-      }
-    };
+    const requestBody = hasSourceImg
+      ? {
+          model: imageModel,
+          store: true,
+          input: [
+            {
+              type: 'user_input',
+              content: [
+                { type: 'image', data: sourceImage.buffer.toString('base64'), mime_type: sourceImage.mimeType },
+                { type: 'text', text: editPrompt }
+              ]
+            }
+          ],
+          response_format: {
+            type: 'image',
+            aspect_ratio: isSlicedSpread ? '3:2' : (styleSpec.aspectRatio || '3:2'),
+            image_size: requestedSize
+          }
+        }
+      : {
+          model: imageModel,
+          store: true,
+          previous_interaction_id: cleanId,
+          input: editPrompt,
+          response_format: {
+            type: 'image',
+            aspect_ratio: isSlicedSpread ? '3:2' : (styleSpec.aspectRatio || '3:2'),
+            image_size: requestedSize
+          }
+        };
     if (supportsThinkingLevel) {
       requestBody.generation_config = { thinking_level: 'high' };
     }
@@ -888,16 +1021,23 @@ export function createGeminiBattleEngine({
     }
     const chosenStyle = Object.hasOwn(PANEL_STYLES, style) ? style : 'manga';
     const styleSpec = PANEL_STYLES[chosenStyle];
-    const requestedSize = ['2K', '4K'].includes(imageSize) ? imageSize : (styleSpec.imageSize || '2K');
+    const requestedSize = ['2K', '4K'].includes(imageSize) ? imageSize : (chosenStyle === 'chapter6' ? '2K' : (styleSpec.imageSize || '2K'));
     const spreadNum = Math.max(2, Math.min(4, Number(pageIndex) + 1));
     const pageRange = `Pages ${spreadNum * 2 - 1}–${spreadNum * 2}`;
     const customDirection = typeof direction === 'string' ? direction.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 420) : '';
 
-    const winnerLine = verdict === 'left'
-      ? `${leftName} decisively takes control and lands the unforgettable climactic finish!`
-      : verdict === 'right'
-        ? `${rightName} decisively takes control and lands the unforgettable climactic finish!`
-        : 'Both sides push past their limits in an explosive, earth-shattering escalation!';
+    const winnerName = verdict === 'left' ? leftName : verdict === 'right' ? rightName : '';
+    const loserName = verdict === 'left' ? rightName : verdict === 'right' ? leftName : '';
+    const winnerLine = winnerName
+      ? `${winnerName} decisively overwhelms ${loserName} and lands the unforgettable climactic knockout!`
+      : 'Both sides push past their limits in an explosive, earth-shattering double-KO escalation!';
+    const endingDirective = buildDefinitiveEndingDirective({
+      verdict,
+      winnerName,
+      loserName,
+      leftTeamLabel: leftName,
+      rightTeamLabel: rightName
+    });
 
     const continuePrompt = [
       `DRAW THE BRAND-NEW NEXT TWO-PAGE MANGA CHAPTER SPREAD (${pageRange}) DIRECTLY CONTINUING THE EXACT BATTLE FROM THE PREVIOUS SPREAD!`,
@@ -906,11 +1046,11 @@ export function createGeminiBattleEngine({
       '- Do NOT repeat or copy the previous panels! Draw 6 to 8 completely NEW sequential panels (LEFT PAGE + RIGHT PAGE separated by a clean flat #FFFFFF center vertical gutter) picking up the exact second after the last panel ended.',
       customDirection
         ? `STORY DIRECTION FOR ${pageRange}: ${customDirection}`
-        : `STORY PROGRESSION FOR ${pageRange}: Escalate into the desperate second phase, unleash ultimate named attacks / Awakening / Conqueror Haki sky-split, show stunned bystander reactions, and deliver the decisive climax & aftermath (${winnerLine})!`,
+        : `STORY PROGRESSION FOR ${pageRange}: Escalate into the desperate final phase, unleash ultimate named attacks / Awakening / Conqueror Haki sky-split, show stunned bystander reactions, and deliver the unmistakable knockout climax & aftermath (${winnerLine})!`,
       headline ? `Chapter title context: "${headline.slice(0, 160)}"` : '',
       summary ? `Outcome context: ${summary.slice(0, 320)}` : '',
-      `End with a dramatic rectangular Oda narrator box and bottom-right chapter badge ("ONE PIECE · ${pageRange.toUpperCase()} / TO BE CONTINUED" or "END").`,
-      `ART RULES: ${styleSpec.prompt}`
+      endingDirective,
+      `ART RULES: ${PANEL_STYLES.manga.prompt}`
     ].filter(Boolean).join('\n');
 
     const supportsThinkingLevel = /(?:nano-banana-[23]|3\.1-flash(?:-lite)?-image)/i.test(imageModel);
@@ -921,7 +1061,7 @@ export function createGeminiBattleEngine({
       input: continuePrompt,
       response_format: {
         type: 'image',
-        aspect_ratio: styleSpec.aspectRatio || '3:2',
+        aspect_ratio: styleSpec.isManga ? '3:2' : (styleSpec.aspectRatio || '3:2'),
         image_size: requestedSize
       }
     };
