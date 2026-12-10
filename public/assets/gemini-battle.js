@@ -795,6 +795,7 @@
 
     const [archive, setArchive] = useState([]);
     const [archiveLoading, setArchiveLoading] = useState(false);
+    const [hallVisibleCount, setHallVisibleCount] = useState(24);
     const [expandedBattleId, setExpandedBattleId] = useState(null);
     const [cheeredIds, setCheeredIds] = useState(() => new Set());
 
@@ -1945,11 +1946,13 @@
         shelfTab === 'hall' && (() => {
           const q = hallSearch.trim().toLowerCase();
           let list = q
-            ? archive.filter(b => `${b.leftName || ''} ${b.rightName || ''} ${b.headline || ''} ${b.summary || ''}`.toLowerCase().includes(q))
+            ? archive.filter(b => `${b.leftName || ''} ${b.leftPartnerName || ''} ${b.rightName || ''} ${b.rightPartnerName || ''} ${b.headline || ''} ${b.summary || ''}`.toLowerCase().includes(q))
             : [...archive];
           if (hallSort === 'cheered') {
             list.sort((a, b) => (Number(b.cheers) || 0) - (Number(a.cheers) || 0));
           }
+          const visibleList = q ? list : list.slice(0, hallVisibleCount);
+          const remainingCount = Math.max(0, list.length - visibleList.length);
           return e('div', { className: 'gl-battle-shelf-panel gl-hall-of-clashes', role: 'tabpanel' },
             archive.length > 0 && e('div', { className: 'gl-hall-controls' },
               e('div', { className: 'gl-hall-search-wrap' },
@@ -1982,8 +1985,9 @@
               ? e('p', { className: 'gl-hall-empty' }, 'No clashes archived yet. Every Gemini battle generated on this server is automatically recorded here for your crew to replay and cheer!')
               : list.length === 0
                 ? e('p', { className: 'gl-hall-empty' }, `No archived clashes match "${hallSearch.trim()}".`)
-                : e('div', { className: 'gl-hall-grid' },
-                    list.map(b => {
+                : e(React.Fragment, null,
+                    e('div', { className: 'gl-hall-grid' },
+                      visibleList.map(b => {
                       const lc = charactersById[b.leftId];
                       const rc = charactersById[b.rightId];
                       const lpc = Number.isInteger(b.leftPartnerId) ? charactersById[b.leftPartnerId] : null;
@@ -2100,7 +2104,20 @@
                         )
                       );
                     })
+                  ),
+                  remainingCount > 0 && e('div', { style: { display: 'flex', justifyContent: 'center', gap: 10, marginTop: 14, flexWrap: 'wrap' } },
+                    e('button', {
+                      type: 'button',
+                      className: 'gl-drawer-chip',
+                      onClick: () => setHallVisibleCount(c => c + 24)
+                    }, `Show More (${Math.min(24, remainingCount)} of ${remainingCount} remaining)`),
+                    e('button', {
+                      type: 'button',
+                      className: 'gl-drawer-chip',
+                      onClick: () => setHallVisibleCount(list.length)
+                    }, `Show All (${list.length})`)
                   )
+                )
           );
         })()
       ),

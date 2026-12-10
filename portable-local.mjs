@@ -888,8 +888,11 @@ export function createPortableHandler({
       }
 
       if (path === '/api/gemini-battle/archive' && req.method === 'GET') {
-        if (!community) return sendJson(res, 200, { battles: [] });
-        return sendJson(res, 200, { battles: community.listBattles(24, { includeInlineData: false }) });
+        if (!community) return sendJson(res, 200, { battles: [], total: 0 });
+        const reqLimit = Number(url.searchParams.get('limit'));
+        const limit = Number.isInteger(reqLimit) && reqLimit > 0 ? reqLimit : null;
+        const battles = community.listBattles(limit, { includeInlineData: false });
+        return sendJson(res, 200, { battles, total: battles.length });
       }
 
       if (path === '/api/gemini-battle/archive/cheer' && req.method === 'POST') {

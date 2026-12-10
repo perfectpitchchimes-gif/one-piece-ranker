@@ -202,6 +202,31 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
   if (!battleCols.some(c => c.name === 'right_partner_name')) {
     db.exec('ALTER TABLE battle_archive ADD COLUMN right_partner_name TEXT');
   }
+  if (!battleCols.some(c => c.name === 'pages_meta_json')) {
+    db.exec('ALTER TABLE battle_archive ADD COLUMN pages_meta_json TEXT');
+  }
+
+  function buildPagesMeta(pages) {
+    return (Array.isArray(pages) ? pages : []).map(p => ({
+      style: p.style || 'manga',
+      styleLabel: p.styleLabel || p.style || 'Manga Spread',
+      imageSize: p.imageSize || '2K',
+      interactionId: p.interactionId || null,
+      byteLen: typeof p.dataUrl === 'string' ? p.dataUrl.length : (Number(p.byteLen) || 0)
+    }));
+  }
+
+  // One-time fast backfill of lightweight pages_meta_json so unlimited archive listing never reads image blobs
+  const unindexedBattles = db
+    .prepare('SELECT id, panel_style, panel_data_url, panel_interaction_id, pages_json FROM battle_archive WHERE pages_meta_json IS NULL AND (pages_json IS NOT NULL OR panel_data_url IS NOT NULL)')
+    .all();
+  if (unindexedBattles.length > 0) {
+    const updMeta = db.prepare('UPDATE battle_archive SET pages_meta_json = ? WHERE id = ?');
+    for (const r of unindexedBattles) {
+      const pgs = parsePages(r);
+      updMeta.run(JSON.stringify(buildPagesMeta(pgs)), r.id);
+    }
+  }
 
   function validatePayload(input) {
     if (!input || typeof input !== 'object' || Array.isArray(input)) {
@@ -805,14 +830,24 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       ? record.panelDataUrl
       : null;
 
+    const initialMetaJson = panelUrl
+      ? JSON.stringify(buildPagesMeta([{
+          style: cleanStr(record.panelStyle, 40) || 'manga',
+          styleLabel: cleanStr(record.panelStyle, 40) || 'manga',
+          imageSize: '2K',
+          interactionId: null,
+          dataUrl: panelUrl
+        }]))
+      : '[]';
+
     db.prepare(`
       INSERT INTO battle_archive (
         id, left_id, right_id, left_name, right_name,
         left_partner_id, left_partner_name, right_partner_id, right_partner_name,
         stage, mode, verdict, confidence, headline, summary,
         play_by_play_json, reasoning_json, uncertainty_json, scene_prompt,
-        panel_style, panel_data_url, cheers, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)
+        panel_style, panel_data_url, pages_meta_json, cheers, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)
     `).run(
       id,
       Number(record.leftId) || 0,
@@ -835,14 +870,9 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       cleanStr(record.scenePrompt, 1000) || '',
       cleanStr(record.panelStyle, 40) || null,
       panelUrl,
+      initialMetaJson,
       now
     );
-
-    // Keep the archive bounded to the 40 most recent clashes
-    db.prepare(`
-      DELETE FROM battle_archive
-      WHERE id NOT IN (SELECT id FROM battle_archive ORDER BY created_at DESC LIMIT 40)
-    `).run();
 
     return { id, createdAt: now };
   }
@@ -869,8 +899,8 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     const firstPage = compactPages[0] || entry;
     const latestInteraction = cleanInteractionId || compactPages[compactPages.length - 1]?.interactionId || row.panel_interaction_id || null;
     const res = db
-      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ?, panel_interaction_id = ?, pages_json = ? WHERE id = ?')
-      .run(firstPage.style, firstPage.dataUrl, latestInteraction, JSON.stringify(compactPages), battleId);
+      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ?, panel_interaction_id = ?, pages_json = ?, pages_meta_json = ? WHERE id = ?')
+      .run(firstPage.style, firstPage.dataUrl, latestInteraction, JSON.stringify(compactPages), JSON.stringify(buildPagesMeta(compactPages)), battleId);
     return { updated: res.changes > 0, pageCount: compactPages.length };
   }
 
@@ -900,8 +930,8 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     const first = cleanPages[0];
     const latestInteraction = cleanPages[cleanPages.length - 1]?.interactionId || first.interactionId || null;
     const res = db
-      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ?, panel_interaction_id = ?, pages_json = ? WHERE id = ?')
-      .run(first.style, first.dataUrl, latestInteraction, JSON.stringify(cleanPages), battleId);
+      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ?, panel_interaction_id = ?, pages_json = ?, pages_meta_json = ? WHERE id = ?')
+      .run(first.style, first.dataUrl, latestInteraction, JSON.stringify(cleanPages), JSON.stringify(buildPagesMeta(cleanPages)), battleId);
     return { updated: res.changes > 0, pageCount: cleanPages.length };
   }
 
@@ -925,24 +955,50 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     return decodeDataUrl(target.dataUrl);
   }
 
-  function listBattles(limit = 20, { includeInlineData = true } = {}) {
-    const cap = Math.max(1, Math.min(40, Number(limit) || 20));
-    const rows = db
-      .prepare('SELECT * FROM battle_archive ORDER BY created_at DESC LIMIT ?')
-      .all(cap);
+  function listBattles(limit = null, { includeInlineData = true } = {}) {
+    const numLimit = Number(limit);
+    const hasLimit = Number.isInteger(numLimit) && numLimit > 0;
+    const rows = includeInlineData
+      ? (hasLimit
+          ? db.prepare('SELECT * FROM battle_archive ORDER BY created_at DESC LIMIT ?').all(numLimit)
+          : db.prepare('SELECT * FROM battle_archive ORDER BY created_at DESC').all())
+      : (hasLimit
+          ? db.prepare(`
+              SELECT id, left_id, right_id, left_name, right_name,
+                     left_partner_id, left_partner_name, right_partner_id, right_partner_name,
+                     stage, mode, verdict, confidence, headline, summary,
+                     play_by_play_json, reasoning_json, uncertainty_json, scene_prompt,
+                     panel_style, panel_interaction_id, pages_meta_json, cheers, created_at
+              FROM battle_archive ORDER BY created_at DESC LIMIT ?
+            `).all(numLimit)
+          : db.prepare(`
+              SELECT id, left_id, right_id, left_name, right_name,
+                     left_partner_id, left_partner_name, right_partner_id, right_partner_name,
+                     stage, mode, verdict, confidence, headline, summary,
+                     play_by_play_json, reasoning_json, uncertainty_json, scene_prompt,
+                     panel_style, panel_interaction_id, pages_meta_json, cheers, created_at
+              FROM battle_archive ORDER BY created_at DESC
+            `).all());
     const parseArr = s => {
       try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch { return []; }
     };
     return rows.map(r => {
-      const pages = parsePages(r);
-      const rev = r.panel_interaction_id ? r.panel_interaction_id.slice(-10) : String(pages.length || 0);
-      const pageMeta = pages.map((p, i) => ({
+      let pages = [];
+      let rawMeta = [];
+      if (includeInlineData) {
+        pages = parsePages(r);
+        rawMeta = buildPagesMeta(pages);
+      } else {
+        rawMeta = parseArr(r.pages_meta_json);
+      }
+      const rev = r.panel_interaction_id ? r.panel_interaction_id.slice(-10) : String(rawMeta.length || 0);
+      const pageMeta = rawMeta.map((p, i) => ({
         index: i,
         style: p.style || r.panel_style || 'manga',
         styleLabel: p.styleLabel || p.style || 'Manga Spread',
         imageSize: p.imageSize || '2K',
         interactionId: p.interactionId || null,
-        url: `/api/gemini-battle/archive/${r.id}/image?page=${i}&v=${encodeURIComponent(rev + '-' + (p.dataUrl?.length || 0))}`
+        url: `/api/gemini-battle/archive/${r.id}/image?page=${i}&v=${encodeURIComponent(rev + '-' + (p.byteLen || 0))}`
       }));
       return {
         id: r.id,

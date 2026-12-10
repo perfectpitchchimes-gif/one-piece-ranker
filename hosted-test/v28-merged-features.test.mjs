@@ -2313,3 +2313,66 @@ test('Labeled Team Cast Sheet, SQLite Transparent Cutout Cache, 4-Fighter Direct
     community.close();
   }
 });
+
+test('Battle archive keeps unlimited history (no 24 or 40 cap), backfills pages_meta_json cleanly, and returns all battles without reading image blobs', async () => {
+  const validCharacterIds = new Set([0, 9]);
+  const community = createCommunityStore({ dbPath: ':memory:', validCharacterIds, validArcIds: ARC_IDS });
+  try {
+    const fakePng = `data:image/png;base64,${Buffer.from('FAKEPNGDATA').toString('base64')}`;
+    const ids = [];
+    for (let i = 0; i < 55; i++) {
+      const saved = community.saveBattle({
+        leftId: 0,
+        rightId: 9,
+        leftName: 'Monkey D. Luffy',
+        rightName: 'Roronoa Zoro',
+        stage: 'dynamic',
+        mode: 'canon',
+        verdict: 'left',
+        confidence: 'high',
+        headline: `Clash #${i + 1}`,
+        summary: `Summary ${i + 1}`,
+        playByPlay: ['Beat 1'],
+        reasoning: ['Reason 1'],
+        uncertainty: ['Caveat 1'],
+        scenePrompt: 'Epic duel'
+      });
+      ids.push(saved.id);
+      if (i % 10 === 0) {
+        community.attachBattlePanel(saved.id, { style: 'manga', styleLabel: '2-Page Manga', imageSize: '2K', dataUrl: fakePng, interactionId: `int-${i}`, pageIndex: 0 });
+      }
+    }
+
+    // All 55 battles retained — neither 24 nor 40 cap pruned anything!
+    const allMeta = community.listBattles(null, { includeInlineData: false });
+    assert.equal(allMeta.length, 55);
+    const withPanel = allMeta.filter(b => b.hasPanel);
+    assert.equal(withPanel.length, 6);
+    assert.equal(withPanel[0].panelDataUrl, null);
+    assert.match(withPanel[0].panelUrl || '', /^\/api\/gemini-battle\/archive\/[a-f0-9-]+\/image\?page=0/);
+
+    // Verify HTTP route returns all 55 battles + total: 55
+    const handler = createPortableHandler({
+      publicRoot: PUBLIC,
+      fighterLookup: { validCharacterIds, curatedEvidence: [], getFighterProfile: () => null },
+      community,
+      gemini: null,
+      rateLimiter: createRateLimiter(),
+      allowPublicHost: true
+    });
+    const server = http.createServer(handler);
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    const base = `http://127.0.0.1:${server.address().port}`;
+    try {
+      const res = await (await fetch(`${base}/api/gemini-battle/archive`)).json();
+      assert.equal(res.battles.length, 55);
+      assert.equal(res.total, 55);
+      const limited = await (await fetch(`${base}/api/gemini-battle/archive?limit=10`)).json();
+      assert.equal(limited.battles.length, 10);
+    } finally {
+      server.close();
+    }
+  } finally {
+    community.close();
+  }
+});
