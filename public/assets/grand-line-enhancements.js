@@ -930,6 +930,7 @@
     { id: 'compare', label: 'Duel', desc: 'Refine rankings with Precise, Quick & Boundary Duels' },
     { id: 'battle', label: 'Battle', desc: 'Manga Clash Spread, Stages & Gemini Hall of Clashes' },
     { id: 'arcs', label: 'Arcs', desc: 'Rank all 32 canonical Story Arcs + Log Pose Voyage Map' },
+    { id: 'hotness', label: 'Hotness', desc: 'Separate 1–10 Hotness Ranker (116-character baseline + custom additions)' },
     { id: 'community', label: 'Community', desc: 'World Economic Journal Consensus, Friend Rivalry & Controversial' },
     { id: 'results', label: 'Ledger', desc: 'Your Captain’s Log, Keepsake Poster & Snapshots' },
     { id: 'trophies', label: 'Trophies', desc: 'Captain’s Treasure Vault (279 custom sprites)' }

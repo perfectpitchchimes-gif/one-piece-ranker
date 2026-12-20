@@ -1341,12 +1341,14 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <link rel="stylesheet" href="assets/judge-journal.css">
 <script src="assets/judge-journal.js"></script>
 <link rel="stylesheet" href="assets/arc-ranker.css">
+<link rel="stylesheet" href="assets/hotness-ranker.css">
 <link rel="stylesheet" href="assets/grand-line-deluxe.css">
 <link rel="stylesheet" href="assets/character-database.css">
 <script src="assets/character-db-index.js"></script>
 <script src="assets/character-database.js"></script>
 <script src="assets/grand-line-secrets.js"></script>
 <script src="assets/arc-ranker.js"></script>
+<script src="assets/hotness-ranker.js"></script>
 <script src="assets/community-ranker.js"></script>
 <script src="assets/gemini-battle.js"></script>
 <script src="assets/grand-line-enhancements.js"></script>
@@ -6691,7 +6693,7 @@ function ReportScreen({reportData,bounty,totalRanked,totalChars,unlockedAchievem
   reportData.hotTakes.length>0&&e('section',{className:'report-takes'},title('Hot takes'),e('div',null,reportData.hotTakes.slice(0,10).map((take,i)=>e('article',{key:i},e('h4',null,take.headline),e('p',null,take.body)))),reportData.hotTakes.length>10&&e('details',null,e('summary',null,reportData.hotTakes.length-10,' more',e(JournalIcon,{name:'ChevronDown',size:14})),reportData.hotTakes.slice(10).map((take,i)=>e('article',{key:i},e('h4',null,take.headline),e('p',null,take.body))))));
 }
 
-const SECTION_HASHES=Object.freeze({rank:'judge',roster:'roster',board:'board',compare:'duel',battle:'battle',arcs:'arcs',community:'community',results:'ledger',trophies:'trophies',report:'report'});
+const SECTION_HASHES=Object.freeze({rank:'judge',roster:'roster',board:'board',compare:'duel',battle:'battle',arcs:'arcs',hotness:'hotness',community:'community',results:'ledger',trophies:'trophies',report:'report'});
 const SECTION_MODES=Object.freeze(Object.fromEntries([...Object.entries(SECTION_HASHES).map(([mode,hash])=>[hash,mode]),['rank','rank'],['compare','compare'],['results','results']]));
 function readSectionLocation(location,history,fallback='rank') {
   const rawHash=typeof location.hash==='string'?location.hash.slice(1):'';
@@ -8462,7 +8464,7 @@ function App() {
       )
     ),
     React.createElement('nav',{className:'journal-navigation','aria-label':'Ranker sections'},[
-      ['rank','Judge'],['roster','Database'],['board','Board'],['compare','Duel'],['battle','Battle'],['arcs','Arcs'],['community','Community'],['results','Ledger'],['trophies','Trophies'],['report','Report']
+      ['rank','Judge'],['roster','Database'],['board','Board'],['compare','Duel'],['battle','Battle'],['arcs','Arcs'],['hotness','Hotness'],['community','Community'],['results','Ledger'],['trophies','Trophies'],['report','Report']
     ].map(([key,label])=>React.createElement('button',{
       key,type:'button','aria-current':mode===key?'page':undefined,
       disabled:key==='report'&&totalRanked<400,
@@ -8846,7 +8848,7 @@ function App() {
     onRemove:id=>setCharacterTier(id,null),
     onClose:()=>setBoardOrganizeId(null)
   }),
-  React.createElement('div',{className:'board-status'},(totalChars-totalActiveRanked).toLocaleString(),' active unranked',totalSkipped>0?` · ${totalSkipped} skipped`:'')), mode === 'battle' && /*#__PURE__*/React.createElement(BattleMode, {assignments,tierOrders,favorites}), mode === 'arcs' && typeof window!=='undefined' && window.ArcRanker && React.createElement(window.ArcRanker.View,{arcAssignments,arcTierOrders,onChangeArcs:(nextA,nextO)=>{setArcAssignments(nextA);setArcTierOrders(nextO);},charactersById:CHARACTER_BY_ID,tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait}), mode === 'community' && typeof window!=='undefined' && window.CommunityRanker && React.createElement(window.CommunityRanker.View,{assignments,tierOrders,arcAssignments,arcTierOrders,characters:CHARACTERS,charactersById:CHARACTER_BY_ID,bountyLabel:formatBounty(bounty.total),tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait,trophyCount:unlockedAchievements.size,hasSPlus:Boolean(currentSPlusEntry),onOpenDossier:openDossier,onSendToBattle:sendToBattle}), mode === 'compare' && React.createElement(DuelScreen,{assignments,tierOrders,favorites,iconicWeight,compareState,quickRank,crossTier,duelPaused,duelNotice,tierEvidence,duelUndo,undoDuelChoice,deferPrecisePair,deferQuickPair,pauseDuel,resumeDuel,discardDuel,startCompare,startQuickRank,startCrossTier,stopCompare,stopQuickRank,stopCrossTier,pickCompareWinner,pickQuickRankWinner,pickCrossTierWinner,restartTierOrder,applyQuickRank,applyCrossTierMovements,onApplyDirectTierOrder:applyDirectTierOrder,onOpenTriage:(t,ids)=>setTriageSession({tier:t,ids}),setMode,onOpenDossier:openDossier}), mode === 'results' && React.createElement(LedgerScreen,{progress,rankedList,assignments,tierOrders,ledgerSnapshots,setLedgerSnapshots,saveBlocked,saveError,tierEvidence,skipped,logInitialScope,logKeepsakeOpen,sessionStats,shareLimit,setShareLimit,shareFavorites,setShareFavorites,sharePreview,shareText,copySummary,downloadSummary,shareNotice,setMode}), mode === 'trophies' && React.createElement(TrophiesScreen,{unlockedAchievements,trophyPins,setTrophyPins,hasSPlus:Boolean(currentSPlusEntry)}), mode === 'report' && totalRanked >= 400 && reportData && React.createElement(ReportScreen,{reportData,bounty,totalRanked,totalChars,unlockedAchievements,sessionStats,assignments,tierOrders,bountyTitle}), sagaCelebrate && /*#__PURE__*/React.createElement("div", {
+  React.createElement('div',{className:'board-status'},(totalChars-totalActiveRanked).toLocaleString(),' active unranked',totalSkipped>0?` · ${totalSkipped} skipped`:'')), mode === 'battle' && /*#__PURE__*/React.createElement(BattleMode, {assignments,tierOrders,favorites}), mode === 'arcs' && typeof window!=='undefined' && window.ArcRanker && React.createElement(window.ArcRanker.View,{arcAssignments,arcTierOrders,onChangeArcs:(nextA,nextO)=>{setArcAssignments(nextA);setArcTierOrders(nextO);},charactersById:CHARACTER_BY_ID,tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait}), mode === 'hotness' && typeof window!=='undefined' && window.HotnessRanker && React.createElement(window.HotnessRanker.View,{characters:ACTIVE_CHARACTERS,charactersById:CHARACTER_BY_ID,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait,onOpenDossier:openDossier}), mode === 'community' && typeof window!=='undefined' && window.CommunityRanker && React.createElement(window.CommunityRanker.View,{assignments,tierOrders,arcAssignments,arcTierOrders,characters:CHARACTERS,charactersById:CHARACTER_BY_ID,bountyLabel:formatBounty(bounty.total),tierInfo:TIER_INFO,sagaColors:SAGA_COLORS,PortraitComponent:CharacterPortrait,trophyCount:unlockedAchievements.size,hasSPlus:Boolean(currentSPlusEntry),onOpenDossier:openDossier,onSendToBattle:sendToBattle}), mode === 'compare' && React.createElement(DuelScreen,{assignments,tierOrders,favorites,iconicWeight,compareState,quickRank,crossTier,duelPaused,duelNotice,tierEvidence,duelUndo,undoDuelChoice,deferPrecisePair,deferQuickPair,pauseDuel,resumeDuel,discardDuel,startCompare,startQuickRank,startCrossTier,stopCompare,stopQuickRank,stopCrossTier,pickCompareWinner,pickQuickRankWinner,pickCrossTierWinner,restartTierOrder,applyQuickRank,applyCrossTierMovements,onApplyDirectTierOrder:applyDirectTierOrder,onOpenTriage:(t,ids)=>setTriageSession({tier:t,ids}),setMode,onOpenDossier:openDossier}), mode === 'results' && React.createElement(LedgerScreen,{progress,rankedList,assignments,tierOrders,ledgerSnapshots,setLedgerSnapshots,saveBlocked,saveError,tierEvidence,skipped,logInitialScope,logKeepsakeOpen,sessionStats,shareLimit,setShareLimit,shareFavorites,setShareFavorites,sharePreview,shareText,copySummary,downloadSummary,shareNotice,setMode}), mode === 'trophies' && React.createElement(TrophiesScreen,{unlockedAchievements,trophyPins,setTrophyPins,hasSPlus:Boolean(currentSPlusEntry)}), mode === 'report' && totalRanked >= 400 && reportData && React.createElement(ReportScreen,{reportData,bounty,totalRanked,totalChars,unlockedAchievements,sessionStats,assignments,tierOrders,bountyTitle}), sagaCelebrate && /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'fixed',
       inset: 0,
