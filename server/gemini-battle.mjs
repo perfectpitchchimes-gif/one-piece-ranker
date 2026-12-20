@@ -1,6 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
 import { sliceVerticalMultiSpread } from './manga-slicer.mjs';
 import { buildTeamCastSheet } from './cast-sheet.mjs';
+import { compressImageDataUrl, compressImageBuffer } from './image-compress.mjs';
 
 export const DEFAULT_TEXT_MODEL = 'gemini-4-hydrogen';
 export const DEFAULT_IMAGE_MODEL = 'gemini-nano-banana-3';
@@ -523,10 +524,13 @@ export function createGeminiBattleEngine({
         const interaction = await withTimeout(() => aiBeta.interactions.create(reqBody), signal, 55000);
         const img = extractInteractionImage(interaction);
         if (!img?.data) return portraitImg;
-        const mimeType = img.mimeType || 'image/png';
-        const dataUrl = `data:${mimeType};base64,${img.data}`;
-        const buffer = Buffer.from(img.data, 'base64');
-        if (buffer.length < 64) return portraitImg;
+        const rawMime = img.mimeType || 'image/png';
+        const rawBuffer = Buffer.from(img.data, 'base64');
+        if (rawBuffer.length < 64) return portraitImg;
+        const comp = await compressImageBuffer(rawBuffer, rawMime, { preserveAlpha: true, quality: 86, maxEdge: 1024 });
+        const mimeType = comp.mimeType || rawMime;
+        const buffer = comp.buffer || rawBuffer;
+        const dataUrl = comp.dataUrl || `data:${mimeType};base64,${buffer.toString('base64')}`;
         cutoutStore.saveCharacterCutout(id, {
           charName: fighter.name,
           mimeType,
@@ -1271,6 +1275,24 @@ export function createGeminiBattleEngine({
         }
       }
 
+      // Compress newly generated battle spreads to crisp WebP to keep SQLite & bandwidth lean
+      if (Array.isArray(pages) && pages.length) {
+        for (let i = 0; i < pages.length; i++) {
+          const comp = await compressImageDataUrl(pages[i].dataUrl, { preserveAlpha: false, quality: 80, maxEdge: 2400 });
+          if (comp.compressed) {
+            pages[i] = { ...pages[i], dataUrl: comp.dataUrl, mimeType: comp.mimeType };
+          }
+        }
+        primaryDataUrl = pages[0].dataUrl;
+        primaryMimeType = pages[0].mimeType || primaryMimeType;
+      } else {
+        const comp = await compressImageDataUrl(primaryDataUrl, { preserveAlpha: false, quality: 80, maxEdge: 2400 });
+        if (comp.compressed) {
+          primaryDataUrl = comp.dataUrl;
+          primaryMimeType = comp.mimeType;
+        }
+      }
+
       return {
         kind: 'panel',
         interactionId,
@@ -1381,6 +1403,8 @@ export function createGeminiBattleEngine({
         : preset === 'upscale4k'
           ? `${styleSpec.label} (4K)`
           : `${styleSpec.label} · Edited`;
+      const rawEditUrl = `data:${image.mimeType};base64,${image.data}`;
+      const compEdit = await compressImageDataUrl(rawEditUrl, { preserveAlpha: false, quality: 80, maxEdge: 2400 });
       return {
         kind: 'panel',
         edited: true,
@@ -1389,8 +1413,8 @@ export function createGeminiBattleEngine({
         style: chosenStyle,
         styleLabel: nextLabel,
         imageSize: requestedSize,
-        mimeType: image.mimeType,
-        dataUrl: `data:${image.mimeType};base64,${image.data}`
+        mimeType: compEdit.mimeType || image.mimeType,
+        dataUrl: compEdit.dataUrl || rawEditUrl
       };
     } catch (error) {
       if (!(error instanceof GeminiBattleError)) {
@@ -1477,6 +1501,8 @@ export function createGeminiBattleEngine({
       if (!image) {
         throw new GeminiBattleError('INVALID_RESPONSE', 'Gemini did not return the continuation spread.', 502);
       }
+      const rawContUrl = `data:${image.mimeType};base64,${image.data}`;
+      const compCont = await compressImageDataUrl(rawContUrl, { preserveAlpha: false, quality: 80, maxEdge: 2400 });
       return {
         kind: 'panel',
         continued: true,
@@ -1486,8 +1512,8 @@ export function createGeminiBattleEngine({
         style: chosenStyle,
         styleLabel: `${pageRange} · ${styleSpec.label}`,
         imageSize: requestedSize,
-        mimeType: image.mimeType,
-        dataUrl: `data:${image.mimeType};base64,${image.data}`
+        mimeType: compCont.mimeType || image.mimeType,
+        dataUrl: compCont.dataUrl || rawContUrl
       };
     } catch (error) {
       if (!(error instanceof GeminiBattleError)) {

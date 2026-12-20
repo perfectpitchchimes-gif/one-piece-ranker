@@ -890,15 +890,17 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       ? record.panelDataUrl
       : null;
 
-    const initialMetaJson = panelUrl
-      ? JSON.stringify(buildPagesMeta([{
+    const initialPages = panelUrl
+      ? [{
           style: cleanStr(record.panelStyle, 40) || 'manga',
           styleLabel: cleanStr(record.panelStyle, 40) || 'manga',
           imageSize: '2K',
           interactionId: null,
           dataUrl: panelUrl
-        }]))
-      : '[]';
+        }]
+      : [];
+    const initialPagesJson = initialPages.length ? JSON.stringify(initialPages) : null;
+    const initialMetaJson = JSON.stringify(buildPagesMeta(initialPages));
 
     const cleanLeftName = cleanStr(record.leftName, 80) || 'Fighter 1';
     const cleanRightName = cleanStr(record.rightName, 80) || 'Fighter 2';
@@ -924,8 +926,8 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
         left_partner_id, left_partner_name, right_partner_id, right_partner_name,
         stage, mode, verdict, confidence, headline, summary,
         play_by_play_json, reasoning_json, uncertainty_json, scene_prompt,
-        panel_style, panel_data_url, pages_meta_json, cheers, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)
+        panel_style, panel_data_url, pages_json, pages_meta_json, cheers, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, 0, ?)
     `).run(
       id,
       Number(record.leftId) || 0,
@@ -947,7 +949,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       cleanUncertainty,
       cleanScenePrompt,
       cleanPanelStyle,
-      panelUrl,
+      initialPagesJson,
       initialMetaJson,
       now
     );
@@ -1005,8 +1007,8 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     const latestInteraction = cleanInteractionId || compactPages[compactPages.length - 1]?.interactionId || row.panel_interaction_id || null;
     const nextMetaJson = JSON.stringify(buildPagesMeta(compactPages));
     const res = db
-      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ?, panel_interaction_id = ?, pages_json = ?, pages_meta_json = ? WHERE id = ?')
-      .run(firstPage.style, firstPage.dataUrl, latestInteraction, JSON.stringify(compactPages), nextMetaJson, battleId);
+      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = NULL, panel_interaction_id = ?, pages_json = ?, pages_meta_json = ? WHERE id = ?')
+      .run(firstPage.style, latestInteraction, JSON.stringify(compactPages), nextMetaJson, battleId);
     db.prepare('UPDATE battle_archive_meta SET panel_style = ?, panel_interaction_id = ?, pages_meta_json = ? WHERE id = ?')
       .run(firstPage.style, latestInteraction, nextMetaJson, battleId);
     return { updated: res.changes > 0, pageCount: compactPages.length };
@@ -1039,8 +1041,8 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     const latestInteraction = cleanPages[cleanPages.length - 1]?.interactionId || first.interactionId || null;
     const nextMetaJson = JSON.stringify(buildPagesMeta(cleanPages));
     const res = db
-      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ?, panel_interaction_id = ?, pages_json = ?, pages_meta_json = ? WHERE id = ?')
-      .run(first.style, first.dataUrl, latestInteraction, JSON.stringify(cleanPages), nextMetaJson, battleId);
+      .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = NULL, panel_interaction_id = ?, pages_json = ?, pages_meta_json = ? WHERE id = ?')
+      .run(first.style, latestInteraction, JSON.stringify(cleanPages), nextMetaJson, battleId);
     db.prepare('UPDATE battle_archive_meta SET panel_style = ?, panel_interaction_id = ?, pages_meta_json = ? WHERE id = ?')
       .run(first.style, latestInteraction, nextMetaJson, battleId);
     return { updated: res.changes > 0, pageCount: cleanPages.length };

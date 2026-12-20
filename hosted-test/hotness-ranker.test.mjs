@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 function loadHotnessModule() {
   const src = fs.readFileSync('public/assets/hotness-ranker.js', 'utf8');
-  const ctx = { window: {} };
+  const ctx = { window: {}, TextEncoder, TextDecoder, btoa, atob, Uint8Array };
   vm.runInNewContext(src, ctx);
   return ctx.window.HotnessRanker;
 }
@@ -138,4 +138,104 @@ test('public/index.html wires the separate Hotness section cleanly', () => {
   assert.match(html, /hotness:'hotness'/);
   assert.match(html, /\['hotness','Hotness'\]/);
   assert.match(html, /window\.HotnessRanker\.View/);
+});
+
+test('HotnessRanker interactive badges, share codec, friend compatibility, and Discord export work end-to-end', () => {
+  const HR = loadHotnessModule();
+  const byId = loadFullRosterById();
+
+  assert.equal(HR.BADGES.length, 16);
+
+  let s = HR.makeEmptyState();
+  s.captainName = 'Sanji';
+  s = HR.setScore(s, 'c:24', 10);  // Nami
+  s = HR.setScore(s, 'c:93', 10);  // Nico Robin
+  s = HR.setScore(s, 'c:256', 10); // Boa Hancock
+  s = HR.setScore(s, 'hot:ripley', 9);
+  s = HR.setScore(s, 'hot:uta', 8);
+  s = HR.setScore(s, 'c:616', 7);
+  s = HR.setScore(s, 'c:418', 6);
+  s = HR.setScore(s, 'c:386', 5);
+  s = HR.setScore(s, 'c:55', 4);
+  s = HR.setScore(s, 'c:63', 3);
+  s = HR.setScore(s, 'c:529', 2);
+  s = HR.setScore(s, 'c:557', 1);
+  s = HR.addCustomCharacter(s, 0);
+  s = HR.setScore(s, 'c:0', 8);
+  s.duelsCompleted = 1;
+
+  const { list, map } = HR.resolvePool(s, byId);
+  const results = HR.evaluateBadges(s, list, map);
+  const byBadgeId = Object.fromEntries(results.map(r => [r.id, r]));
+
+  assert.equal(byBadgeId['first-spark'].earned, true);
+  assert.equal(byBadgeId['mero-victim'].earned, true);
+  assert.equal(byBadgeId['navigators-devotee'].earned, true);
+  assert.equal(byBadgeId['ohara-scholar'].earned, true);
+  assert.equal(byBadgeId['full-spectrum'].earned, true);
+  assert.equal(byBadgeId['duelist'].earned, true);
+  assert.equal(byBadgeId['wildcard'].earned, true);
+  assert.equal(byBadgeId['master-116'].earned, false);
+
+  // Pinning caps at 3
+  s = HR.togglePinBadge(s, 'mero-victim');
+  s = HR.togglePinBadge(s, 'navigators-devotee');
+  s = HR.togglePinBadge(s, 'ohara-scholar');
+  s = HR.togglePinBadge(s, 'full-spectrum');
+  assert.deepEqual([...s.pinnedBadges], ['navigators-devotee', 'ohara-scholar', 'full-spectrum']);
+
+  // Share code round-trip
+  const code = HR.encodeShareCode(s, 'Sanji');
+  assert.ok(code.length > 40 && code.length < 450, `Expected compact share code, got len=${code.length}`);
+  const decoded = HR.decodeShareCode(code);
+  assert.ok(decoded);
+  assert.equal(decoded.captainName, 'Sanji');
+  assert.equal(decoded.state.ratings['c:24'], 10);
+  assert.equal(decoded.state.ratings['hot:ripley'], 9);
+  assert.equal(decoded.state.ratings['c:0'], 8);
+  assert.deepEqual([...decoded.state.pinnedBadges], ['navigators-devotee', 'ohara-scholar', 'full-spectrum']);
+
+  // Friend Taste Compatibility
+  let friend = HR.makeEmptyState();
+  friend = HR.setScore(friend, 'c:24', 10);
+  friend = HR.setScore(friend, 'c:93', 10);
+  friend = HR.setScore(friend, 'c:256', 4); // clash Δ6!
+  const cmp = HR.compareHotnessLists(s, friend, map);
+  assert.equal(cmp.sharedCount, 3);
+  assert.equal(cmp.compatibilityPct, 78);
+  assert.equal(cmp.clashes[0].key, 'c:256');
+  assert.equal(cmp.clashes[0].diff, 6);
+
+  const discord = HR.formatDiscordPost(s, map, list.length, `https://example.com/#hotness?share=${code}`);
+  assert.match(discord, /Sanji's/);
+  assert.match(discord, /Full Spectrum Judge/);
+  assert.match(discord, /#hotness\?share=/);
+});
+
+test('compressImageDataUrl shrinks large PNGs to crisp WebP and preserves alpha for cutouts', async () => {
+  const { compressImageDataUrl } = await import('../server/image-compress.mjs');
+  const sharp = (await import('sharp')).default;
+
+  // Convert real anime portrait to uncompressed high-res PNG (>200 KB) like Gemini returns
+  const bigPng = await sharp('public/assets/hotness-portraits/uta.webp')
+    .resize(1200, 1200, { fit: 'inside' })
+    .png({ compressionLevel: 6 })
+    .toBuffer();
+  const dataUrl = `data:image/png;base64,${bigPng.toString('base64')}`;
+
+  const res = await compressImageDataUrl(dataUrl, { preserveAlpha: false, quality: 80 });
+  assert.equal(res.compressed, true);
+  assert.equal(res.mimeType, 'image/webp');
+  assert.ok(res.afterBytes < res.beforeBytes * 0.5, `Expected >50% savings, got ${res.beforeBytes} -> ${res.afterBytes}`);
+
+  // Transparent RGBA PNG cutout (with actual transparent pixels)
+  const bigAlphaPng = await sharp('public/assets/ui-icons/hot-flame.png')
+    .resize(900, 900, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png()
+    .toBuffer();
+  const alphaRes = await compressImageDataUrl(`data:image/png;base64,${bigAlphaPng.toString('base64')}`, { preserveAlpha: true });
+  assert.equal(alphaRes.compressed, true);
+  assert.equal(alphaRes.mimeType, 'image/webp');
+  const meta = await sharp(alphaRes.buffer).metadata();
+  assert.equal(meta.hasAlpha, true);
 });

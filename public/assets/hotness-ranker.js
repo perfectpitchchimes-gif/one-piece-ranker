@@ -1,9 +1,10 @@
 /* One Piece Hotness Ranker (1–10 Scale)
-   - Dedicated website section (#hotness) with its own independent storage (op-hotness-ranker-v1)
+   - Dedicated website section (#hotness) with independent storage (op-hotness-ranker-v1)
    - 116-character baseline (98 linked to main One Piece Ranker roster + 18 bundled film/filler/prototype/Elbaph portraits)
    - Expandable: add any character from the full 1,318+ roster at any time
-   - 4 sub-views: Judge (card-by-card 1–10 spotlight), 10→1 Board (drag-and-drop + quick edit),
-     Tiebreak Duel (binary-insertion head-to-head within any score), and Roster & Share (search, add, copy, PNG export)
+   - 16 Interactive Badges: track live progress, click to inspect/filter/jump to missing characters, pin up to 3 badges
+   - Rich Sharing: compact shareable URL (#hotness?share=...) with live Friend Taste Compatibility Compare,
+     1200×675 Social Scorecard PNG, Full 10→1 Tier Chart PNG, Discord Post Copy, and JSON Backup/Restore
 */
 (function (global) {
   'use strict';
@@ -26,8 +27,6 @@
   });
 
   // Complete 116-character baseline from Merlin's Musings "In Tribute to the Ladies of One Piece"
-  // Entries with `charId` link to main CHARACTER_BY_ID (with bundled portraits & dossiers).
-  // Entries with `extraSlug` use local WebP portraits under assets/hotness-portraits/<slug>.webp.
   const RAW_BASELINE = [
     { order: 1,   charId: 24,   name: 'Nami' },
     { order: 2,   charId: 93,   name: 'Nico Robin' },
@@ -168,7 +167,309 @@
   }));
 
   const BASELINE_BY_KEY = Object.freeze(Object.fromEntries(BASELINE.map(b => [b.key, b])));
+  const BASELINE_INDEX_BY_KEY = Object.freeze(Object.fromEntries(BASELINE.map((b, i) => [b.key, i])));
   const BASELINE_CHAR_ID_SET = new Set(BASELINE.filter(b => b.charId !== null).map(b => b.charId));
+
+  // ---- INTERACTIVE BADGE DEFINITIONS (16) ----
+  const KUJA_KEYS = ['c:256', 'c:261', 'c:266', 'c:622', 'c:262', 'c:627', 'c:623', 'c:264', 'c:628'];
+  const CHARLOTTE_KEYS = ['c:651', 'c:656', 'c:654', 'c:544', 'c:975', 'c:978', 'c:979', 'c:976', 'c:977', 'c:372', 'c:652', 'c:549', 'c:855', 'c:971', 'c:969', 'c:650', 'c:557'];
+  const MERMAID_KEYS = ['c:347', 'c:355', 'c:760', 'c:1172', 'c:1169', 'c:1045', 'hot:luca', 'c:236', 'c:1161', 'hot:sora-mermaid', 'c:1042', 'c:1168', 'c:352', 'c:1038'];
+  const EXTRA_KEYS = BASELINE.filter(b => b.isExtra).map(b => b.key);
+
+  const BADGES = Object.freeze([
+    {
+      id: 'first-spark',
+      icon: '💘',
+      title: 'Heart-Eyes Initiate',
+      tier: 'bronze',
+      goal: 'Rate your first character on the 1–10 scale.',
+      evaluate: (state, poolList) => {
+        const rated = Object.keys(state.ratings || {});
+        return {
+          earned: rated.length >= 1,
+          current: Math.min(rated.length, 1),
+          target: 1,
+          matchingKeys: rated.slice(0, 6),
+          missingKeys: rated.length >= 1 ? [] : poolList.slice(0, 8).map(x => x.key)
+        };
+      }
+    },
+    {
+      id: 'all-blue',
+      icon: '🌊',
+      title: "Sanji's All Blue",
+      tier: 'bronze',
+      goal: 'Rate at least 15 characters.',
+      evaluate: (state, poolList) => {
+        const rated = Object.keys(state.ratings || {});
+        return {
+          earned: rated.length >= 15,
+          current: Math.min(rated.length, 15),
+          target: 15,
+          matchingKeys: rated.slice(0, 12),
+          missingKeys: poolList.filter(x => !state.ratings[x.key]).slice(0, 15).map(x => x.key)
+        };
+      }
+    },
+    {
+      id: 'connoisseur',
+      icon: '🧭',
+      title: 'Grand Line Connoisseur',
+      tier: 'silver',
+      goal: 'Rate at least 50 characters.',
+      evaluate: (state, poolList) => {
+        const rated = Object.keys(state.ratings || {});
+        return {
+          earned: rated.length >= 50,
+          current: Math.min(rated.length, 50),
+          target: 50,
+          matchingKeys: rated.slice(0, 12),
+          missingKeys: poolList.filter(x => !state.ratings[x.key]).slice(0, 20).map(x => x.key)
+        };
+      }
+    },
+    {
+      id: 'master-116',
+      icon: '👑',
+      title: 'Master of the 116',
+      tier: 'crimson',
+      goal: 'Rate every single one of the 116 baseline characters.',
+      evaluate: (state) => {
+        const ratedBase = BASELINE.filter(b => isValidScore(state.ratings[b.key])).map(b => b.key);
+        const missingBase = BASELINE.filter(b => !isValidScore(state.ratings[b.key])).map(b => b.key);
+        return {
+          earned: ratedBase.length >= BASELINE.length,
+          current: ratedBase.length,
+          target: BASELINE.length,
+          matchingKeys: ratedBase.slice(0, 12),
+          missingKeys: missingBase
+        };
+      }
+    },
+    {
+      id: 'mero-victim',
+      icon: '🐍',
+      title: 'Mero Mero Victim',
+      tier: 'crimson',
+      goal: 'Give Boa Hancock a perfect 10 / 10.',
+      evaluate: (state) => {
+        const sc = state.ratings['c:256'] || 0;
+        return {
+          earned: sc === 10,
+          current: sc === 10 ? 1 : 0,
+          target: 1,
+          matchingKeys: sc === 10 ? ['c:256'] : [],
+          missingKeys: sc === 10 ? [] : ['c:256']
+        };
+      }
+    },
+    {
+      id: 'navigators-devotee',
+      icon: '🍊',
+      title: "Navigator's Devotee",
+      tier: 'gold',
+      goal: 'Give Nami a perfect 10 / 10.',
+      evaluate: (state) => {
+        const sc = state.ratings['c:24'] || 0;
+        return {
+          earned: sc === 10,
+          current: sc === 10 ? 1 : 0,
+          target: 1,
+          matchingKeys: sc === 10 ? ['c:24'] : [],
+          missingKeys: sc === 10 ? [] : ['c:24']
+        };
+      }
+    },
+    {
+      id: 'ohara-scholar',
+      icon: '🌸',
+      title: 'Ohara Scholar',
+      tier: 'gold',
+      goal: 'Give Nico Robin a perfect 10 / 10.',
+      evaluate: (state) => {
+        const sc = state.ratings['c:93'] || 0;
+        return {
+          earned: sc === 10,
+          current: sc === 10 ? 1 : 0,
+          target: 1,
+          matchingKeys: sc === 10 ? ['c:93'] : [],
+          missingKeys: sc === 10 ? [] : ['c:93']
+        };
+      }
+    },
+    {
+      id: 'kuja-royalty',
+      icon: '🏹',
+      title: 'Amazon Lily Royalty',
+      tier: 'gold',
+      goal: 'Rate 5+ Kuja warriors at 7 / 10 or higher.',
+      evaluate: (state) => {
+        const hits = KUJA_KEYS.filter(k => (state.ratings[k] || 0) >= 7);
+        const missing = KUJA_KEYS.filter(k => !state.ratings[k]);
+        return {
+          earned: hits.length >= 5,
+          current: Math.min(hits.length, 5),
+          target: 5,
+          matchingKeys: hits,
+          missingKeys: missing
+        };
+      }
+    },
+    {
+      id: 'totto-sweet',
+      icon: '🍰',
+      title: 'Totto Land Sweet Tooth',
+      tier: 'silver',
+      goal: 'Rate 6+ daughters of the Charlotte Family.',
+      evaluate: (state) => {
+        const hits = CHARLOTTE_KEYS.filter(k => isValidScore(state.ratings[k]));
+        const missing = CHARLOTTE_KEYS.filter(k => !isValidScore(state.ratings[k]));
+        return {
+          earned: hits.length >= 6,
+          current: Math.min(hits.length, 6),
+          target: 6,
+          matchingKeys: hits,
+          missingKeys: missing
+        };
+      }
+    },
+    {
+      id: 'mermaid-cove',
+      icon: '🧜‍♀️',
+      title: 'Mermaid Cove Regular',
+      tier: 'silver',
+      goal: 'Rate 5+ Fish-Man Island mermaids.',
+      evaluate: (state) => {
+        const hits = MERMAID_KEYS.filter(k => isValidScore(state.ratings[k]));
+        const missing = MERMAID_KEYS.filter(k => !isValidScore(state.ratings[k]));
+        return {
+          earned: hits.length >= 5,
+          current: Math.min(hits.length, 5),
+          target: 5,
+          matchingKeys: hits,
+          missingKeys: missing
+        };
+      }
+    },
+    {
+      id: 'film-explorer',
+      icon: '🎬',
+      title: 'Beyond the Manga',
+      tier: 'silver',
+      goal: 'Rate 5+ Film, Filler, Prototype, or Elbaph bonus entries.',
+      evaluate: (state) => {
+        const hits = EXTRA_KEYS.filter(k => isValidScore(state.ratings[k]));
+        const missing = EXTRA_KEYS.filter(k => !isValidScore(state.ratings[k]));
+        return {
+          earned: hits.length >= 5,
+          current: Math.min(hits.length, 5),
+          target: 5,
+          matchingKeys: hits,
+          missingKeys: missing
+        };
+      }
+    },
+    {
+      id: 'full-spectrum',
+      icon: '🌈',
+      title: 'Full Spectrum Judge',
+      tier: 'gold',
+      goal: 'Use every single number from 1 through 10 at least once.',
+      evaluate: (state, poolList, poolMap, stats) => {
+        const used = SCORES_ASC.filter(s => (stats.counts[s] || 0) > 0);
+        return {
+          earned: used.length === 10,
+          current: used.length,
+          target: 10,
+          matchingKeys: SCORES_DESC.map(s => getOrderedKeysInScore(state, s)[0]).filter(Boolean),
+          missingKeys: poolList.filter(x => !state.ratings[x.key]).slice(0, 10).map(x => x.key)
+        };
+      }
+    },
+    {
+      id: 'strict-critic',
+      icon: '⚖️',
+      title: 'Harsh Marine Critic',
+      tier: 'silver',
+      goal: 'Rate 15+ characters with an average score of 5.5 or lower.',
+      evaluate: (state, poolList, poolMap, stats) => {
+        const earned = stats.ratedCount >= 15 && stats.avg <= 5.5;
+        return {
+          earned,
+          current: earned ? 15 : Math.min(stats.ratedCount, 15),
+          target: 15,
+          matchingKeys: Object.entries(state.ratings).filter(([, v]) => v <= 5).map(([k]) => k).slice(0, 10),
+          missingKeys: []
+        };
+      }
+    },
+    {
+      id: 'hopeless-simp',
+      icon: '🔥',
+      title: 'Sanji Mode: Down Bad',
+      tier: 'crimson',
+      goal: 'Rate 15+ characters with an average score of 8.0 or higher.',
+      evaluate: (state, poolList, poolMap, stats) => {
+        const earned = stats.ratedCount >= 15 && stats.avg >= 8.0;
+        return {
+          earned,
+          current: earned ? 15 : Math.min(stats.ratedCount, 15),
+          target: 15,
+          matchingKeys: Object.entries(state.ratings).filter(([, v]) => v >= 8).map(([k]) => k).slice(0, 10),
+          missingKeys: []
+        };
+      }
+    },
+    {
+      id: 'duelist',
+      icon: '⚔️',
+      title: 'Tiebreak Duelist',
+      tier: 'gold',
+      goal: 'Finish a Tiebreak Duel to settle exact order inside a score.',
+      evaluate: (state) => {
+        const n = Number(state.duelsCompleted) || 0;
+        return {
+          earned: n >= 1,
+          current: Math.min(n, 1),
+          target: 1,
+          matchingKeys: [],
+          missingKeys: []
+        };
+      }
+    },
+    {
+      id: 'wildcard',
+      icon: '🃏',
+      title: 'Off-Script Wildcard',
+      tier: 'bronze',
+      goal: 'Add any extra character from the 1,318+ roster and rate them.',
+      evaluate: (state) => {
+        const customRated = (state.customCharIds || []).map(id => `c:${id}`).filter(k => isValidScore(state.ratings[k]));
+        return {
+          earned: customRated.length >= 1,
+          current: Math.min(customRated.length, 1),
+          target: 1,
+          matchingKeys: customRated,
+          missingKeys: (state.customCharIds || []).map(id => `c:${id}`).filter(k => !isValidScore(state.ratings[k]))
+        };
+      }
+    }
+  ]);
+
+  const BADGE_BY_ID = Object.freeze(Object.fromEntries(BADGES.map(b => [b.id, b])));
+
+  function evaluateBadges(state, poolList, poolMap) {
+    const stats = computeStats(state, poolList.length);
+    return BADGES.map(b => {
+      const res = b.evaluate(state, poolList, poolMap, stats);
+      const progressPct = res.target > 0 ? Math.min(100, Math.round((res.current / res.target) * 100)) : 0;
+      return {
+        ...b,
+        ...res,
+        progressPct
+      };
+    });
+  }
 
   function makeEmptyState() {
     const orders = {};
@@ -179,7 +480,10 @@
       orders,
       skipped: [],
       customCharIds: [],
-      notes: {}
+      notes: {},
+      pinnedBadges: [],
+      duelsCompleted: 0,
+      captainName: ''
     };
   }
 
@@ -265,13 +569,33 @@
       }
     }
 
+    const pinnedBadges = [];
+    if (Array.isArray(raw.pinnedBadges)) {
+      for (const id of raw.pinnedBadges) {
+        if (typeof id === 'string' && BADGE_BY_ID[id] && !pinnedBadges.includes(id) && pinnedBadges.length < 3) {
+          pinnedBadges.push(id);
+        }
+      }
+    }
+
+    const duelsCompleted = Number.isInteger(Number(raw.duelsCompleted)) && Number(raw.duelsCompleted) > 0
+      ? Math.min(9999, Number(raw.duelsCompleted))
+      : 0;
+
+    const captainName = typeof raw.captainName === 'string'
+      ? raw.captainName.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 32)
+      : '';
+
     return {
       schemaVersion: 1,
       ratings,
       orders,
       skipped,
       customCharIds: [...customSet],
-      notes
+      notes,
+      pinnedBadges,
+      duelsCompleted,
+      captainName
     };
   }
 
@@ -314,6 +638,16 @@
     return { ...state, skipped: [...(state.skipped || []), entryKey] };
   }
 
+  function togglePinBadge(state, badgeId) {
+    if (!BADGE_BY_ID[badgeId]) return state;
+    const current = Array.isArray(state.pinnedBadges) ? state.pinnedBadges : [];
+    if (current.includes(badgeId)) {
+      return { ...state, pinnedBadges: current.filter(id => id !== badgeId) };
+    }
+    const next = [...current, badgeId].slice(-3);
+    return { ...state, pinnedBadges: next };
+  }
+
   function addCustomCharacter(state, charId) {
     const id = Number(charId);
     if (!Number.isInteger(id) || id < 0) return state;
@@ -354,6 +688,16 @@
     return out;
   }
 
+  function getRankedKeys(state) {
+    const out = [];
+    for (const s of SCORES_DESC) {
+      for (const k of getOrderedKeysInScore(state, s)) {
+        out.push({ key: k, score: s });
+      }
+    }
+    return out;
+  }
+
   function computeStats(state, poolSize) {
     const values = Object.values(state.ratings || {}).filter(isValidScore);
     const ratedCount = values.length;
@@ -371,11 +715,178 @@
     };
   }
 
+  // ---- COMPACT URL SHARE CODEC (#hotness?share=...) ----
+  function toBase64Url(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function fromBase64Url(token) {
+    const pad = token.length % 4 === 0 ? '' : '='.repeat(4 - (token.length % 4));
+    const bin = atob(token.replace(/-/g, '+').replace(/_/g, '/') + pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  // Encodes state compactly:
+  // b = 116-char string ('0' unrated, '1'..'9', 'A'=10) for baseline entries
+  // t = top-12 ordered keys (baseline index as int or custom 'c:ID') to preserve #1-#12 tiebreak order
+  // x = array of [charId, score] for custom-added characters
+  // p = pinned badge ids (<=3), n = display name
+  function encodeShareCode(state, displayName = '') {
+    const chars = [];
+    for (let i = 0; i < BASELINE.length; i++) {
+      const sc = state.ratings[BASELINE[i].key];
+      chars.push(sc === 10 ? 'A' : (sc >= 1 && sc <= 9 ? String(sc) : '0'));
+    }
+    const ranked = getRankedKeys(state).slice(0, 18).map(({ key }) => {
+      const bIdx = BASELINE_INDEX_BY_KEY[key];
+      return bIdx !== undefined ? bIdx : key;
+    });
+    const customPairs = [];
+    for (const cid of state.customCharIds || []) {
+      const sc = state.ratings[`c:${cid}`];
+      if (isValidScore(sc)) customPairs.push([cid, sc]);
+    }
+    const name = String(displayName || state.captainName || '').trim().slice(0, 32);
+    const payload = {
+      v: 1,
+      ...(name ? { n: name } : {}),
+      b: chars.join(''),
+      ...(ranked.length ? { t: ranked } : {}),
+      ...(customPairs.length ? { x: customPairs } : {}),
+      ...(state.pinnedBadges?.length ? { p: state.pinnedBadges.slice(0, 3) } : {})
+    };
+    return toBase64Url(JSON.stringify(payload));
+  }
+
+  function decodeShareCode(code) {
+    if (typeof code !== 'string' || !code.trim() || code.length > 4000) return null;
+    try {
+      const parsed = JSON.parse(fromBase64Url(code.trim()));
+      if (!parsed || parsed.v !== 1 || typeof parsed.b !== 'string' || parsed.b.length !== BASELINE.length) return null;
+      const ratings = {};
+      const customCharIds = [];
+      for (let i = 0; i < BASELINE.length; i++) {
+        const ch = parsed.b[i];
+        const sc = ch === 'A' ? 10 : (ch >= '1' && ch <= '9' ? Number(ch) : 0);
+        if (sc >= 1 && sc <= 10) {
+          ratings[BASELINE[i].key] = sc;
+        }
+      }
+      if (Array.isArray(parsed.x)) {
+        for (const pair of parsed.x.slice(0, 120)) {
+          if (!Array.isArray(pair) || pair.length !== 2) continue;
+          const cid = Number(pair[0]);
+          const sc = Number(pair[1]);
+          if (Number.isInteger(cid) && cid >= 0 && isValidScore(sc)) {
+            if (!BASELINE_CHAR_ID_SET.has(cid)) customCharIds.push(cid);
+            ratings[`c:${cid}`] = sc;
+          }
+        }
+      }
+      const orders = {};
+      for (const s of SCORES_DESC) orders[String(s)] = [];
+      if (Array.isArray(parsed.t)) {
+        for (const item of parsed.t) {
+          const key = typeof item === 'number' && BASELINE[item] ? BASELINE[item].key : (typeof item === 'string' ? item : null);
+          if (key && ratings[key]) {
+            const sk = String(ratings[key]);
+            if (!orders[sk].includes(key)) orders[sk].push(key);
+          }
+        }
+      }
+      const validated = validate({
+        ratings,
+        orders,
+        customCharIds,
+        pinnedBadges: Array.isArray(parsed.p) ? parsed.p : [],
+        captainName: typeof parsed.n === 'string' ? parsed.n : ''
+      });
+      return {
+        captainName: validated.captainName || 'Fellow Pirate',
+        state: validated
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function compareHotnessLists(myState, friendState, poolMap) {
+    const shared = [];
+    for (const [key, fScore] of Object.entries(friendState.ratings || {})) {
+      const mScore = myState.ratings && myState.ratings[key];
+      if (isValidScore(mScore) && isValidScore(fScore) && poolMap[key]) {
+        const diff = Math.abs(mScore - fScore);
+        shared.push({
+          key,
+          entry: poolMap[key],
+          myScore: mScore,
+          friendScore: fScore,
+          diff
+        });
+      }
+    }
+    if (!shared.length) {
+      return {
+        sharedCount: 0,
+        compatibilityPct: null,
+        verdictLabel: 'Rate some of the same characters to unlock your Taste Compatibility %!',
+        agreements: [],
+        clashes: []
+      };
+    }
+    const meanDiff = shared.reduce((acc, x) => acc + x.diff, 0) / shared.length;
+    const compatibilityPct = Math.max(0, Math.min(100, Math.round((1 - meanDiff / 9) * 100)));
+    const verdictLabel = compatibilityPct >= 90
+      ? 'Grand Line Soulmates'
+      : compatibilityPct >= 78
+        ? 'Same Pirate Crew'
+        : compatibilityPct >= 62
+          ? 'Allied Fleet'
+          : compatibilityPct >= 45
+            ? 'Rival Captains'
+            : 'Absolute Civil War';
+
+    const agreements = [...shared]
+      .sort((a, b) => (a.diff - b.diff) || ((b.myScore + b.friendScore) - (a.myScore + a.friendScore)))
+      .slice(0, 5);
+    const clashes = [...shared]
+      .filter(x => x.diff >= 2)
+      .sort((a, b) => b.diff - a.diff)
+      .slice(0, 5);
+
+    return {
+      sharedCount: shared.length,
+      compatibilityPct,
+      verdictLabel,
+      agreements,
+      clashes
+    };
+  }
+
+  function getDefaultCaptainName() {
+    try {
+      const communityName = global.localStorage && global.localStorage.getItem('op-community-display-name-v1');
+      if (communityName && communityName.trim()) return communityName.trim().slice(0, 32);
+    } catch { /* ignore */ }
+    return '';
+  }
+
   function loadState() {
     try {
       const raw = global.localStorage && global.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return makeEmptyState();
-      return validate(JSON.parse(raw));
+      if (!raw) {
+        const empty = makeEmptyState();
+        empty.captainName = getDefaultCaptainName();
+        return empty;
+      }
+      const parsed = validate(JSON.parse(raw));
+      if (!parsed.captainName) parsed.captainName = getDefaultCaptainName();
+      return parsed;
     } catch {
       return makeEmptyState();
     }
@@ -444,9 +955,15 @@
 
   function formatSummaryText(state, poolMap, poolSize) {
     const stats = computeStats(state, poolSize);
+    const who = state.captainName ? `${state.captainName}'s ` : '';
+    const pinnedLabels = (state.pinnedBadges || [])
+      .map(id => BADGE_BY_ID[id])
+      .filter(Boolean)
+      .map(b => `${b.icon} ${b.title}`);
     const lines = [
-      `One Piece Hotness Ranker (1–10 Scale)`,
+      `${who}One Piece Hotness Ranker (1–10 Scale)`,
       `Rated: ${stats.ratedCount} / ${stats.totalCount} · Average: ${stats.avgText} / 10`,
+      ...(pinnedLabels.length ? [`Badges: ${pinnedLabels.join(' · ')}`] : []),
       ''
     ];
     let overall = 0;
@@ -468,6 +985,36 @@
     return lines.join('\n').trim();
   }
 
+  function formatDiscordPost(state, poolMap, poolSize, shareUrl = '') {
+    const stats = computeStats(state, poolSize);
+    const who = state.captainName ? `**${state.captainName}'s** ` : '';
+    const pinnedLabels = (state.pinnedBadges || [])
+      .map(id => BADGE_BY_ID[id])
+      .filter(Boolean)
+      .map(b => `${b.icon} ${b.title}`);
+    const ranked = getRankedKeys(state).filter(r => poolMap[r.key]);
+    const top10 = ranked.slice(0, 10);
+    const lines = [
+      `🔥 ${who}One Piece Hotness Ranker (**1–10 Scale**) 🔥`,
+      `> **Rated:** ${stats.ratedCount}/${stats.totalCount} · **Avg:** ${stats.avgText}/10 · **10/10s:** ${stats.counts[10] || 0}`,
+      ...(pinnedLabels.length ? [`> **Badges:** ${pinnedLabels.join(' • ')}`] : []),
+      ''
+    ];
+    if (top10.length) {
+      lines.push('**Top Picks:**');
+      top10.forEach((r, idx) => {
+        const medal = idx === 0 ? '👑' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
+        lines.push(`${medal} **${poolMap[r.key].name}** — \`${r.score}/10\``);
+      });
+    } else {
+      lines.push('_No ratings yet — jump in and rank all 116!_');
+    }
+    if (shareUrl) {
+      lines.push('', `🔗 **Compare your taste with mine:** ${shareUrl}`);
+    }
+    return lines.join('\n');
+  }
+
   function normalizeSearch(s) {
     return String(s || '')
       .toLowerCase()
@@ -487,6 +1034,19 @@
     return out;
   }
 
+  function readShareParamFromHash() {
+    try {
+      const hash = global.location && typeof global.location.hash === 'string' ? global.location.hash : '';
+      const qIdx = hash.indexOf('?');
+      if (qIdx < 0) return null;
+      const params = new URLSearchParams(hash.slice(qIdx + 1));
+      const code = params.get('share');
+      return code ? decodeShareCode(code) : null;
+    } catch {
+      return null;
+    }
+  }
+
   // ---- REACT VIEW ----
   function HotnessRankerView(props) {
     const React = global.React;
@@ -503,9 +1063,10 @@
     } = props || {};
 
     const [state, setState] = useState(() => loadState());
-    const [subView, setSubView] = useState('judge'); // 'judge' | 'board' | 'duel' | 'roster'
+    const [subView, setSubView] = useState('judge'); // 'judge' | 'board' | 'duel' | 'badges' | 'roster'
     const [queueOrder, setQueueOrder] = useState(() => BASELINE.map(b => b.key));
     const [queueFilter, setQueueFilter] = useState('all'); // 'all' | 'canon' | 'extras'
+    const [badgeFocus, setBadgeFocus] = useState(null); // { badgeId, title, keys: Set }
     const [historyStack, setHistoryStack] = useState([]);
     const [lastPulse, setLastPulse] = useState(null);
     const [noteDraft, setNoteDraft] = useState('');
@@ -514,6 +1075,17 @@
     const [dropTarget, setDropTarget] = useState(null);
     const [unrankedOpen, setUnrankedOpen] = useState(false);
     const [unrankedQuery, setUnrankedQuery] = useState('');
+
+    // Badges UI state
+    const [badgeFilter, setBadgeFilter] = useState('all'); // 'all' | 'earned' | 'progress'
+    const [selectedBadgeId, setSelectedBadgeId] = useState(null);
+    const [badgeToast, setBadgeToast] = useState(null);
+    const prevEarnedRef = useRef(null);
+
+    // Shared friend list state
+    const [sharedFriend, setSharedFriend] = useState(() => readShareParamFromHash());
+    const [shareDrawerOpen, setShareDrawerOpen] = useState(false);
+    const [shareFriendFullOpen, setShareFriendFullOpen] = useState(false);
 
     // Roster & Share state
     const [rosterQuery, setRosterQuery] = useState('');
@@ -524,13 +1096,23 @@
     const [pngBusy, setPngBusy] = useState(false);
     const importInputRef = useRef(null);
 
-    // Duel state (binary-insertion head-to-head inside a 1–10 score bucket)
+    // Duel state
     const [duelState, setDuelState] = useState(null);
 
     // Persist state cleanly
     useEffect(() => {
       saveState(state);
     }, [state]);
+
+    // Watch hash for incoming ?share= links
+    useEffect(() => {
+      const onHash = () => {
+        const incoming = readShareParamFromHash();
+        if (incoming) setSharedFriend(incoming);
+      };
+      global.addEventListener('hashchange', onHash);
+      return () => global.removeEventListener('hashchange', onHash);
+    }, []);
 
     const { list: poolList, map: poolMap } = useMemo(
       () => resolvePool(state, charactersById),
@@ -541,6 +1123,67 @@
       () => computeStats(state, poolList.length),
       [state.ratings, poolList.length]
     );
+
+    const badgeResults = useMemo(
+      () => evaluateBadges(state, poolList, poolMap),
+      [state.ratings, state.customCharIds, state.duelsCompleted, poolList, poolMap]
+    );
+
+    const earnedBadgeIds = useMemo(
+      () => badgeResults.filter(b => b.earned).map(b => b.id),
+      [badgeResults]
+    );
+
+    // Trigger celebratory toast when a new badge is unlocked during this session
+    useEffect(() => {
+      const earnedSet = new Set(earnedBadgeIds);
+      if (prevEarnedRef.current === null) {
+        prevEarnedRef.current = earnedSet;
+        return;
+      }
+      const newlyUnlocked = badgeResults.find(b => b.earned && !prevEarnedRef.current.has(b.id));
+      prevEarnedRef.current = earnedSet;
+      if (newlyUnlocked) {
+        setBadgeToast(newlyUnlocked);
+      }
+    }, [earnedBadgeIds, badgeResults]);
+
+    // Auto-clear badge toast after 7s
+    useEffect(() => {
+      if (!badgeToast) return;
+      const t = setTimeout(() => setBadgeToast(null), 7000);
+      return () => clearTimeout(t);
+    }, [badgeToast]);
+
+    // Effective pinned badges (only earned ones)
+    const activePinnedBadges = useMemo(() => {
+      const earnedSet = new Set(earnedBadgeIds);
+      return (state.pinnedBadges || [])
+        .filter(id => earnedSet.has(id) && BADGE_BY_ID[id])
+        .map(id => BADGE_BY_ID[id]);
+    }, [state.pinnedBadges, earnedBadgeIds]);
+
+    // Friend pool & comparison
+    const friendCompare = useMemo(() => {
+      if (!sharedFriend) return null;
+      const mergedState = {
+        ...state,
+        customCharIds: [...new Set([...(state.customCharIds || []), ...(sharedFriend.state.customCharIds || [])])]
+      };
+      const { map: combinedMap } = resolvePool(mergedState, charactersById);
+      const friendStats = computeStats(sharedFriend.state, BASELINE.length + sharedFriend.state.customCharIds.length);
+      const friendRanked = getRankedKeys(sharedFriend.state).filter(r => combinedMap[r.key]);
+      const comparison = compareHotnessLists(state, sharedFriend.state, combinedMap);
+      return {
+        captainName: sharedFriend.captainName,
+        state: sharedFriend.state,
+        stats: friendStats,
+        ranked: friendRanked,
+        combinedMap,
+        comparison,
+        pinnedBadges: (sharedFriend.state.pinnedBadges || []).map(id => BADGE_BY_ID[id]).filter(Boolean)
+      };
+    }, [sharedFriend, state, charactersById]);
 
     // Keep queueOrder synced with custom additions/removals
     useEffect(() => {
@@ -560,6 +1203,7 @@
       const matching = (k) => {
         const entry = poolMap[k];
         if (!entry) return false;
+        if (badgeFocus && badgeFocus.keys && !badgeFocus.keys.has(k)) return false;
         if (queueFilter === 'canon') return !entry.isExtra;
         if (queueFilter === 'extras') return entry.isExtra;
         return true;
@@ -567,7 +1211,7 @@
       const primary = queueOrder.filter(k => matching(k) && !Object.prototype.hasOwnProperty.call(state.ratings, k) && !skipSet.has(k));
       const deferred = queueOrder.filter(k => matching(k) && !Object.prototype.hasOwnProperty.call(state.ratings, k) && skipSet.has(k));
       return [...primary, ...deferred];
-    }, [queueOrder, queueFilter, state.ratings, state.skipped, poolMap]);
+    }, [queueOrder, queueFilter, badgeFocus, state.ratings, state.skipped, poolMap]);
 
     const currentKey = unratedQueue[0] || null;
     const currentEntry = currentKey ? poolMap[currentKey] : null;
@@ -620,6 +1264,17 @@
       setQueueOrder(poolList.map(x => x.key));
     }, [poolList]);
 
+    // Build current shareable URL
+    const shareUrl = useMemo(() => {
+      try {
+        const origin = global.location ? `${global.location.origin}${global.location.pathname}` : '';
+        const code = encodeShareCode(state, state.captainName);
+        return `${origin}#hotness?share=${code}`;
+      } catch {
+        return '';
+      }
+    }, [state]);
+
     // Keyboard shortcuts for Judge & Duel
     useEffect(() => {
       const onKeyDown = (ev) => {
@@ -627,8 +1282,12 @@
         const tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target && ev.target.isContentEditable)) return;
 
-        if (editingKey) {
-          if (ev.key === 'Escape') { ev.preventDefault(); setEditingKey(null); }
+        if (editingKey || selectedBadgeId) {
+          if (ev.key === 'Escape') {
+            ev.preventDefault();
+            setEditingKey(null);
+            setSelectedBadgeId(null);
+          }
           return;
         }
 
@@ -661,7 +1320,7 @@
       };
       global.addEventListener('keydown', onKeyDown);
       return () => global.removeEventListener('keydown', onKeyDown);
-    }, [subView, currentEntry, editingKey, noteDraft, duelState, applyScore, handleSkip, handleUndo, handleShuffle]);
+    }, [subView, currentEntry, editingKey, selectedBadgeId, noteDraft, duelState, applyScore, handleSkip, handleUndo, handleShuffle]);
 
     // ---- DUEL HELPERS ----
     function startDuel(score) {
@@ -697,7 +1356,8 @@
           if (!nextPending.length) {
             setState(s => ({
               ...s,
-              orders: { ...s.orders, [String(prev.score)]: nextPlaced }
+              orders: { ...s.orders, [String(prev.score)]: nextPlaced },
+              duelsCompleted: (Number(s.duelsCompleted) || 0) + 1
             }));
             return null;
           }
@@ -721,6 +1381,36 @@
         };
       });
     }
+
+    // ---- PORTRAIT RESOLVERS FOR CANVAS EXPORTS ----
+    const loadCanvasImage = (src) => new Promise(resolve => {
+      if (!src) return resolve(null);
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+
+    const getPortraitSrc = (entry) => {
+      if (!entry) return null;
+      if (entry.portrait) return entry.portrait;
+      if (entry.charId !== null) {
+        const domImg = document.querySelector(`[data-hot-key="${entry.key}"] img`);
+        if (domImg && domImg.src) return domImg.src;
+        if (global.EMBEDDED_PORTRAITS && global.EMBEDDED_PORTRAITS[entry.charId]) {
+          const rec = global.EMBEDDED_PORTRAITS[entry.charId];
+          if (typeof rec === 'string') return rec;
+          if (rec && rec.hash && global.EMBEDDED_PORTRAIT_ASSETS && global.EMBEDDED_PORTRAIT_ASSETS[rec.hash]) {
+            return global.EMBEDDED_PORTRAIT_ASSETS[rec.hash];
+          }
+        }
+        if (global.EGGHEAD_PORTRAITS && global.EGGHEAD_PORTRAITS[entry.charId]) {
+          return global.EGGHEAD_PORTRAITS[entry.charId];
+        }
+      }
+      return null;
+    };
 
     // ---- PORTRAIT RENDERER (ROSTER + EXTRA WEBP) ----
     function renderEntryPortrait(entry, size, opts = {}) {
@@ -770,7 +1460,239 @@
       );
     }
 
-    // ---- PNG EXPORT (10 -> 1 TIER CHART) ----
+    // ---- SOCIAL SCORECARD PNG (1200 x 675) ----
+    async function exportScorecardPng() {
+      if (pngBusy) return;
+      if (stats.ratedCount === 0) {
+        setCopyNotice('Rate at least 1 character first to generate your Scorecard PNG!');
+        return;
+      }
+      setPngBusy(true);
+      setCopyNotice('Rendering 1200×675 Hotness Scorecard PNG…');
+      try {
+        const W = 1200;
+        const H = 675;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Deep Grand Line crimson-ocean backdrop
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#0d222e');
+        bgGrad.addColorStop(0.55, '#173445');
+        bgGrad.addColorStop(1, '#261422');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle brass double border
+        ctx.strokeStyle = 'rgba(223, 192, 124, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(18, 18, W - 36, H - 36);
+        ctx.strokeStyle = 'rgba(223, 192, 124, 0.2)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(26, 26, W - 52, H - 52);
+
+        // Title & Captain Header
+        const titlePrefix = state.captainName ? `${state.captainName.toUpperCase()} · ` : '';
+        ctx.fillStyle = '#f5e6c5';
+        ctx.font = 'bold 34px Georgia, serif';
+        ctx.fillText('ONE PIECE HOTNESS SCORECARD', 48, 78);
+
+        ctx.fillStyle = '#dfc07c';
+        ctx.font = '700 15px system-ui, sans-serif';
+        ctx.fillText(`${titlePrefix}1–10 SCALE · ${earnedBadgeIds.length}/${BADGES.length} BADGES UNLOCKED`, 48, 106);
+
+        // Pinned badges pills on top right
+        const pinsToDraw = activePinnedBadges.length
+          ? activePinnedBadges
+          : badgeResults.filter(b => b.earned).slice(0, 3);
+        let px = W - 48;
+        ctx.font = '700 13px system-ui, sans-serif';
+        for (let i = pinsToDraw.length - 1; i >= 0; i--) {
+          const b = pinsToDraw[i];
+          const label = `${b.icon} ${b.title}`;
+          const tw = ctx.measureText(label).width + 24;
+          px -= tw;
+          ctx.fillStyle = 'rgba(184, 29, 51, 0.35)';
+          ctx.strokeStyle = '#dfc07c';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(px, 50, tw, 32, 16);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fff5e0';
+          ctx.fillText(label, px + 12, 71);
+          px -= 10;
+        }
+
+        // Stats Cards Row
+        const statBoxes = [
+          { label: 'RATED', val: `${stats.ratedCount} / ${stats.totalCount}`, accent: '#f5e6c5' },
+          { label: 'AVERAGE', val: `${stats.avgText} / 10`, accent: '#f2c15a' },
+          { label: 'PERFECT 10s', val: String(stats.counts[10] || 0), accent: '#ff7083' },
+          { label: 'BADGES', val: `${earnedBadgeIds.length} / ${BADGES.length}`, accent: '#80e5d0' }
+        ];
+        statBoxes.forEach((sb, idx) => {
+          const x = 48 + idx * 145;
+          const y = 128;
+          ctx.fillStyle = 'rgba(12, 28, 38, 0.72)';
+          ctx.strokeStyle = 'rgba(223, 192, 124, 0.32)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(x, y, 134, 72, 10);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = sb.accent;
+          ctx.font = 'bold 24px Georgia, serif';
+          ctx.fillText(sb.val, x + 14, y + 36);
+          ctx.fillStyle = '#a8bdbb';
+          ctx.font = '700 11px system-ui, sans-serif';
+          ctx.fillText(sb.label, x + 14, y + 57);
+        });
+
+        // 1 -> 10 Distribution Mini Histogram (top right area)
+        const histX = 640;
+        const histY = 128;
+        const histW = 512;
+        const histH = 72;
+        ctx.fillStyle = 'rgba(12, 28, 38, 0.72)';
+        ctx.strokeStyle = 'rgba(223, 192, 124, 0.32)';
+        ctx.beginPath();
+        ctx.roundRect(histX, histY, histW, histH, 10);
+        ctx.fill();
+        ctx.stroke();
+        const maxBucket = Math.max(1, ...SCORES_ASC.map(s => stats.counts[s] || 0));
+        SCORES_ASC.forEach((s, i) => {
+          const cnt = stats.counts[s] || 0;
+          const bw = 38;
+          const bx = histX + 18 + i * 48;
+          const maxBarH = 38;
+          const bh = cnt > 0 ? Math.max(5, Math.round((cnt / maxBucket) * maxBarH)) : 2;
+          ctx.fillStyle = SCORE_META[s].bg;
+          ctx.fillRect(bx, histY + 48 - bh, bw, bh);
+          ctx.fillStyle = '#d7e2e0';
+          ctx.font = '700 11px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(s), bx + bw / 2, histY + 63);
+          if (cnt > 0) {
+            ctx.fillStyle = '#fff8ee';
+            ctx.font = '700 10px system-ui, sans-serif';
+            ctx.fillText(String(cnt), bx + bw / 2, histY + 44 - bh);
+          }
+        });
+        ctx.textAlign = 'left';
+
+        // Top 6 Crowned Picks Showcase
+        ctx.fillStyle = '#f5e6c5';
+        ctx.font = '700 15px system-ui, sans-serif';
+        ctx.fillText('CROWNED TOP PICKS', 48, 236);
+
+        const top6 = getRankedKeys(state).filter(r => poolMap[r.key]).slice(0, 6);
+        const cardW = 172;
+        const cardH = 356;
+        const cardGap = 14;
+        for (let i = 0; i < top6.length; i++) {
+          const item = top6[i];
+          const entry = poolMap[item.key];
+          const cx = 48 + i * (cardW + cardGap);
+          const cy = 252;
+
+          ctx.fillStyle = 'rgba(13, 29, 39, 0.88)';
+          ctx.strokeStyle = i === 0 ? '#f2c15a' : 'rgba(223, 192, 124, 0.38)';
+          ctx.lineWidth = i === 0 ? 2.5 : 1.2;
+          ctx.beginPath();
+          ctx.roundRect(cx, cy, cardW, cardH, 12);
+          ctx.fill();
+          ctx.stroke();
+
+          // Portrait box
+          const imgX = cx + 8;
+          const imgY = cy + 8;
+          const imgW = cardW - 16;
+          const imgH = 250;
+          ctx.fillStyle = '#091720';
+          ctx.beginPath();
+          ctx.roundRect(imgX, imgY, imgW, imgH, 8);
+          ctx.fill();
+
+          const img = await loadCanvasImage(getPortraitSrc(entry));
+          if (img && img.naturalWidth > 0) {
+            const scale = Math.max(imgW / img.naturalWidth, imgH / img.naturalHeight);
+            const dw = img.naturalWidth * scale;
+            const dh = img.naturalHeight * scale;
+            const dx = imgX + (imgW - dw) / 2;
+            const dy = imgY + Math.min(0, (imgH - dh) * 0.12);
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(imgX, imgY, imgW, imgH, 8);
+            ctx.clip();
+            ctx.drawImage(img, dx, dy, dw, dh);
+            ctx.restore();
+          }
+
+          // Rank pill top-left
+          ctx.fillStyle = i === 0 ? '#b81d33' : 'rgba(10, 22, 30, 0.86)';
+          ctx.beginPath();
+          ctx.roundRect(imgX + 6, imgY + 6, 38, 24, 6);
+          ctx.fill();
+          ctx.fillStyle = '#fff5df';
+          ctx.font = '800 13px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`#${i + 1}`, imgX + 25, imgY + 23);
+
+          // Score pill top-right
+          const sm = SCORE_META[item.score];
+          ctx.fillStyle = sm.bg;
+          ctx.beginPath();
+          ctx.roundRect(imgX + imgW - 50, imgY + 6, 44, 24, 6);
+          ctx.fill();
+          ctx.fillStyle = sm.text;
+          ctx.font = '800 13px system-ui, sans-serif';
+          ctx.fillText(`${item.score}/10`, imgX + imgW - 28, imgY + 23);
+          ctx.textAlign = 'left';
+
+          // Name + Saga
+          ctx.fillStyle = '#fff6e4';
+          ctx.font = 'bold 17px Georgia, serif';
+          const shortName = entry.name.length > 16 ? entry.name.slice(0, 15) + '…' : entry.name;
+          ctx.fillText(shortName, cx + 10, cy + 286);
+
+          ctx.fillStyle = '#9db5b4';
+          ctx.font = '600 12px system-ui, sans-serif';
+          const sagaShort = (entry.saga || '').slice(0, 20);
+          ctx.fillText(sagaShort, cx + 10, cy + 308);
+
+          const note = state.notes && state.notes[item.key] ? state.notes[item.key] : '';
+          if (note) {
+            ctx.fillStyle = '#dfc07c';
+            ctx.font = 'italic 11px Georgia, serif';
+            const nShort = note.length > 22 ? `"${note.slice(0, 21)}…"` : `"${note}"`;
+            ctx.fillText(nShort, cx + 10, cy + 332);
+          }
+        }
+
+        // Footer watermark
+        ctx.fillStyle = 'rgba(223, 192, 124, 0.72)';
+        ctx.font = '600 13px system-ui, sans-serif';
+        ctx.fillText('One Piece Ranker · Hotness Edition (1–10) · onepiece.srv1317283.hstgr.cloud/#hotness', 48, H - 36);
+
+        const url = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `one-piece-hotness-scorecard-${new Date().toISOString().slice(0, 10)}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setCopyNotice('Downloaded 1200×675 Hotness Scorecard PNG!');
+      } catch (err) {
+        setCopyNotice(`Scorecard export failed: ${err && err.message ? err.message : 'unknown error'}`);
+      } finally {
+        setPngBusy(false);
+      }
+    }
+
+    // ---- FULL 10 -> 1 TIER CHART PNG ----
     async function exportPngChart() {
       if (pngBusy) return;
       setPngBusy(true);
@@ -794,7 +1716,7 @@
         const PAD = 18;
         const PER_ROW = 11;
         const WIDTH = PAD * 2 + LABEL_W + PER_ROW * TILE + (PER_ROW - 1) * GAP + 16;
-        const HEADER_H = 74;
+        const HEADER_H = 82;
 
         let totalH = HEADER_H + PAD;
         const rowLayouts = rows.map(r => {
@@ -811,53 +1733,22 @@
         canvas.height = totalH;
         const ctx = canvas.getContext('2d');
 
-        // Background
         ctx.fillStyle = '#0f2531';
         ctx.fillRect(0, 0, WIDTH, totalH);
 
-        // Header
+        const who = state.captainName ? `${state.captainName.toUpperCase()}'S ` : '';
         ctx.fillStyle = '#f5e6c5';
         ctx.font = 'bold 28px Georgia, serif';
-        ctx.fillText('ONE PIECE HOTNESS RANKER (1–10)', PAD, 40);
+        ctx.fillText(`${who}ONE PIECE HOTNESS RANKER (1–10)`, PAD, 40);
+        const pinText = activePinnedBadges.length ? ' · ' + activePinnedBadges.map(b => `${b.icon} ${b.title}`).join(' · ') : '';
         ctx.fillStyle = '#b9c9cb';
         ctx.font = '14px system-ui, sans-serif';
-        ctx.fillText(`Rated ${stats.ratedCount} / ${stats.totalCount} · Average ${stats.avgText} / 10`, PAD, 62);
-
-        const loadImage = (src) => new Promise(resolve => {
-          if (!src) return resolve(null);
-          const img = new Image();
-          img.crossOrigin = 'anonymous';
-          img.onload = () => resolve(img);
-          img.onerror = () => resolve(null);
-          img.src = src;
-        });
-
-        const getPortraitSrc = (entry) => {
-          if (entry.portrait) return entry.portrait;
-          if (entry.charId !== null) {
-            // Pull rendered portrait src from DOM or global lazy portrait cache if loaded
-            const domImg = document.querySelector(`[data-hot-key="${entry.key}"] img`);
-            if (domImg && domImg.src) return domImg.src;
-            if (global.EMBEDDED_PORTRAITS && global.EMBEDDED_PORTRAITS[entry.charId]) {
-              const rec = global.EMBEDDED_PORTRAITS[entry.charId];
-              if (typeof rec === 'string') return rec;
-              if (rec && rec.hash && global.EMBEDDED_PORTRAIT_ASSETS && global.EMBEDDED_PORTRAIT_ASSETS[rec.hash]) {
-                return global.EMBEDDED_PORTRAIT_ASSETS[rec.hash];
-              }
-            }
-            if (global.EGGHEAD_PORTRAITS && global.EGGHEAD_PORTRAITS[entry.charId]) {
-              return global.EGGHEAD_PORTRAITS[entry.charId];
-            }
-          }
-          return null;
-        };
+        ctx.fillText(`Rated ${stats.ratedCount} / ${stats.totalCount} · Average ${stats.avgText} / 10${pinText}`, PAD, 64);
 
         for (const r of rowLayouts) {
-          // Row backdrop
           ctx.fillStyle = '#173545';
           ctx.fillRect(PAD, r.y, WIDTH - PAD * 2, r.h);
 
-          // Score badge
           ctx.fillStyle = r.meta.bg;
           ctx.fillRect(PAD, r.y, LABEL_W, r.h);
           ctx.fillStyle = r.meta.text;
@@ -880,14 +1771,11 @@
             ctx.fillStyle = '#0d1f2a';
             ctx.fillRect(tx, ty, TILE, TILE);
 
-            const src = getPortraitSrc(entry);
-            const img = await loadImage(src);
+            const img = await loadCanvasImage(getPortraitSrc(entry));
             if (img && img.naturalWidth > 0) {
-              const iw = img.naturalWidth;
-              const ih = img.naturalHeight;
-              const scale = Math.max(TILE / iw, TILE / ih);
-              const dw = iw * scale;
-              const dh = ih * scale;
+              const scale = Math.max(TILE / img.naturalWidth, TILE / img.naturalHeight);
+              const dw = img.naturalWidth * scale;
+              const dh = img.naturalHeight * scale;
               const dx = tx + (TILE - dw) / 2;
               const dy = ty + Math.min(0, (TILE - dh) * 0.14);
               ctx.save();
@@ -898,7 +1786,6 @@
               ctx.restore();
             }
 
-            // Name bar
             ctx.fillStyle = 'rgba(7, 17, 24, 0.78)';
             ctx.fillRect(tx, ty + TILE - 20, TILE, 20);
             ctx.fillStyle = '#f8f0dc';
@@ -923,7 +1810,43 @@
       }
     }
 
-    // ---- ADD CHARACTER CANDIDATES (ANY OF 1,318+ NOT YET IN POOL) ----
+    async function handleCopyShareLink() {
+      if (!shareUrl) return;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        setCopyNotice('Copied shareable Compare Link! Send it to a friend to compare your 1–10 lists.');
+      } catch {
+        setCopyNotice('Share link ready — copy it from the Share box.');
+      }
+    }
+
+    async function handleCopyDiscord() {
+      const text = formatDiscordPost(state, poolMap, poolList.length, shareUrl);
+      try {
+        await navigator.clipboard.writeText(text);
+        setCopyNotice('Copied Discord-formatted Hotness post + compare link!');
+      } catch {
+        setCopyNotice('Could not access clipboard — use the text summary below.');
+      }
+    }
+
+    async function handleNativeShare() {
+      const text = formatDiscordPost(state, poolMap, poolList.length, '');
+      if (global.navigator && typeof global.navigator.share === 'function') {
+        try {
+          await global.navigator.share({
+            title: `${state.captainName ? state.captainName + "'s " : ''}One Piece Hotness Ranker (1–10)`,
+            text,
+            url: shareUrl
+          });
+          setCopyNotice('Shared!');
+          return;
+        } catch { /* user cancelled or unsupported */ }
+      }
+      await handleCopyShareLink();
+    }
+
+    // ---- ADD CHARACTER CANDIDATES ----
     const addCandidates = useMemo(() => {
       if (!addOpen) return [];
       const q = normalizeSearch(addQuery);
@@ -936,7 +1859,6 @@
       return filtered.slice(0, 36);
     }, [addOpen, addQuery, characters, poolList]);
 
-    // ---- FILTERED ROSTER FOR ROSTER TAB ----
     const filteredRoster = useMemo(() => {
       const q = normalizeSearch(rosterQuery);
       return poolList.filter(entry => {
@@ -963,6 +1885,14 @@
       });
     }, [poolList, state.ratings, unrankedQuery]);
 
+    const filteredBadges = useMemo(() => {
+      if (badgeFilter === 'earned') return badgeResults.filter(b => b.earned);
+      if (badgeFilter === 'progress') return badgeResults.filter(b => !b.earned);
+      return badgeResults;
+    }, [badgeResults, badgeFilter]);
+
+    const selectedBadge = selectedBadgeId ? badgeResults.find(b => b.id === selectedBadgeId) : null;
+
     const summaryText = useMemo(
       () => formatSummaryText(state, poolMap, poolList.length),
       [state, poolMap, poolList.length]
@@ -978,10 +1908,35 @@
           e('div', { className: 'hot-title-row' },
             e('img', { src: 'assets/ui-icons/hot-flame.png', alt: '', 'aria-hidden': true, className: 'hot-flame-icon', width: 28, height: 28 }),
             e('h2', null, 'Hotness Ranker'),
-            e('span', { className: 'hot-scale-pill' }, '1 – 10 Scale')
+            e('span', { className: 'hot-scale-pill' }, '1 – 10 Scale'),
+            e('button', {
+              type: 'button',
+              className: 'hot-share-cta',
+              onClick: () => setShareDrawerOpen(v => !v)
+            }, shareDrawerOpen ? 'Close Share' : 'Share & Compare')
           ),
           e('p', { className: 'hot-subtitle' },
             `Baseline of ${BASELINE.length} One Piece ladies (plus ${state.customCharIds.length} custom added) · Completely separate from your main character tier list.`
+          ),
+          /* Interactive Pinned Badges Strip */
+          (activePinnedBadges.length > 0 || earnedBadgeIds.length > 0) && e('div', { className: 'hot-pinned-strip' },
+            activePinnedBadges.map(b =>
+              e('button', {
+                key: b.id,
+                type: 'button',
+                className: `hot-pin-pill is-${b.tier}`,
+                title: `${b.title} — click to inspect or unpin`,
+                onClick: () => setSelectedBadgeId(b.id)
+              },
+                e('span', null, b.icon),
+                e('span', null, b.title)
+              )
+            ),
+            activePinnedBadges.length === 0 && earnedBadgeIds.length > 0 && e('button', {
+              type: 'button',
+              className: 'hot-pin-hint-btn',
+              onClick: () => setSubView('badges')
+            }, `🏅 ${earnedBadgeIds.length} badge${earnedBadgeIds.length === 1 ? '' : 's'} earned — click to pin up to 3!`)
           )
         ),
         e('div', { className: 'hot-stats-strip' },
@@ -996,8 +1951,149 @@
           e('div', { className: 'hot-stat is-ten' },
             e('strong', null, String(stats.counts[10] || 0)),
             e('span', null, '10/10s')
+          ),
+          e('button', {
+            type: 'button',
+            className: 'hot-stat is-badge-stat',
+            onClick: () => setSubView('badges'),
+            title: 'View your interactive Hotness Badges'
+          },
+            e('strong', null, `${earnedBadgeIds.length}/${BADGES.length}`),
+            e('span', null, 'Badges')
           )
         )
+      ),
+
+      /* ---- QUICK SHARE DRAWER ---- */
+      shareDrawerOpen && e('div', { className: 'hot-share-drawer' },
+        e('div', { className: 'hot-share-drawer-top' },
+          e('div', { className: 'hot-share-name-wrap' },
+            e('label', { htmlFor: 'hot-captain-name' }, 'Your Name on Share Card & Link'),
+            e('input', {
+              id: 'hot-captain-name',
+              type: 'text',
+              maxLength: 32,
+              value: state.captainName || '',
+              placeholder: 'e.g. Captain Sanji, RedTeam…',
+              onChange: ev => setState(prev => ({ ...prev, captainName: ev.target.value.slice(0, 32) }))
+            })
+          ),
+          e('div', { className: 'hot-share-drawer-btns' },
+            e('button', { type: 'button', className: 'hot-primary-btn', disabled: stats.ratedCount === 0, onClick: handleCopyShareLink }, '🔗 Copy Compare Link'),
+            e('button', { type: 'button', className: 'hot-primary-btn is-gold', disabled: pngBusy || stats.ratedCount === 0, onClick: exportScorecardPng }, pngBusy ? 'Rendering…' : '🖼️ Scorecard PNG'),
+            e('button', { type: 'button', className: 'hot-ghost-btn', disabled: stats.ratedCount === 0, onClick: handleCopyDiscord }, '💬 Copy Discord Post'),
+            e('button', { type: 'button', className: 'hot-ghost-btn', disabled: stats.ratedCount === 0, onClick: handleNativeShare }, '📤 Share…')
+          )
+        ),
+        copyNotice && e('p', { className: 'hot-notice', role: 'status', style: { marginBottom: 0 } }, copyNotice)
+      ),
+
+      /* ---- INCOMING FRIEND SHARED LIST & TASTE COMPATIBILITY COMPARE ---- */
+      friendCompare && e('div', { className: 'hot-friend-banner' },
+        e('div', { className: 'hot-friend-head' },
+          e('div', null,
+            e('span', { className: 'hot-scale-pill' }, 'SHARED HOTNESS LIST'),
+            e('h3', null, `${friendCompare.captainName}’s 1–10 Hotness Ranking`),
+            e('p', { className: 'hot-subtitle' },
+              `${friendCompare.stats.ratedCount} rated · Avg ${friendCompare.stats.avgText} / 10 · ${friendCompare.stats.counts[10] || 0} perfect 10s`
+            )
+          ),
+          e('div', { className: 'hot-compat-box' },
+            friendCompare.comparison.compatibilityPct !== null
+              ? e(React.Fragment, null,
+                  e('strong', { className: 'hot-compat-pct' }, `${friendCompare.comparison.compatibilityPct}%`),
+                  e('span', { className: 'hot-compat-label' }, friendCompare.comparison.verdictLabel),
+                  e('small', null, `Across ${friendCompare.comparison.sharedCount} shared ratings`)
+                )
+              : e('span', { className: 'hot-compat-label' }, friendCompare.comparison.verdictLabel)
+          ),
+          e('button', {
+            type: 'button',
+            className: 'hot-modal-close',
+            'aria-label': 'Dismiss shared list',
+            onClick: () => {
+              setSharedFriend(null);
+              try {
+                if (global.history && global.location && global.location.hash.includes('?share=')) {
+                  global.history.replaceState(global.history.state, '', '#hotness');
+                }
+              } catch { /* ignore */ }
+            }
+          }, '✕')
+        ),
+
+        friendCompare.pinnedBadges.length > 0 && e('div', { className: 'hot-pinned-strip', style: { marginTop: 8 } },
+          friendCompare.pinnedBadges.map(b =>
+            e('span', { key: b.id, className: `hot-pin-pill is-${b.tier}` }, `${b.icon} ${b.title}`)
+          )
+        ),
+
+        /* Friend Top Picks Strip */
+        friendCompare.ranked.length > 0 && e('div', { className: 'hot-friend-picks' },
+          e('strong', { className: 'hot-friend-section-label' }, `${friendCompare.captainName}’s Top Picks`),
+          e('div', { className: 'hot-friend-tiles' },
+            friendCompare.ranked.slice(0, shareFriendFullOpen ? 40 : 10).map((r, idx) => {
+              const entry = friendCompare.combinedMap[r.key];
+              const sm = SCORE_META[r.score];
+              const mySc = state.ratings[r.key];
+              return e('div', { key: r.key, className: 'hot-friend-tile' },
+                renderEntryPortrait(entry, 58, { rounded: 6 }),
+                e('span', { className: 'hot-tile-rank' }, `#${idx + 1}`),
+                e('span', { className: 'hot-friend-score-pill', style: { background: sm.bg, color: sm.text } }, `${r.score}`),
+                e('span', { className: 'hot-tile-name' }, entry.name),
+                mySc && e('small', { className: 'hot-friend-vs' }, `You: ${mySc}`)
+              );
+            })
+          ),
+          friendCompare.ranked.length > 10 && e('button', {
+            type: 'button',
+            className: 'hot-link-btn',
+            style: { marginTop: 8 },
+            onClick: () => setShareFriendFullOpen(v => !v)
+          }, shareFriendFullOpen ? 'Show Top 10' : `Show More (${Math.min(40, friendCompare.ranked.length)} of ${friendCompare.ranked.length})`)
+        ),
+
+        /* Agreements & Clashes */
+        friendCompare.comparison.sharedCount > 0 && e('div', { className: 'hot-friend-diff-grid' },
+          e('div', { className: 'hot-diff-col' },
+            e('strong', null, '🤝 Biggest Agreements'),
+            friendCompare.comparison.agreements.map(a =>
+              e('div', { key: a.key, className: 'hot-diff-row' },
+                e('span', null, a.entry.name),
+                e('span', { className: 'hot-diff-scores' }, `You ${a.myScore} · Them ${a.friendScore}`)
+              )
+            )
+          ),
+          e('div', { className: 'hot-diff-col' },
+            e('strong', null, '⚡ Biggest Hot-Take Clashes'),
+            friendCompare.comparison.clashes.length === 0
+              ? e('p', { className: 'hot-board-hint' }, 'Zero major clashes — you two have nearly identical taste!')
+              : friendCompare.comparison.clashes.map(c =>
+                  e('div', { key: c.key, className: 'hot-diff-row is-clash' },
+                    e('span', null, c.entry.name),
+                    e('span', { className: 'hot-diff-scores' }, `You ${c.myScore} vs ${c.friendScore} (Δ${c.diff})`)
+                  )
+                )
+          )
+        )
+      ),
+
+      /* ---- NEWLY UNLOCKED BADGE TOAST ---- */
+      badgeToast && e('div', { className: 'hot-badge-toast', role: 'status' },
+        e('span', { className: 'hot-badge-toast-icon' }, badgeToast.icon),
+        e('div', { className: 'hot-badge-toast-copy' },
+          e('small', null, 'BADGE UNLOCKED!'),
+          e('strong', null, badgeToast.title)
+        ),
+        e('button', {
+          type: 'button',
+          className: 'hot-primary-btn',
+          onClick: () => {
+            setState(prev => togglePinBadge(prev, badgeToast.id));
+            setBadgeToast(null);
+          }
+        }, (state.pinnedBadges || []).includes(badgeToast.id) ? 'Pinned ✓' : 'Pin Badge'),
+        e('button', { type: 'button', className: 'hot-modal-close', 'aria-label': 'Dismiss', onClick: () => setBadgeToast(null) }, '✕')
       ),
 
       /* Progress Bar */
@@ -1011,6 +2107,7 @@
           ['judge', `Judge (${stats.unratedCount} left)`],
           ['board', `10→1 Board (${stats.ratedCount})`],
           ['duel', 'Tiebreak Duel'],
+          ['badges', `Badges (${earnedBadgeIds.length}/${BADGES.length})`],
           ['roster', `Roster & Share (${poolList.length})`]
         ].map(([id, label]) =>
           e('button', {
@@ -1049,9 +2146,7 @@
                   key: ch.id,
                   type: 'button',
                   className: 'hot-add-chip',
-                  onClick: () => {
-                    setState(prev => addCustomCharacter(prev, ch.id));
-                  }
+                  onClick: () => setState(prev => addCustomCharacter(prev, ch.id))
                 },
                   PortraitComponent && e(PortraitComponent, { char: ch, size: 36, rounded: 6 }),
                   e('span', { className: 'hot-add-chip-copy' },
@@ -1068,6 +2163,11 @@
          1. JUDGE SPOTLIGHT VIEW (1–10 CARD BY CARD)
          ================================================================ */
       subView === 'judge' && e('div', { className: 'hot-judge-panel' },
+        badgeFocus && e('div', { className: 'hot-focus-bar' },
+          e('span', null, `🎯 Focusing queue on badge: `, e('strong', null, badgeFocus.title)),
+          e('button', { type: 'button', className: 'hot-link-btn', onClick: () => setBadgeFocus(null) }, 'Clear Focus')
+        ),
+
         e('div', { className: 'hot-judge-toolbar' },
           e('div', { className: 'hot-filter-pills' },
             [
@@ -1079,7 +2179,7 @@
                 key: f,
                 type: 'button',
                 className: 'hot-pill-btn' + (queueFilter === f ? ' is-active' : ''),
-                onClick: () => setQueueFilter(f)
+                onClick: () => { setQueueFilter(f); setBadgeFocus(null); }
               }, lbl)
             )
           ),
@@ -1092,12 +2192,13 @@
 
         !currentEntry
           ? e('div', { className: 'hot-complete-card' },
-              e('h3', null, 'All Characters in This Queue Are Rated!'),
-              e('p', null, `You rated ${stats.ratedCount} of ${stats.totalCount} characters with an average score of ${stats.avgText} / 10.`),
+              e('h3', null, badgeFocus ? `Finished Rating Characters for "${badgeFocus.title}"!` : 'All Characters in This Queue Are Rated!'),
+              e('p', null, `You rated ${stats.ratedCount} of ${stats.totalCount} characters with an average score of ${stats.avgText} / 10 and unlocked ${earnedBadgeIds.length} / ${BADGES.length} badges.`),
               e('div', { className: 'hot-complete-actions' },
+                badgeFocus && e('button', { type: 'button', className: 'hot-primary-btn', onClick: () => setBadgeFocus(null) }, 'Return to Full Queue'),
                 e('button', { type: 'button', className: 'hot-primary-btn', onClick: () => setSubView('board') }, 'View 10→1 Board'),
-                e('button', { type: 'button', className: 'hot-ghost-btn', onClick: () => setSubView('duel') }, 'Run Tiebreak Duels'),
-                e('button', { type: 'button', className: 'hot-ghost-btn', onClick: () => setAddOpen(true) }, '+ Add More Characters')
+                e('button', { type: 'button', className: 'hot-ghost-btn', onClick: exportScorecardPng }, '🖼️ Download Scorecard PNG'),
+                e('button', { type: 'button', className: 'hot-ghost-btn', onClick: () => setSubView('badges') }, '🏅 View Badges')
               )
             )
           : e('div', { className: 'hot-spotlight-card', key: currentEntry.key },
@@ -1174,7 +2275,6 @@
               )
             ),
 
-        /* Recent rating toast */
         lastPulse && poolMap[lastPulse.key] && e('div', { className: 'hot-last-rated', role: 'status' },
           e('span', null, `Scored `),
           e('strong', null, poolMap[lastPulse.key].name),
@@ -1194,6 +2294,7 @@
         e('div', { className: 'hot-board-toolbar' },
           e('p', { className: 'hot-board-hint' }, 'Drag portraits between 10 and 1 (or within a row) to reorder. Click any portrait to re-score or edit note.'),
           e('div', { className: 'hot-toolbar-actions' },
+            e('button', { type: 'button', className: 'hot-primary-btn is-gold', disabled: pngBusy || stats.ratedCount === 0, onClick: exportScorecardPng }, pngBusy ? 'Exporting…' : '🖼️ Scorecard PNG'),
             e('button', { type: 'button', className: 'hot-primary-btn', disabled: pngBusy || stats.ratedCount === 0, onClick: exportPngChart }, pngBusy ? 'Exporting…' : 'Download 10→1 PNG'),
             e('button', { type: 'button', className: 'hot-ghost-btn', onClick: () => setUnrankedOpen(v => !v) }, unrankedOpen ? 'Hide Unranked' : `Unranked (${stats.unratedCount})`)
           )
@@ -1273,7 +2374,6 @@
           })
         ),
 
-        /* Unranked Pool Drawer */
         unrankedOpen && e('div', { className: 'hot-unranked-drawer' },
           e('div', { className: 'hot-unranked-head' },
             e('strong', null, `Unranked Pool (${unrankedPool.length})`),
@@ -1308,7 +2408,7 @@
       ),
 
       /* ================================================================
-         3. TIEBREAK DUEL VIEW (ORDER WITHIN ANY 1–10 BUCKET)
+         3. TIEBREAK DUEL VIEW
          ================================================================ */
       subView === 'duel' && e('div', { className: 'hot-duel-panel' },
         !duelState
@@ -1368,7 +2468,55 @@
       ),
 
       /* ================================================================
-         4. ROSTER & SHARE VIEW
+         4. INTERACTIVE BADGES VIEW
+         ================================================================ */
+      subView === 'badges' && e('div', { className: 'hot-badges-panel' },
+        e('div', { className: 'hot-judge-toolbar' },
+          e('div', { className: 'hot-filter-pills' },
+            [
+              ['all', `All Badges (${BADGES.length})`],
+              ['earned', `Earned (${earnedBadgeIds.length})`],
+              ['progress', `In Progress (${BADGES.length - earnedBadgeIds.length})`]
+            ].map(([f, lbl]) =>
+              e('button', {
+                key: f,
+                type: 'button',
+                className: 'hot-pill-btn' + (badgeFilter === f ? ' is-active' : ''),
+                onClick: () => setBadgeFilter(f)
+              }, lbl)
+            )
+          ),
+          e('span', { className: 'hot-board-hint' }, `Click any badge to inspect progress, jump to missing characters, or pin up to 3 onto your Scorecard.`)
+        ),
+
+        e('div', { className: 'hot-badges-grid' },
+          filteredBadges.map(b => {
+            const isPinned = (state.pinnedBadges || []).includes(b.id);
+            return e('button', {
+              key: b.id,
+              type: 'button',
+              className: `hot-badge-card is-${b.tier}` + (b.earned ? ' is-earned' : ' is-locked') + (isPinned ? ' is-pinned' : ''),
+              onClick: () => setSelectedBadgeId(b.id)
+            },
+              e('div', { className: 'hot-badge-top' },
+                e('span', { className: 'hot-badge-icon' }, b.icon),
+                e('div', { className: 'hot-badge-flags' },
+                  isPinned && e('span', { className: 'hot-badge-pin-tag' }, 'PINNED'),
+                  e('span', { className: 'hot-badge-status' }, b.earned ? 'EARNED' : `${b.current}/${b.target}`)
+                )
+              ),
+              e('h4', null, b.title),
+              e('p', null, b.goal),
+              e('div', { className: 'hot-badge-meter' },
+                e('div', { className: 'hot-badge-meter-fill', style: { width: `${b.progressPct}%` } })
+              )
+            );
+          })
+        )
+      ),
+
+      /* ================================================================
+         5. ROSTER & SHARE VIEW
          ================================================================ */
       subView === 'roster' && e('div', { className: 'hot-roster-panel' },
         e('div', { className: 'hot-roster-controls' },
@@ -1433,12 +2581,24 @@
 
         /* Share & Backup Box */
         e('div', { className: 'hot-share-box' },
-          e('h3', null, 'Share & Backup Your 1–10 Hotness List'),
-          e('textarea', { readOnly: true, rows: 12, value: summaryText, 'aria-label': 'Hotness ranking summary' }),
+          e('h3', null, 'Share, Compare & Backup Your 1–10 Hotness List'),
+          e('div', { className: 'hot-share-link-row' },
+            e('input', {
+              type: 'text',
+              readOnly: true,
+              value: shareUrl,
+              'aria-label': 'Shareable comparison URL',
+              onFocus: ev => ev.target.select()
+            }),
+            e('button', { type: 'button', className: 'hot-primary-btn', disabled: stats.ratedCount === 0, onClick: handleCopyShareLink }, '🔗 Copy Compare Link')
+          ),
+          e('textarea', { readOnly: true, rows: 11, value: summaryText, 'aria-label': 'Hotness ranking summary' }),
           e('div', { className: 'hot-share-actions' },
+            e('button', { type: 'button', className: 'hot-primary-btn is-gold', disabled: pngBusy || stats.ratedCount === 0, onClick: exportScorecardPng }, pngBusy ? 'Rendering…' : '🖼️ Scorecard PNG'),
+            e('button', { type: 'button', className: 'hot-ghost-btn', disabled: stats.ratedCount === 0, onClick: handleCopyDiscord }, '💬 Copy Discord Post'),
             e('button', {
               type: 'button',
-              className: 'hot-primary-btn',
+              className: 'hot-ghost-btn',
               onClick: async () => {
                 try {
                   await navigator.clipboard.writeText(summaryText);
@@ -1507,6 +2667,94 @@
             }, 'Reset Hotness List')
           ),
           copyNotice && e('p', { className: 'hot-notice', role: 'status' }, copyNotice)
+        )
+      ),
+
+      /* ================================================================
+         INTERACTIVE BADGE INSPECTOR MODAL
+         ================================================================ */
+      selectedBadge && e('div', { className: 'hot-modal-bg', role: 'dialog', 'aria-modal': 'true', onClick: () => setSelectedBadgeId(null) },
+        e('div', { className: 'hot-modal', onClick: ev => ev.stopPropagation() },
+          e('div', { className: 'hot-modal-head' },
+            e('div', { className: `hot-badge-emblem is-${selectedBadge.tier}` }, selectedBadge.icon),
+            e('div', { className: 'hot-modal-title' },
+              e('small', null, `${selectedBadge.tier.toUpperCase()} BADGE · ${selectedBadge.earned ? 'UNLOCKED' : `${selectedBadge.current} / ${selectedBadge.target}`}`),
+              e('h3', null, selectedBadge.title),
+              e('p', null, selectedBadge.goal)
+            ),
+            e('button', { type: 'button', className: 'hot-modal-close', 'aria-label': 'Close', onClick: () => setSelectedBadgeId(null) }, '✕')
+          ),
+
+          e('div', { className: 'hot-badge-meter', style: { height: 8, marginBottom: 14 } },
+            e('div', { className: 'hot-badge-meter-fill', style: { width: `${selectedBadge.progressPct}%` } })
+          ),
+
+          selectedBadge.matchingKeys.length > 0 && e('div', { className: 'hot-badge-char-group' },
+            e('strong', null, 'Contributing Characters'),
+            e('div', { className: 'hot-badge-chips' },
+              selectedBadge.matchingKeys.slice(0, 12).map(k => {
+                const entry = poolMap[k];
+                if (!entry) return null;
+                const sc = state.ratings[k];
+                return e('button', {
+                  key: k,
+                  type: 'button',
+                  className: 'hot-badge-char-chip',
+                  onClick: () => { setSelectedBadgeId(null); setEditingKey(k); }
+                },
+                  renderEntryPortrait(entry, 32, { rounded: 6 }),
+                  e('span', null, entry.name),
+                  sc && e('b', { style: { color: SCORE_META[sc].bg } }, `${sc}/10`)
+                );
+              })
+            )
+          ),
+
+          selectedBadge.missingKeys.length > 0 && e('div', { className: 'hot-badge-char-group' },
+            e('strong', null, `Unrated Characters for This Badge (${selectedBadge.missingKeys.length})`),
+            e('div', { className: 'hot-badge-chips' },
+              selectedBadge.missingKeys.slice(0, 10).map(k => {
+                const entry = poolMap[k];
+                if (!entry) return null;
+                return e('button', {
+                  key: k,
+                  type: 'button',
+                  className: 'hot-badge-char-chip is-missing',
+                  onClick: () => { setSelectedBadgeId(null); setEditingKey(k); }
+                },
+                  renderEntryPortrait(entry, 32, { rounded: 6 }),
+                  e('span', null, entry.name)
+                );
+              })
+            )
+          ),
+
+          e('div', { className: 'hot-modal-foot' },
+            selectedBadge.earned && e('button', {
+              type: 'button',
+              className: 'hot-primary-btn is-gold',
+              onClick: () => setState(prev => togglePinBadge(prev, selectedBadge.id))
+            }, (state.pinnedBadges || []).includes(selectedBadge.id) ? 'Unpin from Header & Card' : 'Pin to Header & Scorecard (Max 3)'),
+            !selectedBadge.earned && selectedBadge.missingKeys.length > 0 && e('button', {
+              type: 'button',
+              className: 'hot-primary-btn',
+              onClick: () => {
+                setBadgeFocus({ badgeId: selectedBadge.id, title: selectedBadge.title, keys: new Set(selectedBadge.missingKeys) });
+                setSelectedBadgeId(null);
+                setSubView('judge');
+              }
+            }, 'Judge Remaining for This Badge →'),
+            selectedBadge.id === 'duelist' && !selectedBadge.earned && e('button', {
+              type: 'button',
+              className: 'hot-primary-btn',
+              onClick: () => { setSelectedBadgeId(null); setSubView('duel'); }
+            }, 'Go to Tiebreak Duel →'),
+            selectedBadge.id === 'wildcard' && !selectedBadge.earned && e('button', {
+              type: 'button',
+              className: 'hot-primary-btn',
+              onClick: () => { setSelectedBadgeId(null); setAddOpen(true); }
+            }, '+ Add Any Character →')
+          )
         )
       ),
 
@@ -1585,16 +2833,25 @@
     SCORE_META,
     BASELINE,
     BASELINE_BY_KEY,
+    BADGES,
+    BADGE_BY_ID,
     makeEmptyState,
     validate,
     setScore,
     skipEntry,
+    togglePinBadge,
     addCustomCharacter,
     removeCustomCharacter,
     getOrderedKeysInScore,
+    getRankedKeys,
     computeStats,
+    evaluateBadges,
+    encodeShareCode,
+    decodeShareCode,
+    compareHotnessLists,
     resolvePool,
     formatSummaryText,
+    formatDiscordPost,
     loadState,
     saveState,
     View: HotnessRankerView

@@ -1144,3 +1144,513 @@ html[data-theme='dark'] .hot-danger-btn {
     margin-left: 0;
   }
 }
+
+
+/* ================================================================
+   INTERACTIVE BADGES & SHARING / FRIEND COMPARE STYLES
+   ================================================================ */
+.hot-share-cta {
+  min-height: 32px !important;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #d4a652;
+  background: linear-gradient(135deg, #21495b, #143241);
+  color: #fae5b5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.hot-share-cta:hover {
+  filter: brightness(1.12);
+}
+
+.hot-primary-btn.is-gold {
+  background: linear-gradient(135deg, #b78529, #d9a742);
+  border-color: #9e6f1c;
+  color: #191206;
+}
+
+.hot-stat.is-badge-stat {
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.15s;
+}
+
+.hot-stat.is-badge-stat:hover {
+  transform: translateY(-1px);
+  border-color: #c99326;
+}
+
+.hot-pinned-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.hot-pin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px !important;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(177, 139, 72, 0.55);
+  background: rgba(177, 139, 72, 0.14);
+  color: var(--journal-ink, #234247);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hot-pin-pill.is-crimson {
+  background: rgba(184, 29, 51, 0.16);
+  border-color: rgba(184, 29, 51, 0.58);
+}
+
+.hot-pin-pill.is-gold {
+  background: rgba(201, 147, 38, 0.2);
+  border-color: rgba(201, 147, 38, 0.65);
+}
+
+.hot-pin-hint-btn {
+  min-height: 28px !important;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px dashed var(--journal-brass, #a0834d);
+  background: transparent;
+  color: var(--journal-muted, #5e706b);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Quick Share Drawer */
+.hot-share-drawer {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--journal-inset, #f0f3ea);
+  border: 1px solid var(--journal-brass, #a0834d);
+}
+
+.hot-share-drawer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hot-share-name-wrap {
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+.hot-share-name-wrap label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--journal-muted, #5e706b);
+  margin-bottom: 4px;
+}
+
+.hot-share-name-wrap input {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--journal-rule, #becfc5);
+  font-size: 13px;
+}
+
+.hot-share-drawer-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Badge Unlock Toast */
+.hot-badge-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(184, 29, 51, 0.14), rgba(201, 147, 38, 0.18));
+  border: 1px solid #d4a652;
+  animation: journal-arrive 0.25s ease;
+}
+
+.hot-badge-toast-icon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.hot-badge-toast-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.hot-badge-toast-copy small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #b81d33;
+}
+
+html[data-theme='dark'] .hot-badge-toast-copy small {
+  color: #f2c15a;
+}
+
+/* Badge Focus Banner in Judge */
+.hot-focus-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: rgba(201, 147, 38, 0.15);
+  border: 1px solid rgba(201, 147, 38, 0.5);
+  font-size: 13px;
+}
+
+/* Badges Grid */
+.hot-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 12px;
+}
+
+.hot-badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--journal-rule, #becfc5);
+  background: var(--journal-paper-light, #fffef9);
+  color: var(--journal-ink, #234247);
+  transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+}
+
+.hot-badge-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--journal-brass, #a0834d);
+  box-shadow: 0 8px 18px rgba(10, 26, 36, 0.12);
+}
+
+.hot-badge-card.is-locked {
+  opacity: 0.78;
+}
+
+.hot-badge-card.is-earned.is-crimson {
+  border-color: rgba(184, 29, 51, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(184, 29, 51, 0.25);
+}
+
+.hot-badge-card.is-earned.is-gold {
+  border-color: rgba(201, 147, 38, 0.75);
+  box-shadow: inset 0 0 0 1px rgba(201, 147, 38, 0.28);
+}
+
+.hot-badge-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.hot-badge-icon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.hot-badge-flags {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hot-badge-pin-tag {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #c99326;
+  color: #191206;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.hot-badge-status {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--journal-inset, #e8efe7);
+  color: var(--journal-muted, #5e706b);
+}
+
+.hot-badge-card.is-earned .hot-badge-status {
+  background: #b81d33;
+  color: #fff8ee;
+}
+
+.hot-badge-card h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hot-badge-card p {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--journal-muted, #5e706b);
+  flex: 1;
+}
+
+.hot-badge-meter {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--journal-inset, #e2e8e2);
+  overflow: hidden;
+}
+
+.hot-badge-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c99326, #b81d33);
+  transition: width 0.25s ease;
+}
+
+.hot-badge-emblem {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  flex: none;
+  background: var(--journal-inset, #f0f3ea);
+  border: 2px solid var(--journal-brass, #a0834d);
+}
+
+.hot-badge-char-group {
+  margin-bottom: 12px;
+}
+
+.hot-badge-char-group strong {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--journal-muted, #5e706b);
+  margin-bottom: 8px;
+}
+
+.hot-badge-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hot-badge-char-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px !important;
+  padding: 3px 9px 3px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--journal-rule, #becfc5);
+  background: var(--journal-paper-light, #fffef9);
+  color: var(--journal-ink, #234247);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hot-badge-char-chip.is-missing {
+  border-style: dashed;
+}
+
+/* Friend Shared List & Compatibility Banner */
+.hot-friend-banner {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, rgba(184, 29, 51, 0.08), rgba(201, 147, 38, 0.1));
+  border: 2px solid rgba(201, 147, 38, 0.65);
+}
+
+.hot-friend-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hot-friend-head h3 {
+  margin: 6px 0 2px;
+  font-family: var(--gl-display, "Pirata One", Georgia, serif);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.hot-compat-box {
+  margin-left: auto;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--journal-paper-light, #fffef9);
+  border: 1px solid var(--journal-brass, #a0834d);
+  text-align: center;
+  min-width: 150px;
+}
+
+.hot-compat-pct {
+  display: block;
+  font-family: var(--gl-engraved, "Cinzel", Georgia, serif);
+  font-size: 28px;
+  line-height: 1;
+  color: #b81d33;
+}
+
+html[data-theme='dark'] .hot-compat-pct {
+  color: #ff8594;
+}
+
+.hot-compat-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 3px;
+}
+
+.hot-compat-box small {
+  display: block;
+  font-size: 11px;
+  color: var(--journal-muted, #5e706b);
+}
+
+.hot-friend-picks {
+  margin-top: 14px;
+}
+
+.hot-friend-section-label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--journal-muted, #5e706b);
+  margin-bottom: 8px;
+}
+
+.hot-friend-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hot-friend-tile {
+  position: relative;
+  width: 72px;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--journal-rule, #becfc5);
+  background: var(--journal-paper-light, #fffef9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.hot-friend-score-pill {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.hot-friend-vs {
+  font-size: 9.5px;
+  color: var(--journal-muted, #5e706b);
+}
+
+.hot-friend-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.hot-diff-col {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--journal-paper-light, #fffef9);
+  border: 1px solid var(--journal-rule, #becfc5);
+}
+
+.hot-diff-col > strong {
+  display: block;
+  font-size: 12.5px;
+  margin-bottom: 8px;
+}
+
+.hot-diff-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  padding: 4px 0;
+  border-top: 1px solid rgba(138, 110, 66, 0.16);
+}
+
+.hot-diff-scores {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hot-diff-row.is-clash .hot-diff-scores {
+  color: #b81d33;
+}
+
+html[data-theme='dark'] .hot-diff-row.is-clash .hot-diff-scores {
+  color: #ff8e9c;
+}
+
+.hot-share-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hot-share-link-row input {
+  flex: 1 1 260px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--journal-rule, #becfc5);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+}
+
+@media (max-width: 780px) {
+  .hot-friend-diff-grid {
+    grid-template-columns: 1fr;
+  }
+  .hot-compat-box {
+    margin-left: 0;
+    width: 100%;
+  }
+}

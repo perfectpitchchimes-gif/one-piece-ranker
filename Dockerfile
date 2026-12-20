@@ -11,6 +11,7 @@ COPY portable-local.mjs ./
 COPY server ./server
 COPY public ./public
 COPY worker/data ./worker/data
+COPY scripts/compress-db.mjs ./scripts/compress-db.mjs
 
 RUN mkdir -p /data
 
