@@ -2160,7 +2160,11 @@
     const React = global.React;
     const e = React.createElement;
     const { useState, useEffect, useRef } = React;
-    const [open, setOpen] = useState(() => autoSync.needsWelcome());
+    const [open, setOpen] = useState(() => {
+      const hash = typeof global.location?.hash === 'string' ? global.location.hash : '';
+      if (/^#hotness\?.*share=/.test(hash)) return false;
+      return autoSync.needsWelcome();
+    });
     const [name, setName] = useState('');
     const [showRestore, setShowRestore] = useState(false);
     const [passcodeInput, setPasscodeInput] = useState('');

@@ -14,6 +14,7 @@
   const STORAGE_KEY = 'op-hotness-ranker-v1';
   const CREW_TOKEN_KEY = 'op-hotness-edit-token-v1';
   const CREW_SUB_ID_KEY = 'op-hotness-submission-id-v1';
+  const CREW_PASSCODE_KEY = 'op-hotness-passcode-v1';
   const LEGACY_BASELINE_LENGTH = 116;
 
   const SCORES_DESC = Object.freeze([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
@@ -195,15 +196,35 @@
     { order: 152, charId: 417,  name: 'Tsuru', displayNameOverride: 'Tsuru (Present)', variantGroup: 'tsuru', variantTag: 'Present' }
   ];
 
-  // ---- 3 TOGGLEABLE PRESET PACKS ----
+  // ---- 4 TOGGLEABLE PRESET PACKS ----
   const PACKS = Object.freeze([
+    Object.freeze({
+      id: 'altforms',
+      icon: '✨',
+      label: 'Pre-TS & Alt-Forms',
+      shortLabel: 'Alt-Forms',
+      description: 'Pre-Timeskip Nami, Robin, Tashigi, Perona & Vivi + Sulong Carrot & Wanda + Prime Rocks-Era Miss Buckin & Shakky.',
+      charIds: Object.freeze([]),
+      extraEntries: Object.freeze([
+        Object.freeze({ extraSlug: 'nami-pre-ts', name: 'Nami (Pre-Timeskip)', alias: 'East Blue · Short Hair', variantGroup: 'nami', variantTag: 'Pre-TS', saga: 'East Blue', crew: 'Straw Hat Pirates', race: 'Human', role: 'Classic short-hair Navigator of the Straw Hat Pirates (East Blue – Sabaody)' }),
+        Object.freeze({ extraSlug: 'robin-pre-ts', name: 'Nico Robin (Pre-Timeskip)', alias: 'Miss All Sunday · Bangs', variantGroup: 'robin', variantTag: 'Pre-TS', saga: 'Alabasta', crew: 'Straw Hat Pirates', race: 'Human', role: 'Iconic Pre-Timeskip Nico Robin with bangs & Baroque Works cowboy hat' }),
+        Object.freeze({ extraSlug: 'tashigi-pre-ts', name: 'Tashigi (Pre-Timeskip)', alias: 'Loguetown · Short Hair', variantGroup: 'tashigi', variantTag: 'Pre-TS', saga: 'East Blue', crew: 'Marines', race: 'Human', role: 'Short-haired Marine swordswoman under Captain Smoker' }),
+        Object.freeze({ extraSlug: 'perona-pre-ts', name: 'Perona (Pre-Timeskip)', alias: 'Thriller Bark · Ghost Princess', variantGroup: 'perona', variantTag: 'Pre-TS', saga: 'Thriller Bark', crew: 'Thriller Bark Pirates', race: 'Human', role: 'Ghost Princess of Thriller Bark in her original striped gothic look' }),
+        Object.freeze({ extraSlug: 'vivi-alabasta', name: 'Nefertari Vivi (Pre-Timeskip)', alias: 'Alabasta Princess', variantGroup: 'vivi', variantTag: 'Pre-TS', saga: 'Alabasta', crew: 'Alabasta Kingdom', race: 'Human', role: 'Princess Vivi during her voyage aboard the Going Merry' }),
+        Object.freeze({ extraSlug: 'carrot-sulong', name: 'Carrot (Sulong Form)', alias: 'Full Moon Mink', variantGroup: 'carrot', variantTag: 'Sulong', saga: 'Four Emperors', crew: 'Mokomo Dukedom', race: 'Mink', role: 'Electrified full-moon Sulong transformation at Whole Cake & Onigashima' }),
+        Object.freeze({ extraSlug: 'wanda-sulong', name: 'Wanda (Sulong Form)', alias: 'Full Moon Musketeer', variantGroup: 'wanda', variantTag: 'Sulong', saga: 'Four Emperors', crew: 'Mokomo Dukedom', race: 'Mink', role: 'Full-moon Sulong form of Inuarashi’s Musketeer Squad warrior' }),
+        Object.freeze({ extraSlug: 'buckin-prime', name: 'Miss Buckin (Prime · Rocks Era)', alias: 'Young Buckingham Stussy', variantGroup: 'buckin', variantTag: 'Prime · Rocks', saga: 'Final Saga', crew: 'Rocks Pirates / MADS', race: 'Human', role: 'Young self-proclaimed Scientist of MADS & Rocks Pirate (genetic template of Stussy)' }),
+        Object.freeze({ extraSlug: 'shakky-prime', name: 'Shakuyaku / Shakky (Prime Empress)', alias: 'Young Kuja Empress', variantGroup: 'shakky', variantTag: 'Prime · Kuja', saga: 'Summit War', crew: 'Kuja Pirates', race: 'Human', role: 'Former Empress of Amazon Lily & Kuja Pirates captain during her pirate prime' })
+      ])
+    }),
     Object.freeze({
       id: 'wildcards',
       icon: '🃏',
       label: 'Wildcards & Legends',
       shortLabel: 'Wildcards',
       description: 'Dr. Kureha, Catarina Devon, Brûlée, Lola, Chiffon, Dadan, Buckin, Ivankov, Inazuma & more.',
-      charIds: Object.freeze([88, 283, 545, 381, 538, 330, 98, 410, 488, 263, 281, 282])
+      charIds: Object.freeze([88, 283, 545, 381, 538, 330, 98, 410, 488, 263, 281, 282]),
+      extraEntries: Object.freeze([])
     }),
     Object.freeze({
       id: 'charlottes',
@@ -211,7 +232,8 @@
       label: 'All Charlotte Sisters',
       shortLabel: 'Charlottes',
       description: 'Completes the entire Charlotte sisterhood: Compote, Poire, Citron, Joscarpone, Angel, Marble, Maple & more.',
-      charIds: Object.freeze([649, 653, 655, 657, 856, 905, 906, 965, 966, 970, 972, 973, 974, 980, 981])
+      charIds: Object.freeze([649, 653, 655, 657, 856, 905, 906, 965, 966, 970, 972, 973, 974, 980, 981]),
+      extraEntries: Object.freeze([])
     }),
     Object.freeze({
       id: 'husbandos',
@@ -223,15 +245,24 @@
         0, 9, 36, 279, 333, 244, 1, 47, 92, 553, 496, 288, 327, 58, 122, 254, 315, 414, 621,
         181, 179, 176, 422, 420, 245, 246, 2, 162, 161, 517, 495, 287, 411, 10, 11, 15, 189,
         25, 228, 280, 137, 144, 477, 532, 533, 534, 302, 528, 396, 250, 248, 21
-      ])
+      ]),
+      extraEntries: Object.freeze([])
     })
   ]);
 
   const PACK_BY_ID = Object.freeze(Object.fromEntries(PACKS.map(p => [p.id, p])));
   const PACK_CHAR_TO_PACK = Object.create(null);
+  const PACK_EXTRA_BY_KEY = Object.create(null);
+  const PACK_EXTRA_TO_PACK = Object.create(null);
   for (const p of PACKS) {
     for (const cid of p.charIds) PACK_CHAR_TO_PACK[cid] = p.id;
+    for (const ex of p.extraEntries || []) {
+      const k = `hot:${ex.extraSlug}`;
+      PACK_EXTRA_BY_KEY[k] = { ...ex, key: k, portrait: `assets/hotness-portraits/${ex.extraSlug}.webp`, packId: p.id, packLabel: p.shortLabel };
+      PACK_EXTRA_TO_PACK[k] = p.id;
+    }
   }
+  const getPackSize = (p) => (p.charIds ? p.charIds.length : 0) + (p.extraEntries ? p.extraEntries.length : 0);
 
   const BASELINE = Object.freeze(RAW_BASELINE.map(row => {
     const isRoster = Number.isInteger(row.charId);
@@ -598,9 +629,12 @@
       icon: '📦',
       title: 'Expansion Explorer',
       tier: 'bronze',
-      goal: 'Toggle on any Preset Pack (Wildcards, Charlottes, or Husbando Mode) and rate 3+ pack characters.',
+      goal: 'Toggle on any Preset Pack (Alt-Forms, Wildcards, Charlottes, or Husbando Mode) and rate 3+ pack characters.',
       evaluate: (state) => {
-        const packKeys = PACKS.flatMap(p => p.charIds.map(id => `c:${id}`));
+        const packKeys = PACKS.flatMap(p => [
+          ...(p.charIds || []).map(id => `c:${id}`),
+          ...(p.extraEntries || []).map(ex => `hot:${ex.extraSlug}`)
+        ]);
         const hits = packKeys.filter(k => isValidScore(state.ratings[k]));
         return {
           earned: hits.length >= 3,
@@ -699,7 +733,7 @@
 
     const validKey = (k) => {
       if (typeof k !== 'string' || !k) return false;
-      if (BASELINE_BY_KEY[k]) return true;
+      if (BASELINE_BY_KEY[k] || PACK_EXTRA_BY_KEY[k]) return true;
       if (k.startsWith('c:')) {
         const id = Number(k.slice(2));
         if (Number.isInteger(id) && id >= 0) {
@@ -844,6 +878,23 @@
     if (Object.prototype.hasOwnProperty.call(state.ratings, entryKey)) return state;
     if ((state.skipped || []).includes(entryKey)) return state;
     return { ...state, skipped: [...(state.skipped || []), entryKey] };
+  }
+
+  function moveInScore(state, entryKey, targetIndex) {
+    const score = state.ratings && state.ratings[entryKey];
+    if (!isValidScore(score)) return state;
+    const list = getOrderedKeysInScore(state, score);
+    const curIdx = list.indexOf(entryKey);
+    if (curIdx < 0 || list.length < 2) return state;
+    const clamped = Math.max(0, Math.min(list.length - 1, Number(targetIndex)));
+    if (clamped === curIdx) return state;
+    const next = [...list];
+    next.splice(curIdx, 1);
+    next.splice(clamped, 0, entryKey);
+    return {
+      ...state,
+      orders: { ...state.orders, [String(score)]: next }
+    };
   }
 
   function togglePinBadge(state, badgeId) {
@@ -1050,6 +1101,23 @@
     return scores;
   }
 
+  function getBracketChampionPath(bracket) {
+    if (!bracket || !bracket.champion) return [];
+    const path = [];
+    for (let r = 0; r < (bracket.rounds || []).length; r++) {
+      const m = (bracket.rounds[r] || []).find(match => match.winner === bracket.champion);
+      if (m) {
+        const opp = m.a === bracket.champion ? m.b : m.a;
+        path.push({
+          roundIndex: r,
+          roundLabel: getBracketRoundLabel(bracket.size, r),
+          opponentKey: opp
+        });
+      }
+    }
+    return path;
+  }
+
   // ---- COMPACT URL SHARE CODEC (#hotness?share=...) ----
   // Supports v: 2 (152 baseline + packs + custom) AND backwards-compatible v: 1 (legacy 116 baseline)
   function toBase64Url(str) {
@@ -1078,11 +1146,14 @@
       return bIdx !== undefined ? bIdx : key;
     });
     const extraPairs = [];
+    const extraHotPairs = [];
     for (const [k, sc] of Object.entries(state.ratings || {})) {
       if (!isValidScore(sc) || BASELINE_BY_KEY[k]) continue;
       if (k.startsWith('c:')) {
         const cid = Number(k.slice(2));
         if (Number.isInteger(cid) && cid >= 0) extraPairs.push([cid, sc]);
+      } else if (PACK_EXTRA_BY_KEY[k]) {
+        extraHotPairs.push([k.slice(4), sc]);
       }
     }
     const name = String(displayName || state.captainName || '').trim().slice(0, 32);
@@ -1092,6 +1163,7 @@
       b: chars.join(''),
       ...(ranked.length ? { t: ranked } : {}),
       ...(extraPairs.length ? { x: extraPairs.slice(0, 140) } : {}),
+      ...(extraHotPairs.length ? { h: extraHotPairs.slice(0, 60) } : {}),
       ...(state.enabledPacks?.length ? { e: state.enabledPacks } : {}),
       ...(state.pinnedBadges?.length ? { p: state.pinnedBadges.slice(0, 3) } : {})
     };
@@ -1141,6 +1213,19 @@
               }
             }
             ratings[`c:${cid}`] = sc;
+          }
+        }
+      }
+      if (Array.isArray(parsed.h)) {
+        for (const pair of parsed.h.slice(0, 60)) {
+          if (!Array.isArray(pair) || pair.length !== 2) continue;
+          const slug = String(pair[0] || '');
+          const sc = Number(pair[1]);
+          const k = `hot:${slug}`;
+          if (PACK_EXTRA_BY_KEY[k] && isValidScore(sc)) {
+            const packId = PACK_EXTRA_TO_PACK[k];
+            if (packId && !enabledPacks.includes(packId)) enabledPacks.push(packId);
+            ratings[k] = sc;
           }
         }
       }
@@ -1363,7 +1448,34 @@
     for (const pid of packsToResolve) {
       const pack = PACK_BY_ID[pid];
       if (!pack) continue;
-      for (const cid of pack.charIds) {
+      for (const ex of pack.extraEntries || []) {
+        const key = `hot:${ex.extraSlug}`;
+        if (map[key]) continue;
+        const entry = {
+          key,
+          articleOrder: 400 + list.length,
+          charId: null,
+          char: null,
+          name: ex.name,
+          alias: ex.alias || null,
+          variantGroup: ex.variantGroup || null,
+          variantTag: ex.variantTag || null,
+          isAgeVariant: true,
+          saga: ex.saga || 'One Piece',
+          crew: ex.crew || '—',
+          race: ex.race || 'Human',
+          role: ex.role || '',
+          portrait: `assets/hotness-portraits/${ex.extraSlug}.webp`,
+          isBaseline: false,
+          isExtra: true,
+          isCustom: false,
+          packId: pack.id,
+          packLabel: pack.shortLabel
+        };
+        map[key] = entry;
+        list.push(entry);
+      }
+      for (const cid of pack.charIds || []) {
         const char = charactersById ? charactersById[cid] : null;
         if (!char) continue;
         const key = `c:${cid}`;
@@ -1520,6 +1632,63 @@
     }
   }
 
+  const MAIN_TIER_WEIGHT = Object.freeze({ 'S+': 7, S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 });
+
+  function readMainTierAssignments() {
+    try {
+      const raw = global.localStorage && global.localStorage.getItem('op-tier-v5');
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed.assignments === 'object' && parsed.assignments) ? parsed.assignments : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function computeCrossInsights(state, mainAssignments, poolMap) {
+    const overlap = [];
+    for (const [key, hotScore] of Object.entries(state.ratings || {})) {
+      if (!isValidScore(hotScore)) continue;
+      const entry = poolMap[key];
+      if (!entry || entry.charId === null) continue;
+      const mainTier = mainAssignments ? (mainAssignments[entry.charId] || mainAssignments[String(entry.charId)]) : null;
+      if (!mainTier || !MAIN_TIER_WEIGHT[mainTier]) continue;
+      overlap.push({
+        key,
+        entry,
+        hotScore,
+        mainTier,
+        tierWeight: MAIN_TIER_WEIGHT[mainTier]
+      });
+    }
+    const totalPackage = overlap
+      .filter(x => (x.mainTier === 'S+' || x.mainTier === 'S') && x.hotScore >= 9)
+      .sort((a, b) => (b.hotScore + b.tierWeight) - (a.hotScore + a.tierWeight))
+      .slice(0, 6);
+    const guiltyPleasures = overlap
+      .filter(x => x.hotScore >= 8 && x.tierWeight <= 3)
+      .sort((a, b) => (b.hotScore - b.tierWeight) - (a.hotScore - a.tierWeight))
+      .slice(0, 6);
+    const pureRespect = overlap
+      .filter(x => x.tierWeight >= 5 && x.hotScore <= 5)
+      .sort((a, b) => (b.tierWeight - b.hotScore) - (a.tierWeight - a.hotScore))
+      .slice(0, 6);
+
+    const highTier = overlap.filter(x => x.tierWeight >= 5);
+    const lowTier = overlap.filter(x => x.tierWeight <= 3);
+    const highTierHotAvg = highTier.length ? (highTier.reduce((a, b) => a + b.hotScore, 0) / highTier.length) : null;
+    const lowTierHotAvg = lowTier.length ? (lowTier.reduce((a, b) => a + b.hotScore, 0) / lowTier.length) : null;
+
+    return {
+      overlapCount: overlap.length,
+      totalPackage,
+      guiltyPleasures,
+      pureRespect,
+      highTierHotAvg,
+      lowTierHotAvg
+    };
+  }
+
   function resolveSagaBg(sagaColors, saga) {
     const c = sagaColors && saga ? sagaColors[saga] : null;
     if (Array.isArray(c) && c[1]) return c[1];
@@ -1589,8 +1758,9 @@
     const [bracketSource, setBracketSource] = useState('pool'); // 'pool' | 'top' | 'unrated' | 'variants'
     const [bracketState, setBracketState] = useState(null);
     const [bracketApplied, setBracketApplied] = useState(false);
+    const [bracketTreeOpen, setBracketTreeOpen] = useState(false);
 
-    // Crew Consensus state
+    // Crew Consensus & Cross-Device Passcode state
     const [crewSummary, setCrewSummary] = useState(null);
     const [crewLoading, setCrewLoading] = useState(false);
     const [crewError, setCrewError] = useState('');
@@ -1599,6 +1769,11 @@
     const [myCrewSubId, setMyCrewSubId] = useState(() => {
       try { return (global.localStorage && global.localStorage.getItem(CREW_SUB_ID_KEY)) || ''; } catch { return ''; }
     });
+    const [myCrewPasscode, setMyCrewPasscode] = useState(() => {
+      try { return (global.localStorage && global.localStorage.getItem(CREW_PASSCODE_KEY)) || ''; } catch { return ''; }
+    });
+    const [restoreCodeInput, setRestoreCodeInput] = useState('');
+    const [restoreBusy, setRestoreBusy] = useState(false);
 
     // Persist state cleanly
     useEffect(() => {
@@ -1712,16 +1887,19 @@
       setCrewError('');
       try {
         const existingToken = global.localStorage ? global.localStorage.getItem(CREW_TOKEN_KEY) : null;
+        const existingPasscode = global.localStorage ? global.localStorage.getItem(CREW_PASSCODE_KEY) : null;
         const rankedTop = getRankedKeys(state).slice(0, 25).map(r => r.key);
         const res = await fetch('/api/hotness/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             editToken: existingToken || undefined,
+            passcode: existingPasscode || undefined,
             displayName: state.captainName || 'Anonymous Pirate',
             ratings: state.ratings,
             pinnedBadges: activePinnedBadges.map(b => b.id),
-            topOrder: rankedTop
+            topOrder: rankedTop,
+            enabledPacks: state.enabledPacks || []
           })
         });
         const data = await res.json();
@@ -1730,9 +1908,11 @@
           if (global.localStorage) {
             global.localStorage.setItem(CREW_TOKEN_KEY, data.editToken);
             global.localStorage.setItem(CREW_SUB_ID_KEY, data.id);
+            if (data.passcode) global.localStorage.setItem(CREW_PASSCODE_KEY, data.passcode);
           }
         } catch { /* ignore */ }
         setMyCrewSubId(data.id);
+        if (data.passcode) setMyCrewPasscode(data.passcode);
         setState(prev => ({ ...prev, publishedToCrew: true }));
         setCrewStatus(`Published ${data.ratedCount} ratings as "${data.displayName}" (Avg ${data.avgScore}/10)!`);
         await fetchCrewSummary();
@@ -1741,6 +1921,56 @@
         setCrewStatus('');
       } finally {
         setCrewPublishing(false);
+      }
+    }
+
+    async function handleRestoreFromPasscode(ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      const raw = restoreCodeInput.trim();
+      if (restoreBusy || !raw) return;
+      setRestoreBusy(true);
+      setCrewError('');
+      setCrewStatus('Restoring your Hotness list from Crew Passcode…');
+      try {
+        const res = await fetch('/api/hotness/restore', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passcode: raw })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        const orders = {};
+        for (const s of SCORES_DESC) orders[String(s)] = [];
+        for (const k of data.topOrder || []) {
+          const sc = data.ratings && data.ratings[k];
+          if (isValidScore(sc) && !orders[String(sc)].includes(k)) orders[String(sc)].push(k);
+        }
+        const restored = validate({
+          ratings: data.ratings || {},
+          orders,
+          enabledPacks: data.enabledPacks || [],
+          pinnedBadges: data.pinnedBadges || [],
+          captainName: data.displayName || '',
+          publishedToCrew: true
+        });
+        try {
+          if (global.localStorage) {
+            global.localStorage.setItem(CREW_TOKEN_KEY, data.editToken);
+            global.localStorage.setItem(CREW_SUB_ID_KEY, data.id);
+            global.localStorage.setItem(CREW_PASSCODE_KEY, data.passcode);
+          }
+        } catch { /* ignore */ }
+        setMyCrewSubId(data.id);
+        setMyCrewPasscode(data.passcode);
+        setState(restored);
+        setRestoreCodeInput('');
+        setCrewStatus(`Restored ${data.ratedCount} ratings for "${data.displayName}"!`);
+        await fetchCrewSummary();
+      } catch (err) {
+        setCrewError(`Restore failed: ${err && err.message ? err.message : 'invalid passcode'}`);
+        setCrewStatus('');
+      } finally {
+        setRestoreBusy(false);
       }
     }
 
@@ -1760,9 +1990,11 @@
           if (global.localStorage) {
             global.localStorage.removeItem(CREW_TOKEN_KEY);
             global.localStorage.removeItem(CREW_SUB_ID_KEY);
+            global.localStorage.removeItem(CREW_PASSCODE_KEY);
           }
         } catch { /* ignore */ }
         setMyCrewSubId('');
+        setMyCrewPasscode('');
         setCrewStatus('Removed your submission from Crew Consensus.');
         await fetchCrewSummary();
       } catch (err) {
@@ -2858,18 +3090,44 @@
           ctx.fillText((entry.saga || '').slice(0, 26), x + 14, y + h - 22);
         };
 
-        await drawCard(universalMap[bracketState.champion], 48, 132, 340, 470, '👑 CHAMPION', '#f2c15a');
-        await drawCard(universalMap[bracketState.runnerUp], 418, 162, 270, 440, '🥈 RUNNER-UP', '#d4d9e2');
+        await drawCard(universalMap[bracketState.champion], 48, 126, 340, 446, '👑 CHAMPION', '#f2c15a');
+        await drawCard(universalMap[bracketState.runnerUp], 418, 152, 270, 420, '🥈 RUNNER-UP', '#d4d9e2');
         if (bracketState.semifinalists[0]) {
-          await drawCard(universalMap[bracketState.semifinalists[0]], 714, 196, 206, 406, '🥉 SEMIFINAL', '#d6976a');
+          await drawCard(universalMap[bracketState.semifinalists[0]], 714, 184, 206, 388, '🥉 SEMIFINAL', '#d6976a');
         }
         if (bracketState.semifinalists[1]) {
-          await drawCard(universalMap[bracketState.semifinalists[1]], 944, 196, 206, 406, '🥉 SEMIFINAL', '#d6976a');
+          await drawCard(universalMap[bracketState.semifinalists[1]], 944, 184, 206, 388, '🥉 SEMIFINAL', '#d6976a');
+        }
+
+        // Road to the Crown mini bracket path strip
+        const road = getBracketChampionPath(bracketState);
+        if (road.length > 0) {
+          ctx.fillStyle = 'rgba(10, 24, 34, 0.78)';
+          ctx.strokeStyle = 'rgba(223, 192, 124, 0.35)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(48, 586, W - 96, 42, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          const pathStr = road
+            .map(step => {
+              const opp = universalMap[step.opponentKey];
+              const oppName = opp ? (opp.name.length > 15 ? opp.name.slice(0, 14) + '…' : opp.name) : '?';
+              return `${step.roundLabel.replace('Quarterfinals', 'QF').replace('Semifinals', 'SF').replace('Grand Finals', 'Final').replace('Round of ', 'R')}: def. ${oppName}`;
+            })
+            .join('  →  ');
+          ctx.fillStyle = '#dfc07c';
+          ctx.font = '700 11.5px system-ui, sans-serif';
+          ctx.fillText('ROAD TO THE CROWN:', 62, 611);
+          ctx.fillStyle = '#f8ebd0';
+          ctx.font = '600 12px system-ui, sans-serif';
+          ctx.fillText(pathStr, 206, 611, W - 266);
         }
 
         ctx.fillStyle = 'rgba(223, 192, 124, 0.72)';
         ctx.font = '600 12.5px system-ui, sans-serif';
-        ctx.fillText(`One Piece Ranker · Hotness Cup (${bracketState.size}-Character Bracket) · onepiece.srv1317283.hstgr.cloud/#hotness`, 48, H - 32);
+        ctx.fillText(`One Piece Ranker · Hotness Cup (${bracketState.size}-Character Bracket) · onepiece.srv1317283.hstgr.cloud/#hotness`, 48, H - 24);
 
         await openCanvasPreview(
           canvas,
@@ -2973,7 +3231,108 @@
       [state, poolMap, poolList]
     );
 
+    const crossInsights = useMemo(() => {
+      const mainAssignments = readMainTierAssignments();
+      return computeCrossInsights(state, mainAssignments, poolMap);
+    }, [state.ratings, poolMap, subView]);
+
     const editingEntry = editingKey ? (poolMap[editingKey] || universalMap[editingKey]) : null;
+    const editingScore = editingEntry ? state.ratings[editingEntry.key] : null;
+    const editingBucket = editingScore ? getOrderedKeysInScore(state, editingScore).filter(k => poolMap[k]) : [];
+    const editingBucketIdx = editingEntry && editingBucket.length ? editingBucket.indexOf(editingEntry.key) : -1;
+
+    function renderBracketTree(bracket) {
+      if (!bracket || !bracket.rounds) return null;
+      return e('div', { className: 'hot-bracket-tree-wrap' },
+        e('div', { className: 'hot-bracket-tree' },
+          bracket.rounds.map((roundMatches, rIdx) =>
+            e('div', { key: rIdx, className: 'hot-bt-col' },
+              e('div', { className: 'hot-bt-col-head' }, getBracketRoundLabel(bracket.size, rIdx)),
+              e('div', { className: 'hot-bt-matches' },
+                roundMatches.map((m, mIdx) => {
+                  const isLive = !bracket.champion && rIdx === bracket.roundIndex && mIdx === bracket.matchIndex;
+                  const entA = universalMap[m.a];
+                  const entB = universalMap[m.b];
+                  return e('div', { key: mIdx, className: 'hot-bt-match' + (isLive ? ' is-live' : '') },
+                    [
+                      { key: m.a, entry: entA },
+                      { key: m.b, entry: entB }
+                    ].map(({ key: k, entry: ent }) => {
+                      const isWin = m.winner === k;
+                      const isLose = Boolean(m.winner) && m.winner !== k;
+                      return e('div', {
+                        key: k,
+                        className: 'hot-bt-slot' + (isWin ? ' is-win' : '') + (isLose ? ' is-lose' : '')
+                      },
+                        ent && renderEntryPortrait(ent, 22, { rounded: 4 }),
+                        e('span', null, ent ? ent.name : k),
+                        isWin && e('b', null, '✓')
+                      );
+                    })
+                  );
+                })
+              )
+            )
+          ),
+          bracket.champion && universalMap[bracket.champion] && e('div', { className: 'hot-bt-col is-champ-col' },
+            e('div', { className: 'hot-bt-col-head' }, '👑 Champion'),
+            e('div', { className: 'hot-bt-champ-node' },
+              renderEntryPortrait(universalMap[bracket.champion], 44, { rounded: 8 }),
+              e('strong', null, universalMap[bracket.champion].name)
+            )
+          )
+        )
+      );
+    }
+
+    function renderCrossInsightsCard() {
+      if (!crossInsights || crossInsights.overlapCount < 1) {
+        return e('div', { className: 'hot-cross-card is-empty' },
+          e('strong', null, '🔀 Hotness vs. Main Character Tier Insights'),
+          e('p', { className: 'hot-board-hint' }, 'Rank characters in both your Main Tier List (S+–F) and Hotness Ranker (1–10) to unlock Total Package, Guilty Pleasures & Pure Respect insights!')
+        );
+      }
+      return e('div', { className: 'hot-cross-card' },
+        e('div', { className: 'hot-cross-head' },
+          e('div', null,
+            e('strong', null, '🔀 Hotness vs. Main Character Tier Insights'),
+            e('small', null, `Comparing ${crossInsights.overlapCount} characters ranked on both lists`)
+          ),
+          crossInsights.highTierHotAvg !== null && crossInsights.lowTierHotAvg !== null && e('div', { className: 'hot-cross-corr' },
+            e('span', null, `S+/S/A Avg: `),
+            e('b', null, `${crossInsights.highTierHotAvg.toFixed(1)}/10`),
+            e('span', null, ` · C/D/F Avg: `),
+            e('b', null, `${crossInsights.lowTierHotAvg.toFixed(1)}/10`)
+          )
+        ),
+        e('div', { className: 'hot-cross-grid' },
+          [
+            { title: '👑 Total Package', sub: 'S+/S Tier & 9–10 Hotness', items: crossInsights.totalPackage, empty: 'No S/S+ + 9–10 overlaps yet.' },
+            { title: '🔥 Guilty Pleasures', sub: '8–10 Hotness & C/D/F Tier', items: crossInsights.guiltyPleasures, empty: 'No high-hotness / low-tier clashes yet.' },
+            { title: '⚔️ Pure Respect', sub: 'S+/S/A Tier & 1–5 Hotness', items: crossInsights.pureRespect, empty: 'No high-tier / low-hotness picks yet.' }
+          ].map(col =>
+            e('div', { key: col.title, className: 'hot-cross-col' },
+              e('strong', null, col.title),
+              e('small', null, col.sub),
+              col.items.length === 0
+                ? e('p', { className: 'hot-board-hint' }, col.empty)
+                : col.items.map(it =>
+                    e('button', {
+                      key: it.key,
+                      type: 'button',
+                      className: 'hot-cross-row',
+                      onClick: () => setEditingKey(it.key)
+                    },
+                      renderEntryPortrait(it.entry, 28, { rounded: 5 }),
+                      e('span', { className: 'hot-cross-name' }, it.entry.name),
+                      e('span', { className: 'hot-cross-pills' }, `${it.mainTier} · ${it.hotScore}/10`)
+                    )
+                  )
+            )
+          )
+        )
+      );
+    }
     const pct = poolList.length > 0 ? Math.round((stats.ratedCount / poolList.length) * 100) : 0;
     const siblingVariants = currentEntry && currentEntry.variantGroup
       ? (VARIANT_GROUPS[currentEntry.variantGroup] || []).filter(k => k !== currentEntry.key && poolMap[k]).map(k => poolMap[k])
@@ -3190,7 +3549,7 @@
             onClick: () => setState(prev => togglePack(prev, p.id))
           },
             e('span', null, p.icon),
-            e('span', null, `${p.label} (+${p.charIds.length})`),
+            e('span', null, `${p.label} (+${getPackSize(p)})`),
             e('small', null, active ? 'ON' : 'OFF')
           );
         })
@@ -3682,7 +4041,8 @@
                     e('button', { type: 'button', className: 'hot-primary-btn', disabled: bracketApplied, onClick: handleApplyBracketScores }, bracketApplied ? 'Scores Applied ✓' : 'Apply Bracket Scores (10→5)'),
                     e('button', { type: 'button', className: 'hot-ghost-btn', onClick: () => setBracketState(null) }, 'New Cup Bracket')
                   ),
-                  copyNotice && e('p', { className: 'hot-notice', role: 'status' }, copyNotice)
+                  copyNotice && e('p', { className: 'hot-notice', role: 'status' }, copyNotice),
+                  renderBracketTree(bracketState)
                 );
               })()
             : (() => {
@@ -3699,7 +4059,10 @@
                       e('span', { className: 'hot-scale-pill' }, `${roundLabel} · Match ${bracketState.matchIndex + 1} of ${curRound.length}`),
                       e('h3', { style: { marginTop: 6 } }, 'Who advances to the next round?')
                     ),
-                    e('button', { type: 'button', className: 'hot-ghost-btn', onClick: () => setBracketState(null) }, 'Quit Cup')
+                    e('div', { className: 'hot-toolbar-actions' },
+                      e('button', { type: 'button', className: 'hot-ghost-btn', onClick: () => setBracketTreeOpen(v => !v) }, bracketTreeOpen ? 'Hide Bracket Tree' : '🗺️ Full Bracket Tree'),
+                      e('button', { type: 'button', className: 'hot-ghost-btn', onClick: () => setBracketState(null) }, 'Quit Cup')
+                    )
                   ),
                   e('div', { className: 'hot-progress-wrap', style: { margin: '10px 0 8px' } },
                     e('div', { className: 'hot-progress-fill', style: { width: `${Math.round((matchesDone / totalMatches) * 100)}%` } })
@@ -3728,7 +4091,8 @@
                         e('span', { className: 'hot-duel-cta' }, cta)
                       )
                     )
-                  )
+                  ),
+                  bracketTreeOpen && renderBracketTree(bracketState)
                 );
               })()
       ),
@@ -3773,6 +4137,47 @@
 
         crewStatus && e('p', { className: 'hot-notice', role: 'status' }, crewStatus),
         crewError && e('p', { className: 'hot-notice', style: { borderColor: '#b81d33' } }, crewError),
+
+        /* Cross-Device Hotness Restore Passcode Bar */
+        e('div', { className: 'hot-passcode-bar' },
+          myCrewPasscode
+            ? e('div', { className: 'hot-passcode-issued' },
+                e('small', null, '🔑 YOUR CROSS-DEVICE HOTNESS PASSCODE'),
+                e('div', { className: 'hot-passcode-code-row' },
+                  e('code', null, myCrewPasscode),
+                  e('button', {
+                    type: 'button',
+                    className: 'hot-link-btn',
+                    onClick: async () => {
+                      try {
+                        await navigator.clipboard.writeText(myCrewPasscode);
+                        setCrewStatus('Copied your Hotness Restore Passcode!');
+                      } catch {
+                        setCrewStatus('Copy your passcode from the box above.');
+                      }
+                    }
+                  }, '📋 Copy')
+                )
+              )
+            : e('div', { className: 'hot-passcode-issued' },
+                e('small', null, '🔑 CROSS-DEVICE SYNC'),
+                e('span', { className: 'hot-board-hint' }, 'Publish once to generate a reset-proof OP-XXXX passcode for restoring your Hotness list on any phone or PC.')
+              ),
+          e('form', { className: 'hot-passcode-restore', onSubmit: handleRestoreFromPasscode },
+            e('input', {
+              type: 'text',
+              value: restoreCodeInput,
+              onChange: ev => setRestoreCodeInput(ev.target.value),
+              placeholder: 'Restore passcode (OP-XXXX-…)',
+              'aria-label': 'Enter Hotness Restore Passcode'
+            }),
+            e('button', {
+              type: 'submit',
+              className: 'hot-ghost-btn',
+              disabled: restoreBusy || !restoreCodeInput.trim()
+            }, restoreBusy ? 'Restoring…' : 'Restore')
+          )
+        ),
 
         crewSummary && e(React.Fragment, null,
           e('div', { className: 'hot-crew-kpi-strip' },
@@ -3908,7 +4313,8 @@
               )
             );
           })
-        )
+        ),
+        renderCrossInsightsCard()
       ),
 
       /* ================================================================
@@ -4262,6 +4668,15 @@
               }, e('span', { className: 'hot-score-num' }, String(s)));
             })
           ),
+          editingScore && editingBucket.length >= 2 && editingBucketIdx >= 0 && e('div', { className: 'hot-modal-reorder' },
+            e('span', null, `Order in ${editingScore}/10: `, e('strong', null, `#${editingBucketIdx + 1} of ${editingBucket.length}`)),
+            e('div', { className: 'hot-modal-reorder-btns' },
+              e('button', { type: 'button', className: 'hot-link-btn', disabled: editingBucketIdx === 0, onClick: () => setState(prev => moveInScore(prev, editingEntry.key, 0)) }, '⏮ #1'),
+              e('button', { type: 'button', className: 'hot-link-btn', disabled: editingBucketIdx === 0, onClick: () => setState(prev => moveInScore(prev, editingEntry.key, editingBucketIdx - 1)) }, '← Left'),
+              e('button', { type: 'button', className: 'hot-link-btn', disabled: editingBucketIdx >= editingBucket.length - 1, onClick: () => setState(prev => moveInScore(prev, editingEntry.key, editingBucketIdx + 1)) }, 'Right →'),
+              e('button', { type: 'button', className: 'hot-link-btn', disabled: editingBucketIdx >= editingBucket.length - 1, onClick: () => setState(prev => moveInScore(prev, editingEntry.key, editingBucket.length - 1)) }, 'Last ⏭')
+            )
+          ),
           e('div', { className: 'hot-modal-foot' },
             editingEntry.char && onOpenDossier && e('button', {
               type: 'button',
@@ -4300,6 +4715,7 @@
     validate,
     setScore,
     skipEntry,
+    moveInScore,
     togglePinBadge,
     togglePack,
     addCustomCharacter,
@@ -4308,9 +4724,11 @@
     getRankedKeys,
     computeStats,
     computeBreakdownAnalytics,
+    computeCrossInsights,
     evaluateBadges,
     createBracket,
     getBracketRoundLabel,
+    getBracketChampionPath,
     pickBracketWinner,
     bracketToScores,
     encodeShareCode,

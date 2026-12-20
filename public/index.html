@@ -31,19 +31,10 @@
 <style>body{background:#203d41!important}
 #boot{color:#f5eedc!important;text-shadow:none!important}
 #boot .sub{color:#eee4cd!important}
-.skip-link{position:fixed;top:8px;left:8px;z-index:9999;padding:12px;background:#fff8e8;color:#193f46;transform:translateY(-180%)}
-.skip-link{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}.skip-link:focus{clip-path:none;width:auto;height:auto;overflow:visible;transform:none}
+.skip-link{position:fixed;top:8px;left:8px;z-index:9999;padding:12px;background:#fff8e8;color:#193f46;transform:translateY(-180%);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}.skip-link:focus{clip-path:none;width:auto;height:auto;overflow:visible;transform:none}
 #ranking-workspace{outline:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-*{ box-sizing: border-box; }
-html, body{ margin: 0; padding: 0; }
-body{
-    background: linear-gradient(180deg, #D4EAF5 0%, #A5CFE3 25%, #5B9DD0 60%, #3478AC 100%);
-    background-attachment: fixed;
-    color: #F0DEB4;
-    font-family: "EB Garamond", Georgia, serif;
-    min-height: 100vh;
-  }
+body{font-family:"EB Garamond",Georgia,serif;min-height:100vh}
 #root{ min-height: 100vh; }
 #boot{
     min-height: 100vh;
@@ -1341,15 +1332,15 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <link rel="stylesheet" href="assets/judge-journal.css">
 <script src="assets/judge-journal.js"></script>
 <link rel="stylesheet" href="assets/arc-ranker.css">
-<link rel="stylesheet" href="assets/hotness-ranker.css">
+<link rel="stylesheet" href="assets/hotness-ranker.css?v=3">
 <link rel="stylesheet" href="assets/grand-line-deluxe.css">
 <link rel="stylesheet" href="assets/character-database.css">
 <script src="assets/character-db-index.js"></script>
 <script src="assets/character-database.js"></script>
 <script src="assets/grand-line-secrets.js"></script>
 <script src="assets/arc-ranker.js"></script>
-<script src="assets/hotness-ranker.js"></script>
-<script src="assets/community-ranker.js"></script>
+<script src="assets/hotness-ranker.js?v=3"></script>
+<script src="assets/community-ranker.js?v=3"></script>
 <script src="assets/gemini-battle.js"></script>
 <script src="assets/grand-line-enhancements.js"></script>
 <script src="assets/grand-line-sfx.js"></script>

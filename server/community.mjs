@@ -218,6 +218,16 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     CREATE INDEX IF NOT EXISTS idx_hotness_votes_key ON hotness_votes(entry_key);
   `);
 
+  // Safe migration for hotness_submissions cross-device Restore Passcodes & enabled packs
+  const hotSubCols = db.prepare('PRAGMA table_info(hotness_submissions)').all();
+  if (!hotSubCols.some(c => c.name === 'passcode_hash')) {
+    db.exec('ALTER TABLE hotness_submissions ADD COLUMN passcode_hash TEXT');
+  }
+  if (!hotSubCols.some(c => c.name === 'enabled_packs_json')) {
+    db.exec("ALTER TABLE hotness_submissions ADD COLUMN enabled_packs_json TEXT NOT NULL DEFAULT '[]'");
+  }
+  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_hotness_submissions_passcode_hash ON hotness_submissions(passcode_hash) WHERE passcode_hash IS NOT NULL');
+
   // Safe migration for existing SQLite databases created before Crew Passcodes & Crew Flair
   const subCols = db.prepare('PRAGMA table_info(submissions)').all();
   if (!subCols.some(c => c.name === 'passcode_hash')) {
@@ -1256,6 +1266,9 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     const topOrder = Array.isArray(payload.topOrder)
       ? [...new Set(payload.topOrder.filter(k => typeof k === 'string' && HOTNESS_KEY_RE.test(k)))].slice(0, 25)
       : [];
+    const enabledPacks = Array.isArray(payload.enabledPacks)
+      ? [...new Set(payload.enabledPacks.filter(p => typeof p === 'string' && HOTNESS_BADGE_RE.test(p)))].slice(0, 12)
+      : [];
 
     const avgScore = Math.round((sum / entries.length) * 100) / 100;
     const now = new Date().toISOString();
@@ -1263,18 +1276,33 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     let editToken = typeof payload.editToken === 'string' && payload.editToken.trim().length >= 16
       ? payload.editToken.trim()
       : null;
+    const suppliedPasscode = normalizePasscode(payload.passcode);
     let existing = null;
     if (editToken) {
       const tokenHash = hashToken(editToken);
-      existing = db.prepare('SELECT id FROM hotness_submissions WHERE edit_token_hash = ?').get(tokenHash);
+      existing = db.prepare('SELECT id, passcode_hash FROM hotness_submissions WHERE edit_token_hash = ?').get(tokenHash);
+    }
+    if (!existing && suppliedPasscode) {
+      existing = db.prepare('SELECT id, passcode_hash FROM hotness_submissions WHERE passcode_hash = ?').get(hashToken(suppliedPasscode));
     }
 
     let id;
+    let issuedPasscode = null;
+    let passcodeHash = existing ? existing.passcode_hash : null;
     if (existing) {
       id = existing.id;
+      if (!editToken) editToken = randomBytes(24).toString('hex');
+      if (!passcodeHash) {
+        issuedPasscode = generatePasscode();
+        passcodeHash = hashToken(issuedPasscode);
+      } else if (suppliedPasscode) {
+        issuedPasscode = suppliedPasscode;
+      }
     } else {
       id = randomUUID();
       editToken = randomBytes(24).toString('hex');
+      issuedPasscode = generatePasscode();
+      passcodeHash = hashToken(issuedPasscode);
     }
     const tokenHash = hashToken(editToken);
 
@@ -1283,16 +1311,18 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       if (existing) {
         db.prepare(`
           UPDATE hotness_submissions
-          SET display_name = ?, rated_count = ?, avg_score = ?, pinned_badges_json = ?, top_order_json = ?, updated_at = ?
+          SET edit_token_hash = ?, passcode_hash = ?, display_name = ?, rated_count = ?, avg_score = ?,
+              pinned_badges_json = ?, top_order_json = ?, enabled_packs_json = ?, updated_at = ?
           WHERE id = ?
-        `).run(displayName, entries.length, avgScore, JSON.stringify(pinnedBadges), JSON.stringify(topOrder), now, id);
+        `).run(tokenHash, passcodeHash, displayName, entries.length, avgScore, JSON.stringify(pinnedBadges), JSON.stringify(topOrder), JSON.stringify(enabledPacks), now, id);
         db.prepare('DELETE FROM hotness_votes WHERE submission_id = ?').run(id);
       } else {
         db.prepare(`
           INSERT INTO hotness_submissions (
-            id, edit_token_hash, display_name, rated_count, avg_score, pinned_badges_json, top_order_json, created_at, updated_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `).run(id, tokenHash, displayName, entries.length, avgScore, JSON.stringify(pinnedBadges), JSON.stringify(topOrder), now, now);
+            id, edit_token_hash, passcode_hash, display_name, rated_count, avg_score,
+            pinned_badges_json, top_order_json, enabled_packs_json, created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `).run(id, tokenHash, passcodeHash, displayName, entries.length, avgScore, JSON.stringify(pinnedBadges), JSON.stringify(topOrder), JSON.stringify(enabledPacks), now, now);
       }
 
       const ins = db.prepare('INSERT INTO hotness_votes (submission_id, entry_key, score) VALUES (?, ?, ?)');
@@ -1308,12 +1338,48 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     return {
       id,
       editToken,
+      passcode: issuedPasscode,
       displayName,
       ratedCount: entries.length,
       avgScore,
       pinnedBadges,
       topOrder,
+      enabledPacks,
       updatedAt: now
+    };
+  }
+
+  function restoreHotnessByPasscode(rawPasscode) {
+    const passcode = normalizePasscode(rawPasscode);
+    if (!passcode) {
+      throw new CommunityError('INVALID_PASSCODE', 'Enter a valid Hotness Passcode (format: OP-XXXX-XXXX-XXXX-XXXX).', 400);
+    }
+    const row = db.prepare(`
+      SELECT id, display_name, rated_count, avg_score, pinned_badges_json, top_order_json, enabled_packs_json, updated_at
+      FROM hotness_submissions
+      WHERE passcode_hash = ?
+    `).get(hashToken(passcode));
+    if (!row) {
+      throw new CommunityError('NOT_FOUND', 'No Hotness ranking found for that passcode.', 404);
+    }
+    const freshEditToken = randomBytes(24).toString('hex');
+    db.prepare('UPDATE hotness_submissions SET edit_token_hash = ? WHERE id = ?').run(hashToken(freshEditToken), row.id);
+    const votes = db.prepare('SELECT entry_key, score FROM hotness_votes WHERE submission_id = ?').all(row.id);
+    const ratings = {};
+    for (const v of votes) ratings[v.entry_key] = v.score;
+    const safeArr = raw => { try { const p = JSON.parse(raw || '[]'); return Array.isArray(p) ? p : []; } catch { return []; } };
+    return {
+      id: row.id,
+      editToken: freshEditToken,
+      passcode,
+      displayName: row.display_name,
+      ratedCount: row.rated_count,
+      avgScore: row.avg_score,
+      ratings,
+      pinnedBadges: safeArr(row.pinned_badges_json),
+      topOrder: safeArr(row.top_order_json),
+      enabledPacks: safeArr(row.enabled_packs_json),
+      updatedAt: row.updated_at
     };
   }
 
@@ -1455,6 +1521,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     saveCharacterCutout,
     listCachedCutoutIds,
     upsertHotnessSubmission,
+    restoreHotnessByPasscode,
     getHotnessSummary,
     deleteHotnessSubmission,
     saveBattle,

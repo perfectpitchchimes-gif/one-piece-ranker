@@ -32,7 +32,7 @@ test('HotnessRanker expanded baseline (152) + 3 preset packs have zero duplicate
 
   assert.equal(HR.BASELINE.length, 152);
   assert.equal(HR.LEGACY_BASELINE_LENGTH, 116);
-  assert.equal(HR.PACKS.length, 3);
+  assert.equal(HR.PACKS.length, 4);
 
   const keys = new Set();
   const charIds = new Set();
@@ -70,14 +70,26 @@ test('HotnessRanker expanded baseline (152) + 3 preset packs have zero duplicate
   assert.equal(extraCount, 26);
   assert.equal(ageVariantCount, 14); // Big Mom (3), Shinobu (3), Alvida (2), Gloriosa (2), Kokoro (2), Tsuru (2)
 
-  // Verify every pack ID is unique and does not collide with baseline or other packs
+  // Verify every pack ID and extraEntry WebP is unique and valid
   for (const pack of HR.PACKS) {
-    assert.ok(pack.charIds.length >= 10, `Pack ${pack.id} too small`);
-    for (const cid of pack.charIds) {
+    const totalInPack = (pack.charIds?.length || 0) + (pack.extraEntries?.length || 0);
+    assert.ok(totalInPack >= 9, `Pack ${pack.id} too small (${totalInPack})`);
+    for (const cid of pack.charIds || []) {
       assert.ok(byId[cid], `Pack ${pack.id} references missing charId ${cid}`);
       const k = `c:${cid}`;
       assert.ok(!keys.has(k), `Pack ${pack.id} collides with existing key ${k} (${byId[cid].name})`);
       keys.add(k);
+    }
+    for (const ex of pack.extraEntries || []) {
+      const k = `hot:${ex.extraSlug}`;
+      assert.ok(!keys.has(k), `Pack ${pack.id} extraEntry collides with ${k}`);
+      keys.add(k);
+      const filePath = `public/assets/hotness-portraits/${ex.extraSlug}.webp`;
+      assert.ok(fs.existsSync(filePath), `Missing altform portrait ${filePath}`);
+      const buf = fs.readFileSync(filePath);
+      assert.ok(buf.length > 1000, `Altform portrait too small: ${filePath}`);
+      assert.equal(buf.toString('ascii', 0, 4), 'RIFF');
+      assert.equal(buf.toString('ascii', 8, 12), 'WEBP');
     }
   }
 
@@ -162,13 +174,15 @@ test('HotnessRanker enforces strict 1-10 integer scale, preset packs, custom add
   assert.equal(s.ratings['c:84'], undefined);
 });
 
-test('public/index.html wires the separate Hotness section cleanly', () => {
+test('public/index.html wires the separate Hotness section cleanly with cache-busting and share-link welcome skip', () => {
   const html = fs.readFileSync('public/index.html', 'utf8');
-  assert.match(html, /assets\/hotness-ranker\.css/);
-  assert.match(html, /assets\/hotness-ranker\.js/);
+  assert.match(html, /assets\/hotness-ranker\.css\?v=/);
+  assert.match(html, /assets\/hotness-ranker\.js\?v=/);
   assert.match(html, /hotness:'hotness'/);
   assert.match(html, /\['hotness','Hotness'\]/);
   assert.match(html, /window\.HotnessRanker\.View/);
+  const cr = fs.readFileSync('public/assets/community-ranker.js', 'utf8');
+  assert.match(cr, /#\s*hotness\\\?\.\*share=/);
 });
 
 test('HotnessRanker 20 interactive badges, v2 & legacy v1 share codec, friend compatibility, and Discord export work end-to-end', () => {
@@ -348,6 +362,84 @@ test('SQLite Crew Hotness Consensus API stores, aggregates, ranks Civil Wars/Cro
     const del = store.deleteHotnessSubmission(sub1.id, sub1.editToken);
     assert.equal(del.deleted, true);
     assert.equal(store.getHotnessSummary().submissionCount, 1);
+  } finally {
+    store.close();
+  }
+});
+
+test('All 7 final polish upgrades: Alt-Forms pack codec, moveInScore, Bracket Road, Cross-Insights & Passcode Restore', () => {
+  const HR = loadHotnessModule();
+  const byId = loadFullRosterById();
+
+  // 1. Alt-Forms pack + v2 share codec round-trip for hot:* pack entries
+  let s = HR.makeEmptyState();
+  s = HR.togglePack(s, 'altforms');
+  const pool = HR.resolvePool(s, byId);
+  assert.equal(pool.list.length, 152 + 9);
+  assert.equal(pool.map['hot:nami-pre-ts'].name, 'Nami (Pre-Timeskip)');
+  assert.equal(pool.map['hot:carrot-sulong'].name, 'Carrot (Sulong Form)');
+  assert.equal(pool.map['hot:buckin-prime'].name, 'Miss Buckin (Prime · Rocks Era)');
+
+  s = HR.setScore(s, 'c:24', 10);
+  s = HR.setScore(s, 'c:93', 10);
+  s = HR.setScore(s, 'hot:nami-pre-ts', 10);
+  s = HR.setScore(s, 'c:557', 9);
+  s = HR.setScore(s, 'c:380', 3);
+
+  // 2. Mobile intra-tier reorder helper (moveInScore)
+  assert.deepEqual([...HR.getOrderedKeysInScore(s, 10)], ['c:24', 'c:93', 'hot:nami-pre-ts']);
+  s = HR.moveInScore(s, 'hot:nami-pre-ts', 0);
+  assert.deepEqual([...HR.getOrderedKeysInScore(s, 10)], ['hot:nami-pre-ts', 'c:24', 'c:93']);
+  s = HR.moveInScore(s, 'hot:nami-pre-ts', 1);
+  assert.deepEqual([...HR.getOrderedKeysInScore(s, 10)], ['c:24', 'hot:nami-pre-ts', 'c:93']);
+
+  // v2 Share code preserves altforms hot:* ratings
+  const token = HR.encodeShareCode(s, 'ViviFan');
+  const dec = HR.decodeShareCode(token);
+  assert.ok(dec);
+  assert.equal(dec.state.ratings['hot:nami-pre-ts'], 10);
+  assert.ok(dec.state.enabledPacks.includes('altforms'));
+
+  // 3. Hotness vs Main Character Tier Cross-Insights
+  const mainAssignments = { 24: 'S+', 93: 'S', 557: 'F', 380: 'A' };
+  const cross = HR.computeCrossInsights(s, mainAssignments, pool.map);
+  assert.equal(cross.overlapCount, 4);
+  assert.equal(cross.totalPackage.length, 2); // Nami + Robin
+  assert.equal(cross.guiltyPleasures.length, 1); // Flampe (F tier, 9/10 hotness)
+  assert.equal(cross.guiltyPleasures[0].key, 'c:557');
+  assert.equal(cross.pureRespect.length, 1); // Big Mom Present (A tier, 3/10 hotness)
+  assert.equal(cross.pureRespect[0].key, 'c:380');
+
+  // 4. Bracket Champion Road path
+  const entrants = ['c:24', 'c:93', 'c:256', 'c:347', 'c:616', 'c:418', 'hot:ripley', 'hot:big-mom-28'];
+  let b = HR.createBracket(entrants, 8, { shuffle: false });
+  for (let i = 0; i < 7; i++) b = HR.pickBracketWinner(b, 'a');
+  const road = HR.getBracketChampionPath(b);
+  assert.equal(road.length, 3);
+  assert.equal(road[0].roundLabel, 'Quarterfinals');
+  assert.equal(road[2].roundLabel, 'Grand Finals');
+  assert.equal(road[2].opponentKey, b.runnerUp);
+
+  // 5. SQLite Hotness Restore Passcode round-trip
+  const store = createCommunityStore({ dbPath: ':memory:' });
+  try {
+    const pub = store.upsertHotnessSubmission({
+      displayName: 'Sanji',
+      ratings: { 'c:24': 10, 'hot:nami-pre-ts': 9 },
+      pinnedBadges: ['navigators-devotee'],
+      topOrder: ['c:24', 'hot:nami-pre-ts'],
+      enabledPacks: ['altforms']
+    });
+    assert.match(pub.passcode, /^OP-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
+
+    const restored = store.restoreHotnessByPasscode(pub.passcode);
+    assert.equal(restored.id, pub.id);
+    assert.equal(restored.displayName, 'Sanji');
+    assert.equal(restored.ratings['hot:nami-pre-ts'], 9);
+    assert.deepEqual(restored.enabledPacks, ['altforms']);
+    assert.notEqual(restored.editToken, pub.editToken); // fresh token issued for restored device!
+
+    assert.throws(() => store.restoreHotnessByPasscode('BAD-CODE'), { code: 'INVALID_PASSCODE' });
   } finally {
     store.close();
   }
