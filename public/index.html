@@ -6933,7 +6933,7 @@ function App() {
       try{
         const q=window.location?.hash?.split('?')[1];
         if(!q)return;
-        const cid=Number(new URLSearchParams(q).get('char'));
+        const r=new URLSearchParams(q).get('char'),cid=r?Number(r):-1;
         if(Number.isInteger(cid)&&CHARACTER_BY_ID[cid])openDossier(cid);
       }catch{}
     };
