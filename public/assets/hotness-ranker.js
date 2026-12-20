@@ -1622,16 +1622,7 @@
         ctx.strokeRect(22, 22, W - 44, H - 44);
 
         // ---- 1. HEADER & IDENTITY ----
-        const whoPrefix = state.captainName ? `${state.captainName.toUpperCase()}’S ` : '';
-        ctx.fillStyle = '#f8ebd0';
-        ctx.font = 'bold 34px Georgia, serif';
-        ctx.fillText(`${whoPrefix}ONE PIECE HOTNESS BREAKDOWN`, PAD, 68);
-
-        ctx.fillStyle = '#dfc07c';
-        ctx.font = '700 13px system-ui, sans-serif';
-        ctx.fillText(`1–10 SCALE · ARCHETYPE: ${bk.archetype} · ${earnedBadges.length}/${BADGES.length} BADGES`, PAD, 96);
-
-        // Pinned badges top right
+        // Measure pinned badges on top right first so title NEVER collides with them
         const pinsToDraw = activePinnedBadges.length ? activePinnedBadges : earnedBadges.slice(0, 3);
         let px = W - PAD;
         ctx.font = '700 12.5px system-ui, sans-serif';
@@ -1651,6 +1642,22 @@
           ctx.fillText(label, px + 11, 61);
           px -= 8;
         }
+
+        const whoPrefix = state.captainName ? `${state.captainName.toUpperCase()}’S ` : '';
+        const headline = `${whoPrefix}ONE PIECE HOTNESS BREAKDOWN`;
+        const maxTitleW = Math.max(380, px - PAD - 14);
+        let titleSize = 32;
+        ctx.font = `bold ${titleSize}px Georgia, serif`;
+        while (titleSize > 20 && ctx.measureText(headline).width > maxTitleW) {
+          titleSize -= 2;
+          ctx.font = `bold ${titleSize}px Georgia, serif`;
+        }
+        ctx.fillStyle = '#f8ebd0';
+        ctx.fillText(headline, PAD, 66, maxTitleW);
+
+        ctx.fillStyle = '#dfc07c';
+        ctx.font = '700 13px system-ui, sans-serif';
+        ctx.fillText(`1–10 SCALE · ARCHETYPE: ${bk.archetype} · ${earnedBadges.length}/${BADGES.length} BADGES`, PAD, 96);
 
         // ---- 2. FULL ANALYTICS STRIP (Stats + 1->10 Histogram + Top Sagas) ----
         const ay = HEADER_H;
