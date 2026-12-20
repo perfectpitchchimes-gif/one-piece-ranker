@@ -157,6 +157,35 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
 
     CREATE INDEX IF NOT EXISTS idx_battle_archive_created ON battle_archive(created_at DESC);
 
+    CREATE TABLE IF NOT EXISTS battle_archive_meta (
+      id TEXT PRIMARY KEY,
+      left_id INTEGER NOT NULL,
+      right_id INTEGER NOT NULL,
+      left_name TEXT NOT NULL,
+      right_name TEXT NOT NULL,
+      left_partner_id INTEGER,
+      left_partner_name TEXT,
+      right_partner_id INTEGER,
+      right_partner_name TEXT,
+      stage TEXT NOT NULL DEFAULT 'neutral',
+      mode TEXT NOT NULL DEFAULT 'canon',
+      verdict TEXT NOT NULL,
+      confidence TEXT NOT NULL,
+      headline TEXT NOT NULL,
+      summary TEXT NOT NULL,
+      play_by_play_json TEXT NOT NULL,
+      reasoning_json TEXT NOT NULL,
+      uncertainty_json TEXT NOT NULL,
+      scene_prompt TEXT NOT NULL,
+      panel_style TEXT,
+      panel_interaction_id TEXT,
+      pages_meta_json TEXT NOT NULL DEFAULT '[]',
+      cheers INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_battle_archive_meta_created ON battle_archive_meta(created_at DESC);
+
     CREATE TABLE IF NOT EXISTS character_cutouts (
       char_id INTEGER PRIMARY KEY,
       char_name TEXT NOT NULL,
@@ -216,15 +245,46 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     }));
   }
 
-  // One-time fast backfill of lightweight pages_meta_json so unlimited archive listing never reads image blobs
-  const unindexedBattles = db
-    .prepare('SELECT id, panel_style, panel_data_url, panel_interaction_id, pages_json FROM battle_archive WHERE pages_meta_json IS NULL AND (pages_json IS NOT NULL OR panel_data_url IS NOT NULL)')
+  const upsertBattleMetaStmt = db.prepare(`
+    INSERT INTO battle_archive_meta (
+      id, left_id, right_id, left_name, right_name,
+      left_partner_id, left_partner_name, right_partner_id, right_partner_name,
+      stage, mode, verdict, confidence, headline, summary,
+      play_by_play_json, reasoning_json, uncertainty_json, scene_prompt,
+      panel_style, panel_interaction_id, pages_meta_json, cheers, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      panel_style = excluded.panel_style,
+      panel_interaction_id = excluded.panel_interaction_id,
+      pages_meta_json = excluded.pages_meta_json,
+      cheers = excluded.cheers
+  `);
+
+  // One-time lightweight backfill into compact battle_archive_meta table (zero overflow page scans on subsequent boots/reads)
+  const missingMetaIds = db
+    .prepare('SELECT id FROM battle_archive WHERE id NOT IN (SELECT id FROM battle_archive_meta)')
     .all();
-  if (unindexedBattles.length > 0) {
-    const updMeta = db.prepare('UPDATE battle_archive SET pages_meta_json = ? WHERE id = ?');
-    for (const r of unindexedBattles) {
-      const pgs = parsePages(r);
-      updMeta.run(JSON.stringify(buildPagesMeta(pgs)), r.id);
+  if (missingMetaIds.length > 0) {
+    const getFullBattle = db.prepare('SELECT * FROM battle_archive WHERE id = ?');
+    const updMetaCol = db.prepare('UPDATE battle_archive SET pages_meta_json = ? WHERE id = ?');
+    for (const { id } of missingMetaIds) {
+      const r = getFullBattle.get(id);
+      if (!r) continue;
+      let metaJson = r.pages_meta_json;
+      if (!metaJson) {
+        metaJson = JSON.stringify(buildPagesMeta(parsePages(r)));
+        updMetaCol.run(metaJson, r.id);
+      }
+      upsertBattleMetaStmt.run(
+        r.id, r.left_id, r.right_id, r.left_name, r.right_name,
+        Number.isInteger(r.left_partner_id) ? r.left_partner_id : null,
+        r.left_partner_name || null,
+        Number.isInteger(r.right_partner_id) ? r.right_partner_id : null,
+        r.right_partner_name || null,
+        r.stage, r.mode, r.verdict, r.confidence, r.headline, r.summary,
+        r.play_by_play_json, r.reasoning_json, r.uncertainty_json, r.scene_prompt,
+        r.panel_style || null, r.panel_interaction_id || null, metaJson, r.cheers || 0, r.created_at
+      );
     }
   }
 
@@ -840,6 +900,24 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
         }]))
       : '[]';
 
+    const cleanLeftName = cleanStr(record.leftName, 80) || 'Fighter 1';
+    const cleanRightName = cleanStr(record.rightName, 80) || 'Fighter 2';
+    const cleanLeftPartnerId = Number.isInteger(record.leftPartnerId) ? record.leftPartnerId : null;
+    const cleanLeftPartnerName = cleanStr(record.leftPartnerName, 80) || null;
+    const cleanRightPartnerId = Number.isInteger(record.rightPartnerId) ? record.rightPartnerId : null;
+    const cleanRightPartnerName = cleanStr(record.rightPartnerName, 80) || null;
+    const cleanStage = cleanStr(record.stage, 40) || 'neutral';
+    const cleanMode = cleanStr(record.mode, 40) || 'canon';
+    const cleanVerdict = cleanStr(record.verdict, 24) || 'uncertain';
+    const cleanConfidence = cleanStr(record.confidence, 24) || 'medium';
+    const cleanHeadline = cleanStr(record.headline, 200) || 'Grand Line Clash';
+    const cleanSummary = cleanStr(record.summary, 2000) || '';
+    const cleanPlayByPlay = cleanList(record.playByPlay);
+    const cleanReasoning = cleanList(record.reasoning);
+    const cleanUncertainty = cleanList(record.uncertainty);
+    const cleanScenePrompt = cleanStr(record.scenePrompt, 1000) || '';
+    const cleanPanelStyle = cleanStr(record.panelStyle, 40) || null;
+
     db.prepare(`
       INSERT INTO battle_archive (
         id, left_id, right_id, left_name, right_name,
@@ -852,25 +930,52 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       id,
       Number(record.leftId) || 0,
       Number(record.rightId) || 0,
-      cleanStr(record.leftName, 80) || 'Fighter 1',
-      cleanStr(record.rightName, 80) || 'Fighter 2',
-      Number.isInteger(record.leftPartnerId) ? record.leftPartnerId : null,
-      cleanStr(record.leftPartnerName, 80) || null,
-      Number.isInteger(record.rightPartnerId) ? record.rightPartnerId : null,
-      cleanStr(record.rightPartnerName, 80) || null,
-      cleanStr(record.stage, 40) || 'neutral',
-      cleanStr(record.mode, 40) || 'canon',
-      cleanStr(record.verdict, 24) || 'uncertain',
-      cleanStr(record.confidence, 24) || 'medium',
-      cleanStr(record.headline, 200) || 'Grand Line Clash',
-      cleanStr(record.summary, 2000) || '',
-      cleanList(record.playByPlay),
-      cleanList(record.reasoning),
-      cleanList(record.uncertainty),
-      cleanStr(record.scenePrompt, 1000) || '',
-      cleanStr(record.panelStyle, 40) || null,
+      cleanLeftName,
+      cleanRightName,
+      cleanLeftPartnerId,
+      cleanLeftPartnerName,
+      cleanRightPartnerId,
+      cleanRightPartnerName,
+      cleanStage,
+      cleanMode,
+      cleanVerdict,
+      cleanConfidence,
+      cleanHeadline,
+      cleanSummary,
+      cleanPlayByPlay,
+      cleanReasoning,
+      cleanUncertainty,
+      cleanScenePrompt,
+      cleanPanelStyle,
       panelUrl,
       initialMetaJson,
+      now
+    );
+
+    upsertBattleMetaStmt.run(
+      id,
+      Number(record.leftId) || 0,
+      Number(record.rightId) || 0,
+      cleanLeftName,
+      cleanRightName,
+      cleanLeftPartnerId,
+      cleanLeftPartnerName,
+      cleanRightPartnerId,
+      cleanRightPartnerName,
+      cleanStage,
+      cleanMode,
+      cleanVerdict,
+      cleanConfidence,
+      cleanHeadline,
+      cleanSummary,
+      cleanPlayByPlay,
+      cleanReasoning,
+      cleanUncertainty,
+      cleanScenePrompt,
+      cleanPanelStyle,
+      null,
+      initialMetaJson,
+      0,
       now
     );
 
@@ -898,9 +1003,12 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     const compactPages = pages.filter(Boolean).slice(0, 4);
     const firstPage = compactPages[0] || entry;
     const latestInteraction = cleanInteractionId || compactPages[compactPages.length - 1]?.interactionId || row.panel_interaction_id || null;
+    const nextMetaJson = JSON.stringify(buildPagesMeta(compactPages));
     const res = db
       .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ?, panel_interaction_id = ?, pages_json = ?, pages_meta_json = ? WHERE id = ?')
-      .run(firstPage.style, firstPage.dataUrl, latestInteraction, JSON.stringify(compactPages), JSON.stringify(buildPagesMeta(compactPages)), battleId);
+      .run(firstPage.style, firstPage.dataUrl, latestInteraction, JSON.stringify(compactPages), nextMetaJson, battleId);
+    db.prepare('UPDATE battle_archive_meta SET panel_style = ?, panel_interaction_id = ?, pages_meta_json = ? WHERE id = ?')
+      .run(firstPage.style, latestInteraction, nextMetaJson, battleId);
     return { updated: res.changes > 0, pageCount: compactPages.length };
   }
 
@@ -929,9 +1037,12 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     if (!cleanPages.length) return { updated: false };
     const first = cleanPages[0];
     const latestInteraction = cleanPages[cleanPages.length - 1]?.interactionId || first.interactionId || null;
+    const nextMetaJson = JSON.stringify(buildPagesMeta(cleanPages));
     const res = db
       .prepare('UPDATE battle_archive SET panel_style = ?, panel_data_url = ?, panel_interaction_id = ?, pages_json = ?, pages_meta_json = ? WHERE id = ?')
-      .run(first.style, first.dataUrl, latestInteraction, JSON.stringify(cleanPages), JSON.stringify(buildPagesMeta(cleanPages)), battleId);
+      .run(first.style, first.dataUrl, latestInteraction, JSON.stringify(cleanPages), nextMetaJson, battleId);
+    db.prepare('UPDATE battle_archive_meta SET panel_style = ?, panel_interaction_id = ?, pages_meta_json = ? WHERE id = ?')
+      .run(first.style, latestInteraction, nextMetaJson, battleId);
     return { updated: res.changes > 0, pageCount: cleanPages.length };
   }
 
@@ -969,7 +1080,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
                      stage, mode, verdict, confidence, headline, summary,
                      play_by_play_json, reasoning_json, uncertainty_json, scene_prompt,
                      panel_style, panel_interaction_id, pages_meta_json, cheers, created_at
-              FROM battle_archive ORDER BY created_at DESC LIMIT ?
+              FROM battle_archive_meta ORDER BY created_at DESC LIMIT ?
             `).all(numLimit)
           : db.prepare(`
               SELECT id, left_id, right_id, left_name, right_name,
@@ -977,7 +1088,7 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
                      stage, mode, verdict, confidence, headline, summary,
                      play_by_play_json, reasoning_json, uncertainty_json, scene_prompt,
                      panel_style, panel_interaction_id, pages_meta_json, cheers, created_at
-              FROM battle_archive ORDER BY created_at DESC
+              FROM battle_archive_meta ORDER BY created_at DESC
             `).all());
     const parseArr = s => {
       try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch { return []; }
@@ -1039,7 +1150,8 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     }
     const res = db.prepare('UPDATE battle_archive SET cheers = cheers + 1 WHERE id = ?').run(battleId);
     if (res.changes === 0) throw new CommunityError('NOT_FOUND', 'Battle not found.', 404);
-    const row = db.prepare('SELECT id, cheers FROM battle_archive WHERE id = ?').get(battleId);
+    db.prepare('UPDATE battle_archive_meta SET cheers = cheers + 1 WHERE id = ?').run(battleId);
+    const row = db.prepare('SELECT id, cheers FROM battle_archive_meta WHERE id = ?').get(battleId);
     return { id: row.id, cheers: row.cheers };
   }
 
