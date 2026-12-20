@@ -239,3 +239,31 @@ test('compressImageDataUrl shrinks large PNGs to crisp WebP and preserves alpha 
   const meta = await sharp(alphaRes.buffer).metadata();
   assert.equal(meta.hasAlpha, true);
 });
+
+test('computeBreakdownAnalytics computes median, archetype, saga averages, top/bottom picks, and 10->1 tier rows', () => {
+  const HR = loadHotnessModule();
+  const byId = loadFullRosterById();
+
+  let s = HR.makeEmptyState();
+  s = HR.setScore(s, 'c:24', 10);   // Nami (East Blue)
+  s = HR.setScore(s, 'c:93', 10);   // Nico Robin (Alabasta)
+  s = HR.setScore(s, 'c:256', 9);   // Boa Hancock (Summit War)
+  s = HR.setScore(s, 'hot:ripley', 9); // Ripley (Elbaph)
+  s = HR.setScore(s, 'c:616', 8);   // Black Maria (Four Emperors)
+  s = HR.setScore(s, 'c:63', 4);    // Alvida (East Blue)
+  s = HR.setScore(s, 'c:557', 2);   // Charlotte Flampe (Four Emperors)
+
+  const { list, map } = HR.resolvePool(s, byId);
+  const bk = HR.computeBreakdownAnalytics(s, map, list);
+
+  assert.equal(bk.median, 9);
+  assert.equal(bk.medianText, '9');
+  assert.equal(bk.topPicks.length, 5);
+  assert.equal(bk.topPicks[0].key, 'c:24');
+  assert.equal(bk.bottomPicks.length, 3);
+  assert.equal(bk.bottomPicks[0].key, 'c:557');
+  assert.ok(bk.sagaAverages.length >= 3);
+  assert.equal(bk.tierRows.length, 5); // scores 10, 9, 8, 4, 2
+  assert.equal(bk.tierRows[0].score, 10);
+  assert.equal(bk.tierRows[0].entries.length, 2);
+});

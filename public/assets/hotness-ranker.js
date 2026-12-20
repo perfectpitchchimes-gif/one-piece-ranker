@@ -868,6 +868,70 @@
     };
   }
 
+  function computeBreakdownAnalytics(state, poolMap, poolList) {
+    const stats = computeStats(state, poolList.length);
+    const vals = Object.values(state.ratings || {}).filter(isValidScore).sort((a, b) => a - b);
+    let median = null;
+    if (vals.length > 0) {
+      const mid = Math.floor(vals.length / 2);
+      median = vals.length % 2 === 1 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
+    }
+    const medianText = median === null ? '—' : (Number.isInteger(median) ? String(median) : median.toFixed(1));
+
+    // Judge archetype based on rating profile
+    let archetype = 'GRAND LINE EXPLORER';
+    if (stats.ratedCount >= BASELINE.length) archetype = 'MASTER OF THE 116';
+    else if (stats.ratedCount >= 10 && stats.avg >= 8.2) archetype = 'SANJI MODE · DOWN BAD';
+    else if (stats.ratedCount >= 10 && stats.avg <= 5.4) archetype = 'HARSH MARINE CRITIC';
+    else if (SCORES_ASC.every(s => (stats.counts[s] || 0) > 0)) archetype = 'FULL SPECTRUM JUDGE';
+    else if ((stats.counts[10] || 0) >= 8) archetype = 'CROWN COLLECTOR';
+    else if (stats.ratedCount >= 25) archetype = 'GRAND LINE CONNOISSEUR';
+    else if (stats.ratedCount >= 5) archetype = 'GRAND LINE JUDGE';
+
+    // Saga average breakdown
+    const sagaMap = Object.create(null);
+    for (const [k, sc] of Object.entries(state.ratings || {})) {
+      if (!isValidScore(sc) || !poolMap[k]) continue;
+      const saga = poolMap[k].saga || 'One Piece';
+      if (!sagaMap[saga]) sagaMap[saga] = { saga, sum: 0, count: 0 };
+      sagaMap[saga].sum += sc;
+      sagaMap[saga].count += 1;
+    }
+    const sagaAverages = Object.values(sagaMap)
+      .map(x => ({ saga: x.saga, count: x.count, avg: x.sum / x.count, avgText: (x.sum / x.count).toFixed(2) }))
+      .sort((a, b) => (b.avg - a.avg) || (b.count - a.count))
+      .slice(0, 4);
+
+    const ranked = getRankedKeys(state).filter(r => poolMap[r.key]);
+    const topPicks = ranked.slice(0, 5);
+    const bottomPicks = ranked.length > 5
+      ? [...ranked].reverse().slice(0, 3)
+      : ranked.length > 1
+        ? [...ranked].reverse().slice(0, Math.min(3, ranked.length - 1))
+        : [];
+
+    const tierRows = SCORES_DESC.map(score => {
+      const keys = getOrderedKeysInScore(state, score).filter(k => poolMap[k]);
+      return {
+        score,
+        meta: SCORE_META[score],
+        entries: keys.map(k => poolMap[k]),
+        pct: stats.ratedCount > 0 ? Math.round((keys.length / stats.ratedCount) * 100) : 0
+      };
+    }).filter(r => r.entries.length > 0);
+
+    return {
+      stats,
+      median,
+      medianText,
+      archetype,
+      sagaAverages,
+      topPicks,
+      bottomPicks,
+      tierRows
+    };
+  }
+
   function getDefaultCaptainName() {
     try {
       const communityName = global.localStorage && global.localStorage.getItem('op-community-display-name-v1');
@@ -1396,6 +1460,12 @@
       if (!entry) return null;
       if (entry.portrait) return entry.portrait;
       if (entry.charId !== null) {
+        if (typeof global.getEmbeddedPortrait === 'function') {
+          try {
+            const ep = global.getEmbeddedPortrait(entry.charId);
+            if (ep && ep.src) return ep.src;
+          } catch { /* fallback below */ }
+        }
         const domImg = document.querySelector(`[data-hot-key="${entry.key}"] img`);
         if (domImg && domImg.src) return domImg.src;
         if (global.EMBEDDED_PORTRAITS && global.EMBEDDED_PORTRAITS[entry.charId]) {
@@ -1460,7 +1530,7 @@
       );
     }
 
-    // ---- SOCIAL SCORECARD PNG (1200 x 675) ----
+    // ---- COMPLETE BREAKDOWN SCORECARD PNG (1280px wide, dynamic full breakdown) ----
     async function exportScorecardPng() {
       if (pngBusy) return;
       if (stats.ratedCount === 0) {
@@ -1468,223 +1538,428 @@
         return;
       }
       setPngBusy(true);
-      setCopyNotice('Rendering 1200×675 Hotness Scorecard PNG…');
+      setCopyNotice('Rendering Complete Breakdown Scorecard PNG…');
       try {
-        const W = 1200;
-        const H = 675;
+        const bk = computeBreakdownAnalytics(state, poolMap, poolList);
+        const W = 1280;
+        const PAD = 40;
+        const INNER_W = W - PAD * 2;
+
+        // Pre-compute dynamic height for Complete 10->1 Breakdown Rows
+        const TILE = 74;
+        const TGAP = 7;
+        const TLABEL_W = 86;
+        const TPER_ROW = 13;
+        const HEADER_H = 122;
+        const ANALYTICS_H = 152;
+        const PODIUM_H = 328;
+        const SECTION_TITLE_H = 38;
+
+        let breakdownH = SECTION_TITLE_H;
+        const rowLayouts = bk.tierRows.map(r => {
+          const lines = Math.max(1, Math.ceil(r.entries.length / TPER_ROW));
+          const h = Math.max(TILE + 16, lines * (TILE + TGAP) + 12);
+          const relY = breakdownH;
+          breakdownH += h + 8;
+          return { ...r, relY, h };
+        });
+
+        const earnedBadges = badgeResults.filter(b => b.earned);
+        const BADGE_STRIP_H = earnedBadges.length > 0 ? 74 : 0;
+        const FOOTER_H = 54;
+        const H = Math.min(4800, HEADER_H + ANALYTICS_H + PODIUM_H + breakdownH + BADGE_STRIP_H + FOOTER_H + 24);
+
         const canvas = document.createElement('canvas');
         canvas.width = W;
         canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        // Deep Grand Line crimson-ocean backdrop
-        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-        bgGrad.addColorStop(0, '#0d222e');
-        bgGrad.addColorStop(0.55, '#173445');
-        bgGrad.addColorStop(1, '#261422');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, W, H);
-
-        // Subtle brass double border
-        ctx.strokeStyle = 'rgba(223, 192, 124, 0.55)';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(18, 18, W - 36, H - 36);
-        ctx.strokeStyle = 'rgba(223, 192, 124, 0.2)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(26, 26, W - 52, H - 52);
-
-        // Title & Captain Header
-        const titlePrefix = state.captainName ? `${state.captainName.toUpperCase()} · ` : '';
-        ctx.fillStyle = '#f5e6c5';
-        ctx.font = 'bold 34px Georgia, serif';
-        ctx.fillText('ONE PIECE HOTNESS SCORECARD', 48, 78);
-
-        ctx.fillStyle = '#dfc07c';
-        ctx.font = '700 15px system-ui, sans-serif';
-        ctx.fillText(`${titlePrefix}1–10 SCALE · ${earnedBadgeIds.length}/${BADGES.length} BADGES UNLOCKED`, 48, 106);
-
-        // Pinned badges pills on top right
-        const pinsToDraw = activePinnedBadges.length
-          ? activePinnedBadges
-          : badgeResults.filter(b => b.earned).slice(0, 3);
-        let px = W - 48;
-        ctx.font = '700 13px system-ui, sans-serif';
-        for (let i = pinsToDraw.length - 1; i >= 0; i--) {
-          const b = pinsToDraw[i];
-          const label = `${b.icon} ${b.title}`;
-          const tw = ctx.measureText(label).width + 24;
-          px -= tw;
-          ctx.fillStyle = 'rgba(184, 29, 51, 0.35)';
-          ctx.strokeStyle = '#dfc07c';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.roundRect(px, 50, tw, 32, 16);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = '#fff5e0';
-          ctx.fillText(label, px + 12, 71);
-          px -= 10;
-        }
-
-        // Stats Cards Row
-        const statBoxes = [
-          { label: 'RATED', val: `${stats.ratedCount} / ${stats.totalCount}`, accent: '#f5e6c5' },
-          { label: 'AVERAGE', val: `${stats.avgText} / 10`, accent: '#f2c15a' },
-          { label: 'PERFECT 10s', val: String(stats.counts[10] || 0), accent: '#ff7083' },
-          { label: 'BADGES', val: `${earnedBadgeIds.length} / ${BADGES.length}`, accent: '#80e5d0' }
-        ];
-        statBoxes.forEach((sb, idx) => {
-          const x = 48 + idx * 145;
-          const y = 128;
-          ctx.fillStyle = 'rgba(12, 28, 38, 0.72)';
-          ctx.strokeStyle = 'rgba(223, 192, 124, 0.32)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.roundRect(x, y, 134, 72, 10);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = sb.accent;
-          ctx.font = 'bold 24px Georgia, serif';
-          ctx.fillText(sb.val, x + 14, y + 36);
-          ctx.fillStyle = '#a8bdbb';
-          ctx.font = '700 11px system-ui, sans-serif';
-          ctx.fillText(sb.label, x + 14, y + 57);
-        });
-
-        // 1 -> 10 Distribution Mini Histogram (top right area)
-        const histX = 640;
-        const histY = 128;
-        const histW = 512;
-        const histH = 72;
-        ctx.fillStyle = 'rgba(12, 28, 38, 0.72)';
-        ctx.strokeStyle = 'rgba(223, 192, 124, 0.32)';
-        ctx.beginPath();
-        ctx.roundRect(histX, histY, histW, histH, 10);
-        ctx.fill();
-        ctx.stroke();
-        const maxBucket = Math.max(1, ...SCORES_ASC.map(s => stats.counts[s] || 0));
-        SCORES_ASC.forEach((s, i) => {
-          const cnt = stats.counts[s] || 0;
-          const bw = 38;
-          const bx = histX + 18 + i * 48;
-          const maxBarH = 38;
-          const bh = cnt > 0 ? Math.max(5, Math.round((cnt / maxBucket) * maxBarH)) : 2;
-          ctx.fillStyle = SCORE_META[s].bg;
-          ctx.fillRect(bx, histY + 48 - bh, bw, bh);
-          ctx.fillStyle = '#d7e2e0';
-          ctx.font = '700 11px system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(String(s), bx + bw / 2, histY + 63);
-          if (cnt > 0) {
-            ctx.fillStyle = '#fff8ee';
-            ctx.font = '700 10px system-ui, sans-serif';
-            ctx.fillText(String(cnt), bx + bw / 2, histY + 44 - bh);
-          }
-        });
-        ctx.textAlign = 'left';
-
-        // Top 6 Crowned Picks Showcase
-        ctx.fillStyle = '#f5e6c5';
-        ctx.font = '700 15px system-ui, sans-serif';
-        ctx.fillText('CROWNED TOP PICKS', 48, 236);
-
-        const top6 = getRankedKeys(state).filter(r => poolMap[r.key]).slice(0, 6);
-        const cardW = 172;
-        const cardH = 356;
-        const cardGap = 14;
-        for (let i = 0; i < top6.length; i++) {
-          const item = top6[i];
-          const entry = poolMap[item.key];
-          const cx = 48 + i * (cardW + cardGap);
-          const cy = 252;
-
-          ctx.fillStyle = 'rgba(13, 29, 39, 0.88)';
-          ctx.strokeStyle = i === 0 ? '#f2c15a' : 'rgba(223, 192, 124, 0.38)';
-          ctx.lineWidth = i === 0 ? 2.5 : 1.2;
-          ctx.beginPath();
-          ctx.roundRect(cx, cy, cardW, cardH, 12);
-          ctx.fill();
-          ctx.stroke();
-
-          // Portrait box
-          const imgX = cx + 8;
-          const imgY = cy + 8;
-          const imgW = cardW - 16;
-          const imgH = 250;
+        // Helper for drawing a cover-cropped portrait cleanly
+        const drawCoverPortrait = (img, x, y, w, h, radius = 6) => {
           ctx.fillStyle = '#091720';
           ctx.beginPath();
-          ctx.roundRect(imgX, imgY, imgW, imgH, 8);
+          ctx.roundRect(x, y, w, h, radius);
           ctx.fill();
-
-          const img = await loadCanvasImage(getPortraitSrc(entry));
           if (img && img.naturalWidth > 0) {
-            const scale = Math.max(imgW / img.naturalWidth, imgH / img.naturalHeight);
+            const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
             const dw = img.naturalWidth * scale;
             const dh = img.naturalHeight * scale;
-            const dx = imgX + (imgW - dw) / 2;
-            const dy = imgY + Math.min(0, (imgH - dh) * 0.12);
+            const dx = x + (w - dw) / 2;
+            const dy = y + Math.min(0, (h - dh) * 0.14);
             ctx.save();
             ctx.beginPath();
-            ctx.roundRect(imgX, imgY, imgW, imgH, 8);
+            ctx.roundRect(x, y, w, h, radius);
             ctx.clip();
             ctx.drawImage(img, dx, dy, dw, dh);
             ctx.restore();
           }
+        };
 
-          // Rank pill top-left
-          ctx.fillStyle = i === 0 ? '#b81d33' : 'rgba(10, 22, 30, 0.86)';
+        // Cache loaded images so Top 5 / Bottom 3 / 10->1 rows only decode each portrait once
+        const imgCache = new Map();
+        const getImg = async (entry) => {
+          if (!entry) return null;
+          if (imgCache.has(entry.key)) return imgCache.get(entry.key);
+          const loaded = await loadCanvasImage(getPortraitSrc(entry));
+          imgCache.set(entry.key, loaded);
+          return loaded;
+        };
+
+        // Deep Grand Line crimson-ocean backdrop
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#0c202c');
+        bgGrad.addColorStop(0.5, '#153142');
+        bgGrad.addColorStop(1, '#231320');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Engraved brass double frame
+        ctx.strokeStyle = 'rgba(223, 192, 124, 0.52)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(14, 14, W - 28, H - 28);
+        ctx.strokeStyle = 'rgba(223, 192, 124, 0.18)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(22, 22, W - 44, H - 44);
+
+        // ---- 1. HEADER & IDENTITY ----
+        const whoPrefix = state.captainName ? `${state.captainName.toUpperCase()}’S ` : '';
+        ctx.fillStyle = '#f8ebd0';
+        ctx.font = 'bold 34px Georgia, serif';
+        ctx.fillText(`${whoPrefix}ONE PIECE HOTNESS BREAKDOWN`, PAD, 68);
+
+        ctx.fillStyle = '#dfc07c';
+        ctx.font = '700 13px system-ui, sans-serif';
+        ctx.fillText(`1–10 SCALE · ARCHETYPE: ${bk.archetype} · ${earnedBadges.length}/${BADGES.length} BADGES`, PAD, 96);
+
+        // Pinned badges top right
+        const pinsToDraw = activePinnedBadges.length ? activePinnedBadges : earnedBadges.slice(0, 3);
+        let px = W - PAD;
+        ctx.font = '700 12.5px system-ui, sans-serif';
+        for (let i = pinsToDraw.length - 1; i >= 0; i--) {
+          const b = pinsToDraw[i];
+          const label = `${b.icon} ${b.title}`;
+          const tw = ctx.measureText(label).width + 22;
+          px -= tw;
+          ctx.fillStyle = 'rgba(184, 29, 51, 0.36)';
+          ctx.strokeStyle = '#dfc07c';
+          ctx.lineWidth = 1.4;
           ctx.beginPath();
-          ctx.roundRect(imgX + 6, imgY + 6, 38, 24, 6);
+          ctx.roundRect(px, 42, tw, 30, 15);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fff5e0';
+          ctx.fillText(label, px + 11, 61);
+          px -= 8;
+        }
+
+        // ---- 2. FULL ANALYTICS STRIP (Stats + 1->10 Histogram + Top Sagas) ----
+        const ay = HEADER_H;
+        // Left: 5 compact stat boxes (2 rows or 1 compact block)
+        const statW = 330;
+        ctx.fillStyle = 'rgba(10, 24, 34, 0.72)';
+        ctx.strokeStyle = 'rgba(223, 192, 124, 0.3)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(PAD, ay, statW, 134, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        const statItems = [
+          { label: 'RATED', val: `${stats.ratedCount}/${stats.totalCount}`, color: '#f8ebd0', x: 16, y: 38 },
+          { label: 'AVERAGE', val: `${stats.avgText}/10`, color: '#f2c15a', x: 124, y: 38 },
+          { label: 'MEDIAN', val: `${bk.medianText}/10`, color: '#8fd7e8', x: 236, y: 38 },
+          { label: 'PERFECT 10s', val: String(stats.counts[10] || 0), color: '#ff7083', x: 16, y: 102 },
+          { label: '8+ ELITE', val: `${Math.round((((stats.counts[10] || 0) + (stats.counts[9] || 0) + (stats.counts[8] || 0)) / Math.max(1, stats.ratedCount)) * 100)}%`, color: '#f5a864', x: 124, y: 102 },
+          { label: 'BADGES', val: `${earnedBadges.length}/${BADGES.length}`, color: '#7de3cb', x: 236, y: 102 }
+        ];
+        for (const si of statItems) {
+          ctx.fillStyle = si.color;
+          ctx.font = 'bold 21px Georgia, serif';
+          ctx.fillText(si.val, PAD + si.x, ay + si.y);
+          ctx.fillStyle = '#9db5b4';
+          ctx.font = '700 10px system-ui, sans-serif';
+          ctx.fillText(si.label, PAD + si.x, ay + si.y + 16);
+        }
+
+        // Middle: 1 -> 10 Score Distribution Histogram
+        const histX = PAD + statW + 14;
+        const histW = 508;
+        ctx.fillStyle = 'rgba(10, 24, 34, 0.72)';
+        ctx.strokeStyle = 'rgba(223, 192, 124, 0.3)';
+        ctx.beginPath();
+        ctx.roundRect(histX, ay, histW, 134, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#dfc07c';
+        ctx.font = '700 11px system-ui, sans-serif';
+        ctx.fillText('1 → 10 SCORE DISTRIBUTION', histX + 16, ay + 22);
+
+        const maxBucket = Math.max(1, ...SCORES_ASC.map(s => stats.counts[s] || 0));
+        SCORES_ASC.forEach((s, i) => {
+          const cnt = stats.counts[s] || 0;
+          const bw = 38;
+          const bx = histX + 16 + i * 48;
+          const maxBarH = 56;
+          const bh = cnt > 0 ? Math.max(6, Math.round((cnt / maxBucket) * maxBarH)) : 2;
+          const baseLineY = ay + 100;
+          ctx.fillStyle = SCORE_META[s].bg;
+          ctx.beginPath();
+          ctx.roundRect(bx, baseLineY - bh, bw, bh, [4, 4, 0, 0]);
+          ctx.fill();
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#f5ebd6';
+          ctx.font = '800 11px system-ui, sans-serif';
+          ctx.fillText(String(s), bx + bw / 2, ay + 116);
+          if (cnt > 0) {
+            ctx.fillStyle = '#fff8ee';
+            ctx.font = '700 10.5px system-ui, sans-serif';
+            ctx.fillText(String(cnt), bx + bw / 2, baseLineY - bh - 5);
+          }
+          const sharePct = stats.ratedCount > 0 ? Math.round((cnt / stats.ratedCount) * 100) : 0;
+          if (sharePct > 0) {
+            ctx.fillStyle = '#9db5b4';
+            ctx.font = '600 9.5px system-ui, sans-serif';
+            ctx.fillText(`${sharePct}%`, bx + bw / 2, ay + 128);
+          }
+        });
+        ctx.textAlign = 'left';
+
+        // Right: Top Favorite Sagas / Eras Breakdown
+        const sagaX = histX + histW + 14;
+        const sagaW = W - PAD - sagaX;
+        ctx.fillStyle = 'rgba(10, 24, 34, 0.72)';
+        ctx.strokeStyle = 'rgba(223, 192, 124, 0.3)';
+        ctx.beginPath();
+        ctx.roundRect(sagaX, ay, sagaW, 134, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#dfc07c';
+        ctx.font = '700 11px system-ui, sans-serif';
+        ctx.fillText('TOP RATED SAGAS / ERAS', sagaX + 14, ay + 22);
+
+        bk.sagaAverages.forEach((sg, idx) => {
+          const sy = ay + 43 + idx * 23;
+          const label = sg.saga.length > 17 ? sg.saga.slice(0, 16) + '…' : sg.saga;
+          ctx.fillStyle = '#f5ebd6';
+          ctx.font = '600 12px system-ui, sans-serif';
+          ctx.fillText(label, sagaX + 14, sy);
+          const barX = sagaX + 148;
+          const barW = Math.max(40, sagaW - 236);
+          ctx.fillStyle = 'rgba(255,255,255,0.1)';
+          ctx.fillRect(barX, sy - 9, barW, 8);
+          ctx.fillStyle = '#d99a32';
+          ctx.fillRect(barX, sy - 9, Math.round(barW * (sg.avg / 10)), 8);
+          ctx.fillStyle = '#f2c15a';
+          ctx.font = '700 11.5px system-ui, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(`${sg.avgText} (${sg.count})`, sagaX + sagaW - 12, sy);
+          ctx.textAlign = 'left';
+        });
+
+        // ---- 3. PODIUM: CROWNED TOP 5 + COLDEST TAKES (BOTTOM 3) ----
+        const py = ay + ANALYTICS_H;
+        ctx.fillStyle = '#f8ebd0';
+        ctx.font = '700 14px system-ui, sans-serif';
+        ctx.fillText('👑 CROWNED TOP 5', PAD, py + 16);
+
+        const cardW = 158;
+        const cardH = 282;
+        const cardGap = 11;
+        for (let i = 0; i < bk.topPicks.length; i++) {
+          const item = bk.topPicks[i];
+          const entry = poolMap[item.key];
+          const cx = PAD + i * (cardW + cardGap);
+          const cy = py + 28;
+
+          ctx.fillStyle = 'rgba(11, 26, 36, 0.88)';
+          ctx.strokeStyle = i === 0 ? '#f2c15a' : 'rgba(223, 192, 124, 0.38)';
+          ctx.lineWidth = i === 0 ? 2.5 : 1.2;
+          ctx.beginPath();
+          ctx.roundRect(cx, cy, cardW, cardH, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          const img = await getImg(entry);
+          drawCoverPortrait(img, cx + 7, cy + 7, cardW - 14, 198, 7);
+
+          // Rank pill
+          ctx.fillStyle = i === 0 ? '#b81d33' : 'rgba(10, 22, 30, 0.88)';
+          ctx.beginPath();
+          ctx.roundRect(cx + 12, cy + 12, 34, 22, 5);
           ctx.fill();
           ctx.fillStyle = '#fff5df';
-          ctx.font = '800 13px system-ui, sans-serif';
+          ctx.font = '800 12px system-ui, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(`#${i + 1}`, imgX + 25, imgY + 23);
+          ctx.fillText(`#${i + 1}`, cx + 29, cy + 27);
 
-          // Score pill top-right
+          // Score pill
           const sm = SCORE_META[item.score];
           ctx.fillStyle = sm.bg;
           ctx.beginPath();
-          ctx.roundRect(imgX + imgW - 50, imgY + 6, 44, 24, 6);
+          ctx.roundRect(cx + cardW - 54, cy + 12, 42, 22, 5);
           ctx.fill();
           ctx.fillStyle = sm.text;
-          ctx.font = '800 13px system-ui, sans-serif';
-          ctx.fillText(`${item.score}/10`, imgX + imgW - 28, imgY + 23);
+          ctx.fillText(`${item.score}/10`, cx + cardW - 33, cy + 27);
           ctx.textAlign = 'left';
 
-          // Name + Saga
           ctx.fillStyle = '#fff6e4';
-          ctx.font = 'bold 17px Georgia, serif';
+          ctx.font = 'bold 15px Georgia, serif';
           const shortName = entry.name.length > 16 ? entry.name.slice(0, 15) + '…' : entry.name;
-          ctx.fillText(shortName, cx + 10, cy + 286);
+          ctx.fillText(shortName, cx + 9, cy + 228);
 
           ctx.fillStyle = '#9db5b4';
-          ctx.font = '600 12px system-ui, sans-serif';
-          const sagaShort = (entry.saga || '').slice(0, 20);
-          ctx.fillText(sagaShort, cx + 10, cy + 308);
+          ctx.font = '600 11px system-ui, sans-serif';
+          ctx.fillText((entry.saga || '').slice(0, 20), cx + 9, cy + 247);
 
           const note = state.notes && state.notes[item.key] ? state.notes[item.key] : '';
           if (note) {
             ctx.fillStyle = '#dfc07c';
-            ctx.font = 'italic 11px Georgia, serif';
-            const nShort = note.length > 22 ? `"${note.slice(0, 21)}…"` : `"${note}"`;
-            ctx.fillText(nShort, cx + 10, cy + 332);
+            ctx.font = 'italic 10.5px Georgia, serif';
+            ctx.fillText(note.length > 22 ? `"${note.slice(0, 21)}…"` : `"${note}"`, cx + 9, cy + 266);
           }
         }
 
-        // Footer watermark
+        // Right column: Coldest Takes (Bottom 3)
+        const coldX = PAD + 5 * (cardW + cardGap) + 8;
+        const coldW = W - PAD - coldX;
+        ctx.fillStyle = '#a9c7d9';
+        ctx.font = '700 14px system-ui, sans-serif';
+        ctx.fillText('❄️ COLDEST TAKES (LOWEST)', coldX, py + 16);
+
+        ctx.fillStyle = 'rgba(11, 26, 36, 0.78)';
+        ctx.strokeStyle = 'rgba(125, 183, 214, 0.35)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(coldX, py + 28, coldW, cardH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        if (bk.bottomPicks.length === 0) {
+          ctx.fillStyle = '#9db5b4';
+          ctx.font = '600 12px system-ui, sans-serif';
+          ctx.fillText('Rate more characters to populate', coldX + 16, py + 72);
+        } else {
+          for (let i = 0; i < bk.bottomPicks.length; i++) {
+            const item = bk.bottomPicks[i];
+            const entry = poolMap[item.key];
+            const ry = py + 42 + i * 86;
+            const img = await getImg(entry);
+            drawCoverPortrait(img, coldX + 12, ry, 70, 70, 8);
+            const sm = SCORE_META[item.score];
+            ctx.fillStyle = sm.bg;
+            ctx.beginPath();
+            ctx.roundRect(coldX + coldW - 56, ry + 6, 44, 24, 6);
+            ctx.fill();
+            ctx.fillStyle = sm.text;
+            ctx.font = '800 12px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`${item.score}/10`, coldX + coldW - 34, ry + 22);
+            ctx.textAlign = 'left';
+
+            ctx.fillStyle = '#f5ebd6';
+            ctx.font = 'bold 15px Georgia, serif';
+            const nm = entry.name.length > 18 ? entry.name.slice(0, 17) + '…' : entry.name;
+            ctx.fillText(nm, coldX + 92, ry + 28);
+            ctx.fillStyle = '#9db5b4';
+            ctx.font = '600 11.5px system-ui, sans-serif';
+            ctx.fillText((entry.saga || '').slice(0, 22), coldX + 92, ry + 48);
+          }
+        }
+
+        // ---- 4. COMPLETE 10 -> 1 TIER BREAKDOWN ROWS ----
+        const by = py + PODIUM_H;
+        ctx.fillStyle = '#f8ebd0';
+        ctx.font = '700 14px system-ui, sans-serif';
+        ctx.fillText(`🔥 COMPLETE 10 → 1 BREAKDOWN (${stats.ratedCount} RATED)`, PAD, by + 18);
+
+        for (const r of rowLayouts) {
+          const ry = by + r.relY;
+          if (ry + r.h > H - FOOTER_H - BADGE_STRIP_H) break;
+          ctx.fillStyle = 'rgba(13, 31, 42, 0.85)';
+          ctx.strokeStyle = 'rgba(223, 192, 124, 0.22)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(PAD, ry, INNER_W, r.h, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          // Left score column
+          ctx.fillStyle = r.meta.bg;
+          ctx.beginPath();
+          ctx.roundRect(PAD, ry, TLABEL_W, r.h, [8, 0, 0, 8]);
+          ctx.fill();
+
+          ctx.fillStyle = r.meta.text;
+          ctx.textAlign = 'center';
+          ctx.font = 'bold 28px Georgia, serif';
+          ctx.fillText(String(r.score), PAD + TLABEL_W / 2, ry + r.h / 2 - 2);
+          ctx.font = '700 10.5px system-ui, sans-serif';
+          ctx.fillText(`${r.entries.length} · ${r.pct}%`, PAD + TLABEL_W / 2, ry + r.h / 2 + 16);
+          ctx.textAlign = 'left';
+
+          for (let idx = 0; idx < r.entries.length; idx++) {
+            const entry = r.entries[idx];
+            const col = idx % TPER_ROW;
+            const line = Math.floor(idx / TPER_ROW);
+            const tx = PAD + TLABEL_W + 10 + col * (TILE + TGAP);
+            const ty = ry + 8 + line * (TILE + TGAP);
+
+            const img = await getImg(entry);
+            drawCoverPortrait(img, tx, ty, TILE, TILE, 6);
+
+            ctx.fillStyle = 'rgba(7, 17, 24, 0.82)';
+            ctx.fillRect(tx, ty + TILE - 17, TILE, 17);
+            ctx.fillStyle = '#f8f0dc';
+            ctx.font = '600 9.5px system-ui, sans-serif';
+            const shortName = entry.name.length > 12 ? entry.name.slice(0, 11) + '…' : entry.name;
+            ctx.fillText(shortName, tx + 3, ty + TILE - 5);
+          }
+        }
+
+        // ---- 5. EARNED BADGES STRIP ----
+        if (earnedBadges.length > 0) {
+          const bsy = H - FOOTER_H - BADGE_STRIP_H + 6;
+          ctx.fillStyle = '#dfc07c';
+          ctx.font = '700 11.5px system-ui, sans-serif';
+          ctx.fillText(`🏅 UNLOCKED BADGES (${earnedBadges.length}/${BADGES.length})`, PAD, bsy + 14);
+          let bx = PAD;
+          ctx.font = '600 11.5px system-ui, sans-serif';
+          for (const b of earnedBadges) {
+            const label = `${b.icon} ${b.title}`;
+            const tw = ctx.measureText(label).width + 18;
+            if (bx + tw > W - PAD) break;
+            ctx.fillStyle = 'rgba(223, 192, 124, 0.14)';
+            ctx.strokeStyle = 'rgba(223, 192, 124, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(bx, bsy + 24, tw, 26, 13);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#f5ebd6';
+            ctx.fillText(label, bx + 9, bsy + 41);
+            bx += tw + 7;
+          }
+        }
+
+        // ---- 6. FOOTER ----
         ctx.fillStyle = 'rgba(223, 192, 124, 0.72)';
-        ctx.font = '600 13px system-ui, sans-serif';
-        ctx.fillText('One Piece Ranker · Hotness Edition (1–10) · onepiece.srv1317283.hstgr.cloud/#hotness', 48, H - 36);
+        ctx.font = '600 12.5px system-ui, sans-serif';
+        ctx.fillText(
+          `One Piece Ranker · Hotness Breakdown (1–10) · ${new Date().toISOString().slice(0, 10)} · onepiece.srv1317283.hstgr.cloud/#hotness`,
+          PAD,
+          H - 28
+        );
 
         const url = canvas.toDataURL('image/png');
         const a = document.createElement('a');
         a.href = url;
-        a.download = `one-piece-hotness-scorecard-${new Date().toISOString().slice(0, 10)}.png`;
+        a.download = `one-piece-hotness-breakdown-${new Date().toISOString().slice(0, 10)}.png`;
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setCopyNotice('Downloaded 1200×675 Hotness Scorecard PNG!');
+        setCopyNotice(`Downloaded Complete Breakdown Scorecard PNG (${W}×${H})!`);
       } catch (err) {
         setCopyNotice(`Scorecard export failed: ${err && err.message ? err.message : 'unknown error'}`);
       } finally {
@@ -2845,6 +3120,7 @@
     getOrderedKeysInScore,
     getRankedKeys,
     computeStats,
+    computeBreakdownAnalytics,
     evaluateBadges,
     encodeShareCode,
     decodeShareCode,
