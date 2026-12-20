@@ -1,15 +1,21 @@
 /* One Piece Hotness Ranker (1–10 Scale)
    - Dedicated website section (#hotness) with independent storage (op-hotness-ranker-v1)
-   - 116-character baseline (98 linked to main One Piece Ranker roster + 18 bundled film/filler/prototype/Elbaph portraits)
-   - Expandable: add any character from the full 1,318+ roster at any time
-   - 16 Interactive Badges: track live progress, click to inspect/filter/jump to missing characters, pin up to 3 badges
-   - Rich Sharing: compact shareable URL (#hotness?share=...) with live Friend Taste Compatibility Compare,
-     1200×675 Social Scorecard PNG, Full 10→1 Tier Chart PNG, Discord Post Copy, and JSON Backup/Restore
+   - 152-character expanded baseline (original 116 Merlin's Musings + 24 Egghead/Final Saga & canon women + complete multi-age/form variants for Big Mom, Alvida, Shinobu, Gloriosa, Kokoro & Tsuru)
+   - 3 1-Click Toggleable Preset Packs: Wildcards & Legends (+12), Remaining Charlotte Sisters (+15), Husbando Mode (+52)
+   - Expandable: add any character from the full 1,321+ roster at any time
+   - 20 Interactive Badges with live progress, quick-focus judge queue, and up to 3 pinned showcase badges
+   - Server-Backed Crew Consensus Leaderboard (SQLite): publish/sync, Crew Avg, Civil Wars, Unanimous Crowns & 1-click Taste Compare
+   - Tournament Bracket Cup Mode ("Hotness Cup" — 8 / 16 / 32 Single-Elimination Knockout) + Bracket Champion PNG
+   - Live PNG Preview Modal with direct "Copy Image to Clipboard" + Download PNG + Share Compare Link (v2 & legacy v1 codec)
 */
 (function (global) {
   'use strict';
 
   const STORAGE_KEY = 'op-hotness-ranker-v1';
+  const CREW_TOKEN_KEY = 'op-hotness-edit-token-v1';
+  const CREW_SUB_ID_KEY = 'op-hotness-submission-id-v1';
+  const LEGACY_BASELINE_LENGTH = 116;
+
   const SCORES_DESC = Object.freeze([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
   const SCORES_ASC = Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 
@@ -26,7 +32,10 @@
     1:  Object.freeze({ score: 1,  label: '1',  title: '1 / 10 — Bottom', bg: '#505760', text: '#f2f5f8', ring: '#9aa3ad' }),
   });
 
-  // Complete 116-character baseline from Merlin's Musings "In Tribute to the Ladies of One Piece"
+  // ---- EXPANDED BASELINE (152 ENTRIES) ----
+  // Orders 1–116 preserve the EXACT keys & indices of the original Merlin's Musings baseline for 100% save & v1-link compatibility.
+  // Orders 117–140 add missing Egghead / Final Saga & major canon women.
+  // Orders 141–152 add separate Age / Form Variants (with present-age counterparts so all 6 multi-age sets are complete!).
   const RAW_BASELINE = [
     { order: 1,   charId: 24,   name: 'Nami' },
     { order: 2,   charId: 93,   name: 'Nico Robin' },
@@ -43,7 +52,7 @@
     { order: 13,  charId: 453,  name: 'Viola / Violet' },
     { order: 14,  charId: 760,  name: 'Ishilly' },
     { order: 15,  charId: 235,  name: 'Shakuyaku / Shakky' },
-    { order: 16,  charId: 63,   name: 'Alvida' },
+    { order: 16,  charId: 63,   name: 'Alvida', displayNameOverride: 'Alvida (Post-Sube Sube)', variantGroup: 'alvida', variantTag: 'Post-DF' },
     { order: 17,  charId: 261,  name: 'Margaret', alias: 'Marguerite' },
     { order: 18,  charId: 672,  name: 'Stussy' },
     { order: 19,  charId: 535,  name: 'Vinsmoke Sora' },
@@ -77,7 +86,7 @@
     { order: 47,  charId: 1027, name: 'Caimanlady' },
     { order: 48,  extraSlug: 'anne', name: 'Anne', saga: 'Stampede', crew: 'Pirates Expo', race: 'Human', role: 'Pirates Festival idol & co-host; Bijo Bijo no Mi' },
     { order: 49,  extraSlug: 'ain', name: 'Ain', saga: 'Film: Z', crew: 'Neo Marines', race: 'Human', role: 'Neo Marines officer; Modo Modo no Mi' },
-    { order: 50,  charId: 529,  name: 'Shinobu' },
+    { order: 50,  charId: 529,  name: 'Shinobu', displayNameOverride: 'Shinobu (Present Wano)', variantGroup: 'shinobu', variantTag: 'Present Wano' },
     { order: 51,  charId: 724,  name: 'Gion', alias: 'Momousagi' },
     { order: 52,  charId: 544,  name: 'Charlotte Pudding' },
     { order: 53,  charId: 269,  name: 'Domino' },
@@ -143,19 +152,102 @@
     { order: 113, charId: 557,  name: 'Charlotte Flampe' },
     { order: 114, charId: 1038, name: 'Kairen' },
     { order: 115, charId: 505,  name: 'Mizerka' },
-    { order: 116, charId: 666,  name: 'Jigoku Benten' }
+    { order: 116, charId: 666,  name: 'Jigoku Benten' },
+
+    // ---- MISSING EGGHEAD / FINAL SAGA & MAJOR CANON WOMEN (Orders 117–140) ----
+    { order: 117, charId: 1260, name: 'Doll' },
+    { order: 118, charId: 1311, name: 'Kujaku' },
+    { order: 119, charId: 1261, name: 'Hibari' },
+    { order: 120, charId: 1294, name: 'Ginny' },
+    { order: 121, charId: 1264, name: 'Atlas' },
+    { order: 122, charId: 1289, name: 'Bluegrass' },
+    { order: 123, charId: 525,  name: 'Kikunojo', alias: 'Okiku' },
+    { order: 124, charId: 612,  name: 'Tsurujo', alias: 'Otsuru' },
+    { order: 125, charId: 541,  name: 'Gerd' },
+    { order: 126, charId: 213,  name: 'Nico Olvia' },
+    { order: 127, charId: 339,  name: 'Portgas D. Rouge' },
+    { order: 128, charId: 457,  name: 'Scarlett' },
+    { order: 129, charId: 103,  name: 'Nefertari Titi' },
+    { order: 130, charId: 223,  name: 'Victoria Cindry' },
+    { order: 131, charId: 257,  name: 'Boa Sandersonia' },
+    { order: 132, charId: 258,  name: 'Boa Marigold' },
+    { order: 133, charId: 71,   name: 'Miss Monday' },
+    { order: 134, charId: 609,  name: 'Ahiru' },
+    { order: 135, charId: 683,  name: 'Moda' },
+    { order: 136, charId: 463,  name: 'Russian' },
+    { order: 137, charId: 503,  name: 'Bao Huang' },
+    { order: 138, charId: 624,  name: 'Enishida' },
+    { order: 139, charId: 691,  name: 'Miss Catherina' },
+    { order: 140, charId: 1247, name: 'Gatherine' },
+
+    // ---- SEPARATE AGE / FORM VARIANTS (Orders 141–152) ----
+    { order: 141, extraSlug: 'alvida-pre-df', name: 'Alvida (Pre-Devil Fruit)', alias: 'Iron Mace Alvida', variantGroup: 'alvida', variantTag: 'Pre-DF', saga: 'East Blue', crew: 'Alvida Pirates', race: 'Human', role: 'Original Iron Mace Alvida before eating the Sube Sube no Mi' },
+    { order: 142, extraSlug: 'big-mom-28', name: 'Big Mom (Prime · Rocks Era)', alias: 'Charlotte Linlin · Age 28–30', variantGroup: 'big-mom', variantTag: 'Prime · Rocks', saga: 'Four Emperors', crew: 'Rocks / Big Mom Pirates', race: 'Human', role: 'Prime young Charlotte Linlin during the Rocks & God Valley era' },
+    { order: 143, extraSlug: 'big-mom-48', name: 'Big Mom (Age 48)', alias: 'Charlotte Linlin · Age 48', variantGroup: 'big-mom', variantTag: 'Age 48', saga: 'Four Emperors', crew: 'Big Mom Pirates', race: 'Human', role: 'Mid-era Emperor Charlotte Linlin at age 48' },
+    { order: 144, charId: 380,  name: 'Charlotte Linlin', displayNameOverride: 'Big Mom (Present · Age 68)', alias: 'Charlotte Linlin', variantGroup: 'big-mom', variantTag: 'Age 68' },
+    { order: 145, extraSlug: 'shinobu-29', name: 'Shinobu (Prime · Age 29)', alias: '20 Years Ago', variantGroup: 'shinobu', variantTag: 'Prime · Age 29', saga: 'Four Emperors', crew: 'Wano Kunoichi', race: 'Human', role: 'Bewitching kunoichi of Wano 20 years before the Onigashima raid' },
+    { order: 146, extraSlug: 'shinobu-slim', name: 'Shinobu (Post-Wano Slim)', alias: 'Post-Ryokugyu', variantGroup: 'shinobu', variantTag: 'Post-Wano', saga: 'Four Emperors', crew: 'Wano Kunoichi', race: 'Human', role: 'Slender restored kunoichi form after Ryokugyu drained her' },
+    { order: 147, extraSlug: 'gloriosa-prime', name: 'Gloriosa (Prime · Rocks Era)', alias: 'Young Kuja Empress', variantGroup: 'gloriosa', variantTag: 'Prime · Rocks', saga: 'Summit War', crew: 'Kuja / Rocks Pirates', race: 'Human', role: 'Former Empress of Amazon Lily during the Rocks / God Valley era' },
+    { order: 148, charId: 259,  name: 'Gloriosa', displayNameOverride: 'Gloriosa / Elder Nyon (Present)', alias: 'Elder Nyon', variantGroup: 'gloriosa', variantTag: 'Present' },
+    { order: 149, extraSlug: 'kokoro-young', name: 'Kokoro (Young Mermaid)', alias: 'Prime Mermaid', variantGroup: 'kokoro', variantTag: 'Young Mermaid', saga: 'Water 7', crew: 'Tom’s Workers', race: 'Mermaid', role: 'Young mermaid Kokoro from Oda’s official SBS illustration' },
+    { order: 150, charId: 184,  name: 'Kokoro', displayNameOverride: 'Kokoro (Present)', variantGroup: 'kokoro', variantTag: 'Present' },
+    { order: 151, extraSlug: 'tsuru-young', name: 'Tsuru (Young Marine)', alias: 'Prime Vice Admiral', variantGroup: 'tsuru', variantTag: 'Young Marine', saga: 'Summit War', crew: 'Marines', race: 'Human', role: 'Young Marine officer Tsuru alongside Garp & Sengoku' },
+    { order: 152, charId: 417,  name: 'Tsuru', displayNameOverride: 'Tsuru (Present)', variantGroup: 'tsuru', variantTag: 'Present' }
   ];
+
+  // ---- 3 TOGGLEABLE PRESET PACKS ----
+  const PACKS = Object.freeze([
+    Object.freeze({
+      id: 'wildcards',
+      icon: '🃏',
+      label: 'Wildcards & Legends',
+      shortLabel: 'Wildcards',
+      description: 'Dr. Kureha, Catarina Devon, Brûlée, Lola, Chiffon, Dadan, Buckin, Ivankov, Inazuma & more.',
+      charIds: Object.freeze([88, 283, 545, 381, 538, 330, 98, 410, 488, 263, 281, 282])
+    }),
+    Object.freeze({
+      id: 'charlottes',
+      icon: '🍰',
+      label: 'All Charlotte Sisters',
+      shortLabel: 'Charlottes',
+      description: 'Completes the entire Charlotte sisterhood: Compote, Poire, Citron, Joscarpone, Angel, Marble, Maple & more.',
+      charIds: Object.freeze([649, 653, 655, 657, 856, 905, 906, 965, 966, 970, 972, 973, 974, 980, 981])
+    }),
+    Object.freeze({
+      id: 'husbandos',
+      icon: '⚔️',
+      label: 'Husbando Mode',
+      shortLabel: 'Husbandos',
+      description: '52 iconic One Piece men: Zoro, Sanji, Law, Shanks, Ace, Sabo, Mihawk, Katakuri, King, Marco, Crocodile, Doflamingo, Admirals & Gaimon.',
+      charIds: Object.freeze([
+        0, 9, 36, 279, 333, 244, 1, 47, 92, 553, 496, 288, 327, 58, 122, 254, 315, 414, 621,
+        181, 179, 176, 422, 420, 245, 246, 2, 162, 161, 517, 495, 287, 411, 10, 11, 15, 189,
+        25, 228, 280, 137, 144, 477, 532, 533, 534, 302, 528, 396, 250, 248, 21
+      ])
+    })
+  ]);
+
+  const PACK_BY_ID = Object.freeze(Object.fromEntries(PACKS.map(p => [p.id, p])));
+  const PACK_CHAR_TO_PACK = Object.create(null);
+  for (const p of PACKS) {
+    for (const cid of p.charIds) PACK_CHAR_TO_PACK[cid] = p.id;
+  }
 
   const BASELINE = Object.freeze(RAW_BASELINE.map(row => {
     const isRoster = Number.isInteger(row.charId);
     const key = isRoster ? `c:${row.charId}` : `hot:${row.extraSlug}`;
+    const isAgeVariant = Boolean(row.variantGroup);
     return Object.freeze({
       key,
       articleOrder: row.order,
       charId: isRoster ? row.charId : null,
       extraSlug: row.extraSlug || null,
-      name: row.name,
+      name: row.displayNameOverride || row.name,
+      displayNameOverride: row.displayNameOverride || null,
       alias: row.alias || null,
+      variantGroup: row.variantGroup || null,
+      variantTag: row.variantTag || null,
+      isAgeVariant,
       saga: row.saga || null,
       crew: row.crew || null,
       race: row.race || null,
@@ -169,12 +261,24 @@
   const BASELINE_BY_KEY = Object.freeze(Object.fromEntries(BASELINE.map(b => [b.key, b])));
   const BASELINE_INDEX_BY_KEY = Object.freeze(Object.fromEntries(BASELINE.map((b, i) => [b.key, i])));
   const BASELINE_CHAR_ID_SET = new Set(BASELINE.filter(b => b.charId !== null).map(b => b.charId));
+  const VARIANT_GROUPS = Object.create(null);
+  for (const b of BASELINE) {
+    if (b.variantGroup) {
+      if (!VARIANT_GROUPS[b.variantGroup]) VARIANT_GROUPS[b.variantGroup] = [];
+      VARIANT_GROUPS[b.variantGroup].push(b.key);
+    }
+  }
 
-  // ---- INTERACTIVE BADGE DEFINITIONS (16) ----
-  const KUJA_KEYS = ['c:256', 'c:261', 'c:266', 'c:622', 'c:262', 'c:627', 'c:623', 'c:264', 'c:628'];
-  const CHARLOTTE_KEYS = ['c:651', 'c:656', 'c:654', 'c:544', 'c:975', 'c:978', 'c:979', 'c:976', 'c:977', 'c:372', 'c:652', 'c:549', 'c:855', 'c:971', 'c:969', 'c:650', 'c:557'];
-  const MERMAID_KEYS = ['c:347', 'c:355', 'c:760', 'c:1172', 'c:1169', 'c:1045', 'hot:luca', 'c:236', 'c:1161', 'hot:sora-mermaid', 'c:1042', 'c:1168', 'c:352', 'c:1038'];
-  const EXTRA_KEYS = BASELINE.filter(b => b.isExtra).map(b => b.key);
+  // ---- INTERACTIVE BADGE DEFINITIONS (20) ----
+  const KUJA_KEYS = ['c:256', 'c:257', 'c:258', 'c:259', 'hot:gloriosa-prime', 'c:261', 'c:266', 'c:622', 'c:262', 'c:627', 'c:623', 'c:264', 'c:628', 'c:624'];
+  const CHARLOTTE_KEYS = [
+    'c:651', 'c:656', 'c:654', 'c:544', 'c:975', 'c:978', 'c:979', 'c:976', 'c:977', 'c:372', 'c:652', 'c:549',
+    'c:855', 'c:971', 'c:969', 'c:650', 'c:557', 'c:380', 'hot:big-mom-28', 'hot:big-mom-48',
+    ...PACK_BY_ID.charlottes.charIds.map(id => `c:${id}`)
+  ];
+  const MERMAID_KEYS = ['c:347', 'c:355', 'c:760', 'c:1172', 'c:1169', 'c:1045', 'hot:luca', 'c:236', 'c:1161', 'hot:sora-mermaid', 'c:1042', 'c:1168', 'c:352', 'c:1038', 'hot:kokoro-young', 'c:184'];
+  const EXTRA_KEYS = BASELINE.filter(b => b.isExtra && !b.isAgeVariant).map(b => b.key);
+  const AGE_VARIANT_KEYS = BASELINE.filter(b => b.isAgeVariant).map(b => b.key);
 
   const BADGES = Object.freeze([
     {
@@ -231,9 +335,9 @@
     {
       id: 'master-116',
       icon: '👑',
-      title: 'Master of the 116',
+      title: 'Grand Line Completionist',
       tier: 'crimson',
-      goal: 'Rate every single one of the 116 baseline characters.',
+      goal: `Rate every single one of the ${BASELINE.length} baseline characters.`,
       evaluate: (state) => {
         const ratedBase = BASELINE.filter(b => isValidScore(state.ratings[b.key])).map(b => b.key);
         const missingBase = BASELINE.filter(b => !isValidScore(state.ratings[b.key])).map(b => b.key);
@@ -243,6 +347,24 @@
           target: BASELINE.length,
           matchingKeys: ratedBase.slice(0, 12),
           missingKeys: missingBase
+        };
+      }
+    },
+    {
+      id: 'age-connoisseur',
+      icon: '⏳',
+      title: 'Timeline Connoisseur',
+      tier: 'gold',
+      goal: 'Rate 6+ separate Age / Form Variant entries (Big Mom, Alvida, Shinobu, Gloriosa, Kokoro, Tsuru).',
+      evaluate: (state) => {
+        const hits = AGE_VARIANT_KEYS.filter(k => isValidScore(state.ratings[k]));
+        const missing = AGE_VARIANT_KEYS.filter(k => !isValidScore(state.ratings[k]));
+        return {
+          earned: hits.length >= 6,
+          current: Math.min(hits.length, 6),
+          target: 6,
+          matchingKeys: hits,
+          missingKeys: missing
         };
       }
     },
@@ -320,10 +442,10 @@
       icon: '🍰',
       title: 'Totto Land Sweet Tooth',
       tier: 'silver',
-      goal: 'Rate 6+ daughters of the Charlotte Family.',
+      goal: 'Rate 6+ members of the Charlotte Family.',
       evaluate: (state) => {
         const hits = CHARLOTTE_KEYS.filter(k => isValidScore(state.ratings[k]));
-        const missing = CHARLOTTE_KEYS.filter(k => !isValidScore(state.ratings[k]));
+        const missing = CHARLOTTE_KEYS.filter(k => !isValidScore(state.ratings[k]) && BASELINE_BY_KEY[k]);
         return {
           earned: hits.length >= 6,
           current: Math.min(hits.length, 6),
@@ -338,7 +460,7 @@
       icon: '🧜‍♀️',
       title: 'Mermaid Cove Regular',
       tier: 'silver',
-      goal: 'Rate 5+ Fish-Man Island mermaids.',
+      goal: 'Rate 5+ Fish-Man Island / Water 7 mermaids.',
       evaluate: (state) => {
         const hits = MERMAID_KEYS.filter(k => isValidScore(state.ratings[k]));
         const missing = MERMAID_KEYS.filter(k => !isValidScore(state.ratings[k]));
@@ -438,11 +560,63 @@
       }
     },
     {
+      id: 'bracket-champ',
+      icon: '🏆',
+      title: 'Hotness Cup Champion',
+      tier: 'crimson',
+      goal: 'Complete a Hotness Cup Knockout Bracket (8, 16, or 32) and crown a champion.',
+      evaluate: (state) => {
+        const n = Number(state.bracketsCompleted) || 0;
+        return {
+          earned: n >= 1,
+          current: Math.min(n, 1),
+          target: 1,
+          matchingKeys: state.lastBracketChampion ? [state.lastBracketChampion] : [],
+          missingKeys: []
+        };
+      }
+    },
+    {
+      id: 'crew-publisher',
+      icon: '🌐',
+      title: 'Crew Consensus Voice',
+      tier: 'silver',
+      goal: 'Publish your 1–10 Hotness ranking to the live Crew Consensus leaderboard.',
+      evaluate: (state) => {
+        const done = Boolean(state.publishedToCrew);
+        return {
+          earned: done,
+          current: done ? 1 : 0,
+          target: 1,
+          matchingKeys: [],
+          missingKeys: []
+        };
+      }
+    },
+    {
+      id: 'pack-explorer',
+      icon: '📦',
+      title: 'Expansion Explorer',
+      tier: 'bronze',
+      goal: 'Toggle on any Preset Pack (Wildcards, Charlottes, or Husbando Mode) and rate 3+ pack characters.',
+      evaluate: (state) => {
+        const packKeys = PACKS.flatMap(p => p.charIds.map(id => `c:${id}`));
+        const hits = packKeys.filter(k => isValidScore(state.ratings[k]));
+        return {
+          earned: hits.length >= 3,
+          current: Math.min(hits.length, 3),
+          target: 3,
+          matchingKeys: hits.slice(0, 12),
+          missingKeys: []
+        };
+      }
+    },
+    {
       id: 'wildcard',
       icon: '🃏',
       title: 'Off-Script Wildcard',
       tier: 'bronze',
-      goal: 'Add any extra character from the 1,318+ roster and rate them.',
+      goal: 'Add any extra character from the 1,321+ roster and rate them.',
       evaluate: (state) => {
         const customRated = (state.customCharIds || []).map(id => `c:${id}`).filter(k => isValidScore(state.ratings[k]));
         return {
@@ -459,7 +633,7 @@
   const BADGE_BY_ID = Object.freeze(Object.fromEntries(BADGES.map(b => [b.id, b])));
 
   function evaluateBadges(state, poolList, poolMap) {
-    const stats = computeStats(state, poolList.length);
+    const stats = computeStats(state, poolList);
     return BADGES.map(b => {
       const res = b.evaluate(state, poolList, poolMap, stats);
       const progressPct = res.target > 0 ? Math.min(100, Math.round((res.current / res.target) * 100)) : 0;
@@ -475,14 +649,18 @@
     const orders = {};
     for (const s of SCORES_DESC) orders[String(s)] = [];
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       ratings: {},
       orders,
       skipped: [],
       customCharIds: [],
+      enabledPacks: [],
       notes: {},
       pinnedBadges: [],
       duelsCompleted: 0,
+      bracketsCompleted: 0,
+      lastBracketChampion: null,
+      publishedToCrew: false,
       captainName: ''
     };
   }
@@ -496,6 +674,19 @@
     const base = makeEmptyState();
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base;
 
+    const enabledPacks = [];
+    if (Array.isArray(raw.enabledPacks)) {
+      for (const pid of raw.enabledPacks) {
+        if (typeof pid === 'string' && PACK_BY_ID[pid] && !enabledPacks.includes(pid)) {
+          enabledPacks.push(pid);
+        }
+      }
+    }
+    const enabledPackCharSet = new Set();
+    for (const pid of enabledPacks) {
+      for (const cid of PACK_BY_ID[pid].charIds) enabledPackCharSet.add(cid);
+    }
+
     const customSet = new Set();
     if (Array.isArray(raw.customCharIds)) {
       for (const id of raw.customCharIds) {
@@ -505,13 +696,16 @@
         }
       }
     }
+
     const validKey = (k) => {
       if (typeof k !== 'string' || !k) return false;
       if (BASELINE_BY_KEY[k]) return true;
       if (k.startsWith('c:')) {
         const id = Number(k.slice(2));
         if (Number.isInteger(id) && id >= 0) {
-          if (!BASELINE_CHAR_ID_SET.has(id)) customSet.add(id);
+          if (!BASELINE_CHAR_ID_SET.has(id) && !PACK_CHAR_TO_PACK[id]) {
+            customSet.add(id);
+          }
           return true;
         }
       }
@@ -582,19 +776,33 @@
       ? Math.min(9999, Number(raw.duelsCompleted))
       : 0;
 
+    const bracketsCompleted = Number.isInteger(Number(raw.bracketsCompleted)) && Number(raw.bracketsCompleted) > 0
+      ? Math.min(9999, Number(raw.bracketsCompleted))
+      : 0;
+
+    const lastBracketChampion = typeof raw.lastBracketChampion === 'string' && validKey(raw.lastBracketChampion)
+      ? raw.lastBracketChampion
+      : null;
+
+    const publishedToCrew = Boolean(raw.publishedToCrew);
+
     const captainName = typeof raw.captainName === 'string'
       ? raw.captainName.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 32)
       : '';
 
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       ratings,
       orders,
       skipped,
       customCharIds: [...customSet],
+      enabledPacks,
       notes,
       pinnedBadges,
       duelsCompleted,
+      bracketsCompleted,
+      lastBracketChampion,
+      publishedToCrew,
       captainName
     };
   }
@@ -648,6 +856,15 @@
     return { ...state, pinnedBadges: next };
   }
 
+  function togglePack(state, packId) {
+    if (!PACK_BY_ID[packId]) return state;
+    const current = Array.isArray(state.enabledPacks) ? state.enabledPacks : [];
+    if (current.includes(packId)) {
+      return { ...state, enabledPacks: current.filter(id => id !== packId) };
+    }
+    return { ...state, enabledPacks: [...current, packId] };
+  }
+
   function addCustomCharacter(state, charId) {
     const id = Number(charId);
     if (!Number.isInteger(id) || id < 0) return state;
@@ -698,8 +915,18 @@
     return out;
   }
 
-  function computeStats(state, poolSize) {
-    const values = Object.values(state.ratings || {}).filter(isValidScore);
+  function computeStats(state, poolOrSize) {
+    const isPoolArr = Array.isArray(poolOrSize);
+    const poolSize = isPoolArr ? poolOrSize.length : Number(poolOrSize || 0);
+    const activeKeySet = isPoolArr ? new Set(poolOrSize.map(x => x.key)) : null;
+
+    const values = [];
+    for (const [k, v] of Object.entries(state.ratings || {})) {
+      if (!isValidScore(v)) continue;
+      if (activeKeySet && !activeKeySet.has(k)) continue;
+      values.push(v);
+    }
+
     const ratedCount = values.length;
     const avg = ratedCount > 0 ? values.reduce((a, b) => a + b, 0) / ratedCount : 0;
     const counts = {};
@@ -715,7 +942,116 @@
     };
   }
 
+  // ---- TOURNAMENT BRACKET CUP ENGINE (8 / 16 / 32 SINGLE-ELIMINATION) ----
+  function createBracket(keys, size = 16, opts = {}) {
+    const allowed = [8, 16, 32];
+    const targetSize = allowed.includes(size) ? size : 16;
+    const unique = [...new Set((keys || []).filter(Boolean))];
+    if (unique.length < targetSize) return null;
+    const selected = opts.shuffle ? shuffleArray(unique).slice(0, targetSize) : unique.slice(0, targetSize);
+
+    // Classic bracket seeding order (1 vs N, 2 vs N-1, ...)
+    const matches = [];
+    for (let i = 0; i < targetSize / 2; i++) {
+      matches.push({ a: selected[i], b: selected[targetSize - 1 - i], winner: null });
+    }
+    const totalRounds = Math.log2(targetSize);
+    return {
+      size: targetSize,
+      totalRounds,
+      entrants: selected,
+      rounds: [matches],
+      roundIndex: 0,
+      matchIndex: 0,
+      eliminations: [],
+      champion: null,
+      runnerUp: null,
+      semifinalists: []
+    };
+  }
+
+  function getBracketRoundLabel(size, roundIndex) {
+    const remaining = size / Math.pow(2, roundIndex);
+    if (remaining <= 2) return 'Grand Finals';
+    if (remaining === 4) return 'Semifinals';
+    if (remaining === 8) return 'Quarterfinals';
+    return `Round of ${remaining}`;
+  }
+
+  function pickBracketWinner(bracket, side) {
+    if (!bracket || bracket.champion) return bracket;
+    const curRound = bracket.rounds[bracket.roundIndex];
+    if (!curRound) return bracket;
+    const curMatch = curRound[bracket.matchIndex];
+    if (!curMatch) return bracket;
+
+    const winnerKey = side === 'a' ? curMatch.a : curMatch.b;
+    const loserKey = side === 'a' ? curMatch.b : curMatch.a;
+    const nextRounds = bracket.rounds.map((r, rIdx) =>
+      rIdx === bracket.roundIndex
+        ? r.map((m, mIdx) => (mIdx === bracket.matchIndex ? { ...m, winner: winnerKey } : m))
+        : r
+    );
+    const nextEliminations = [...bracket.eliminations, { key: loserKey, roundIndex: bracket.roundIndex }];
+
+    // Still more matches in current round
+    if (bracket.matchIndex + 1 < curRound.length) {
+      return {
+        ...bracket,
+        rounds: nextRounds,
+        matchIndex: bracket.matchIndex + 1,
+        eliminations: nextEliminations
+      };
+    }
+
+    // Current round finished — check if finals
+    const winners = nextRounds[bracket.roundIndex].map(m => m.winner);
+    if (winners.length === 1) {
+      const semiRound = bracket.totalRounds >= 2 ? nextRounds[bracket.totalRounds - 2] : [];
+      const semifinalists = semiRound
+        .map(m => (m.winner === m.a ? m.b : m.a))
+        .filter(Boolean);
+      return {
+        ...bracket,
+        rounds: nextRounds,
+        eliminations: nextEliminations,
+        champion: winners[0],
+        runnerUp: loserKey,
+        semifinalists
+      };
+    }
+
+    // Build next round
+    const upcoming = [];
+    for (let i = 0; i < winners.length; i += 2) {
+      upcoming.push({ a: winners[i], b: winners[i + 1], winner: null });
+    }
+    return {
+      ...bracket,
+      rounds: [...nextRounds, upcoming],
+      roundIndex: bracket.roundIndex + 1,
+      matchIndex: 0,
+      eliminations: nextEliminations
+    };
+  }
+
+  function bracketToScores(bracket) {
+    if (!bracket || !bracket.champion) return {};
+    const scores = {};
+    scores[bracket.champion] = 10;
+    if (bracket.runnerUp) scores[bracket.runnerUp] = 9;
+    const lastRoundIdx = bracket.totalRounds - 1;
+    for (const elim of bracket.eliminations || []) {
+      if (elim.key === bracket.runnerUp) continue;
+      const roundsFromFinal = lastRoundIdx - elim.roundIndex;
+      // Semifinal loser -> 8, QF -> 7, R16 -> 6, R32 -> 5
+      scores[elim.key] = Math.max(5, 9 - roundsFromFinal);
+    }
+    return scores;
+  }
+
   // ---- COMPACT URL SHARE CODEC (#hotness?share=...) ----
+  // Supports v: 2 (152 baseline + packs + custom) AND backwards-compatible v: 1 (legacy 116 baseline)
   function toBase64Url(str) {
     const bytes = new TextEncoder().encode(str);
     let bin = '';
@@ -731,46 +1067,59 @@
     return new TextDecoder().decode(bytes);
   }
 
-  // Encodes state compactly:
-  // b = 116-char string ('0' unrated, '1'..'9', 'A'=10) for baseline entries
-  // t = top-12 ordered keys (baseline index as int or custom 'c:ID') to preserve #1-#12 tiebreak order
-  // x = array of [charId, score] for custom-added characters
-  // p = pinned badge ids (<=3), n = display name
   function encodeShareCode(state, displayName = '') {
     const chars = [];
     for (let i = 0; i < BASELINE.length; i++) {
       const sc = state.ratings[BASELINE[i].key];
       chars.push(sc === 10 ? 'A' : (sc >= 1 && sc <= 9 ? String(sc) : '0'));
     }
-    const ranked = getRankedKeys(state).slice(0, 18).map(({ key }) => {
+    const ranked = getRankedKeys(state).slice(0, 20).map(({ key }) => {
       const bIdx = BASELINE_INDEX_BY_KEY[key];
       return bIdx !== undefined ? bIdx : key;
     });
-    const customPairs = [];
-    for (const cid of state.customCharIds || []) {
-      const sc = state.ratings[`c:${cid}`];
-      if (isValidScore(sc)) customPairs.push([cid, sc]);
+    const extraPairs = [];
+    for (const [k, sc] of Object.entries(state.ratings || {})) {
+      if (!isValidScore(sc) || BASELINE_BY_KEY[k]) continue;
+      if (k.startsWith('c:')) {
+        const cid = Number(k.slice(2));
+        if (Number.isInteger(cid) && cid >= 0) extraPairs.push([cid, sc]);
+      }
     }
     const name = String(displayName || state.captainName || '').trim().slice(0, 32);
     const payload = {
-      v: 1,
+      v: 2,
       ...(name ? { n: name } : {}),
       b: chars.join(''),
       ...(ranked.length ? { t: ranked } : {}),
-      ...(customPairs.length ? { x: customPairs } : {}),
+      ...(extraPairs.length ? { x: extraPairs.slice(0, 140) } : {}),
+      ...(state.enabledPacks?.length ? { e: state.enabledPacks } : {}),
       ...(state.pinnedBadges?.length ? { p: state.pinnedBadges.slice(0, 3) } : {})
     };
     return toBase64Url(JSON.stringify(payload));
   }
 
   function decodeShareCode(code) {
-    if (typeof code !== 'string' || !code.trim() || code.length > 4000) return null;
+    if (typeof code !== 'string' || !code.trim() || code.length > 6000) return null;
     try {
       const parsed = JSON.parse(fromBase64Url(code.trim()));
-      if (!parsed || parsed.v !== 1 || typeof parsed.b !== 'string' || parsed.b.length !== BASELINE.length) return null;
+      if (!parsed || typeof parsed.b !== 'string') return null;
+
+      let baseSliceLen = 0;
+      if (parsed.v === 1 && parsed.b.length === LEGACY_BASELINE_LENGTH) {
+        baseSliceLen = LEGACY_BASELINE_LENGTH;
+      } else if (parsed.v === 2 && parsed.b.length >= LEGACY_BASELINE_LENGTH && parsed.b.length <= BASELINE.length) {
+        baseSliceLen = parsed.b.length;
+      } else {
+        return null;
+      }
+
       const ratings = {};
       const customCharIds = [];
-      for (let i = 0; i < BASELINE.length; i++) {
+      const enabledPacks = Array.isArray(parsed.e)
+        ? parsed.e.filter(pid => typeof pid === 'string' && PACK_BY_ID[pid])
+        : [];
+
+      for (let i = 0; i < baseSliceLen; i++) {
         const ch = parsed.b[i];
         const sc = ch === 'A' ? 10 : (ch >= '1' && ch <= '9' ? Number(ch) : 0);
         if (sc >= 1 && sc <= 10) {
@@ -778,12 +1127,19 @@
         }
       }
       if (Array.isArray(parsed.x)) {
-        for (const pair of parsed.x.slice(0, 120)) {
+        for (const pair of parsed.x.slice(0, 140)) {
           if (!Array.isArray(pair) || pair.length !== 2) continue;
           const cid = Number(pair[0]);
           const sc = Number(pair[1]);
           if (Number.isInteger(cid) && cid >= 0 && isValidScore(sc)) {
-            if (!BASELINE_CHAR_ID_SET.has(cid)) customCharIds.push(cid);
+            if (!BASELINE_CHAR_ID_SET.has(cid)) {
+              const packId = PACK_CHAR_TO_PACK[cid];
+              if (packId) {
+                if (!enabledPacks.includes(packId)) enabledPacks.push(packId);
+              } else {
+                customCharIds.push(cid);
+              }
+            }
             ratings[`c:${cid}`] = sc;
           }
         }
@@ -803,6 +1159,7 @@
         ratings,
         orders,
         customCharIds,
+        enabledPacks,
         pinnedBadges: Array.isArray(parsed.p) ? parsed.p : [],
         captainName: typeof parsed.n === 'string' ? parsed.n : ''
       });
@@ -869,8 +1226,13 @@
   }
 
   function computeBreakdownAnalytics(state, poolMap, poolList) {
-    const stats = computeStats(state, poolList.length);
-    const vals = Object.values(state.ratings || {}).filter(isValidScore).sort((a, b) => a - b);
+    const stats = computeStats(state, poolList);
+    const activeSet = new Set(poolList.map(x => x.key));
+    const vals = Object.entries(state.ratings || {})
+      .filter(([k, v]) => activeSet.has(k) && isValidScore(v))
+      .map(([, v]) => v)
+      .sort((a, b) => a - b);
+
     let median = null;
     if (vals.length > 0) {
       const mid = Math.floor(vals.length / 2);
@@ -878,9 +1240,8 @@
     }
     const medianText = median === null ? '—' : (Number.isInteger(median) ? String(median) : median.toFixed(1));
 
-    // Judge archetype based on rating profile
     let archetype = 'GRAND LINE EXPLORER';
-    if (stats.ratedCount >= BASELINE.length) archetype = 'MASTER OF THE 116';
+    if (stats.ratedCount >= BASELINE.length) archetype = 'GRAND LINE COMPLETIONIST';
     else if (stats.ratedCount >= 10 && stats.avg >= 8.2) archetype = 'SANJI MODE · DOWN BAD';
     else if (stats.ratedCount >= 10 && stats.avg <= 5.4) archetype = 'HARSH MARINE CRITIC';
     else if (SCORES_ASC.every(s => (stats.counts[s] || 0) > 0)) archetype = 'FULL SPECTRUM JUDGE';
@@ -888,7 +1249,6 @@
     else if (stats.ratedCount >= 25) archetype = 'GRAND LINE CONNOISSEUR';
     else if (stats.ratedCount >= 5) archetype = 'GRAND LINE JUDGE';
 
-    // Saga average breakdown
     const sagaMap = Object.create(null);
     for (const [k, sc] of Object.entries(state.ratings || {})) {
       if (!isValidScore(sc) || !poolMap[k]) continue;
@@ -966,7 +1326,7 @@
     }
   }
 
-  function resolvePool(state, charactersById) {
+  function resolvePool(state, charactersById, opts = {}) {
     const map = Object.create(null);
     const list = [];
     for (const base of BASELINE) {
@@ -976,8 +1336,11 @@
         articleOrder: base.articleOrder,
         charId: base.charId,
         char: char || null,
-        name: char ? char.name : base.name,
+        name: base.displayNameOverride || (char ? char.name : base.name),
         alias: base.alias,
+        variantGroup: base.variantGroup,
+        variantTag: base.variantTag,
+        isAgeVariant: base.isAgeVariant,
         saga: char ? char.saga : (base.saga || 'One Piece'),
         crew: char ? char.crew : (base.crew || '—'),
         race: char ? char.race : (base.race || 'Human'),
@@ -985,11 +1348,52 @@
         portrait: base.portrait,
         isBaseline: true,
         isExtra: base.isExtra,
-        isCustom: false
+        isCustom: false,
+        packId: null,
+        packLabel: null
       };
       map[entry.key] = entry;
       list.push(entry);
     }
+
+    const packsToResolve = opts.includeAllPacks
+      ? PACKS.map(p => p.id)
+      : (Array.isArray(state.enabledPacks) ? state.enabledPacks : []);
+
+    for (const pid of packsToResolve) {
+      const pack = PACK_BY_ID[pid];
+      if (!pack) continue;
+      for (const cid of pack.charIds) {
+        const char = charactersById ? charactersById[cid] : null;
+        if (!char) continue;
+        const key = `c:${cid}`;
+        if (map[key]) continue;
+        const entry = {
+          key,
+          articleOrder: 500 + cid,
+          charId: cid,
+          char,
+          name: char.name,
+          alias: null,
+          variantGroup: null,
+          variantTag: null,
+          isAgeVariant: false,
+          saga: char.saga || 'One Piece',
+          crew: char.crew || '—',
+          race: char.race || 'Human',
+          role: char.note || '',
+          portrait: null,
+          isBaseline: false,
+          isExtra: false,
+          isCustom: false,
+          packId: pack.id,
+          packLabel: pack.shortLabel
+        };
+        map[key] = entry;
+        list.push(entry);
+      }
+    }
+
     for (const cid of state.customCharIds || []) {
       const char = charactersById ? charactersById[cid] : null;
       if (!char) continue;
@@ -997,11 +1401,14 @@
       if (map[key]) continue;
       const entry = {
         key,
-        articleOrder: 1000 + cid,
+        articleOrder: 2000 + cid,
         charId: cid,
         char,
         name: char.name,
         alias: null,
+        variantGroup: null,
+        variantTag: null,
+        isAgeVariant: false,
         saga: char.saga || 'One Piece',
         crew: char.crew || '—',
         race: char.race || 'Human',
@@ -1009,7 +1416,9 @@
         portrait: null,
         isBaseline: false,
         isExtra: false,
-        isCustom: true
+        isCustom: true,
+        packId: null,
+        packLabel: null
       };
       map[key] = entry;
       list.push(entry);
@@ -1017,8 +1426,8 @@
     return { list, map };
   }
 
-  function formatSummaryText(state, poolMap, poolSize) {
-    const stats = computeStats(state, poolSize);
+  function formatSummaryText(state, poolMap, poolOrSize) {
+    const stats = computeStats(state, poolOrSize);
     const who = state.captainName ? `${state.captainName}'s ` : '';
     const pinnedLabels = (state.pinnedBadges || [])
       .map(id => BADGE_BY_ID[id])
@@ -1049,8 +1458,8 @@
     return lines.join('\n').trim();
   }
 
-  function formatDiscordPost(state, poolMap, poolSize, shareUrl = '') {
-    const stats = computeStats(state, poolSize);
+  function formatDiscordPost(state, poolMap, poolOrSize, shareUrl = '') {
+    const stats = computeStats(state, poolOrSize);
     const who = state.captainName ? `**${state.captainName}'s** ` : '';
     const pinnedLabels = (state.pinnedBadges || [])
       .map(id => BADGE_BY_ID[id])
@@ -1071,7 +1480,7 @@
         lines.push(`${medal} **${poolMap[r.key].name}** — \`${r.score}/10\``);
       });
     } else {
-      lines.push('_No ratings yet — jump in and rank all 116!_');
+      lines.push(`_No ratings yet — jump in and rank all ${BASELINE.length}!_`);
     }
     if (shareUrl) {
       lines.push('', `🔗 **Compare your taste with mine:** ${shareUrl}`);
@@ -1111,6 +1520,13 @@
     }
   }
 
+  function resolveSagaBg(sagaColors, saga) {
+    const c = sagaColors && saga ? sagaColors[saga] : null;
+    if (Array.isArray(c) && c[1]) return c[1];
+    if (typeof c === 'string' && c) return c;
+    return '#2b596e';
+  }
+
   // ---- REACT VIEW ----
   function HotnessRankerView(props) {
     const React = global.React;
@@ -1127,21 +1543,24 @@
     } = props || {};
 
     const [state, setState] = useState(() => loadState());
-    const [subView, setSubView] = useState('judge'); // 'judge' | 'board' | 'duel' | 'badges' | 'roster'
+    const [subView, setSubView] = useState('judge'); // 'judge' | 'board' | 'duel' | 'bracket' | 'crew' | 'badges' | 'roster'
     const [queueOrder, setQueueOrder] = useState(() => BASELINE.map(b => b.key));
-    const [queueFilter, setQueueFilter] = useState('all'); // 'all' | 'canon' | 'extras'
-    const [badgeFocus, setBadgeFocus] = useState(null); // { badgeId, title, keys: Set }
+    const [queueFilter, setQueueFilter] = useState('all'); // 'all' | 'canon' | 'variants' | 'extras' | 'packs'
+    const [badgeFocus, setBadgeFocus] = useState(null);
     const [historyStack, setHistoryStack] = useState([]);
+    const [sessionVisited, setSessionVisited] = useState([]);
+    const [revisitIdx, setRevisitIdx] = useState(null);
     const [lastPulse, setLastPulse] = useState(null);
     const [noteDraft, setNoteDraft] = useState('');
     const [editingKey, setEditingKey] = useState(null);
+    const [zoomEntry, setZoomEntry] = useState(null);
     const [dragInfo, setDragInfo] = useState(null);
     const [dropTarget, setDropTarget] = useState(null);
     const [unrankedOpen, setUnrankedOpen] = useState(false);
     const [unrankedQuery, setUnrankedQuery] = useState('');
 
     // Badges UI state
-    const [badgeFilter, setBadgeFilter] = useState('all'); // 'all' | 'earned' | 'progress'
+    const [badgeFilter, setBadgeFilter] = useState('all');
     const [selectedBadgeId, setSelectedBadgeId] = useState(null);
     const [badgeToast, setBadgeToast] = useState(null);
     const prevEarnedRef = useRef(null);
@@ -1150,6 +1569,10 @@
     const [sharedFriend, setSharedFriend] = useState(() => readShareParamFromHash());
     const [shareDrawerOpen, setShareDrawerOpen] = useState(false);
     const [shareFriendFullOpen, setShareFriendFullOpen] = useState(false);
+
+    // PNG Preview Modal state
+    const [pngPreview, setPngPreview] = useState(null);
+    const [pngCopyMsg, setPngCopyMsg] = useState('');
 
     // Roster & Share state
     const [rosterQuery, setRosterQuery] = useState('');
@@ -1160,8 +1583,22 @@
     const [pngBusy, setPngBusy] = useState(false);
     const importInputRef = useRef(null);
 
-    // Duel state
+    // Duel & Bracket Cup state
     const [duelState, setDuelState] = useState(null);
+    const [bracketSize, setBracketSize] = useState(16);
+    const [bracketSource, setBracketSource] = useState('pool'); // 'pool' | 'top' | 'unrated' | 'variants'
+    const [bracketState, setBracketState] = useState(null);
+    const [bracketApplied, setBracketApplied] = useState(false);
+
+    // Crew Consensus state
+    const [crewSummary, setCrewSummary] = useState(null);
+    const [crewLoading, setCrewLoading] = useState(false);
+    const [crewError, setCrewError] = useState('');
+    const [crewStatus, setCrewStatus] = useState('');
+    const [crewPublishing, setCrewPublishing] = useState(false);
+    const [myCrewSubId, setMyCrewSubId] = useState(() => {
+      try { return (global.localStorage && global.localStorage.getItem(CREW_SUB_ID_KEY)) || ''; } catch { return ''; }
+    });
 
     // Persist state cleanly
     useEffect(() => {
@@ -1180,17 +1617,34 @@
 
     const { list: poolList, map: poolMap } = useMemo(
       () => resolvePool(state, charactersById),
-      [state.customCharIds, charactersById]
+      [state.customCharIds, state.enabledPacks, charactersById]
     );
 
+    // Universal lookup map (includes all packs + custom + any friend/crew IDs) for Crew Consensus & Friend Compare
+    const universalMap = useMemo(() => {
+      const extraIds = new Set(state.customCharIds || []);
+      if (sharedFriend && sharedFriend.state) {
+        for (const cid of sharedFriend.state.customCharIds || []) extraIds.add(cid);
+        for (const k of Object.keys(sharedFriend.state.ratings || {})) {
+          if (k.startsWith('c:')) extraIds.add(Number(k.slice(2)));
+        }
+      }
+      if (crewSummary && Array.isArray(crewSummary.leaderboard)) {
+        for (const row of crewSummary.leaderboard) {
+          if (row.key && row.key.startsWith('c:')) extraIds.add(Number(row.key.slice(2)));
+        }
+      }
+      return resolvePool({ ...state, customCharIds: [...extraIds] }, charactersById, { includeAllPacks: true }).map;
+    }, [state, sharedFriend, crewSummary, charactersById]);
+
     const stats = useMemo(
-      () => computeStats(state, poolList.length),
-      [state.ratings, poolList.length]
+      () => computeStats(state, poolList),
+      [state.ratings, poolList]
     );
 
     const badgeResults = useMemo(
       () => evaluateBadges(state, poolList, poolMap),
-      [state.ratings, state.customCharIds, state.duelsCompleted, poolList, poolMap]
+      [state.ratings, state.customCharIds, state.enabledPacks, state.duelsCompleted, state.bracketsCompleted, state.publishedToCrew, poolList, poolMap]
     );
 
     const earnedBadgeIds = useMemo(
@@ -1212,14 +1666,12 @@
       }
     }, [earnedBadgeIds, badgeResults]);
 
-    // Auto-clear badge toast after 7s
     useEffect(() => {
       if (!badgeToast) return;
       const t = setTimeout(() => setBadgeToast(null), 7000);
       return () => clearTimeout(t);
     }, [badgeToast]);
 
-    // Effective pinned badges (only earned ones)
     const activePinnedBadges = useMemo(() => {
       const earnedSet = new Set(earnedBadgeIds);
       return (state.pinnedBadges || [])
@@ -1227,29 +1679,139 @@
         .map(id => BADGE_BY_ID[id]);
     }, [state.pinnedBadges, earnedBadgeIds]);
 
+    // Crew Consensus fetch
+    const fetchCrewSummary = useCallback(async () => {
+      setCrewLoading(true);
+      setCrewError('');
+      try {
+        const res = await fetch('/api/hotness/summary', { headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        setCrewSummary(data);
+      } catch (err) {
+        setCrewError('Crew Consensus server is unavailable right now (your local rankings are still safely saved).');
+      } finally {
+        setCrewLoading(false);
+      }
+    }, []);
+
+    useEffect(() => {
+      if (subView === 'crew' && !crewSummary && !crewLoading) {
+        fetchCrewSummary();
+      }
+    }, [subView, crewSummary, crewLoading, fetchCrewSummary]);
+
+    async function handlePublishToCrew() {
+      if (crewPublishing) return;
+      if (Object.keys(state.ratings || {}).length < 1) {
+        setCrewStatus('Rate at least 1 character (1–10) before publishing to Crew Consensus!');
+        return;
+      }
+      setCrewPublishing(true);
+      setCrewStatus('Publishing your 1–10 Hotness list to Crew Consensus…');
+      setCrewError('');
+      try {
+        const existingToken = global.localStorage ? global.localStorage.getItem(CREW_TOKEN_KEY) : null;
+        const rankedTop = getRankedKeys(state).slice(0, 25).map(r => r.key);
+        const res = await fetch('/api/hotness/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            editToken: existingToken || undefined,
+            displayName: state.captainName || 'Anonymous Pirate',
+            ratings: state.ratings,
+            pinnedBadges: activePinnedBadges.map(b => b.id),
+            topOrder: rankedTop
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        try {
+          if (global.localStorage) {
+            global.localStorage.setItem(CREW_TOKEN_KEY, data.editToken);
+            global.localStorage.setItem(CREW_SUB_ID_KEY, data.id);
+          }
+        } catch { /* ignore */ }
+        setMyCrewSubId(data.id);
+        setState(prev => ({ ...prev, publishedToCrew: true }));
+        setCrewStatus(`Published ${data.ratedCount} ratings as "${data.displayName}" (Avg ${data.avgScore}/10)!`);
+        await fetchCrewSummary();
+      } catch (err) {
+        setCrewError(`Could not publish: ${err && err.message ? err.message : 'network error'}`);
+        setCrewStatus('');
+      } finally {
+        setCrewPublishing(false);
+      }
+    }
+
+    async function handleDeleteMyCrewSubmission() {
+      if (!myCrewSubId) return;
+      if (!global.confirm('Remove your published 1–10 list from the Crew Consensus leaderboard? Your local browser save will stay intact.')) return;
+      try {
+        const existingToken = global.localStorage ? global.localStorage.getItem(CREW_TOKEN_KEY) : null;
+        const res = await fetch(`/api/hotness/submissions/${encodeURIComponent(myCrewSubId)}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ editToken: existingToken })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        try {
+          if (global.localStorage) {
+            global.localStorage.removeItem(CREW_TOKEN_KEY);
+            global.localStorage.removeItem(CREW_SUB_ID_KEY);
+          }
+        } catch { /* ignore */ }
+        setMyCrewSubId('');
+        setCrewStatus('Removed your submission from Crew Consensus.');
+        await fetchCrewSummary();
+      } catch (err) {
+        setCrewError(`Could not remove submission: ${err && err.message ? err.message : 'error'}`);
+      }
+    }
+
+    function openCrewMemberCompare(sub) {
+      if (!sub || !sub.ratings) return;
+      const orders = {};
+      for (const s of SCORES_DESC) orders[String(s)] = [];
+      for (const k of sub.topOrder || []) {
+        const sc = sub.ratings[k];
+        if (isValidScore(sc) && !orders[String(sc)].includes(k)) {
+          orders[String(sc)].push(k);
+        }
+      }
+      const friendValidated = validate({
+        ratings: sub.ratings,
+        orders,
+        pinnedBadges: sub.pinnedBadges || [],
+        captainName: sub.displayName || 'Crew Member'
+      });
+      setSharedFriend({
+        captainName: sub.displayName || 'Crew Member',
+        state: friendValidated
+      });
+      setShareFriendFullOpen(false);
+      try { global.scrollTo({ top: 0, behavior: 'smooth' }); } catch { /* ignore */ }
+    }
+
     // Friend pool & comparison
     const friendCompare = useMemo(() => {
       if (!sharedFriend) return null;
-      const mergedState = {
-        ...state,
-        customCharIds: [...new Set([...(state.customCharIds || []), ...(sharedFriend.state.customCharIds || [])])]
-      };
-      const { map: combinedMap } = resolvePool(mergedState, charactersById);
-      const friendStats = computeStats(sharedFriend.state, BASELINE.length + sharedFriend.state.customCharIds.length);
-      const friendRanked = getRankedKeys(sharedFriend.state).filter(r => combinedMap[r.key]);
-      const comparison = compareHotnessLists(state, sharedFriend.state, combinedMap);
+      const friendStats = computeStats(sharedFriend.state, Object.keys(sharedFriend.state.ratings || {}).length || BASELINE.length);
+      const friendRanked = getRankedKeys(sharedFriend.state).filter(r => universalMap[r.key]);
+      const comparison = compareHotnessLists(state, sharedFriend.state, universalMap);
       return {
         captainName: sharedFriend.captainName,
         state: sharedFriend.state,
         stats: friendStats,
         ranked: friendRanked,
-        combinedMap,
+        combinedMap: universalMap,
         comparison,
         pinnedBadges: (sharedFriend.state.pinnedBadges || []).map(id => BADGE_BY_ID[id]).filter(Boolean)
       };
-    }, [sharedFriend, state, charactersById]);
+    }, [sharedFriend, state, universalMap]);
 
-    // Keep queueOrder synced with custom additions/removals
+    // Keep queueOrder synced with pack toggles & custom additions
     useEffect(() => {
       setQueueOrder(prev => {
         const existing = new Set(prev);
@@ -1268,8 +1830,10 @@
         const entry = poolMap[k];
         if (!entry) return false;
         if (badgeFocus && badgeFocus.keys && !badgeFocus.keys.has(k)) return false;
-        if (queueFilter === 'canon') return !entry.isExtra;
-        if (queueFilter === 'extras') return entry.isExtra;
+        if (queueFilter === 'canon') return !entry.isExtra && !entry.packId;
+        if (queueFilter === 'variants') return entry.isAgeVariant;
+        if (queueFilter === 'extras') return entry.isExtra && !entry.isAgeVariant;
+        if (queueFilter === 'packs') return Boolean(entry.packId || entry.isCustom);
         return true;
       };
       const primary = queueOrder.filter(k => matching(k) && !Object.prototype.hasOwnProperty.call(state.ratings, k) && !skipSet.has(k));
@@ -1277,7 +1841,8 @@
       return [...primary, ...deferred];
     }, [queueOrder, queueFilter, badgeFocus, state.ratings, state.skipped, poolMap]);
 
-    const currentKey = unratedQueue[0] || null;
+    const isRevisiting = revisitIdx !== null && sessionVisited[revisitIdx] && poolMap[sessionVisited[revisitIdx]];
+    const currentKey = isRevisiting ? sessionVisited[revisitIdx] : (unratedQueue[0] || null);
     const currentEntry = currentKey ? poolMap[currentKey] : null;
 
     useEffect(() => {
@@ -1299,32 +1864,61 @@
       });
       if (score !== null && score !== undefined) {
         setLastPulse({ key: entryKey, score, ts: Date.now() });
+        setSessionVisited(prev => {
+          const filtered = prev.filter(k => k !== entryKey);
+          return [...filtered.slice(-39), entryKey];
+        });
+        // If revisiting, step forward towards live queue
+        setRevisitIdx(prevIdx => {
+          if (prevIdx === null) return null;
+          return prevIdx + 1 >= sessionVisited.length ? null : prevIdx + 1;
+        });
       }
-    }, []);
+    }, [sessionVisited.length]);
 
     const handleSkip = useCallback((entryKey) => {
       if (!entryKey) return;
+      if (revisitIdx !== null) {
+        setRevisitIdx(prev => (prev + 1 >= sessionVisited.length ? null : prev + 1));
+        return;
+      }
       setState(prev => {
         setHistoryStack(h => [...h.slice(-29), prev]);
         return skipEntry(prev, entryKey);
       });
       setQueueOrder(prev => [...prev.filter(k => k !== entryKey), entryKey]);
-    }, []);
+    }, [revisitIdx, sessionVisited.length]);
+
+    const handleStepPrev = useCallback(() => {
+      if (!sessionVisited.length) return;
+      setRevisitIdx(prev => {
+        if (prev === null) return sessionVisited.length - 1;
+        return Math.max(0, prev - 1);
+      });
+    }, [sessionVisited.length]);
+
+    const handleStepNext = useCallback(() => {
+      if (revisitIdx === null) return;
+      setRevisitIdx(prev => (prev + 1 >= sessionVisited.length ? null : prev + 1));
+    }, [revisitIdx, sessionVisited.length]);
 
     const handleUndo = useCallback(() => {
       setHistoryStack(prev => {
         if (!prev.length) return prev;
         const last = prev[prev.length - 1];
         setState(last);
+        setRevisitIdx(null);
         return prev.slice(0, -1);
       });
     }, []);
 
     const handleShuffle = useCallback(() => {
+      setRevisitIdx(null);
       setQueueOrder(prev => shuffleArray(prev));
     }, []);
 
     const handleResetOrder = useCallback(() => {
+      setRevisitIdx(null);
       setQueueOrder(poolList.map(x => x.key));
     }, [poolList]);
 
@@ -1339,18 +1933,77 @@
       }
     }, [state]);
 
-    // Keyboard shortcuts for Judge & Duel
+    // Bracket launch helper
+    function launchBracket(sizeOverride = null) {
+      const sz = sizeOverride || bracketSize;
+      let candidates = [];
+      if (bracketSource === 'top') {
+        candidates = getRankedKeys(state).map(r => r.key).filter(k => poolMap[k]);
+        if (candidates.length < sz) {
+          const rest = shuffleArray(poolList.map(x => x.key).filter(k => !candidates.includes(k)));
+          candidates = [...candidates, ...rest];
+        }
+      } else if (bracketSource === 'unrated') {
+        candidates = shuffleArray(poolList.filter(x => !state.ratings[x.key]).map(x => x.key));
+      } else if (bracketSource === 'variants') {
+        const vKeys = poolList.filter(x => x.isAgeVariant).map(x => x.key);
+        const fill = shuffleArray(poolList.filter(x => !x.isAgeVariant).map(x => x.key));
+        candidates = [...shuffleArray(vKeys), ...fill];
+      } else {
+        candidates = shuffleArray(poolList.map(x => x.key));
+      }
+      const next = createBracket(candidates, sz, { shuffle: bracketSource !== 'top' });
+      if (!next) {
+        setCopyNotice(`Need at least ${sz} characters in this filter to start a ${sz}-character bracket.`);
+        return;
+      }
+      setBracketState(next);
+      setBracketApplied(false);
+    }
+
+    function handlePickBracket(side) {
+      setBracketState(prev => {
+        if (!prev || prev.champion) return prev;
+        const next = pickBracketWinner(prev, side);
+        if (next && next.champion && !prev.champion) {
+          setState(s => ({
+            ...s,
+            bracketsCompleted: (Number(s.bracketsCompleted) || 0) + 1,
+            lastBracketChampion: next.champion
+          }));
+        }
+        return next;
+      });
+    }
+
+    function handleApplyBracketScores() {
+      if (!bracketState || !bracketState.champion) return;
+      const mapped = bracketToScores(bracketState);
+      setState(prev => {
+        let next = prev;
+        for (const [k, sc] of Object.entries(mapped)) {
+          next = setScore(next, k, sc);
+        }
+        return next;
+      });
+      setBracketApplied(true);
+      setCopyNotice(`Applied 1–10 Hotness scores for all ${Object.keys(mapped).length} bracket entrants!`);
+    }
+
+    // Keyboard shortcuts for Judge, Duel & Bracket Cup
     useEffect(() => {
       const onKeyDown = (ev) => {
         if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
         const tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target && ev.target.isContentEditable)) return;
 
-        if (editingKey || selectedBadgeId) {
+        if (editingKey || selectedBadgeId || zoomEntry || pngPreview) {
           if (ev.key === 'Escape') {
             ev.preventDefault();
             setEditingKey(null);
             setSelectedBadgeId(null);
+            setZoomEntry(null);
+            setPngPreview(null);
           }
           return;
         }
@@ -1371,6 +2024,12 @@
           } else if (ev.key === 'r' || ev.key === 'R') {
             ev.preventDefault();
             handleShuffle();
+          } else if (ev.key === 'ArrowLeft' || ev.key === '[') {
+            ev.preventDefault();
+            handleStepPrev();
+          } else if (ev.key === 'ArrowRight' || ev.key === ']') {
+            ev.preventDefault();
+            handleStepNext();
           }
         } else if (subView === 'duel' && duelState) {
           if (ev.key === 'ArrowLeft' || ev.key === '1') {
@@ -1380,11 +2039,19 @@
             ev.preventDefault();
             pickDuelWinner('candidate');
           }
+        } else if (subView === 'bracket' && bracketState && !bracketState.champion) {
+          if (ev.key === 'ArrowLeft' || ev.key === '1') {
+            ev.preventDefault();
+            handlePickBracket('a');
+          } else if (ev.key === 'ArrowRight' || ev.key === '2') {
+            ev.preventDefault();
+            handlePickBracket('b');
+          }
         }
       };
       global.addEventListener('keydown', onKeyDown);
       return () => global.removeEventListener('keydown', onKeyDown);
-    }, [subView, currentEntry, editingKey, selectedBadgeId, noteDraft, duelState, applyScore, handleSkip, handleUndo, handleShuffle]);
+    }, [subView, currentEntry, editingKey, selectedBadgeId, zoomEntry, pngPreview, noteDraft, duelState, bracketState, applyScore, handleSkip, handleUndo, handleShuffle, handleStepPrev, handleStepNext]);
 
     // ---- DUEL HELPERS ----
     function startDuel(score) {
@@ -1482,10 +2149,10 @@
       return null;
     };
 
-    // ---- PORTRAIT RENDERER (ROSTER + EXTRA WEBP) ----
+    // ---- PORTRAIT RENDERER (ROSTER + EXTRA/VARIANT WEBP) ----
     function renderEntryPortrait(entry, size, opts = {}) {
       const rounded = opts.rounded !== undefined ? opts.rounded : 8;
-      if (entry.char && PortraitComponent) {
+      if (entry.char && !entry.portrait && PortraitComponent) {
         return e(PortraitComponent, {
           char: entry.char,
           size,
@@ -1495,7 +2162,7 @@
       }
       const style = {
         width: size,
-        height: opts.tall ? Math.round(size * 1.2) : size,
+        height: opts.tall ? Math.round(size * 1.15) : size,
         borderRadius: rounded,
         overflow: 'hidden',
         flex: 'none',
@@ -1530,7 +2197,51 @@
       );
     }
 
-    // ---- COMPLETE BREAKDOWN SCORECARD PNG (1280px wide, dynamic full breakdown) ----
+    // ---- LIVE PNG PREVIEW MODAL HELPER ----
+    async function openCanvasPreview(canvas, title, filename) {
+      const dataUrl = canvas.toDataURL('image/png');
+      const blob = await new Promise(resolve => {
+        try { canvas.toBlob(b => resolve(b || null), 'image/png'); } catch { resolve(null); }
+      });
+      setPngCopyMsg('');
+      setPngPreview({
+        title,
+        filename,
+        dataUrl,
+        blob,
+        width: canvas.width,
+        height: canvas.height
+      });
+    }
+
+    async function handleCopyPreviewImage() {
+      if (!pngPreview || !pngPreview.blob) {
+        setPngCopyMsg('Click Download PNG to save the image directly.');
+        return;
+      }
+      try {
+        if (!global.navigator || !global.navigator.clipboard || typeof global.ClipboardItem === 'undefined') {
+          throw new Error('Clipboard image API unavailable in this browser');
+        }
+        await global.navigator.clipboard.write([new global.ClipboardItem({ 'image/png': pngPreview.blob })]);
+        setPngCopyMsg('Copied PNG image to clipboard — paste straight into Discord or Messages!');
+      } catch {
+        setPngCopyMsg('Browser blocked direct image copy — use Download PNG below.');
+      }
+    }
+
+    function handleDownloadPreviewImage() {
+      if (!pngPreview || !pngPreview.dataUrl) return;
+      const a = document.createElement('a');
+      a.href = pngPreview.dataUrl;
+      a.download = pngPreview.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setPngCopyMsg(`Downloaded ${pngPreview.filename}!`);
+    }
+
+    // ---- COMPLETE BREAKDOWN SCORECARD PNG (1280px wide, opens Live Preview Modal) ----
     async function exportScorecardPng() {
       if (pngBusy) return;
       if (stats.ratedCount === 0) {
@@ -1545,7 +2256,6 @@
         const PAD = 40;
         const INNER_W = W - PAD * 2;
 
-        // Pre-compute dynamic height for Complete 10->1 Breakdown Rows
         const TILE = 74;
         const TGAP = 7;
         const TLABEL_W = 86;
@@ -1574,7 +2284,6 @@
         canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        // Helper for drawing a cover-cropped portrait cleanly
         const drawCoverPortrait = (img, x, y, w, h, radius = 6) => {
           ctx.fillStyle = '#091720';
           ctx.beginPath();
@@ -1595,7 +2304,6 @@
           }
         };
 
-        // Cache loaded images so Top 5 / Bottom 3 / 10->1 rows only decode each portrait once
         const imgCache = new Map();
         const getImg = async (entry) => {
           if (!entry) return null;
@@ -1605,7 +2313,6 @@
           return loaded;
         };
 
-        // Deep Grand Line crimson-ocean backdrop
         const bgGrad = ctx.createLinearGradient(0, 0, W, H);
         bgGrad.addColorStop(0, '#0c202c');
         bgGrad.addColorStop(0.5, '#153142');
@@ -1613,7 +2320,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
-        // Engraved brass double frame
         ctx.strokeStyle = 'rgba(223, 192, 124, 0.52)';
         ctx.lineWidth = 3;
         ctx.strokeRect(14, 14, W - 28, H - 28);
@@ -1621,8 +2327,6 @@
         ctx.lineWidth = 1;
         ctx.strokeRect(22, 22, W - 44, H - 44);
 
-        // ---- 1. HEADER & IDENTITY ----
-        // Measure pinned badges on top right first so title NEVER collides with them
         const pinsToDraw = activePinnedBadges.length ? activePinnedBadges : earnedBadges.slice(0, 3);
         let px = W - PAD;
         ctx.font = '700 12.5px system-ui, sans-serif';
@@ -1659,9 +2363,7 @@
         ctx.font = '700 13px system-ui, sans-serif';
         ctx.fillText(`1–10 SCALE · ARCHETYPE: ${bk.archetype} · ${earnedBadges.length}/${BADGES.length} BADGES`, PAD, 96);
 
-        // ---- 2. FULL ANALYTICS STRIP (Stats + 1->10 Histogram + Top Sagas) ----
         const ay = HEADER_H;
-        // Left: 5 compact stat boxes (2 rows or 1 compact block)
         const statW = 330;
         ctx.fillStyle = 'rgba(10, 24, 34, 0.72)';
         ctx.strokeStyle = 'rgba(223, 192, 124, 0.3)';
@@ -1688,7 +2390,6 @@
           ctx.fillText(si.label, PAD + si.x, ay + si.y + 16);
         }
 
-        // Middle: 1 -> 10 Score Distribution Histogram
         const histX = PAD + statW + 14;
         const histW = 508;
         ctx.fillStyle = 'rgba(10, 24, 34, 0.72)';
@@ -1732,7 +2433,6 @@
         });
         ctx.textAlign = 'left';
 
-        // Right: Top Favorite Sagas / Eras Breakdown
         const sagaX = histX + histW + 14;
         const sagaW = W - PAD - sagaX;
         ctx.fillStyle = 'rgba(10, 24, 34, 0.72)';
@@ -1765,7 +2465,6 @@
           ctx.textAlign = 'left';
         });
 
-        // ---- 3. PODIUM: CROWNED TOP 5 + COLDEST TAKES (BOTTOM 3) ----
         const py = ay + ANALYTICS_H;
         ctx.fillStyle = '#f8ebd0';
         ctx.font = '700 14px system-ui, sans-serif';
@@ -1791,7 +2490,6 @@
           const img = await getImg(entry);
           drawCoverPortrait(img, cx + 7, cy + 7, cardW - 14, 198, 7);
 
-          // Rank pill
           ctx.fillStyle = i === 0 ? '#b81d33' : 'rgba(10, 22, 30, 0.88)';
           ctx.beginPath();
           ctx.roundRect(cx + 12, cy + 12, 34, 22, 5);
@@ -1801,7 +2499,6 @@
           ctx.textAlign = 'center';
           ctx.fillText(`#${i + 1}`, cx + 29, cy + 27);
 
-          // Score pill
           const sm = SCORE_META[item.score];
           ctx.fillStyle = sm.bg;
           ctx.beginPath();
@@ -1812,8 +2509,8 @@
           ctx.textAlign = 'left';
 
           ctx.fillStyle = '#fff6e4';
-          ctx.font = 'bold 15px Georgia, serif';
-          const shortName = entry.name.length > 16 ? entry.name.slice(0, 15) + '…' : entry.name;
+          ctx.font = 'bold 14.5px Georgia, serif';
+          const shortName = entry.name.length > 17 ? entry.name.slice(0, 16) + '…' : entry.name;
           ctx.fillText(shortName, cx + 9, cy + 228);
 
           ctx.fillStyle = '#9db5b4';
@@ -1828,7 +2525,6 @@
           }
         }
 
-        // Right column: Coldest Takes (Bottom 3)
         const coldX = PAD + 5 * (cardW + cardGap) + 8;
         const coldW = W - PAD - coldX;
         ctx.fillStyle = '#a9c7d9';
@@ -1866,7 +2562,7 @@
             ctx.textAlign = 'left';
 
             ctx.fillStyle = '#f5ebd6';
-            ctx.font = 'bold 15px Georgia, serif';
+            ctx.font = 'bold 14.5px Georgia, serif';
             const nm = entry.name.length > 18 ? entry.name.slice(0, 17) + '…' : entry.name;
             ctx.fillText(nm, coldX + 92, ry + 28);
             ctx.fillStyle = '#9db5b4';
@@ -1875,7 +2571,6 @@
           }
         }
 
-        // ---- 4. COMPLETE 10 -> 1 TIER BREAKDOWN ROWS ----
         const by = py + PODIUM_H;
         ctx.fillStyle = '#f8ebd0';
         ctx.font = '700 14px system-ui, sans-serif';
@@ -1892,7 +2587,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // Left score column
           ctx.fillStyle = r.meta.bg;
           ctx.beginPath();
           ctx.roundRect(PAD, ry, TLABEL_W, r.h, [8, 0, 0, 8]);
@@ -1925,7 +2619,6 @@
           }
         }
 
-        // ---- 5. EARNED BADGES STRIP ----
         if (earnedBadges.length > 0) {
           const bsy = H - FOOTER_H - BADGE_STRIP_H + 6;
           ctx.fillStyle = '#dfc07c';
@@ -1950,7 +2643,6 @@
           }
         }
 
-        // ---- 6. FOOTER ----
         ctx.fillStyle = 'rgba(223, 192, 124, 0.72)';
         ctx.font = '600 12.5px system-ui, sans-serif';
         ctx.fillText(
@@ -1959,14 +2651,12 @@
           H - 28
         );
 
-        const url = canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `one-piece-hotness-breakdown-${new Date().toISOString().slice(0, 10)}.png`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setCopyNotice(`Downloaded Complete Breakdown Scorecard PNG (${W}×${H})!`);
+        await openCanvasPreview(
+          canvas,
+          'Complete Breakdown Scorecard PNG',
+          `one-piece-hotness-breakdown-${new Date().toISOString().slice(0, 10)}.png`
+        );
+        setCopyNotice('');
       } catch (err) {
         setCopyNotice(`Scorecard export failed: ${err && err.message ? err.message : 'unknown error'}`);
       } finally {
@@ -1974,7 +2664,7 @@
       }
     }
 
-    // ---- FULL 10 -> 1 TIER CHART PNG ----
+    // ---- FULL 10 -> 1 TIER CHART PNG (opens Live Preview Modal) ----
     async function exportPngChart() {
       if (pngBusy) return;
       setPngBusy(true);
@@ -2077,16 +2767,117 @@
           }
         }
 
-        const url = canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `one-piece-hotness-1-to-10-${new Date().toISOString().slice(0, 10)}.png`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setCopyNotice('Downloaded 10→1 PNG chart!');
+        await openCanvasPreview(
+          canvas,
+          '10 → 1 Tier Chart PNG',
+          `one-piece-hotness-1-to-10-${new Date().toISOString().slice(0, 10)}.png`
+        );
+        setCopyNotice('');
       } catch (err) {
         setCopyNotice(`PNG export failed: ${err && err.message ? err.message : 'unknown error'}`);
+      } finally {
+        setPngBusy(false);
+      }
+    }
+
+    // ---- BRACKET CUP CHAMPION PNG (1200x675, opens Live Preview Modal) ----
+    async function exportBracketPng() {
+      if (pngBusy || !bracketState || !bracketState.champion) return;
+      setPngBusy(true);
+      try {
+        const W = 1200;
+        const H = 675;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#0c202c');
+        bg.addColorStop(0.55, '#193547');
+        bg.addColorStop(1, '#2b1322');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = '#dfc07c';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(18, 18, W - 36, H - 36);
+
+        const who = state.captainName ? `${state.captainName.toUpperCase()}’S ` : '';
+        ctx.fillStyle = '#dfc07c';
+        ctx.font = '700 14px system-ui, sans-serif';
+        ctx.fillText(`🏆 ${bracketState.size}-CHARACTER KNOCKOUT TOURNAMENT`, 48, 62);
+        ctx.fillStyle = '#fff5e0';
+        ctx.font = 'bold 34px Georgia, serif';
+        ctx.fillText(`${who}ONE PIECE HOTNESS CUP CHAMPION`, 48, 104);
+
+        const drawCard = async (entry, x, y, w, h, badgeLabel, accent) => {
+          if (!entry) return;
+          ctx.fillStyle = 'rgba(10, 24, 34, 0.88)';
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, 14);
+          ctx.fill();
+          ctx.stroke();
+
+          const img = await loadCanvasImage(getPortraitSrc(entry));
+          const imgH = h - 92;
+          ctx.fillStyle = '#08151d';
+          ctx.beginPath();
+          ctx.roundRect(x + 10, y + 10, w - 20, imgH, 10);
+          ctx.fill();
+          if (img && img.naturalWidth > 0) {
+            const sc = Math.max((w - 20) / img.naturalWidth, imgH / img.naturalHeight);
+            const dw = img.naturalWidth * sc;
+            const dh = img.naturalHeight * sc;
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(x + 10, y + 10, w - 20, imgH, 10);
+            ctx.clip();
+            ctx.drawImage(img, x + 10 + (w - 20 - dw) / 2, y + 10 + Math.min(0, (imgH - dh) * 0.14), dw, dh);
+            ctx.restore();
+          }
+
+          ctx.fillStyle = accent;
+          ctx.beginPath();
+          ctx.roundRect(x + 18, y + 18, 128, 26, 13);
+          ctx.fill();
+          ctx.fillStyle = '#181005';
+          ctx.font = '800 12px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(badgeLabel, x + 82, y + 35);
+          ctx.textAlign = 'left';
+
+          ctx.fillStyle = '#fff6e4';
+          ctx.font = 'bold 20px Georgia, serif';
+          const nm = entry.name.length > 20 ? entry.name.slice(0, 19) + '…' : entry.name;
+          ctx.fillText(nm, x + 14, y + h - 46);
+          ctx.fillStyle = '#9db5b4';
+          ctx.font = '600 13px system-ui, sans-serif';
+          ctx.fillText((entry.saga || '').slice(0, 26), x + 14, y + h - 22);
+        };
+
+        await drawCard(universalMap[bracketState.champion], 48, 132, 340, 470, '👑 CHAMPION', '#f2c15a');
+        await drawCard(universalMap[bracketState.runnerUp], 418, 162, 270, 440, '🥈 RUNNER-UP', '#d4d9e2');
+        if (bracketState.semifinalists[0]) {
+          await drawCard(universalMap[bracketState.semifinalists[0]], 714, 196, 206, 406, '🥉 SEMIFINAL', '#d6976a');
+        }
+        if (bracketState.semifinalists[1]) {
+          await drawCard(universalMap[bracketState.semifinalists[1]], 944, 196, 206, 406, '🥉 SEMIFINAL', '#d6976a');
+        }
+
+        ctx.fillStyle = 'rgba(223, 192, 124, 0.72)';
+        ctx.font = '600 12.5px system-ui, sans-serif';
+        ctx.fillText(`One Piece Ranker · Hotness Cup (${bracketState.size}-Character Bracket) · onepiece.srv1317283.hstgr.cloud/#hotness`, 48, H - 32);
+
+        await openCanvasPreview(
+          canvas,
+          'Hotness Cup Champion PNG',
+          `one-piece-hotness-cup-${bracketState.size}-${new Date().toISOString().slice(0, 10)}.png`
+        );
+      } catch (err) {
+        setCopyNotice(`Bracket PNG export failed: ${err && err.message ? err.message : 'unknown error'}`);
       } finally {
         setPngBusy(false);
       }
@@ -2103,7 +2894,7 @@
     }
 
     async function handleCopyDiscord() {
-      const text = formatDiscordPost(state, poolMap, poolList.length, shareUrl);
+      const text = formatDiscordPost(state, poolMap, poolList, shareUrl);
       try {
         await navigator.clipboard.writeText(text);
         setCopyNotice('Copied Discord-formatted Hotness post + compare link!');
@@ -2113,7 +2904,7 @@
     }
 
     async function handleNativeShare() {
-      const text = formatDiscordPost(state, poolMap, poolList.length, '');
+      const text = formatDiscordPost(state, poolMap, poolList, '');
       if (global.navigator && typeof global.navigator.share === 'function') {
         try {
           await global.navigator.share({
@@ -2147,11 +2938,13 @@
         const sc = state.ratings[entry.key];
         if (rosterScoreFilter === 'rated' && !sc) return false;
         if (rosterScoreFilter === 'unrated' && sc) return false;
-        if (rosterScoreFilter === 'extras' && !entry.isExtra) return false;
+        if (rosterScoreFilter === 'variants' && !entry.isAgeVariant) return false;
+        if (rosterScoreFilter === 'extras' && !(entry.isExtra && !entry.isAgeVariant)) return false;
+        if (rosterScoreFilter === 'packs' && !entry.packId) return false;
         if (rosterScoreFilter === 'custom' && !entry.isCustom) return false;
         if (/^\d+$/.test(rosterScoreFilter) && sc !== Number(rosterScoreFilter)) return false;
         if (q) {
-          const hay = normalizeSearch(`${entry.name} ${entry.alias || ''} ${entry.saga || ''} ${entry.crew || ''} ${entry.role || ''}`);
+          const hay = normalizeSearch(`${entry.name} ${entry.alias || ''} ${entry.variantTag || ''} ${entry.saga || ''} ${entry.crew || ''} ${entry.role || ''}`);
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2176,12 +2969,15 @@
     const selectedBadge = selectedBadgeId ? badgeResults.find(b => b.id === selectedBadgeId) : null;
 
     const summaryText = useMemo(
-      () => formatSummaryText(state, poolMap, poolList.length),
-      [state, poolMap, poolList.length]
+      () => formatSummaryText(state, poolMap, poolList),
+      [state, poolMap, poolList]
     );
 
-    const editingEntry = editingKey ? poolMap[editingKey] : null;
+    const editingEntry = editingKey ? (poolMap[editingKey] || universalMap[editingKey]) : null;
     const pct = poolList.length > 0 ? Math.round((stats.ratedCount / poolList.length) * 100) : 0;
+    const siblingVariants = currentEntry && currentEntry.variantGroup
+      ? (VARIANT_GROUPS[currentEntry.variantGroup] || []).filter(k => k !== currentEntry.key && poolMap[k]).map(k => poolMap[k])
+      : [];
 
     return e('section', { className: 'hot-workspace', 'aria-label': 'One Piece Hotness Ranker (1–10)' },
       /* ---- HEADER ---- */
@@ -2198,9 +2994,8 @@
             }, shareDrawerOpen ? 'Close Share' : 'Share & Compare')
           ),
           e('p', { className: 'hot-subtitle' },
-            `Baseline of ${BASELINE.length} One Piece ladies (plus ${state.customCharIds.length} custom added) · Completely separate from your main character tier list.`
+            `${BASELINE.length} baseline entries (incl. Egghead women & separate age/form variants) · ${poolList.length} active in pool · Independent from main tier list.`
           ),
-          /* Interactive Pinned Badges Strip */
           (activePinnedBadges.length > 0 || earnedBadgeIds.length > 0) && e('div', { className: 'hot-pinned-strip' },
             activePinnedBadges.map(b =>
               e('button', {
@@ -2250,7 +3045,7 @@
       shareDrawerOpen && e('div', { className: 'hot-share-drawer' },
         e('div', { className: 'hot-share-drawer-top' },
           e('div', { className: 'hot-share-name-wrap' },
-            e('label', { htmlFor: 'hot-captain-name' }, 'Your Name on Share Card & Link'),
+            e('label', { htmlFor: 'hot-captain-name' }, 'Your Name on Share Card & Crew Consensus'),
             e('input', {
               id: 'hot-captain-name',
               type: 'text',
@@ -2262,7 +3057,7 @@
           ),
           e('div', { className: 'hot-share-drawer-btns' },
             e('button', { type: 'button', className: 'hot-primary-btn', disabled: stats.ratedCount === 0, onClick: handleCopyShareLink }, '🔗 Copy Compare Link'),
-            e('button', { type: 'button', className: 'hot-primary-btn is-gold', disabled: pngBusy || stats.ratedCount === 0, onClick: exportScorecardPng }, pngBusy ? 'Rendering…' : '🖼️ Scorecard PNG'),
+            e('button', { type: 'button', className: 'hot-primary-btn is-gold', disabled: pngBusy || stats.ratedCount === 0, onClick: exportScorecardPng }, pngBusy ? 'Rendering…' : '🖼️ Preview Scorecard PNG'),
             e('button', { type: 'button', className: 'hot-ghost-btn', disabled: stats.ratedCount === 0, onClick: handleCopyDiscord }, '💬 Copy Discord Post'),
             e('button', { type: 'button', className: 'hot-ghost-btn', disabled: stats.ratedCount === 0, onClick: handleNativeShare }, '📤 Share…')
           )
@@ -2310,7 +3105,6 @@
           )
         ),
 
-        /* Friend Top Picks Strip */
         friendCompare.ranked.length > 0 && e('div', { className: 'hot-friend-picks' },
           e('strong', { className: 'hot-friend-section-label' }, `${friendCompare.captainName}’s Top Picks`),
           e('div', { className: 'hot-friend-tiles' },
@@ -2335,7 +3129,6 @@
           }, shareFriendFullOpen ? 'Show Top 10' : `Show More (${Math.min(40, friendCompare.ranked.length)} of ${friendCompare.ranked.length})`)
         ),
 
-        /* Agreements & Clashes */
         friendCompare.comparison.sharedCount > 0 && e('div', { className: 'hot-friend-diff-grid' },
           e('div', { className: 'hot-diff-col' },
             e('strong', null, '🤝 Biggest Agreements'),
@@ -2383,12 +3176,34 @@
         e('div', { className: 'hot-progress-fill', style: { width: `${pct}%` } })
       ),
 
+      /* ---- 1-CLICK TOGGLEABLE PRESET PACKS BAR ---- */
+      e('div', { className: 'hot-packs-bar', 'aria-label': 'Expansion Packs' },
+        e('span', { className: 'hot-packs-label' }, 'Packs:'),
+        PACKS.map(p => {
+          const active = (state.enabledPacks || []).includes(p.id);
+          return e('button', {
+            key: p.id,
+            type: 'button',
+            className: 'hot-pack-pill' + (active ? ' is-active' : ''),
+            title: p.description,
+            'aria-pressed': active,
+            onClick: () => setState(prev => togglePack(prev, p.id))
+          },
+            e('span', null, p.icon),
+            e('span', null, `${p.label} (+${p.charIds.length})`),
+            e('small', null, active ? 'ON' : 'OFF')
+          );
+        })
+      ),
+
       /* ---- SUB-NAVIGATION ---- */
       e('div', { className: 'hot-subnav', role: 'tablist', 'aria-label': 'Hotness Ranker views' },
         [
           ['judge', `Judge (${stats.unratedCount} left)`],
           ['board', `10→1 Board (${stats.ratedCount})`],
           ['duel', 'Tiebreak Duel'],
+          ['bracket', '🏆 Cup Bracket'],
+          ['crew', '🌐 Crew Consensus'],
           ['badges', `Badges (${earnedBadgeIds.length}/${BADGES.length})`],
           ['roster', `Roster & Share (${poolList.length})`]
         ].map(([id, label]) =>
@@ -2416,7 +3231,7 @@
             type: 'search',
             value: addQuery,
             onChange: ev => setAddQuery(ev.target.value),
-            placeholder: 'Search all 1,318+ characters by name, crew, or saga…',
+            placeholder: 'Search all 1,321+ characters by name, crew, or saga…',
             'aria-label': 'Search characters to add'
           })
         ),
@@ -2442,7 +3257,7 @@
       ),
 
       /* ================================================================
-         1. JUDGE SPOTLIGHT VIEW (1–10 CARD BY CARD)
+         1. JUDGE SPOTLIGHT VIEW (1–10 CARD BY CARD + PREV/NEXT + ZOOM)
          ================================================================ */
       subView === 'judge' && e('div', { className: 'hot-judge-panel' },
         badgeFocus && e('div', { className: 'hot-focus-bar' },
@@ -2454,18 +3269,24 @@
           e('div', { className: 'hot-filter-pills' },
             [
               ['all', `All (${poolList.length})`],
-              ['canon', `Main Roster (${poolList.filter(x => !x.isExtra).length})`],
-              ['extras', `Films / Specials / Extras (${poolList.filter(x => x.isExtra).length})`]
+              ['canon', `Canon Women (${poolList.filter(x => !x.isExtra && !x.packId).length})`],
+              ['variants', `⏳ Age / Form Variants (${poolList.filter(x => x.isAgeVariant).length})`],
+              ['extras', `Films / Specials (${poolList.filter(x => x.isExtra && !x.isAgeVariant).length})`],
+              ...((state.enabledPacks.length > 0 || state.customCharIds.length > 0)
+                ? [['packs', `Packs & Custom (${poolList.filter(x => x.packId || x.isCustom).length})`]]
+                : [])
             ].map(([f, lbl]) =>
               e('button', {
                 key: f,
                 type: 'button',
                 className: 'hot-pill-btn' + (queueFilter === f ? ' is-active' : ''),
-                onClick: () => { setQueueFilter(f); setBadgeFocus(null); }
+                onClick: () => { setQueueFilter(f); setBadgeFocus(null); setRevisitIdx(null); }
               }, lbl)
             )
           ),
           e('div', { className: 'hot-toolbar-actions' },
+            e('button', { type: 'button', className: 'hot-ghost-btn', disabled: sessionVisited.length === 0 || revisitIdx === 0, onClick: handleStepPrev, title: 'Step back to review previous character (← or [)' }, '← Prev'),
+            isRevisiting && e('button', { type: 'button', className: 'hot-ghost-btn', onClick: handleStepNext, title: 'Step forward (→ or ])' }, 'Next →'),
             e('button', { type: 'button', className: 'hot-ghost-btn', onClick: handleShuffle, title: 'Shuffle remaining order (R)' }, 'Shuffle'),
             e('button', { type: 'button', className: 'hot-ghost-btn', onClick: handleResetOrder, title: 'Restore original list order' }, 'List Order'),
             e('button', { type: 'button', className: 'hot-ghost-btn', disabled: historyStack.length === 0, onClick: handleUndo, title: 'Undo last action (Z)' }, `Undo${historyStack.length ? ` (${historyStack.length})` : ''}`)
@@ -2479,19 +3300,31 @@
               e('div', { className: 'hot-complete-actions' },
                 badgeFocus && e('button', { type: 'button', className: 'hot-primary-btn', onClick: () => setBadgeFocus(null) }, 'Return to Full Queue'),
                 e('button', { type: 'button', className: 'hot-primary-btn', onClick: () => setSubView('board') }, 'View 10→1 Board'),
-                e('button', { type: 'button', className: 'hot-ghost-btn', onClick: exportScorecardPng }, '🖼️ Download Scorecard PNG'),
-                e('button', { type: 'button', className: 'hot-ghost-btn', onClick: () => setSubView('badges') }, '🏅 View Badges')
+                e('button', { type: 'button', className: 'hot-primary-btn is-gold', onClick: exportScorecardPng }, '🖼️ Preview Scorecard PNG'),
+                e('button', { type: 'button', className: 'hot-ghost-btn', onClick: () => setSubView('crew') }, '🌐 Publish to Crew Consensus')
               )
             )
-          : e('div', { className: 'hot-spotlight-card', key: currentEntry.key },
+          : e('div', { className: 'hot-spotlight-card' + (isRevisiting ? ' is-revisiting' : ''), key: currentEntry.key },
+              isRevisiting && e('div', { className: 'hot-revisit-bar' },
+                e('span', null, `Re-checking previous character (${revisitIdx + 1} of ${sessionVisited.length}) · Pick a new 1–10 score or return to live queue.`),
+                e('button', { type: 'button', className: 'hot-link-btn', onClick: () => setRevisitIdx(null) }, 'Back to Unrated Queue →')
+              ),
               e('div', { className: 'hot-spotlight-top' },
-                e('div', { className: 'hot-spotlight-portrait' },
-                  renderEntryPortrait(currentEntry, 230, { rounded: 12, eager: true, contain: true })
+                e('button', {
+                  type: 'button',
+                  className: 'hot-spotlight-portrait is-zoomable',
+                  title: 'Click to zoom full-size portrait',
+                  onClick: () => setZoomEntry(currentEntry)
+                },
+                  renderEntryPortrait(currentEntry, 250, { rounded: 12, eager: true, contain: true }),
+                  e('span', { className: 'hot-zoom-pill' }, '🔍 Zoom')
                 ),
                 e('div', { className: 'hot-spotlight-meta' },
                   e('div', { className: 'hot-meta-badges' },
-                    e('span', { className: 'hot-saga-badge', style: { background: (sagaColors && sagaColors[currentEntry.saga]) || '#2b596e' } }, currentEntry.saga),
-                    currentEntry.isExtra && e('span', { className: 'hot-extra-badge' }, 'Bonus Entry'),
+                    e('span', { className: 'hot-saga-badge', style: { background: resolveSagaBg(sagaColors, currentEntry.saga) } }, currentEntry.saga),
+                    currentEntry.isAgeVariant && e('span', { className: 'hot-variant-badge' }, `⏳ Age / Form · ${currentEntry.variantTag}`),
+                    currentEntry.isExtra && !currentEntry.isAgeVariant && e('span', { className: 'hot-extra-badge' }, 'Bonus Entry'),
+                    currentEntry.packLabel && e('span', { className: 'hot-pack-badge' }, `Pack: ${currentEntry.packLabel}`),
                     currentEntry.isCustom && e('span', { className: 'hot-custom-badge' }, 'Custom Added')
                   ),
                   e('h3', { className: 'hot-char-name' },
@@ -2502,6 +3335,23 @@
                     [currentEntry.crew && currentEntry.crew !== '—' ? currentEntry.crew : null, currentEntry.race && currentEntry.race !== 'Unknown' ? currentEntry.race : null].filter(Boolean).join(' · ')
                   ),
                   currentEntry.role && e('p', { className: 'hot-char-role' }, currentEntry.role),
+
+                  /* Related Age / Form Variants quick switcher */
+                  siblingVariants.length > 0 && e('div', { className: 'hot-sibling-variants' },
+                    e('small', null, 'Other Ages / Forms:'),
+                    siblingVariants.map(sib => {
+                      const sc = state.ratings[sib.key];
+                      return e('button', {
+                        key: sib.key,
+                        type: 'button',
+                        className: 'hot-sibling-chip',
+                        onClick: () => setEditingKey(sib.key)
+                      },
+                        e('span', null, sib.variantTag || sib.name),
+                        sc ? e('b', { style: { color: SCORE_META[sc].bg } }, `${sc}/10`) : e('em', null, 'Unrated')
+                      );
+                    })
+                  ),
 
                   e('div', { className: 'hot-note-row' },
                     e('input', {
@@ -2525,7 +3375,7 @@
                       className: 'hot-link-btn',
                       onClick: () => handleSkip(currentEntry.key),
                       title: 'Skip for now (S)'
-                    }, 'Skip for now (S)'),
+                    }, isRevisiting ? 'Next →' : 'Skip for now (S)'),
                     e('span', { className: 'hot-remaining-tag' }, `${unratedQueue.length} remaining in queue`)
                   )
                 )
@@ -2535,15 +3385,16 @@
               e('div', { className: 'hot-rating-dock' },
                 e('div', { className: 'hot-rating-dock-head' },
                   e('span', null, 'Rate Hotness (1 = Lowest · 10 = Peak)'),
-                  e('small', null, 'Keys: 1–9, 0 = 10 · S = Skip · Z = Undo')
+                  e('small', null, 'Keys: 1–9, 0 = 10 · ←/→ Prev/Next · S = Skip · Z = Undo')
                 ),
                 e('div', { className: 'hot-score-pad', role: 'group', 'aria-label': `Rate ${currentEntry.name} from 1 to 10` },
                   SCORES_ASC.map(s => {
                     const meta = SCORE_META[s];
+                    const isCurrent = state.ratings[currentEntry.key] === s;
                     return e('button', {
                       key: s,
                       type: 'button',
-                      className: 'hot-score-btn' + (s === 10 ? ' is-peak' : ''),
+                      className: 'hot-score-btn' + (s === 10 ? ' is-peak' : '') + (isCurrent ? ' is-current' : ''),
                       style: { '--hot-bg': meta.bg, '--hot-fg': meta.text, '--hot-ring': meta.ring },
                       title: meta.title,
                       onClick: () => applyScore(currentEntry.key, s, null, noteDraft)
@@ -2576,8 +3427,8 @@
         e('div', { className: 'hot-board-toolbar' },
           e('p', { className: 'hot-board-hint' }, 'Drag portraits between 10 and 1 (or within a row) to reorder. Click any portrait to re-score or edit note.'),
           e('div', { className: 'hot-toolbar-actions' },
-            e('button', { type: 'button', className: 'hot-primary-btn is-gold', disabled: pngBusy || stats.ratedCount === 0, onClick: exportScorecardPng }, pngBusy ? 'Exporting…' : '🖼️ Scorecard PNG'),
-            e('button', { type: 'button', className: 'hot-primary-btn', disabled: pngBusy || stats.ratedCount === 0, onClick: exportPngChart }, pngBusy ? 'Exporting…' : 'Download 10→1 PNG'),
+            e('button', { type: 'button', className: 'hot-primary-btn is-gold', disabled: pngBusy || stats.ratedCount === 0, onClick: exportScorecardPng }, pngBusy ? 'Rendering…' : '🖼️ Preview Scorecard PNG'),
+            e('button', { type: 'button', className: 'hot-primary-btn', disabled: pngBusy || stats.ratedCount === 0, onClick: exportPngChart }, pngBusy ? 'Rendering…' : 'Preview 10→1 PNG'),
             e('button', { type: 'button', className: 'hot-ghost-btn', onClick: () => setUnrankedOpen(v => !v) }, unrankedOpen ? 'Hide Unranked' : `Unranked (${stats.unratedCount})`)
           )
         ),
@@ -2737,8 +3588,8 @@
                       className: 'hot-duel-card',
                       onClick: () => pickDuelWinner(side)
                     },
-                      renderEntryPortrait(entry, 190, { rounded: 10, eager: true, contain: true }),
-                      e('span', { className: 'hot-saga-badge', style: { background: (sagaColors && sagaColors[entry.saga]) || '#2b596e' } }, entry.saga),
+                      renderEntryPortrait(entry, 195, { rounded: 10, eager: true, contain: true }),
+                      e('span', { className: 'hot-saga-badge', style: { background: resolveSagaBg(sagaColors, entry.saga) } }, entry.saga),
                       e('h4', null, entry.name),
                       entry.role && e('p', { className: 'hot-duel-role' }, entry.role),
                       e('span', { className: 'hot-duel-cta' }, cta)
@@ -2750,7 +3601,270 @@
       ),
 
       /* ================================================================
-         4. INTERACTIVE BADGES VIEW
+         4. TOURNAMENT BRACKET CUP ("HOTNESS CUP" — 8 / 16 / 32 KNOCKOUT)
+         ================================================================ */
+      subView === 'bracket' && e('div', { className: 'hot-bracket-panel' },
+        !bracketState
+          ? e('div', { className: 'hot-bracket-setup' },
+              e('h3', null, '🏆 One Piece Hotness Cup — Knockout Tournament'),
+              e('p', { className: 'hot-board-hint' }, 'Run a fast single-elimination bracket (8, 16, or 32 contenders) to crown an undisputed Champion — then export a Champion Graphic or apply bracket scores straight to your 1–10 list.'),
+              e('div', { className: 'hot-bracket-controls' },
+                e('div', { className: 'hot-bracket-group' },
+                  e('label', null, 'Bracket Size'),
+                  e('div', { className: 'hot-filter-pills' },
+                    [8, 16, 32].map(sz =>
+                      e('button', {
+                        key: sz,
+                        type: 'button',
+                        className: 'hot-pill-btn' + (bracketSize === sz ? ' is-active' : ''),
+                        onClick: () => setBracketSize(sz)
+                      }, `${sz} Contenders (${sz - 1} Matches)`)
+                    )
+                  )
+                ),
+                e('div', { className: 'hot-bracket-group' },
+                  e('label', null, 'Contender Pool'),
+                  e('div', { className: 'hot-filter-pills' },
+                    [
+                      ['pool', `Random Active Pool (${poolList.length})`],
+                      ['top', `My Top Rated (${stats.ratedCount})`],
+                      ['unrated', `Unrated Discovery (${stats.unratedCount})`],
+                      ['variants', `⏳ Age Variants + Wild Draw`]
+                    ].map(([src, lbl]) =>
+                      e('button', {
+                        key: src,
+                        type: 'button',
+                        className: 'hot-pill-btn' + (bracketSource === src ? ' is-active' : ''),
+                        onClick: () => setBracketSource(src)
+                      }, lbl)
+                    )
+                  )
+                )
+              ),
+              e('div', { style: { marginTop: 18 } },
+                e('button', { type: 'button', className: 'hot-primary-btn is-gold', onClick: () => launchBracket() }, `🏆 Start ${bracketSize}-Character Hotness Cup →`)
+              ),
+              copyNotice && e('p', { className: 'hot-notice', role: 'status' }, copyNotice)
+            )
+          : bracketState.champion
+            ? (() => {
+                const champ = universalMap[bracketState.champion];
+                const runner = universalMap[bracketState.runnerUp];
+                return e('div', { className: 'hot-bracket-champ' },
+                  e('span', { className: 'hot-scale-pill' }, `${bracketState.size}-CHARACTER HOTNESS CUP CHAMPION`),
+                  e('h3', null, `👑 ${champ ? champ.name : 'Champion'} Wins the Cup!`),
+                  e('div', { className: 'hot-champ-podium' },
+                    champ && e('div', { className: 'hot-champ-card is-gold' },
+                      e('span', { className: 'hot-champ-rank' }, '👑 CHAMPION'),
+                      renderEntryPortrait(champ, 210, { rounded: 12, eager: true, contain: true }),
+                      e('h4', null, champ.name),
+                      e('small', null, champ.saga)
+                    ),
+                    runner && e('div', { className: 'hot-champ-card is-silver' },
+                      e('span', { className: 'hot-champ-rank' }, '🥈 RUNNER-UP'),
+                      renderEntryPortrait(runner, 165, { rounded: 10, eager: true, contain: true }),
+                      e('h4', null, runner.name),
+                      e('small', null, runner.saga)
+                    ),
+                    bracketState.semifinalists.map((k, idx) => {
+                      const sf = universalMap[k];
+                      if (!sf) return null;
+                      return e('div', { key: k, className: 'hot-champ-card is-bronze' },
+                        e('span', { className: 'hot-champ-rank' }, `🥉 SEMIFINAL #${idx + 1}`),
+                        renderEntryPortrait(sf, 130, { rounded: 10, eager: true, contain: true }),
+                        e('h4', null, sf.name),
+                        e('small', null, sf.saga)
+                      );
+                    })
+                  ),
+                  e('div', { className: 'hot-complete-actions' },
+                    e('button', { type: 'button', className: 'hot-primary-btn is-gold', disabled: pngBusy, onClick: exportBracketPng }, pngBusy ? 'Rendering…' : '🖼️ Preview & Copy Champion PNG'),
+                    e('button', { type: 'button', className: 'hot-primary-btn', disabled: bracketApplied, onClick: handleApplyBracketScores }, bracketApplied ? 'Scores Applied ✓' : 'Apply Bracket Scores (10→5)'),
+                    e('button', { type: 'button', className: 'hot-ghost-btn', onClick: () => setBracketState(null) }, 'New Cup Bracket')
+                  ),
+                  copyNotice && e('p', { className: 'hot-notice', role: 'status' }, copyNotice)
+                );
+              })()
+            : (() => {
+                const curRound = bracketState.rounds[bracketState.roundIndex];
+                const curMatch = curRound[bracketState.matchIndex];
+                const leftEntry = universalMap[curMatch.a];
+                const rightEntry = universalMap[curMatch.b];
+                const roundLabel = getBracketRoundLabel(bracketState.size, bracketState.roundIndex);
+                const matchesDone = bracketState.eliminations.length;
+                const totalMatches = bracketState.size - 1;
+                return e('div', { className: 'hot-duel-stage' },
+                  e('div', { className: 'hot-duel-head' },
+                    e('div', null,
+                      e('span', { className: 'hot-scale-pill' }, `${roundLabel} · Match ${bracketState.matchIndex + 1} of ${curRound.length}`),
+                      e('h3', { style: { marginTop: 6 } }, 'Who advances to the next round?')
+                    ),
+                    e('button', { type: 'button', className: 'hot-ghost-btn', onClick: () => setBracketState(null) }, 'Quit Cup')
+                  ),
+                  e('div', { className: 'hot-progress-wrap', style: { margin: '10px 0 8px' } },
+                    e('div', { className: 'hot-progress-fill', style: { width: `${Math.round((matchesDone / totalMatches) * 100)}%` } })
+                  ),
+                  e('p', { className: 'hot-duel-meta' },
+                    `Match ${matchesDone + 1} of ${totalMatches} overall · Keyboard: ← / 1 (Left) or → / 2 (Right)`
+                  ),
+                  e('div', { className: 'hot-duel-pair' },
+                    [
+                      { entry: leftEntry, side: 'a', cta: 'Advance Left (← / 1)' },
+                      { entry: rightEntry, side: 'b', cta: 'Advance Right (→ / 2)' }
+                    ].map(({ entry, side, cta }) =>
+                      entry && e('button', {
+                        key: entry.key,
+                        type: 'button',
+                        className: 'hot-duel-card',
+                        onClick: () => handlePickBracket(side)
+                      },
+                        renderEntryPortrait(entry, 210, { rounded: 12, eager: true, contain: true }),
+                        e('div', { className: 'hot-meta-badges', style: { justifyContent: 'center' } },
+                          e('span', { className: 'hot-saga-badge', style: { background: resolveSagaBg(sagaColors, entry.saga) } }, entry.saga),
+                          entry.isAgeVariant && e('span', { className: 'hot-variant-badge' }, `⏳ ${entry.variantTag}`)
+                        ),
+                        e('h4', null, entry.name),
+                        entry.role && e('p', { className: 'hot-duel-role' }, entry.role),
+                        e('span', { className: 'hot-duel-cta' }, cta)
+                      )
+                    )
+                  )
+                );
+              })()
+      ),
+
+      /* ================================================================
+         5. CREW CONSENSUS LEADERBOARD (SQLITE BACKED)
+         ================================================================ */
+      subView === 'crew' && e('div', { className: 'hot-crew-panel' },
+        e('div', { className: 'hot-crew-publish-card' },
+          e('div', { className: 'hot-crew-publish-copy' },
+            e('h3', null, '🌐 Crew Hotness Consensus'),
+            e('p', { className: 'hot-board-hint' }, 'Publish your 1–10 ratings to the shared SQLite Crew Consensus leaderboard, spot the biggest Civil Wars, and compare Taste Compatibility % with any crew member in one click.')
+          ),
+          e('div', { className: 'hot-crew-publish-controls' },
+            e('input', {
+              type: 'text',
+              maxLength: 32,
+              value: state.captainName || '',
+              placeholder: 'Your Captain Name…',
+              'aria-label': 'Captain name for Crew Consensus',
+              onChange: ev => setState(prev => ({ ...prev, captainName: ev.target.value.slice(0, 32) }))
+            }),
+            e('button', {
+              type: 'button',
+              className: 'hot-primary-btn is-gold',
+              disabled: crewPublishing || Object.keys(state.ratings || {}).length === 0,
+              onClick: handlePublishToCrew
+            }, crewPublishing ? 'Syncing…' : (myCrewSubId ? '🔄 Update My Crew List' : '🌐 Publish My 1–10 List')),
+            myCrewSubId && e('button', {
+              type: 'button',
+              className: 'hot-danger-btn',
+              onClick: handleDeleteMyCrewSubmission
+            }, 'Remove Mine'),
+            e('button', {
+              type: 'button',
+              className: 'hot-ghost-btn',
+              disabled: crewLoading,
+              onClick: fetchCrewSummary
+            }, crewLoading ? 'Loading…' : '↻ Refresh')
+          )
+        ),
+
+        crewStatus && e('p', { className: 'hot-notice', role: 'status' }, crewStatus),
+        crewError && e('p', { className: 'hot-notice', style: { borderColor: '#b81d33' } }, crewError),
+
+        crewSummary && e(React.Fragment, null,
+          e('div', { className: 'hot-crew-kpi-strip' },
+            e('div', { className: 'hot-stat' }, e('strong', null, String(crewSummary.submissionCount || 0)), e('span', null, 'Crew Captains')),
+            e('div', { className: 'hot-stat' }, e('strong', null, String(crewSummary.totalVotes || 0)), e('span', null, 'Total 1–10 Votes')),
+            e('div', { className: 'hot-stat' }, e('strong', null, String(crewSummary.uniqueEntries || 0)), e('span', null, 'Characters Ranked'))
+          ),
+
+          crewSummary.submissionCount === 0
+            ? e('div', { className: 'hot-complete-card', style: { marginTop: 14 } },
+                e('h3', null, 'Be the First Captain on the Crew Hotness Board!'),
+                e('p', null, 'Rate a few characters on the 1–10 scale and hit "Publish My 1–10 List" above to kick off the Crew Consensus.')
+              )
+            : e('div', { className: 'hot-crew-grid' },
+                /* Left: Crew Leaderboard */
+                e('div', { className: 'hot-crew-col-main' },
+                  e('h4', null, '🔥 Crew Consensus Top Ranked'),
+                  e('div', { className: 'hot-crew-board-list' },
+                    (crewSummary.leaderboard || []).slice(0, 40).map((row, idx) => {
+                      const entry = universalMap[row.key];
+                      if (!entry) return null;
+                      const mySc = state.ratings[row.key];
+                      const roundedScore = Math.max(1, Math.min(10, Math.round(row.avg)));
+                      const sm = SCORE_META[roundedScore];
+                      return e('button', {
+                        key: row.key,
+                        type: 'button',
+                        className: 'hot-crew-row',
+                        onClick: () => setEditingKey(row.key)
+                      },
+                        e('span', { className: 'hot-crew-rank' }, `#${idx + 1}`),
+                        renderEntryPortrait(entry, 44, { rounded: 6 }),
+                        e('div', { className: 'hot-crew-row-copy' },
+                          e('strong', null, entry.name),
+                          e('small', null, `${row.votes} vote${row.votes === 1 ? '' : 's'} · ${row.tens} ten${row.tens === 1 ? '' : 's'} · range ${row.min}–${row.max}`)
+                        ),
+                        mySc && e('span', { className: 'hot-crew-yours' }, `You: ${mySc}`),
+                        e('span', { className: 'hot-mini-badge', style: { background: sm.bg, color: sm.text } }, `${row.avg.toFixed(2)}`)
+                      );
+                    })
+                  )
+                ),
+
+                /* Right: Civil Wars + Unanimous Crowns + Crew Captains */
+                e('div', { className: 'hot-crew-col-side' },
+                  (crewSummary.mostControversial || []).length > 0 && e('div', { className: 'hot-crew-side-box' },
+                    e('h4', null, '⚡ Biggest Civil Wars (Most Polarizing)'),
+                    crewSummary.mostControversial.slice(0, 6).map(row => {
+                      const entry = universalMap[row.key];
+                      if (!entry) return null;
+                      return e('div', { key: row.key, className: 'hot-diff-row is-clash' },
+                        e('span', null, entry.name),
+                        e('span', { className: 'hot-diff-scores' }, `σ ${row.stddev.toFixed(2)} (${row.min}–${row.max})`)
+                      );
+                    })
+                  ),
+
+                  (crewSummary.unanimousCrowns || []).length > 0 && e('div', { className: 'hot-crew-side-box' },
+                    e('h4', null, '👑 Unanimous Crowns (9.0+ Avg)'),
+                    crewSummary.unanimousCrowns.slice(0, 6).map(row => {
+                      const entry = universalMap[row.key];
+                      if (!entry) return null;
+                      return e('div', { key: row.key, className: 'hot-diff-row' },
+                        e('span', null, entry.name),
+                        e('span', { className: 'hot-diff-scores' }, `${row.avg.toFixed(2)}/10 (${row.votes}v)`)
+                      );
+                    })
+                  ),
+
+                  e('div', { className: 'hot-crew-side-box' },
+                    e('h4', null, `🏴‍☠️ Crew Captains (${crewSummary.submissions.length})`),
+                    crewSummary.submissions.map(sub =>
+                      e('div', { key: sub.id, className: 'hot-captain-card' },
+                        e('div', { className: 'hot-captain-info' },
+                          e('strong', null, sub.displayName, sub.id === myCrewSubId ? ' (You)' : ''),
+                          e('small', null, `${sub.ratedCount} rated · Avg ${Number(sub.avgScore || 0).toFixed(2)}/10`)
+                        ),
+                        e('button', {
+                          type: 'button',
+                          className: 'hot-link-btn',
+                          onClick: () => openCrewMemberCompare(sub)
+                        }, '⚔️ Compare')
+                      )
+                    )
+                  )
+                )
+              )
+        )
+      ),
+
+      /* ================================================================
+         6. INTERACTIVE BADGES VIEW
          ================================================================ */
       subView === 'badges' && e('div', { className: 'hot-badges-panel' },
         e('div', { className: 'hot-judge-toolbar' },
@@ -2798,7 +3912,7 @@
       ),
 
       /* ================================================================
-         5. ROSTER & SHARE VIEW
+         7. ROSTER & SHARE VIEW
          ================================================================ */
       subView === 'roster' && e('div', { className: 'hot-roster-panel' },
         e('div', { className: 'hot-roster-controls' },
@@ -2806,7 +3920,7 @@
             type: 'search',
             value: rosterQuery,
             onChange: ev => setRosterQuery(ev.target.value),
-            placeholder: 'Search all baseline & added characters…',
+            placeholder: 'Search all baseline, age variants, pack & custom characters…',
             'aria-label': 'Search hotness roster'
           }),
           e('select', {
@@ -2817,7 +3931,9 @@
             e('option', { value: 'all' }, `All (${poolList.length})`),
             e('option', { value: 'rated' }, `Rated (${stats.ratedCount})`),
             e('option', { value: 'unrated' }, `Unrated (${stats.unratedCount})`),
-            e('option', { value: 'extras' }, `Films / Specials / Extras (${poolList.filter(x => x.isExtra).length})`),
+            e('option', { value: 'variants' }, `⏳ Age / Form Variants (${poolList.filter(x => x.isAgeVariant).length})`),
+            e('option', { value: 'extras' }, `Films / Specials (${poolList.filter(x => x.isExtra && !x.isAgeVariant).length})`),
+            state.enabledPacks.length > 0 && e('option', { value: 'packs' }, `Active Packs (${poolList.filter(x => x.packId).length})`),
             state.customCharIds.length > 0 && e('option', { value: 'custom' }, `Custom Added (${state.customCharIds.length})`),
             SCORES_DESC.map(s => e('option', { key: s, value: String(s) }, `Score ${s} / 10 (${stats.counts[s] || 0})`))
           )
@@ -2834,7 +3950,11 @@
               },
                 renderEntryPortrait(entry, 52, { rounded: 6 }),
                 e('div', { className: 'hot-roster-copy' },
-                  e('strong', null, entry.name, entry.alias ? ` (${entry.alias})` : ''),
+                  e('strong', null,
+                    entry.name,
+                    entry.isAgeVariant && e('span', { className: 'hot-inline-tag' }, `⏳ ${entry.variantTag}`),
+                    entry.packLabel && e('span', { className: 'hot-inline-tag is-pack' }, entry.packLabel)
+                  ),
                   e('small', null, `${entry.saga}${entry.crew && entry.crew !== '—' ? ' · ' + entry.crew : ''}`)
                 )
               ),
@@ -2876,7 +3996,7 @@
           ),
           e('textarea', { readOnly: true, rows: 11, value: summaryText, 'aria-label': 'Hotness ranking summary' }),
           e('div', { className: 'hot-share-actions' },
-            e('button', { type: 'button', className: 'hot-primary-btn is-gold', disabled: pngBusy || stats.ratedCount === 0, onClick: exportScorecardPng }, pngBusy ? 'Rendering…' : '🖼️ Scorecard PNG'),
+            e('button', { type: 'button', className: 'hot-primary-btn is-gold', disabled: pngBusy || stats.ratedCount === 0, onClick: exportScorecardPng }, pngBusy ? 'Rendering…' : '🖼️ Preview Scorecard PNG'),
             e('button', { type: 'button', className: 'hot-ghost-btn', disabled: stats.ratedCount === 0, onClick: handleCopyDiscord }, '💬 Copy Discord Post'),
             e('button', {
               type: 'button',
@@ -2895,7 +4015,7 @@
               className: 'hot-ghost-btn',
               disabled: pngBusy || stats.ratedCount === 0,
               onClick: exportPngChart
-            }, pngBusy ? 'Exporting…' : 'Download 10→1 PNG'),
+            }, pngBusy ? 'Rendering…' : 'Preview 10→1 PNG'),
             e('button', {
               type: 'button',
               className: 'hot-ghost-btn',
@@ -2943,12 +4063,57 @@
                 if (global.confirm('Clear all your 1–10 Hotness ratings? Your main One Piece character tier list will NOT be affected.')) {
                   setState(makeEmptyState());
                   setHistoryStack([]);
+                  setSessionVisited([]);
+                  setRevisitIdx(null);
                   setCopyNotice('Hotness ratings cleared.');
                 }
               }
             }, 'Reset Hotness List')
           ),
           copyNotice && e('p', { className: 'hot-notice', role: 'status' }, copyNotice)
+        )
+      ),
+
+      /* ================================================================
+         LIVE PNG PREVIEW MODAL (COPY TO CLIPBOARD + DOWNLOAD + LINK)
+         ================================================================ */
+      pngPreview && e('div', { className: 'hot-modal-bg', role: 'dialog', 'aria-modal': 'true', onClick: () => setPngPreview(null) },
+        e('div', { className: 'hot-modal is-preview', onClick: ev => ev.stopPropagation() },
+          e('div', { className: 'hot-modal-head' },
+            e('div', { className: 'hot-modal-title' },
+              e('small', null, `READY TO SHARE · ${pngPreview.width} × ${pngPreview.height} PX PNG`),
+              e('h3', null, pngPreview.title)
+            ),
+            e('button', { type: 'button', className: 'hot-modal-close', 'aria-label': 'Close preview', onClick: () => setPngPreview(null) }, '✕')
+          ),
+          e('div', { className: 'hot-preview-stage' },
+            e('img', { src: pngPreview.dataUrl, alt: pngPreview.title })
+          ),
+          pngCopyMsg && e('p', { className: 'hot-notice', role: 'status', style: { marginTop: 10, marginBottom: 4 } }, pngCopyMsg),
+          e('div', { className: 'hot-modal-foot' },
+            e('button', { type: 'button', className: 'hot-primary-btn is-gold', onClick: handleCopyPreviewImage }, '📋 Copy Image to Clipboard'),
+            e('button', { type: 'button', className: 'hot-primary-btn', onClick: handleDownloadPreviewImage }, '⬇️ Download PNG'),
+            stats.ratedCount > 0 && e('button', { type: 'button', className: 'hot-ghost-btn', onClick: handleCopyShareLink }, '🔗 Copy Compare Link')
+          )
+        )
+      ),
+
+      /* ================================================================
+         PORTRAIT ZOOM LIGHTBOX MODAL
+         ================================================================ */
+      zoomEntry && e('div', { className: 'hot-modal-bg', role: 'dialog', 'aria-modal': 'true', onClick: () => setZoomEntry(null) },
+        e('div', { className: 'hot-modal is-zoom', onClick: ev => ev.stopPropagation() },
+          e('div', { className: 'hot-modal-head' },
+            e('div', { className: 'hot-modal-title' },
+              e('small', null, `${zoomEntry.saga}${zoomEntry.variantTag ? ' · ' + zoomEntry.variantTag : ''}`),
+              e('h3', null, zoomEntry.name),
+              zoomEntry.role && e('p', null, zoomEntry.role)
+            ),
+            e('button', { type: 'button', className: 'hot-modal-close', 'aria-label': 'Close zoom', onClick: () => setZoomEntry(null) }, '✕')
+          ),
+          e('div', { className: 'hot-zoom-stage' },
+            renderEntryPortrait(zoomEntry, 380, { rounded: 14, eager: true, contain: true })
+          )
         )
       ),
 
@@ -2975,7 +4140,7 @@
             e('strong', null, 'Contributing Characters'),
             e('div', { className: 'hot-badge-chips' },
               selectedBadge.matchingKeys.slice(0, 12).map(k => {
-                const entry = poolMap[k];
+                const entry = poolMap[k] || universalMap[k];
                 if (!entry) return null;
                 const sc = state.ratings[k];
                 return e('button', {
@@ -2996,7 +4161,7 @@
             e('strong', null, `Unrated Characters for This Badge (${selectedBadge.missingKeys.length})`),
             e('div', { className: 'hot-badge-chips' },
               selectedBadge.missingKeys.slice(0, 10).map(k => {
-                const entry = poolMap[k];
+                const entry = poolMap[k] || universalMap[k];
                 if (!entry) return null;
                 return e('button', {
                   key: k,
@@ -3023,6 +4188,7 @@
               onClick: () => {
                 setBadgeFocus({ badgeId: selectedBadge.id, title: selectedBadge.title, keys: new Set(selectedBadge.missingKeys) });
                 setSelectedBadgeId(null);
+                setRevisitIdx(null);
                 setSubView('judge');
               }
             }, 'Judge Remaining for This Badge →'),
@@ -3031,6 +4197,16 @@
               className: 'hot-primary-btn',
               onClick: () => { setSelectedBadgeId(null); setSubView('duel'); }
             }, 'Go to Tiebreak Duel →'),
+            selectedBadge.id === 'bracket-champ' && !selectedBadge.earned && e('button', {
+              type: 'button',
+              className: 'hot-primary-btn',
+              onClick: () => { setSelectedBadgeId(null); setSubView('bracket'); }
+            }, 'Start a Hotness Cup Bracket →'),
+            selectedBadge.id === 'crew-publisher' && !selectedBadge.earned && e('button', {
+              type: 'button',
+              className: 'hot-primary-btn',
+              onClick: () => { setSelectedBadgeId(null); setSubView('crew'); }
+            }, 'Go to Crew Consensus →'),
             selectedBadge.id === 'wildcard' && !selectedBadge.earned && e('button', {
               type: 'button',
               className: 'hot-primary-btn',
@@ -3048,7 +4224,7 @@
           e('div', { className: 'hot-modal-head' },
             renderEntryPortrait(editingEntry, 84, { rounded: 8, eager: true, contain: true }),
             e('div', { className: 'hot-modal-title' },
-              e('small', null, `${editingEntry.saga}${editingEntry.crew && editingEntry.crew !== '—' ? ' · ' + editingEntry.crew : ''}`),
+              e('small', null, `${editingEntry.saga}${editingEntry.variantTag ? ' · ' + editingEntry.variantTag : ''}${editingEntry.crew && editingEntry.crew !== '—' ? ' · ' + editingEntry.crew : ''}`),
               e('h3', null, editingEntry.name),
               editingEntry.role && e('p', null, editingEntry.role)
             ),
@@ -3110,11 +4286,14 @@
 
   global.HotnessRanker = Object.freeze({
     STORAGE_KEY,
+    LEGACY_BASELINE_LENGTH,
     SCORES_DESC,
     SCORES_ASC,
     SCORE_META,
     BASELINE,
     BASELINE_BY_KEY,
+    PACKS,
+    PACK_BY_ID,
     BADGES,
     BADGE_BY_ID,
     makeEmptyState,
@@ -3122,6 +4301,7 @@
     setScore,
     skipEntry,
     togglePinBadge,
+    togglePack,
     addCustomCharacter,
     removeCustomCharacter,
     getOrderedKeysInScore,
@@ -3129,6 +4309,10 @@
     computeStats,
     computeBreakdownAnalytics,
     evaluateBadges,
+    createBracket,
+    getBracketRoundLabel,
+    pickBracketWinner,
+    bracketToScores,
     encodeShareCode,
     decodeShareCode,
     compareHotnessLists,

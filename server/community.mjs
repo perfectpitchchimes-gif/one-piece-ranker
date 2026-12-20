@@ -194,6 +194,28 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
       source TEXT NOT NULL DEFAULT 'nb3-v1beta',
       created_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS hotness_submissions (
+      id TEXT PRIMARY KEY,
+      edit_token_hash TEXT UNIQUE NOT NULL,
+      display_name TEXT NOT NULL,
+      rated_count INTEGER NOT NULL DEFAULT 0,
+      avg_score REAL NOT NULL DEFAULT 0,
+      pinned_badges_json TEXT NOT NULL DEFAULT '[]',
+      top_order_json TEXT NOT NULL DEFAULT '[]',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS hotness_votes (
+      submission_id TEXT NOT NULL,
+      entry_key TEXT NOT NULL,
+      score INTEGER NOT NULL,
+      PRIMARY KEY (submission_id, entry_key),
+      FOREIGN KEY (submission_id) REFERENCES hotness_submissions(id) ON DELETE CASCADE
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_hotness_votes_key ON hotness_votes(entry_key);
   `);
 
   // Safe migration for existing SQLite databases created before Crew Passcodes & Crew Flair
@@ -1201,6 +1223,222 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     return db.prepare('SELECT char_id FROM character_cutouts ORDER BY char_id ASC').all().map(r => r.char_id);
   }
 
+  const HOTNESS_KEY_RE = /^(?:c:\d{1,4}|hot:[a-z0-9-]{2,48}|custom:[a-z0-9-]{2,48})$/;
+  const HOTNESS_BADGE_RE = /^[a-z0-9-]{2,36}$/;
+
+  function upsertHotnessSubmission(payload = {}) {
+    const displayName = sanitizeDisplayName(payload.displayName);
+    const rawRatings = payload.ratings && typeof payload.ratings === 'object' && !Array.isArray(payload.ratings)
+      ? payload.ratings
+      : null;
+    if (!rawRatings) {
+      throw new CommunityError('INVALID_RATINGS', 'Provide a ratings map of character key to 1-10 score.', 400);
+    }
+
+    const entries = [];
+    let sum = 0;
+    for (const [k, rawScore] of Object.entries(rawRatings)) {
+      if (typeof k !== 'string' || !HOTNESS_KEY_RE.test(k)) continue;
+      const score = Number(rawScore);
+      if (!Number.isInteger(score) || score < 1 || score > 10) continue;
+      entries.push([k, score]);
+      sum += score;
+      if (entries.length >= 600) break;
+    }
+
+    if (entries.length < 1) {
+      throw new CommunityError('EMPTY_RATINGS', 'Rate at least 1 character (1-10) before publishing to Crew Consensus.', 400);
+    }
+
+    const pinnedBadges = Array.isArray(payload.pinnedBadges)
+      ? [...new Set(payload.pinnedBadges.filter(b => typeof b === 'string' && HOTNESS_BADGE_RE.test(b)))].slice(0, 4)
+      : [];
+    const topOrder = Array.isArray(payload.topOrder)
+      ? [...new Set(payload.topOrder.filter(k => typeof k === 'string' && HOTNESS_KEY_RE.test(k)))].slice(0, 25)
+      : [];
+
+    const avgScore = Math.round((sum / entries.length) * 100) / 100;
+    const now = new Date().toISOString();
+
+    let editToken = typeof payload.editToken === 'string' && payload.editToken.trim().length >= 16
+      ? payload.editToken.trim()
+      : null;
+    let existing = null;
+    if (editToken) {
+      const tokenHash = hashToken(editToken);
+      existing = db.prepare('SELECT id FROM hotness_submissions WHERE edit_token_hash = ?').get(tokenHash);
+    }
+
+    let id;
+    if (existing) {
+      id = existing.id;
+    } else {
+      id = randomUUID();
+      editToken = randomBytes(24).toString('hex');
+    }
+    const tokenHash = hashToken(editToken);
+
+    db.exec('BEGIN');
+    try {
+      if (existing) {
+        db.prepare(`
+          UPDATE hotness_submissions
+          SET display_name = ?, rated_count = ?, avg_score = ?, pinned_badges_json = ?, top_order_json = ?, updated_at = ?
+          WHERE id = ?
+        `).run(displayName, entries.length, avgScore, JSON.stringify(pinnedBadges), JSON.stringify(topOrder), now, id);
+        db.prepare('DELETE FROM hotness_votes WHERE submission_id = ?').run(id);
+      } else {
+        db.prepare(`
+          INSERT INTO hotness_submissions (
+            id, edit_token_hash, display_name, rated_count, avg_score, pinned_badges_json, top_order_json, created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `).run(id, tokenHash, displayName, entries.length, avgScore, JSON.stringify(pinnedBadges), JSON.stringify(topOrder), now, now);
+      }
+
+      const ins = db.prepare('INSERT INTO hotness_votes (submission_id, entry_key, score) VALUES (?, ?, ?)');
+      for (const [k, score] of entries) {
+        ins.run(id, k, score);
+      }
+      db.exec('COMMIT');
+    } catch (err) {
+      db.exec('ROLLBACK');
+      throw err;
+    }
+
+    return {
+      id,
+      editToken,
+      displayName,
+      ratedCount: entries.length,
+      avgScore,
+      pinnedBadges,
+      topOrder,
+      updatedAt: now
+    };
+  }
+
+  function getHotnessSummary() {
+    const subRows = db.prepare(`
+      SELECT id, display_name, rated_count, avg_score, pinned_badges_json, top_order_json, created_at, updated_at
+      FROM hotness_submissions
+      ORDER BY updated_at DESC
+    `).all();
+
+    const voteRows = db.prepare(`
+      SELECT submission_id, entry_key, score
+      FROM hotness_votes
+    `).all();
+
+    const votesBySub = new Map();
+    const aggMap = new Map();
+
+    for (const row of voteRows) {
+      let subRatings = votesBySub.get(row.submission_id);
+      if (!subRatings) {
+        subRatings = {};
+        votesBySub.set(row.submission_id, subRatings);
+      }
+      subRatings[row.entry_key] = row.score;
+
+      let bucket = aggMap.get(row.entry_key);
+      if (!bucket) {
+        bucket = { key: row.entry_key, sum: 0, sumSq: 0, votes: 0, tens: 0, min: 10, max: 1 };
+        aggMap.set(row.entry_key, bucket);
+      }
+      bucket.sum += row.score;
+      bucket.sumSq += row.score * row.score;
+      bucket.votes += 1;
+      if (row.score === 10) bucket.tens += 1;
+      if (row.score < bucket.min) bucket.min = row.score;
+      if (row.score > bucket.max) bucket.max = row.score;
+    }
+
+    const leaderboard = [];
+    const byKey = {};
+    for (const b of aggMap.values()) {
+      const mean = b.sum / b.votes;
+      const variance = Math.max(0, (b.sumSq / b.votes) - (mean * mean));
+      const stddev = Math.round(Math.sqrt(variance) * 100) / 100;
+      const avg = Math.round(mean * 100) / 100;
+      const item = {
+        key: b.key,
+        avg,
+        votes: b.votes,
+        tens: b.tens,
+        min: b.min,
+        max: b.max,
+        stddev
+      };
+      leaderboard.push(item);
+      byKey[b.key] = item;
+    }
+
+    leaderboard.sort((a, b) => {
+      if (b.avg !== a.avg) return b.avg - a.avg;
+      if (b.votes !== a.votes) return b.votes - a.votes;
+      if (b.tens !== a.tens) return b.tens - a.tens;
+      return a.key.localeCompare(b.key);
+    });
+
+    const mostControversial = leaderboard
+      .filter(x => x.votes >= 2 && x.stddev > 0)
+      .sort((a, b) => (b.stddev - a.stddev) || (b.votes - a.votes) || (b.avg - a.avg))
+      .slice(0, 12);
+
+    const unanimousCrowns = leaderboard
+      .filter(x => x.votes >= 2 && x.avg >= 9.0 && x.stddev <= 1.0)
+      .sort((a, b) => (b.avg - a.avg) || (a.stddev - b.stddev) || (b.votes - a.votes))
+      .slice(0, 12);
+
+    const safeJsonArr = raw => {
+      try {
+        const parsed = JSON.parse(raw || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const submissions = subRows.map(s => ({
+      id: s.id,
+      displayName: s.display_name,
+      ratedCount: s.rated_count,
+      avgScore: s.avg_score,
+      pinnedBadges: safeJsonArr(s.pinned_badges_json),
+      topOrder: safeJsonArr(s.top_order_json),
+      ratings: votesBySub.get(s.id) || {},
+      createdAt: s.created_at,
+      updatedAt: s.updated_at
+    }));
+
+    return {
+      submissionCount: submissions.length,
+      totalVotes: voteRows.length,
+      uniqueEntries: leaderboard.length,
+      leaderboard,
+      mostControversial,
+      unanimousCrowns,
+      byKey,
+      submissions
+    };
+  }
+
+  function deleteHotnessSubmission(submissionId, editToken) {
+    if (typeof editToken !== 'string' || editToken.trim().length < 16) {
+      throw new CommunityError('INVALID_TOKEN', 'Valid edit token required to remove submission.', 401);
+    }
+    const tokenHash = hashToken(editToken.trim());
+    const row = db.prepare('SELECT id FROM hotness_submissions WHERE edit_token_hash = ?').get(tokenHash);
+    if (!row) {
+      throw new CommunityError('NOT_FOUND', 'Hotness submission not found for this token.', 404);
+    }
+    if (submissionId && submissionId !== row.id) {
+      throw new CommunityError('FORBIDDEN', 'Edit token does not match this submission.', 403);
+    }
+    db.prepare('DELETE FROM hotness_submissions WHERE id = ?').run(row.id);
+    return { deleted: true, id: row.id };
+  }
+
   function close() {
     db.close();
   }
@@ -1216,6 +1454,9 @@ export function createCommunityStore({ dbPath = ':memory:', validCharacterIds, v
     getCharacterCutout,
     saveCharacterCutout,
     listCachedCutoutIds,
+    upsertHotnessSubmission,
+    getHotnessSummary,
+    deleteHotnessSubmission,
     saveBattle,
     attachBattlePanel,
     attachBattlePages,

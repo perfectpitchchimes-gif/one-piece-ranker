@@ -1076,6 +1076,54 @@ export function createPortableHandler({
         }
       }
 
+      // ---- NEW: Crew Hotness Consensus routes ----
+      if (path === '/api/hotness/summary' && req.method === 'GET') {
+        if (!community) return sendError(res, 503, 'COMMUNITY_DISABLED', 'Community leaderboard is disabled.');
+        return sendJson(res, 200, community.getHotnessSummary());
+      }
+
+      if (path === '/api/hotness/submit' && req.method === 'POST') {
+        if (!isOriginAllowed(req, reqHost)) {
+          return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
+        }
+        if (!community) return sendError(res, 503, 'COMMUNITY_DISABLED', 'Community leaderboard is disabled.');
+        if (rateLimiter) {
+          const lim = rateLimiter.check('hotness-community', getClientIp(req), { limit: 60, windowMs: 10 * 60 * 1000 });
+          if (!lim.allowed) {
+            return sendError(res, 429, 'RATE_LIMITED', `Too many hotness syncs. Try again in ${formatRetryWait(lim.retryAfterSec)}.`, {
+              'Retry-After': String(lim.retryAfterSec)
+            });
+          }
+        }
+        try {
+          const body = await readJsonBody(req, 65536);
+          const saved = community.upsertHotnessSubmission(body);
+          return sendJson(res, 200, saved);
+        } catch (err) {
+          const status = err instanceof CommunityError ? err.status : err?.status || 500;
+          const code = err instanceof CommunityError ? err.code : err?.code || 'INTERNAL_ERROR';
+          const msg = err instanceof CommunityError || err?.status ? err.message : 'Could not save hotness ranking.';
+          return sendError(res, status, code, msg);
+        }
+      }
+
+      if ((path === '/api/hotness/submission' || /^\/api\/hotness\/submissions\/[a-f0-9-]{36}$/i.test(path)) && req.method === 'DELETE') {
+        if (!isOriginAllowed(req, reqHost)) {
+          return sendError(res, 403, 'ORIGIN_REJECTED', 'Same-origin header required.');
+        }
+        if (!community) return sendError(res, 503, 'COMMUNITY_DISABLED', 'Community leaderboard is disabled.');
+        try {
+          const body = await readJsonBody(req, 1024);
+          const matchId = path.startsWith('/api/hotness/submissions/') ? path.split('/').pop() : (body?.id || null);
+          return sendJson(res, 200, community.deleteHotnessSubmission(matchId, body?.editToken));
+        } catch (err) {
+          const status = err instanceof CommunityError ? err.status : err?.status || 500;
+          const code = err instanceof CommunityError ? err.code : err?.code || 'INTERNAL_ERROR';
+          const msg = err instanceof CommunityError || err?.status ? err.message : 'Could not remove hotness submission.';
+          return sendError(res, status, code, msg);
+        }
+      }
+
       if (!['GET', 'HEAD'].includes(req.method)) {
         return sendError(res, 405, 'METHOD_NOT_ALLOWED', 'Method not allowed.');
       }
@@ -1183,7 +1231,7 @@ export function createPortableHandler({
       }
       const type = TYPES[extname(file).toLowerCase()];
       if (!type) return sendError(res, 404, 'NOT_FOUND', 'Not found.');
-      const isImmutableAsset = /^\/assets\/(portraits|trophies|brand|journal|audio)\//.test(path);
+      const isImmutableAsset = /^\/assets\/(portraits|hotness-portraits|trophies|brand|journal|audio)\//.test(path);
       const cacheControl = isImmutableAsset ? 'public, max-age=31536000, immutable' : 'no-store';
       const rangeHeader = typeof req.headers.range === 'string' ? req.headers.range.trim() : '';
       if (rangeHeader && /^bytes=\d*-\d*$/.test(rangeHeader) && info.size > 0) {
