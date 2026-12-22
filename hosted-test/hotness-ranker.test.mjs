@@ -30,7 +30,7 @@ test('HotnessRanker expanded baseline (152) + 3 preset packs have zero duplicate
   const HR = loadHotnessModule();
   const byId = loadFullRosterById();
 
-  assert.equal(HR.BASELINE.length, 152);
+  assert.equal(HR.BASELINE.length, 154);
   assert.equal(HR.LEGACY_BASELINE_LENGTH, 116);
   assert.equal(HR.PACKS.length, 4);
 
@@ -67,13 +67,13 @@ test('HotnessRanker expanded baseline (152) + 3 preset packs have zero duplicate
   }
 
   assert.equal(rosterCount, 126);
-  assert.equal(extraCount, 26);
-  assert.equal(ageVariantCount, 14); // Big Mom (3), Shinobu (3), Alvida (2), Gloriosa (2), Kokoro (2), Tsuru (2)
+  assert.equal(extraCount, 28);
+  assert.equal(ageVariantCount, 18); // Big Mom (3), Shinobu (3), Alvida (2), Gloriosa (2), Kokoro (2), Tsuru (2), Carrot (2), Wanda (2)
 
   // Verify every pack ID and extraEntry WebP is unique and valid
   for (const pack of HR.PACKS) {
     const totalInPack = (pack.charIds?.length || 0) + (pack.extraEntries?.length || 0);
-    assert.ok(totalInPack >= 9, `Pack ${pack.id} too small (${totalInPack})`);
+    assert.ok(totalInPack >= 7, `Pack ${pack.id} too small (${totalInPack})`);
     for (const cid of pack.charIds || []) {
       assert.ok(byId[cid], `Pack ${pack.id} references missing charId ${cid}`);
       const k = `c:${cid}`;
@@ -103,6 +103,8 @@ test('HotnessRanker expanded baseline (152) + 3 preset packs have zero duplicate
   assert.equal(map['c:529'].name, 'Shinobu (Present Wano)');
   assert.equal(map['hot:shinobu-29'].name, 'Shinobu (Prime · Age 29)');
   assert.equal(map['hot:shinobu-slim'].name, 'Shinobu (Post-Wano Slim)');
+  assert.equal(map['hot:carrot-sulong'].name, 'Carrot (Sulong Form)');
+  assert.equal(map['hot:wanda-sulong'].name, 'Wanda (Sulong Form)');
 });
 
 test('HotnessRanker enforces strict 1-10 integer scale, preset packs, custom additions, and summary export', () => {
@@ -133,7 +135,7 @@ test('HotnessRanker enforces strict 1-10 integer scale, preset packs, custom add
   s = HR.togglePack(s, 'husbandos');
   assert.deepEqual([...s.enabledPacks], ['husbandos']);
   let poolWithPack = HR.resolvePool(s, byId);
-  assert.equal(poolWithPack.list.length, 152 + 52);
+  assert.equal(poolWithPack.list.length, 154 + 52);
   assert.equal(poolWithPack.map['c:9'].name, 'Roronoa Zoro');
   s = HR.setScore(s, 'c:9', 10);
 
@@ -142,7 +144,7 @@ test('HotnessRanker enforces strict 1-10 integer scale, preset packs, custom add
   assert.deepEqual([...s.enabledPacks], []);
   assert.equal(s.ratings['c:9'], 10);
   const poolOff = HR.resolvePool(s, byId);
-  assert.equal(poolOff.list.length, 152);
+  assert.equal(poolOff.list.length, 154);
   assert.equal(HR.computeStats(s, poolOff.list).ratedCount, 5);
 
   // Custom character outside baseline & packs (Wapol id 84)
@@ -154,7 +156,7 @@ test('HotnessRanker enforces strict 1-10 integer scale, preset packs, custom add
 
   s = HR.setScore(s, 'c:84', 7);
   const { list, map } = HR.resolvePool(s, byId);
-  assert.equal(list.length, 153);
+  assert.equal(list.length, 155);
   assert.equal(map['c:84'].name, 'Wapol');
 
   const stats = HR.computeStats(s, list);
@@ -375,9 +377,10 @@ test('All 7 final polish upgrades: Alt-Forms pack codec, moveInScore, Bracket Ro
   let s = HR.makeEmptyState();
   s = HR.togglePack(s, 'altforms');
   const pool = HR.resolvePool(s, byId);
-  assert.equal(pool.list.length, 152 + 9);
+  assert.equal(pool.list.length, 154 + 7);
   assert.equal(pool.map['hot:nami-pre-ts'].name, 'Nami (Pre-Timeskip)');
   assert.equal(pool.map['hot:carrot-sulong'].name, 'Carrot (Sulong Form)');
+  assert.equal(pool.map['hot:wanda-sulong'].name, 'Wanda (Sulong Form)');
   assert.equal(pool.map['hot:buckin-prime'].name, 'Miss Buckin (Prime · Rocks Era)');
 
   s = HR.setScore(s, 'c:24', 10);

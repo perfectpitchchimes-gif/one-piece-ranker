@@ -77,7 +77,7 @@
     { order: 37,  extraSlug: 'luca', name: 'Luca', saga: 'Fishman Island', crew: 'Mermaid Cafe', race: 'Mermaid', role: 'Red-haired Fish-Man Island mermaid' },
     { order: 38,  charId: 236,  name: 'Camie' },
     { order: 39,  charId: 1161, name: 'Adele' },
-    { order: 40,  charId: 468,  name: 'Wanda' },
+    { order: 40,  charId: 468,  name: 'Wanda', variantGroup: 'wanda', variantTag: 'Base Mink' },
     { order: 41,  charId: 605,  name: 'Belo Betty' },
     { order: 42,  extraSlug: 'sora-mermaid', name: 'Sora (Mermaid)', saga: 'Fishman Island', crew: 'Mermaid Cafe', race: 'Mermaid', role: 'Blonde Fish-Man Island mermaid' },
     { order: 43,  charId: 270,  name: 'Sadi-chan', alias: 'Sadi' },
@@ -92,7 +92,7 @@
     { order: 52,  charId: 544,  name: 'Charlotte Pudding' },
     { order: 53,  charId: 269,  name: 'Domino' },
     { order: 54,  charId: 780,  name: 'Some' },
-    { order: 55,  charId: 469,  name: 'Carrot (Mink)', alias: 'Carrot' },
+    { order: 55,  charId: 469,  name: 'Carrot (Mink)', alias: 'Carrot', variantGroup: 'carrot', variantTag: 'Base Mink' },
     { order: 56,  extraSlug: 'ann-prototype', name: 'Ann (Romance Dawn)', saga: 'Romance Dawn Prototype', crew: 'Prototype', race: 'Human', role: 'Early Romance Dawn prototype heroine' },
     { order: 57,  charId: 220,  name: 'Perona' },
     { order: 58,  extraSlug: 'uta', name: 'Uta', saga: 'Film: Red', crew: 'Red-Hair Pirates (former)', race: 'Human', role: 'World-famous diva; Uta Uta no Mi' },
@@ -193,7 +193,9 @@
     { order: 149, extraSlug: 'kokoro-young', name: 'Kokoro (Young Mermaid)', alias: 'Prime Mermaid', variantGroup: 'kokoro', variantTag: 'Young Mermaid', saga: 'Water 7', crew: 'Tom’s Workers', race: 'Mermaid', role: 'Young mermaid Kokoro from Oda’s official SBS illustration' },
     { order: 150, charId: 184,  name: 'Kokoro', displayNameOverride: 'Kokoro (Present)', variantGroup: 'kokoro', variantTag: 'Present' },
     { order: 151, extraSlug: 'tsuru-young', name: 'Tsuru (Young Marine)', alias: 'Prime Vice Admiral', variantGroup: 'tsuru', variantTag: 'Young Marine', saga: 'Summit War', crew: 'Marines', race: 'Human', role: 'Young Marine officer Tsuru alongside Garp & Sengoku' },
-    { order: 152, charId: 417,  name: 'Tsuru', displayNameOverride: 'Tsuru (Present)', variantGroup: 'tsuru', variantTag: 'Present' }
+    { order: 152, charId: 417,  name: 'Tsuru', displayNameOverride: 'Tsuru (Present)', variantGroup: 'tsuru', variantTag: 'Present' },
+    { order: 153, extraSlug: 'carrot-sulong', name: 'Carrot (Sulong Form)', alias: 'Full Moon Mink', variantGroup: 'carrot', variantTag: 'Sulong', saga: 'Four Emperors', crew: 'Mokomo Dukedom', race: 'Mink', role: 'Electrified full-moon Sulong transformation at Whole Cake & Onigashima' },
+    { order: 154, extraSlug: 'wanda-sulong', name: 'Wanda (Sulong Form)', alias: 'Full Moon Musketeer', variantGroup: 'wanda', variantTag: 'Sulong', saga: 'Four Emperors', crew: 'Mokomo Dukedom', race: 'Mink', role: 'Full-moon Sulong form of Inuarashi’s Musketeer Squad warrior' }
   ];
 
   // ---- 4 TOGGLEABLE PRESET PACKS ----
@@ -203,7 +205,7 @@
       icon: '✨',
       label: 'Pre-TS & Alt-Forms',
       shortLabel: 'Alt-Forms',
-      description: 'Pre-Timeskip Nami, Robin, Tashigi, Perona & Vivi + Sulong Carrot & Wanda + Prime Rocks-Era Miss Buckin & Shakky.',
+      description: 'Pre-Timeskip Nami, Robin, Tashigi, Perona & Vivi + Prime Rocks-Era Miss Buckin & Shakky.',
       charIds: Object.freeze([]),
       extraEntries: Object.freeze([
         Object.freeze({ extraSlug: 'nami-pre-ts', name: 'Nami (Pre-Timeskip)', alias: 'East Blue · Short Hair', variantGroup: 'nami', variantTag: 'Pre-TS', saga: 'East Blue', crew: 'Straw Hat Pirates', race: 'Human', role: 'Classic short-hair Navigator of the Straw Hat Pirates (East Blue – Sabaody)' }),
@@ -211,8 +213,6 @@
         Object.freeze({ extraSlug: 'tashigi-pre-ts', name: 'Tashigi (Pre-Timeskip)', alias: 'Loguetown · Short Hair', variantGroup: 'tashigi', variantTag: 'Pre-TS', saga: 'East Blue', crew: 'Marines', race: 'Human', role: 'Short-haired Marine swordswoman under Captain Smoker' }),
         Object.freeze({ extraSlug: 'perona-pre-ts', name: 'Perona (Pre-Timeskip)', alias: 'Thriller Bark · Ghost Princess', variantGroup: 'perona', variantTag: 'Pre-TS', saga: 'Thriller Bark', crew: 'Thriller Bark Pirates', race: 'Human', role: 'Ghost Princess of Thriller Bark in her original striped gothic look' }),
         Object.freeze({ extraSlug: 'vivi-alabasta', name: 'Nefertari Vivi (Pre-Timeskip)', alias: 'Alabasta Princess', variantGroup: 'vivi', variantTag: 'Pre-TS', saga: 'Alabasta', crew: 'Alabasta Kingdom', race: 'Human', role: 'Princess Vivi during her voyage aboard the Going Merry' }),
-        Object.freeze({ extraSlug: 'carrot-sulong', name: 'Carrot (Sulong Form)', alias: 'Full Moon Mink', variantGroup: 'carrot', variantTag: 'Sulong', saga: 'Four Emperors', crew: 'Mokomo Dukedom', race: 'Mink', role: 'Electrified full-moon Sulong transformation at Whole Cake & Onigashima' }),
-        Object.freeze({ extraSlug: 'wanda-sulong', name: 'Wanda (Sulong Form)', alias: 'Full Moon Musketeer', variantGroup: 'wanda', variantTag: 'Sulong', saga: 'Four Emperors', crew: 'Mokomo Dukedom', race: 'Mink', role: 'Full-moon Sulong form of Inuarashi’s Musketeer Squad warrior' }),
         Object.freeze({ extraSlug: 'buckin-prime', name: 'Miss Buckin (Prime · Rocks Era)', alias: 'Young Buckingham Stussy', variantGroup: 'buckin', variantTag: 'Prime · Rocks', saga: 'Final Saga', crew: 'Rocks Pirates / MADS', race: 'Human', role: 'Young self-proclaimed Scientist of MADS & Rocks Pirate (genetic template of Stussy)' }),
         Object.freeze({ extraSlug: 'shakky-prime', name: 'Shakuyaku / Shakky (Prime Empress)', alias: 'Young Kuja Empress', variantGroup: 'shakky', variantTag: 'Prime · Kuja', saga: 'Summit War', crew: 'Kuja Pirates', race: 'Human', role: 'Former Empress of Amazon Lily & Kuja Pirates captain during her pirate prime' })
       ])
@@ -1222,7 +1222,7 @@
           const slug = String(pair[0] || '');
           const sc = Number(pair[1]);
           const k = `hot:${slug}`;
-          if (PACK_EXTRA_BY_KEY[k] && isValidScore(sc)) {
+          if ((PACK_EXTRA_BY_KEY[k] || BASELINE_BY_KEY[k]) && isValidScore(sc)) {
             const packId = PACK_EXTRA_TO_PACK[k];
             if (packId && !enabledPacks.includes(packId)) enabledPacks.push(packId);
             ratings[k] = sc;
